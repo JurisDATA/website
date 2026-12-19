@@ -1,6 +1,6 @@
 # Daily brief (JurisDATA) — internal
 
-Private daily news brief for the development team: **7 carousels** (ciberseguridad, regulación UE/DACH, IA, modelos nuevos, trucos de uso, Latinoamérica, Colombia) with items from the last 24 hours, in Spanish or English.
+Private daily news brief for the development team: **7 carousels** (ciberseguridad, regulación Colombia/Latinoamérica, IA, modelos nuevos, trucos de uso, Latinoamérica, Colombia) with items from the last 24 hours, in Spanish or English.
 
 - **Page:** `https://jurisdata.me/daily-brief` (latest) and `https://jurisdata.me/daily-brief/YYYY-MM-DD` (archive). Only the 3 allowlisted developer users see it; everyone else gets a 404.
 - **Access allowlist:** `src/lib/daily-brief-access.ts` (EmDash user IDs for `mainibet@gmail.com`, `carodrg@gmail.com`, `faramirezs@gmail.com`). To view it, log in at `https://jurisdata.me/_emdash/admin/` first in the same browser.

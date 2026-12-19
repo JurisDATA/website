@@ -1,6 +1,6 @@
 ---
 name: resumen-diario-noticias
-description: Genera el daily brief de JurisDATA con las noticias de las últimas 24 horas en 7 carruseles (ciberseguridad, regulación UE/DACH, IA, modelos nuevos, trucos de uso, Latinoamérica y Colombia). Por defecto en español; opcionalmente en inglés si se pide ("en inglés", "english", idioma=en).
+description: Genera el daily brief de JurisDATA con las noticias de las últimas 24 horas en 7 carruseles (ciberseguridad, regulación Colombia/Latinoamérica, IA, modelos nuevos, trucos de uso, Latinoamérica y Colombia). Por defecto en español; opcionalmente en inglés si se pide ("en inglés", "english", idioma=en).
 ---
 
 # Resumen diario de noticias (JurisDATA Daily Brief)
@@ -13,7 +13,7 @@ Objetivo: 7 carruseles de noticias de las últimas 24 h publicados en la página
 - Si la persona no indica nada, usar `es`.
 - Si pide verlo en inglés ("en inglés", "english", idioma=en), usar `en`.
 - No se mezclan idiomas: todo el contenido final (títulos, cuerpos, etiquetas, nombres de archivo, respuesta final) va en un único idioma, el elegido.
-- Las fuentes pueden estar en cualquier idioma (p. ej. alemán). Los subagentes las leen y devuelven el texto ya redactado en `IDIOMA`.
+- Las fuentes pueden estar en cualquier idioma (p. ej. inglés o portugués). Los subagentes las leen y devuelven el texto ya redactado en `IDIOMA`.
 - Cuando `IDIOMA=en`, las instrucciones de formato de esta skill se aplican igual, pero todo lo que se produce se escribe en inglés.
 
 ## Configuración
@@ -39,12 +39,12 @@ Objetivo: 7 carruseles de noticias de las últimas 24 h publicados en la página
 ## Pasos
 
 1. Lanzar subagentes en segundo plano, en paralelo (modelo pequeño tipo haiku si está disponible; si el proveedor falla, hacer las búsquedas directamente con `web_search` + lectura de fuentes). Cada uno usa búsqueda web (modo `standard` primero) y lectura de páginas, y devuelve SOLO JSON redactado en `IDIOMA`:
-   - **A** `{cyber, reg}`: las 5 principales noticias de ciberseguridad, más las 5 principales de cumplimiento normativo y regulación tecnológica de la Unión Europea, Alemania (DE), Suiza (CH) y Austria (AT). Incluir fuentes alemanas cuando aplique: heise, netzpolitik, golem, BSI, admin.ch, EDÖB, FINMA, derstandard, EDPB y Comisión Europea.
+   - **A** `{cyber, reg}`: las 5 principales noticias de ciberseguridad, más hasta 5 noticias de regulación y cumplimiento normativo tecnológico en Colombia y Latinoamérica (protección de datos, IA, ciberseguridad, justicia digital). Fuentes: MinTIC, SIC, Superfinanciera, Rama Judicial, Congreso, La República, Portafolio, El Tiempo, El Espectador y Valora Analitik; y reguladores o medios de la región (ANPD de Brasil, INAI/IFT de México, AAIP de Argentina, Consejo para la Transparencia de Chile, etc.).
    - **B** `{ai, models}`: las 5 principales noticias y tendencias de IA, más hasta 5 modelos nuevos. Para modelos: `where` = cómo acceder; `body[0]` = qué es y qué lo hace especial; `body[1]` = pros y contras.
    - **C** `{tips}`: Reddit (r/ClaudeAI, r/LocalLLaMA, r/PromptEngineering), Hacker News y dev.to. Temas: prompting, memoria/contexto, usos nuevos y optimización de tokens. `body[1]` = cómo aplicar el truco.
    - **D** `{latam}`: hasta 5 noticias de Latinoamérica de las últimas 24 h sobre tecnología, IA, ciberseguridad, regulación digital, protección de datos, justicia/legal y economía digital, con diversidad de países (México, Brasil, Argentina, Chile, Perú, etc.).
    - **E** `{colombia}`: hasta 5 noticias de Colombia de las últimas 24 h sobre tecnología, IA, ciberseguridad, regulación digital, protección de datos, justicia/legal, gobierno digital y fintech. Fuentes: La República, Portafolio, El Tiempo, El Espectador, Semana, Valora Analitik, MinTIC, SIC, Superfinanciera, Rama Judicial.
-2. Si una sección queda vacía, reanudar ese subagente una vez en modo ampliado con consultas alternativas (p. ej. palabras clave en alemán o portugués). Los agregadores y los feeds RSS de medios (heise, netzpolitik, golem, derstandard, La República, Portafolio, Valora Analitik) ayudan a confirmar fechas del día.
+2. Si una sección queda vacía, reanudar ese subagente una vez en modo ampliado con consultas alternativas (p. ej. palabras clave en inglés, portugués o según el país). Los agregadores y los feeds RSS de medios (La República, Portafolio, Valora Analitik, Infobae, El Economista, etc.) ayudan a confirmar fechas del día.
 3. Combinar todo en `daily-brief/data-HOY.json`. Corregir claves rotas. Máximo 5 ítems por sección. Añadir `"idioma": "<IDIOMA>"`. Verificar que cada fecha sea HOY o el día anterior (Europe/Berlin) y que ninguna URL se repita.
 4. Ejecutar:
    ```
