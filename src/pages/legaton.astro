@@ -10,22 +10,30 @@ import Icon from "../components/ui/Icon.astro";
 import { formatDateEs, truncate } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { getSiteSettings } from "emdash";
+import { backendFallback } from "../utils/backend";
 
-const { entry: page } = await getEmDashEntry("pages", "legaton").catch(() => ({ entry: null }));
-if (!page) {
-	return Astro.rewrite("/404");
-}
+const { entry: page } = await getEmDashEntry("pages", "legaton");
 
 const [{ entries: guides }, settings] = await Promise.all([
-	getEmDashCollection("pages", { where: { template: "guide" }, limit: 6 }).catch(() => ({ entries: [] })),
-	getSiteSettings().catch(() => undefined),
+	getEmDashCollection("pages", { where: { template: "guide" }, limit: 6 }).catch(
+		backendFallback("legaton guides collection", { entries: [] }),
+	),
+	getSiteSettings().catch(backendFallback("legaton site settings", undefined)),
 ]);
 
-const seo = getSeoMeta(page, {
-	siteTitle: resolveBlogSiteIdentity(settings).siteTitle,
-	siteUrl: Astro.url.origin,
-	path: "/legaton",
-});
+const siteTitle = resolveBlogSiteIdentity(settings).siteTitle;
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/legaton",
+		})
+	: {
+			title: "Legaton",
+			ogTitle: "Legaton",
+			description: "Agente legal de JurisDATA: integración de chat y generación pendiente de aprobación.",
+			canonical: new URL("/legaton", Astro.url.origin).href,
+		};
 ---
 
 <Base
@@ -35,12 +43,16 @@ const seo = getSeoMeta(page, {
 	canonical={seo.canonical}
 	type="website"
 	footerMenu={false}
-	content={{ collection: "pages", id: page.data.id, slug: "legaton" }}
+	content={page ? { collection: "pages", id: page.data.id, slug: "legaton" } : undefined}
 >
 	<header class="jd-page-header">
 		<p class="jd-eyebrow">LEGATON // AGENTE LEGAL</p>
-		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
-		{page.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Legaton</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
 	</header>
 
 	<div class="jd-grid jd-grid--dash jd-legaton-grid">
@@ -101,9 +113,21 @@ const seo = getSeoMeta(page, {
 					]}
 					label="Terminal de Legaton en estado pendiente de integración"
 				/>
-				<div class="jd-prose jd-mt-4">
-					{page.data.content && <PortableText value={page.data.content} />}
-				</div>
+				{page ? (
+					page.data.content && (
+						<div class="jd-prose jd-mt-4">
+							<PortableText value={page.data.content} />
+						</div>
+					)
+				) : (
+					<div class="jd-mt-4">
+						<EmptyState
+							title="Contenido editorial pendiente"
+							description="La descripción de Legaton se publicará desde el CMS cuando esté disponible."
+							icon="chat"
+						/>
+					</div>
+				)}
 			</Card>
 		</section>
 

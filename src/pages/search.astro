@@ -6,6 +6,7 @@ import Base from "../layouts/Base.astro";
 import EmptyState from "../components/ui/EmptyState.astro";
 import FilterBar from "../components/ui/FilterBar.astro";
 import Chip from "../components/ui/Chip.astro";
+import { backendFallback } from "../utils/backend";
 
 const query = Astro.url.searchParams.get("q")?.trim() || "";
 
@@ -40,17 +41,17 @@ const PAGE_TEMPLATE_ROUTES: Record<string, string> = {
 };
 
 const { items: rawResults } = query
-	? await search(query, { collections: [...SEARCH_COLLECTIONS], limit: 30 }).catch(() => ({
-			items: [],
-		}))
+	? await search(query, { collections: [...SEARCH_COLLECTIONS], limit: 30 }).catch(
+			backendFallback("site search", { items: [] }),
+		)
 	: { items: [] };
 
 // Resolve page entries once so page results point to their canonical routes.
 let pagesById = new Map<string, { slug: string; template?: string }>();
 if (rawResults.some((item) => item.collection === "pages")) {
-	const { entries: pages } = await getEmDashCollection("pages", { limit: 100 }).catch(() => ({
-		entries: [],
-	}));
+	const { entries: pages } = await getEmDashCollection("pages", { limit: 100 }).catch(
+		backendFallback("search page route lookup", { entries: [] }),
+	);
 	pagesById = new Map(
 		pages.map((page) => [
 			page.data.id,
@@ -60,11 +61,12 @@ if (rawResults.some((item) => item.collection === "pages")) {
 }
 
 function hrefForResult(collection: string, id: string, slug?: string): string {
-	if (collection === "posts") return `/posts/${id}`;
-	if (collection === "products") return `/products/${id}`;
+	const segment = slug || id;
+	if (collection === "posts") return `/posts/${segment}`;
+	if (collection === "products") return `/products/${segment}`;
 	if (collection === "skills") return "/skills";
-	if (collection === "news") return `/monitoring/${id}`;
-	if (collection === "cinema_reviews") return `/cine/${id}`;
+	if (collection === "news") return `/monitoring/${segment}`;
+	if (collection === "cinema_reviews") return `/cine/${segment}`;
 	if (collection === "faqs") return `/faq#faq-${id}`;
 	if (collection === "pages") {
 		const page = pagesById.get(id);

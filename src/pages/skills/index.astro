@@ -6,8 +6,11 @@ import EmptyState from "../../components/ui/EmptyState.astro";
 import Chip from "../../components/ui/Chip.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
 import Icon from "../../components/ui/Icon.astro";
+import { backendFallback } from "../../utils/backend";
 
-const terms = await getTaxonomyTerms("skill_category", { includeCounts: true }).catch(() => []);
+const terms = await getTaxonomyTerms("skill_category", { includeCounts: true }).catch(
+	backendFallback("skills index taxonomy terms", []),
+);
 const total = terms.reduce((sum, term) => sum + (term.count ?? 0), 0);
 ---
 

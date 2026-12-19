@@ -1,23 +1,33 @@
 ---
-import { getEmDashEntry, getSeoMeta, getSiteSettings, decodeSlug } from "emdash";
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../layouts/Base.astro";
 import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
 import TocNav from "../components/ui/TocNav.astro";
 import Chip from "../components/ui/Chip.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
 import { formatDateEs } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
 const fixedSlug = "terms";
-const { entry: page } = await getEmDashEntry("pages", fixedSlug).catch(() => ({ entry: null }));
-if (!page) return Astro.rewrite("/404");
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
 
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings().catch(() => undefined));
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: "/terms",
-});
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("terms site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/terms",
+		})
+	: {
+			title: "Términos y condiciones",
+			ogTitle: "Términos y condiciones",
+			description: "Términos y condiciones de JurisDATA (contenido pendiente de publicación).",
+			canonical: new URL("/terms", Astro.url.origin).href,
+		};
 ---
 
 <Base
@@ -26,7 +36,7 @@ const seo = getSeoMeta(page, {
 	description={seo.description}
 	canonical={seo.canonical}
 	type="website"
-	content={{ collection: "pages", id: page.data.id, slug: fixedSlug }}
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
 >
 	<Breadcrumbs
 		items={[
@@ -39,18 +49,32 @@ const seo = getSeoMeta(page, {
 			<Chip label="Borrador legal pendiente de aprobación" tone="warning" />
 		</div>
 		<p class="jd-eyebrow">LEGAL // TÉRMINOS</p>
-		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
-		{page.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
-		<p class="jd-mono jd-small jd-muted">
-			Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
-		</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Términos y condiciones</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page && (
+			<p class="jd-mono jd-small jd-muted">
+				Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
+			</p>
+		)}
 	</header>
 
 	<div class="jd-detail-grid">
 		<article class="jd-article-main" data-legal-content>
-			<div class="jd-prose">
-				<PortableText value={page.data.content} />
-			</div>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido pendiente de publicación"
+					description="El texto de esta página se publicará desde el CMS cuando esté disponible y aprobado."
+					icon="file-text"
+				/>
+			)}
 			<div class="jd-callout jd-callout--warning jd-mt-4">
 				<p>
 					<strong>Aviso editorial.</strong> El texto vinculante de estos términos debe ser

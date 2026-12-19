@@ -15,6 +15,7 @@ import MetaList from "../../components/ui/MetaList.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs } from "../../utils/nav";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -26,7 +27,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const { entries: allReviews } = await getEmDashCollection("cinema_reviews", {
 	orderBy: { published_at: "desc" },
 	limit: 4,
-}).catch(() => ({ entries: [] }));
+}).catch(backendFallback("cine detail related reviews", { entries: [] }));
 const related = allReviews.filter((r) => r.id !== review.id).slice(0, 3);
 
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());

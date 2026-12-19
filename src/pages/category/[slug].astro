@@ -12,9 +12,10 @@ import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import { formatDateEs, type TaxonomyTermLike } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
-const term = slug ? await getTerm("category", slug).catch(() => null) : null;
+const term = slug ? await getTerm("category", slug) : null;
 
 if (!term) {
 	return Astro.rewrite("/404");
@@ -31,7 +32,7 @@ const tagsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 	"posts",
 	posts.map((p) => p.data.id),
 	"tag",
-).catch(() => new Map());
+).catch(backendFallback("category detail tags", new Map()));
 ---
 
 <Base

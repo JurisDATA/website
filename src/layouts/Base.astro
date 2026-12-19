@@ -138,7 +138,7 @@ const searchCollections = [
 		<EmDashBodyStart page={pageCtx} />
 		<a class="jd-skip-link" href="#main-content">Saltar al contenido principal</a>
 		<div class="jd-shell" id="jd-shell">
-			<div class="jd-drawer-backdrop" data-drawer-close></div>
+			<div class="jd-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
 			<aside class="jd-sidebar" id="jd-sidebar" aria-label="Navegación principal">
 				<div class="jd-sidebar-head">
 					<a href="/" class="jd-brand" aria-label={`${siteTitle} — inicio`}>
@@ -169,6 +169,14 @@ const searchCollections = [
 						aria-label="Colapsar navegación lateral"
 					>
 						<Icon name="panel-close" size={18} />
+					</button>
+					<button
+						type="button"
+						class="jd-mobile-drawer-close"
+						data-drawer-close
+						aria-label="Cerrar navegación"
+					>
+						<Icon name="close" size={18} />
 					</button>
 				</div>
 
@@ -399,37 +407,138 @@ const searchCollections = [
 				});
 			}
 
-			// Mobile drawer
+			// Mobile drawer (inert when closed, focus moved/trapped when open)
 			const shell = document.getElementById("jd-shell");
 			const drawerBtn = document.getElementById(
 				"jd-drawer-btn",
 			) as HTMLButtonElement | null;
+			const sidebar = document.getElementById("jd-sidebar") as HTMLElement | null;
+			const drawerCloseBtn = sidebar?.querySelector<HTMLElement>(
+				".jd-mobile-drawer-close",
+			) ?? null;
+			const bodyCol = document.querySelector<HTMLElement>(".jd-body-col");
+			const footer = document.querySelector<HTMLElement>(".jd-footer");
+			const mobileDrawerQuery = window.matchMedia("(max-width: 1024px)");
+			const drawerFocusableSelector =
+				'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+			let drawerReturnFocus: HTMLElement | null = null;
+
+			function isDrawerOpen(): boolean {
+				return shell?.getAttribute("data-drawer") === "open";
+			}
+
+			function syncDrawerInert() {
+				const isMobile = mobileDrawerQuery.matches;
+				const open = isMobile && isDrawerOpen();
+				if (sidebar) {
+					const hidden = isMobile && !open;
+					sidebar.inert = hidden;
+					if (hidden) {
+						sidebar.setAttribute("aria-hidden", "true");
+					} else {
+						sidebar.removeAttribute("aria-hidden");
+					}
+				}
+				for (const el of [bodyCol, footer]) {
+					if (!el) continue;
+					el.inert = open;
+					if (open) {
+						el.setAttribute("aria-hidden", "true");
+					} else {
+						el.removeAttribute("aria-hidden");
+					}
+				}
+			}
+
 			function setDrawer(open: boolean) {
 				if (!shell) return;
-				if (open) {
+				const wasOpen = isDrawerOpen();
+				const isMobile = mobileDrawerQuery.matches;
+				if (open && isMobile && !wasOpen) {
+					drawerReturnFocus =
+						document.activeElement instanceof HTMLElement
+							? document.activeElement
+							: drawerBtn;
+				}
+				if (open && isMobile) {
 					shell.setAttribute("data-drawer", "open");
 				} else {
 					shell.removeAttribute("data-drawer");
 				}
-				drawerBtn?.setAttribute("aria-expanded", String(open));
+				drawerBtn?.setAttribute("aria-expanded", String(open && isMobile));
 				drawerBtn?.setAttribute(
 					"aria-label",
-					open ? "Cerrar navegación" : "Abrir navegación",
+					open && isMobile ? "Cerrar navegación" : "Abrir navegación",
 				);
+				syncDrawerInert();
+				if (open && isMobile) {
+					const target =
+						drawerCloseBtn ??
+						sidebar?.querySelector<HTMLElement>(drawerFocusableSelector) ??
+						sidebar;
+					requestAnimationFrame(() => target?.focus());
+				} else if (wasOpen && isMobile) {
+					const restore =
+						drawerReturnFocus && document.contains(drawerReturnFocus)
+							? drawerReturnFocus
+							: drawerBtn;
+					drawerReturnFocus = null;
+					requestAnimationFrame(() => restore?.focus());
+				}
 			}
 			drawerBtn?.addEventListener("click", () => {
-				const open = shell?.getAttribute("data-drawer") === "open";
+				const open = isDrawerOpen();
 				setDrawer(!open);
 			});
 			document.querySelectorAll("[data-drawer-close]").forEach((el) => {
 				el.addEventListener("click", () => setDrawer(false));
 			});
 			document.addEventListener("keydown", (e) => {
-				if (e.key === "Escape") setDrawer(false);
+				if (e.key === "Escape" && isDrawerOpen()) {
+					setDrawer(false);
+					return;
+				}
+				if (e.key !== "Tab" || !isDrawerOpen() || !mobileDrawerQuery.matches || !sidebar) {
+					return;
+				}
+				const focusables = Array.from(
+					sidebar.querySelectorAll<HTMLElement>(drawerFocusableSelector),
+				).filter((el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0);
+				if (focusables.length === 0) {
+					e.preventDefault();
+					sidebar.focus();
+					return;
+				}
+				const first = focusables[0];
+				const last = focusables[focusables.length - 1];
+				const active = document.activeElement;
+				if (e.shiftKey) {
+					if (active === first || !sidebar.contains(active)) {
+						e.preventDefault();
+						last.focus();
+					}
+				} else if (active === last || !sidebar.contains(active)) {
+					e.preventDefault();
+					first.focus();
+				}
 			});
 			document.querySelectorAll(".jd-sidebar a").forEach((link) => {
 				link.addEventListener("click", () => setDrawer(false));
 			});
+			const onDrawerViewportChange = () => {
+				if (!mobileDrawerQuery.matches) {
+					shell?.removeAttribute("data-drawer");
+					drawerBtn?.setAttribute("aria-expanded", "false");
+					drawerBtn?.setAttribute("aria-label", "Abrir navegación");
+					drawerReturnFocus = null;
+				} else if (!isDrawerOpen() && sidebar?.contains(document.activeElement)) {
+					// If the sidebar becomes an inert drawer while focused, move focus out.
+					drawerBtn?.focus();
+				}
+				syncDrawerInert();
+			};
+			mobileDrawerQuery.addEventListener("change", onDrawerViewportChange);
+			syncDrawerInert();
 
 			// ⌘K / Ctrl+K focuses search
 			document.addEventListener("keydown", (e) => {

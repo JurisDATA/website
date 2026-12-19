@@ -9,13 +9,16 @@ import Terminal from "../../components/ui/Terminal.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs, type TaxonomyTermLike } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
+import { backendFallback } from "../../utils/backend";
 
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
 
 const [{ entries: allPosts }, categoriesRaw] = await Promise.all([
 	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 100 }),
-	getTaxonomyTerms("category", { includeCounts: true }).catch(() => []),
+	getTaxonomyTerms("category", { includeCounts: true }).catch(
+		backendFallback("posts taxonomy terms", []),
+	),
 ]);
 const categories = categoriesRaw as TaxonomyTermLike[];
 
@@ -30,8 +33,12 @@ if (categoryParam && !categoryTerm) {
 
 // Collection lists do not hydrate terms; resolve categories/tags in a batch.
 const termsByEntry = await Promise.all([
-	getTermsForEntries("posts", posts.map((p) => p.data.id), "category").catch(() => new Map()),
-	getTermsForEntries("posts", posts.map((p) => p.data.id), "tag").catch(() => new Map()),
+	getTermsForEntries("posts", posts.map((p) => p.data.id), "category").catch(
+		backendFallback("posts category assignments", new Map()),
+	),
+	getTermsForEntries("posts", posts.map((p) => p.data.id), "tag").catch(
+		backendFallback("posts tag assignments", new Map()),
+	),
 ]);
 const categoryByEntry: Map<string, TaxonomyTermLike[]> = termsByEntry[0];
 const tagByEntry: Map<string, TaxonomyTermLike[]> = termsByEntry[1];
@@ -41,7 +48,9 @@ if (categoryTerm) {
 }
 
 if (q) {
-	const { items } = await search(q, { collections: ["posts"], limit: 60 }).catch(() => ({ items: [] }));
+	const { items } = await search(q, { collections: ["posts"], limit: 60 }).catch(
+		backendFallback("posts search", { items: [] }),
+	);
 	const ids = new Set(items.filter((item) => item.collection === "posts").map((item) => item.id));
 	posts = posts.filter((p) => ids.has(p.data.id));
 }

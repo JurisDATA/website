@@ -524,7 +524,8 @@ html[data-sidebar="collapsed"] .jd-shell {
 	z-index: 1;
 }
 
-.jd-topbar-search :global(.emdash-live-search-results) {
+.jd-topbar-search .jd-topbar-search-results,
+.jd-topbar-search .emdash-live-search-results {
 	position: absolute;
 	top: calc(100% + 6px);
 	left: 0;
@@ -1592,6 +1593,7 @@ a.jd-card:hover {
 	color: var(--color-text);
 	text-decoration: none;
 	min-height: 84px;
+	overflow-wrap: anywhere;
 }
 
 .jd-heatmap-cell strong {
@@ -1604,7 +1606,7 @@ a.jd-card:hover {
 	font-family: var(--font-mono);
 	font-size: 11px;
 	color: inherit;
-	opacity: 0.85;
+	opacity: 1;
 }
 
 .jd-heatmap-cell[data-level="0"] {
@@ -1612,25 +1614,26 @@ a.jd-card:hover {
 }
 
 .jd-heatmap-cell[data-level="1"] {
-	background: color-mix(in srgb, var(--color-brand) 14%, var(--color-surface));
+	background: color-mix(in srgb, var(--color-brand) 8%, var(--color-surface));
 }
 
 .jd-heatmap-cell[data-level="2"] {
-	background: color-mix(in srgb, var(--color-brand) 30%, var(--color-surface));
+	background: color-mix(in srgb, var(--color-brand) 18%, var(--color-surface));
 }
 
 .jd-heatmap-cell[data-level="3"] {
-	background: color-mix(in srgb, var(--color-brand) 46%, var(--color-surface));
+	background: color-mix(in srgb, var(--color-brand) 30%, var(--color-surface));
 }
 
 .jd-heatmap-cell[data-level="4"] {
-	background: color-mix(in srgb, var(--color-brand) 64%, var(--color-surface));
+	background: var(--color-brand);
+	border-color: var(--color-brand);
 	color: var(--color-on-brand);
 }
 
 .jd-heatmap-cell[data-level="4"] span {
 	color: var(--color-on-brand);
-	opacity: 0.9;
+	opacity: 1;
 }
 
 .jd-radar {
@@ -2520,4 +2523,314 @@ a.jd-card:hover {
 
 .jd-topbar-search-input {
 	width: 100%;
+}
+
+/* Overflow safety for long titles/identifiers on narrow viewports */
+.jd-page-title,
+.jd-article-title,
+.jd-section-title,
+.jd-card-title,
+.jd-hero-title,
+.jd-prose,
+.jd-prose p,
+.jd-prose li {
+	overflow-wrap: anywhere;
+}
+
+.jd-detail-grid > *,
+.jd-grid > *,
+.jd-col-8,
+.jd-col-6,
+.jd-col-4,
+.jd-col-3 {
+	min-width: 0;
+}
+
+.jd-prose pre {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.jd-table-wrap:focus-visible {
+	outline: 2px solid var(--color-brand);
+	outline-offset: 2px;
+}
+
+/* Mobile drawer close button (hidden on desktop, where sidebar is permanent) */
+.jd-mobile-drawer-close {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	flex: 0 0 auto;
+	background: transparent;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	color: var(--color-text-secondary);
+	cursor: pointer;
+}
+
+.jd-mobile-drawer-close:hover {
+	color: var(--color-text);
+	border-color: var(--color-brand);
+}
+
+/* EmDash comments + comment form: tokenized overrides for the default light styles */
+.jd-article-main .ec-comments {
+	--ec-comment-border-color: var(--color-border);
+	--ec-comment-border-color-dark: var(--color-border);
+	--ec-comment-gap: 1rem;
+	--ec-comment-indent: 1.25rem;
+	margin-top: 1.25rem;
+	color: var(--color-text);
+}
+
+.jd-article-main .ec-comments .ec-comments-heading {
+	margin: 0 0 0.75rem;
+	font-family: var(--font-heading);
+	font-size: 1.25rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--color-text);
+}
+
+.jd-article-main .ec-comments .ec-comment {
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.jd-article-main .ec-comments .ec-comment-author {
+	color: var(--color-text);
+}
+
+.jd-article-main .ec-comments .ec-comment-date,
+.jd-article-main .ec-comments .ec-comment-meta,
+.jd-article-main .ec-comments .ec-comment-actions {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	color: var(--color-muted);
+}
+
+.jd-article-main .ec-comment-form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	margin-top: 1rem;
+	padding: 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--color-surface);
+}
+
+.jd-article-main .ec-comment-form .ec-comment-form-fields {
+	display: grid;
+	gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+	.jd-article-main .ec-comment-form .ec-comment-form-fields {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+.jd-article-main .ec-comment-form .ec-comment-form-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	margin-top: 0;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--color-text-secondary);
+}
+
+.jd-article-main .ec-comment-form .ec-comment-form-field input,
+.jd-article-main .ec-comment-form .ec-comment-form-field textarea {
+	width: 100%;
+	padding: 0.65rem 0.75rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: 14px;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.jd-article-main .ec-comment-form .ec-comment-form-field textarea {
+	min-height: 110px;
+	resize: vertical;
+}
+
+.jd-article-main .ec-comment-form .ec-comment-form-field input:focus-visible,
+.jd-article-main .ec-comment-form .ec-comment-form-field textarea:focus-visible {
+	border-color: var(--color-brand);
+	outline: 2px solid var(--color-brand);
+	outline-offset: 1px;
+}
+
+.jd-article-main .ec-comment-form .ec-comment-form-submit {
+	align-self: flex-start;
+	padding: 8px 14px;
+	border: 1px solid var(--color-brand);
+	border-radius: var(--radius);
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+	font-family: var(--font-mono);
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.jd-article-main .ec-comment-form .ec-comment-form-status {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	color: var(--color-muted);
+}
+
+/* Widgets (sidebar + footer): tokenized styling for EmDash core widgets */
+.widget-area {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.widget {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.widget + .widget {
+	padding-top: 14px;
+	border-top: 1px solid var(--color-border-subtle);
+}
+
+.widget__title,
+.widget-title {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.widget__content {
+	font-size: 13px;
+	color: var(--color-text-secondary);
+}
+
+.widget ul {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.widget li {
+	margin: 0;
+}
+
+.widget a {
+	color: var(--color-text-secondary);
+	text-decoration: none;
+}
+
+.widget a:hover {
+	color: var(--color-brand);
+	text-decoration: underline;
+}
+
+.widget-recent-posts li {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.widget-recent-posts__link {
+	color: var(--color-text);
+	font-size: 13px;
+	line-height: 1.35;
+}
+
+.widget-recent-posts__date {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--color-muted);
+}
+
+.widget-search {
+	display: flex;
+	gap: 6px;
+}
+
+.widget-search__input {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 7px 9px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	background: var(--color-bg);
+	color: var(--color-text);
+	font: inherit;
+	font-size: 12px;
+}
+
+.widget-search__button {
+	padding: 7px 10px;
+	border: 1px solid var(--color-brand);
+	border-radius: var(--radius);
+	background: var(--color-brand);
+	color: var(--color-on-brand);
+	font-family: var(--font-mono);
+	font-size: 10px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.widget-categories li,
+.widget-archives li {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.widget-categories__count,
+.widget-archives__count {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--color-muted);
+}
+
+.widget-tags__cloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.widget-tags__link {
+	display: inline-flex;
+	padding: 3px 7px;
+	border: 1px solid var(--color-border);
+	border-radius: 999px;
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--color-text-secondary);
+}
+
+@media (max-width: 1024px) {
+	.jd-mobile-drawer-close {
+		display: inline-flex;
+	}
 }

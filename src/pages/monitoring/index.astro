@@ -11,7 +11,8 @@ import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import FilterBar from "../../components/ui/FilterBar.astro";
 import RiskMeter from "../../components/ui/RiskMeter.astro";
-import { formatDateEs, formatDateShortEs, type TaxonomyTermLike } from "../../utils/nav";
+import { formatDateShortEs, type TaxonomyTermLike } from "../../utils/nav";
+import { backendFallback } from "../../utils/backend";
 
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const sectorParam = (Astro.url.searchParams.get("sector") ?? "").trim();
@@ -19,7 +20,9 @@ const range = (Astro.url.searchParams.get("range") ?? "all").trim();
 
 const [{ entries: allNews }, sectorsRaw] = await Promise.all([
 	getEmDashCollection("news", { orderBy: { published_at: "desc" }, limit: 100 }),
-	getTaxonomyTerms("sector", { includeCounts: true }).catch(() => []),
+	getTaxonomyTerms("sector", { includeCounts: true }).catch(
+		backendFallback("monitoring taxonomy terms", []),
+	),
 ]);
 const sectors = sectorsRaw as TaxonomyTermLike[];
 
@@ -29,7 +32,7 @@ const sectorsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries
 	"news",
 	allNews.map((n) => n.data.id),
 	"sector",
-).catch(() => new Map());
+).catch(backendFallback("monitoring sector assignments", new Map()));
 
 let news = allNews;
 if (sectorParam) {
@@ -39,7 +42,9 @@ if (sectorParam) {
 }
 
 if (q) {
-	const { items } = await search(q, { collections: ["news"], limit: 60 }).catch(() => ({ items: [] }));
+	const { items } = await search(q, { collections: ["news"], limit: 60 }).catch(
+		backendFallback("monitoring search", { items: [] }),
+	);
 	const ids = new Set(items.filter((item) => item.collection === "news").map((item) => item.id));
 	news = news.filter((n) => ids.has(n.data.id));
 }

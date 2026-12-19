@@ -16,6 +16,7 @@ import RiskMeter from "../../components/ui/RiskMeter.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs, riskLabel } from "../../utils/nav";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -31,14 +32,15 @@ let related = (await getEmDashCollection("news", {
 	where: primarySector ? { sector: primarySector.slug } : undefined,
 	orderBy: { published_at: "desc" },
 	limit: 4,
-}).catch(() => ({ entries: [] }))).entries;
-if (related.length === 0) {
+}).catch(backendFallback("monitoring detail related sector news", { entries: [] }))).entries;
+let relatedItems = related.filter((n) => n.id !== item.id).slice(0, 3);
+if (relatedItems.length === 0) {
 	related = (await getEmDashCollection("news", {
 		orderBy: { published_at: "desc" },
 		limit: 4,
-	}).catch(() => ({ entries: [] }))).entries;
+	}).catch(backendFallback("monitoring detail related fallback news", { entries: [] }))).entries;
+	relatedItems = related.filter((n) => n.id !== item.id).slice(0, 3);
 }
-const relatedItems = related.filter((n) => n.id !== item.id).slice(0, 3);
 
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const seo = getSeoMeta(item, {

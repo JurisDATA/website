@@ -6,18 +6,28 @@ import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
 import Button from "../components/ui/Button.astro";
 import Card from "../components/ui/Card.astro";
 import Chip from "../components/ui/Chip.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
 const fixedSlug = "about";
-const { entry: page } = await getEmDashEntry("pages", fixedSlug).catch(() => ({ entry: null }));
-if (!page) return Astro.rewrite("/404");
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
 
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings().catch(() => undefined));
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: "/about",
-});
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("about site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/about",
+		})
+	: {
+			title: "Acerca de JurisDATA",
+			ogTitle: "Acerca de JurisDATA",
+			description: "Misión y enfoque de JurisDATA (contenido pendiente de publicación).",
+			canonical: new URL("/about", Astro.url.origin).href,
+		};
 ---
 
 <Base
@@ -26,7 +36,7 @@ const seo = getSeoMeta(page, {
 	description={seo.description}
 	canonical={seo.canonical}
 	type="website"
-	content={{ collection: "pages", id: page.data.id, slug: fixedSlug }}
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
 >
 	<Breadcrumbs
 		items={[
@@ -36,8 +46,12 @@ const seo = getSeoMeta(page, {
 	/>
 	<header class="jd-page-header">
 		<p class="jd-eyebrow">ACERCA DE // MISIÓN</p>
-		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
-		{page.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Acerca de JurisDATA</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
 	</header>
 
 	<section class="jd-panel jd-mb-4" aria-labelledby="mission-directive-title">
@@ -47,9 +61,17 @@ const seo = getSeoMeta(page, {
 		</div>
 		<div class="jd-mission">
 			<p class="jd-mono jd-small jd-muted">&gt; propósito</p>
-			<div class="jd-prose">
-				<PortableText value={page.data.content} />
-			</div>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido de misión pendiente de publicación"
+					description="La directiva editorial se publicará desde el CMS cuando esté disponible."
+					icon="file-text"
+				/>
+			)}
 			<div class="jd-card-footer jd-mt-4">
 				<Button href="/legaton" variant="primary">Conoce Legaton</Button>
 				<Button href="/skills" variant="secondary">Ver skills de compliance</Button>

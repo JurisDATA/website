@@ -13,6 +13,7 @@ import Card from "../../components/ui/Card.astro";
 import Chip from "../../components/ui/Chip.astro";
 import { formatDateEs } from "../../utils/nav";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -21,7 +22,9 @@ const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
 if (!page) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings().catch(() => undefined));
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("generic page site settings", undefined)),
+);
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,

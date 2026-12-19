@@ -6,6 +6,7 @@ import EmptyState from "../components/ui/EmptyState.astro";
 import FilterBar from "../components/ui/FilterBar.astro";
 import Card from "../components/ui/Card.astro";
 import Icon from "../components/ui/Icon.astro";
+import { backendFallback } from "../utils/backend";
 
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
@@ -20,7 +21,7 @@ const CATEGORIES = [
 const { entries: allFaqs } = await getEmDashCollection("faqs", {
 	orderBy: { updated_at: "desc" },
 	limit: 100,
-}).catch(() => ({ entries: [] }));
+}).catch(backendFallback("faq collection", { entries: [] }));
 
 let faqs = allFaqs;
 const validCategory = CATEGORIES.find((cat) => cat.key === categoryParam);
@@ -28,7 +29,9 @@ if (categoryParam) {
 	faqs = validCategory ? faqs.filter((f) => f.data.category === validCategory.key) : [];
 }
 if (q) {
-	const { items } = await search(q, { collections: ["faqs"], limit: 60 }).catch(() => ({ items: [] }));
+	const { items } = await search(q, { collections: ["faqs"], limit: 60 }).catch(
+		backendFallback("faq search", { items: [] }),
+	);
 	const ids = new Set(items.filter((item) => item.collection === "faqs").map((item) => item.id));
 	faqs = faqs.filter((f) => ids.has(f.data.id));
 }

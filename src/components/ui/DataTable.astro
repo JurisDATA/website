@@ -13,7 +13,12 @@ interface Props {
 const { columns, rows, caption, class: className } = Astro.props;
 ---
 
-<div class={["jd-table-wrap", className].filter(Boolean).join(" ")}>
+<div
+	class={["jd-table-wrap", className].filter(Boolean).join(" ")}
+	role="region"
+	aria-label={caption ?? "Tabla de datos"}
+	tabindex="0"
+>
 	<table class="jd-table">
 		{caption && <caption>{caption}</caption>}
 		<thead>

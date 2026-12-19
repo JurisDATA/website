@@ -7,19 +7,29 @@ import TocNav from "../components/ui/TocNav.astro";
 import Chip from "../components/ui/Chip.astro";
 import Card from "../components/ui/Card.astro";
 import Icon from "../components/ui/Icon.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
 import { formatDateEs } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
 const fixedSlug = "transparency";
-const { entry: page } = await getEmDashEntry("pages", fixedSlug).catch(() => ({ entry: null }));
-if (!page) return Astro.rewrite("/404");
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
 
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings().catch(() => undefined));
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: "/transparency",
-});
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("transparency site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/transparency",
+		})
+	: {
+			title: "Transparencia",
+			ogTitle: "Transparencia",
+			description: "Transparencia de JurisDATA (contenido pendiente de publicación).",
+			canonical: new URL("/transparency", Astro.url.origin).href,
+		};
 
 const pillars = [
 	{ title: "Auditorías de modelo", icon: "shield", text: "Registro de auditorías verificables." },
@@ -35,7 +45,7 @@ const pillars = [
 	description={seo.description}
 	canonical={seo.canonical}
 	type="website"
-	content={{ collection: "pages", id: page.data.id, slug: fixedSlug }}
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
 >
 	<Breadcrumbs
 		items={[
@@ -48,11 +58,17 @@ const pillars = [
 			<Chip label="Solo datos verificables" tone="teal" />
 		</div>
 		<p class="jd-eyebrow">TRANSPARENCIA // SYSTEM TRUTH</p>
-		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
-		{page.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
-		<p class="jd-mono jd-small jd-muted">
-			Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
-		</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Transparencia</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page && (
+			<p class="jd-mono jd-small jd-muted">
+				Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
+			</p>
+		)}
 	</header>
 
 	<section class="jd-section" aria-labelledby="transparency-pillars-title">
@@ -82,9 +98,17 @@ const pillars = [
 
 	<div class="jd-detail-grid">
 		<article class="jd-article-main" data-legal-content>
-			<div class="jd-prose">
-				<PortableText value={page.data.content} />
-			</div>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido pendiente de publicación"
+					description="El texto de esta página se publicará desde el CMS cuando esté disponible y aprobado."
+					icon="file-text"
+				/>
+			)}
 		</article>
 		<aside class="jd-detail-aside" aria-label="Navegación del documento">
 			<TocNav contentSelector="[data-legal-content]" label="Secciones de transparencia" />

@@ -2,17 +2,18 @@ import type { APIRoute } from "astro";
 import { getEmDashCollection, getSiteSettings } from "emdash";
 
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
 export const GET: APIRoute = async ({ site, url }) => {
 	const siteUrl = site?.toString() || url.origin;
 	const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
-		await getSiteSettings().catch(() => undefined),
+		await getSiteSettings().catch(backendFallback("rss site settings", undefined)),
 	);
 
 	const { entries: posts } = await getEmDashCollection("posts", {
 		orderBy: { published_at: "desc" },
 		limit: 20,
-	}).catch(() => ({ entries: [] }));
+	}).catch(backendFallback("rss posts collection", { entries: [] }));
 
 	const items = posts
 		.map((post) => {

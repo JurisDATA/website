@@ -17,11 +17,10 @@ import RadarChart from "../components/ui/RadarChart.astro";
 import Icon from "../components/ui/Icon.astro";
 import { formatDateEs, statusLabel, complexityLabel } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
-const { entry: home } = await getEmDashEntry("pages", "home").catch(() => ({ entry: null }));
-if (!home) {
-	return Astro.rewrite("/404");
-}
+const { entry: home } = await getEmDashEntry("pages", "home");
+const homeTitle = home?.data.title ?? "Laboratorio de Ingeniería Legal";
 
 const [
 	{ entries: skills },
@@ -36,18 +35,24 @@ const [
 	getEmDashCollection("news", { orderBy: { published_at: "desc" }, limit: 6 }),
 	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 6 }),
 	getEmDashCollection("products", { orderBy: { popularity: "desc" }, limit: 4 }),
-	getTaxonomyTerms("skill_category", { includeCounts: true }).catch(() => []),
-	getEmDashCollection("pages", { where: { template: "guide" }, limit: 100 }).catch(() => ({ entries: [] })),
-	getSiteSettings().catch(() => undefined),
+	getTaxonomyTerms("skill_category", { includeCounts: true }).catch(
+		backendFallback("home taxonomy terms", []),
+	),
+	getEmDashCollection("pages", { where: { template: "guide" }, limit: 100 }).catch(
+		backendFallback("home guides collection", { entries: [] }),
+	),
+	getSiteSettings().catch(backendFallback("home site settings", undefined)),
 ]);
 
 const siteIdentity = resolveBlogSiteIdentity(settings);
-const blocks = Array.isArray(home.data.layout) ? home.data.layout : [];
+const blocks = home && Array.isArray(home.data.layout) ? home.data.layout : [];
 const heroBlocks = blocks.filter((block) => block._type === "hero");
 const tailBlocks = blocks.filter((block) => block._type !== "hero");
 
 const skillIds = skills.map((entry) => entry.data.id);
-const skillCats = await getTermsForEntries("skills", skillIds, "skill_category").catch(() => new Map());
+const skillCats = await getTermsForEntries("skills", skillIds, "skill_category").catch(
+	backendFallback("home skill category assignments", new Map()),
+);
 const skillsWithLinks = skills.map((entry) => {
 	const cat = (skillCats.get(entry.data.id) ?? [])[0];
 	return {
@@ -116,11 +121,21 @@ const complianceFronts: Array<{
 ---
 
 <Base
-	title={home.data.title}
-	description={home.data.excerpt || siteIdentity.siteTagline}
-	content={{ collection: "pages", id: home.data.id, slug: "home" }}
+	title={homeTitle}
+	description={home?.data.excerpt || siteIdentity.siteTagline}
+	content={home ? { collection: "pages", id: home.data.id, slug: "home" } : undefined}
 >
-	<PageBlocks blocks={heroBlocks} />
+	{heroBlocks.length > 0 ? (
+		<PageBlocks blocks={heroBlocks} />
+	) : (
+		<header class="jd-page-header">
+			<p class="jd-eyebrow">JURISDATA // LEGAL_ENGINEERING_LAB</p>
+			<h1 class="jd-page-title">{homeTitle}</h1>
+			<p class="jd-page-desc">
+				{home?.data.excerpt || siteIdentity.siteTagline || "Contenido del sitio pendiente de publicación."}
+			</p>
+		</header>
+	)}
 
 	<section class="jd-section" aria-labelledby="home-dashboard-title">
 		<SectionHeader

@@ -9,6 +9,7 @@ import FilterBar from "../../components/ui/FilterBar.astro";
 import TocNav from "../../components/ui/TocNav.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { guideCategoryLabel } from "../../utils/nav";
+import { backendFallback } from "../../utils/backend";
 
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
@@ -23,7 +24,7 @@ const CATEGORIES = [
 const { entries: allGuides } = await getEmDashCollection("pages", {
 	where: { template: "guide" },
 	limit: 100,
-}).catch(() => ({ entries: [] }));
+}).catch(backendFallback("guides collection", { entries: [] }));
 
 let guides = allGuides;
 const validCategory = CATEGORIES.find((cat) => cat.key === categoryParam);
@@ -31,7 +32,9 @@ if (categoryParam) {
 	guides = validCategory ? guides.filter((g) => g.data.guide_category === validCategory.key) : [];
 }
 if (q) {
-	const { items } = await search(q, { collections: ["pages"], limit: 60 }).catch(() => ({ items: [] }));
+	const { items } = await search(q, { collections: ["pages"], limit: 60 }).catch(
+		backendFallback("guides search", { items: [] }),
+	);
 	const ids = new Set(items.filter((item) => item.collection === "pages").map((item) => item.id));
 	guides = guides.filter((g) => ids.has(g.data.id));
 }

@@ -17,13 +17,16 @@ import {
 	complexityLabel,
 	type TaxonomyTermLike,
 } from "../../utils/nav";
+import { backendFallback } from "../../utils/backend";
 
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
 
 const [{ entries: products }, categoriesRaw] = await Promise.all([
 	getEmDashCollection("products", { orderBy: { published_at: "desc" }, limit: 100 }),
-	getTaxonomyTerms("product_category", { includeCounts: true }).catch(() => []),
+	getTaxonomyTerms("product_category", { includeCounts: true }).catch(
+		backendFallback("marketplace taxonomy terms", []),
+	),
 ]);
 const categories = categoriesRaw as TaxonomyTermLike[];
 
@@ -35,7 +38,7 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 	"products",
 	products.map((p) => p.data.id),
 	"product_category",
-).catch(() => new Map());
+).catch(backendFallback("marketplace category assignments", new Map()));
 
 let filtered = products;
 if (categoryParam) {
@@ -46,9 +49,9 @@ if (categoryParam) {
 		: [];
 }
 if (q) {
-	const { items } = await search(q, { collections: ["products"], limit: 60 }).catch(() => ({
-		items: [],
-	}));
+	const { items } = await search(q, { collections: ["products"], limit: 60 }).catch(
+		backendFallback("marketplace search", { items: [] }),
+	);
 	const ids = new Set(items.filter((item) => item.collection === "products").map((item) => item.id));
 	filtered = filtered.filter((p) => ids.has(p.data.id));
 }

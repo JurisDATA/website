@@ -8,18 +8,28 @@ import Chip from "../components/ui/Chip.astro";
 import DataTable from "../components/ui/DataTable.astro";
 import Tabs from "../components/ui/Tabs.astro";
 import TocNav from "../components/ui/TocNav.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
 const fixedSlug = "api-docs";
-const { entry: page } = await getEmDashEntry("pages", fixedSlug).catch(() => ({ entry: null }));
-if (!page) return Astro.rewrite("/404");
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
 
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings().catch(() => undefined));
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: "/api-docs",
-});
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("api docs site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/api-docs",
+		})
+	: {
+			title: "Documentación de API",
+			ogTitle: "Documentación de API",
+			description: "Propuesta técnica de API de JurisDATA pendiente de confirmación del propietario.",
+			canonical: new URL("/api-docs", Astro.url.origin).href,
+		};
 
 const pythonExample = `import os
 import requests
@@ -93,7 +103,7 @@ const errorRows = [
 	description={seo.description}
 	canonical={seo.canonical}
 	type="website"
-	content={{ collection: "pages", id: page.data.id, slug: fixedSlug }}
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
 >
 	<Breadcrumbs
 		items={[
@@ -106,8 +116,16 @@ const errorRows = [
 			<Chip label="Propuesta pendiente de confirmación del propietario" tone="warning" />
 		</div>
 		<p class="jd-eyebrow">DOCUMENTACIÓN // API</p>
-		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
-		{page.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Documentación de API</h1>
+		)}
+		{(page?.data.excerpt || !page) && (
+			<p class="jd-page-desc">
+				{page ? page.data.excerpt : "Propuesta técnica pendiente de confirmación del propietario."}
+			</p>
+		)}
 	</header>
 
 	<div class="jd-callout jd-callout--warning jd-mb-4">
@@ -121,9 +139,17 @@ const errorRows = [
 
 	<div class="jd-detail-grid">
 		<article class="jd-article-main" data-api-content>
-			<div class="jd-prose">
-				<PortableText value={page.data.content} />
-			</div>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido introductorio pendiente"
+					description="La introducción editorial de la API se publicará desde el CMS; el contrato propuesto sigue visible abajo."
+					icon="file-text"
+				/>
+			)}
 
 			<section class="jd-section" aria-labelledby="api-endpoints-title">
 				<h2 class="jd-section-title" id="api-endpoints-title">Endpoints propuestos</h2>

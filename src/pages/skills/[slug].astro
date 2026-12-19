@@ -9,7 +9,7 @@ import Icon from "../../components/ui/Icon.astro";
 import { complexityLabel, statusLabel } from "../../utils/nav";
 
 const slug = decodeSlug(Astro.params.slug);
-const term = slug ? await getTerm("skill_category", slug).catch(() => null) : null;
+const term = slug ? await getTerm("skill_category", slug) : null;
 if (!term) {
 	return Astro.rewrite("/404");
 }

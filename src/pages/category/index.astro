@@ -5,8 +5,11 @@ import Card from "../../components/ui/Card.astro";
 import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import Icon from "../../components/ui/Icon.astro";
+import { backendFallback } from "../../utils/backend";
 
-const terms = await getTaxonomyTerms("category", { includeCounts: true }).catch(() => []);
+const terms = await getTaxonomyTerms("category", { includeCounts: true }).catch(
+	backendFallback("category index taxonomy terms", []),
+);
 ---
 
 <Base title="Categorías" description="Categorías de análisis de JurisDATA Intelligence.">

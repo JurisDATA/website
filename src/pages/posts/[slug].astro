@@ -18,6 +18,7 @@ import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -65,14 +66,15 @@ let relatedEntries = (await getEmDashCollection("posts", {
 	where: category ? { category: category.slug } : undefined,
 	orderBy: { published_at: "desc" },
 	limit: 4,
-}).catch(() => ({ entries: [] }))).entries;
-if (relatedEntries.length === 0) {
+}).catch(backendFallback("post detail related category posts", { entries: [] }))).entries;
+let related = relatedEntries.filter((p) => p.id !== post.id).slice(0, 3);
+if (related.length === 0) {
 	relatedEntries = (await getEmDashCollection("posts", {
 		orderBy: { published_at: "desc" },
 		limit: 4,
-	}).catch(() => ({ entries: [] }))).entries;
+	}).catch(backendFallback("post detail related fallback posts", { entries: [] }))).entries;
+	related = relatedEntries.filter((p) => p.id !== post.id).slice(0, 3);
 }
-const related = relatedEntries.filter((p) => p.id !== post.id).slice(0, 3);
 
 const publishDate = formatDateEs(post.data.publishedAt);
 const updateDate = formatDateEs(post.data.updatedAt);
@@ -135,8 +137,36 @@ const updateDate = formatDateEs(post.data.updatedAt);
 			)}
 
 			<section class="jd-mt-4" aria-label="Comentarios">
-				<Comments collection="posts" contentId={post.data.id} threaded />
-				<CommentForm collection="posts" contentId={post.data.id} />
+				<Comments
+					collection="posts"
+					contentId={post.data.id}
+					threaded
+					locale="es-ES"
+					labels={{
+						heading: (count) =>
+							count === 0
+								? "Sin comentarios todavía"
+								: count === 1
+									? "1 comentario"
+									: `${count} comentarios`,
+						member: "Miembro del sitio",
+						like: "Me gusta",
+					}}
+				/>
+				<CommentForm
+					collection="posts"
+					contentId={post.data.id}
+					labels={{
+						name: "Nombre",
+						email: "Correo electrónico",
+						comment: "Comentario",
+						submit: "Publicar comentario",
+						submitting: "Enviando…",
+						published: "Comentario publicado",
+						pending: "Comentario enviado para revisión",
+						networkError: "Error de red. Inténtalo de nuevo.",
+					}}
+				/>
 			</section>
 		</article>
 

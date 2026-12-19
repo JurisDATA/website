@@ -6,19 +6,29 @@ import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
 import TocNav from "../components/ui/TocNav.astro";
 import Chip from "../components/ui/Chip.astro";
 import Card from "../components/ui/Card.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
 import { formatDateEs } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
 const fixedSlug = "privacy";
-const { entry: page } = await getEmDashEntry("pages", fixedSlug).catch(() => ({ entry: null }));
-if (!page) return Astro.rewrite("/404");
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
 
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings().catch(() => undefined));
-const seo = getSeoMeta(page, {
-	siteTitle,
-	siteUrl: Astro.url.origin,
-	path: "/privacy",
-});
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("privacy site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/privacy",
+		})
+	: {
+			title: "Política de privacidad",
+			ogTitle: "Política de privacidad",
+			description: "Política de privacidad de JurisDATA (contenido pendiente de publicación).",
+			canonical: new URL("/privacy", Astro.url.origin).href,
+		};
 ---
 
 <Base
@@ -27,7 +37,7 @@ const seo = getSeoMeta(page, {
 	description={seo.description}
 	canonical={seo.canonical}
 	type="website"
-	content={{ collection: "pages", id: page.data.id, slug: fixedSlug }}
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
 >
 	<Breadcrumbs
 		items={[
@@ -40,11 +50,17 @@ const seo = getSeoMeta(page, {
 			<Chip label="Borrador legal pendiente de aprobación" tone="warning" />
 		</div>
 		<p class="jd-eyebrow">LEGAL // PRIVACIDAD</p>
-		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
-		{page.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
-		<p class="jd-mono jd-small jd-muted">
-			Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
-		</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Política de privacidad</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page && (
+			<p class="jd-mono jd-small jd-muted">
+				Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
+			</p>
+		)}
 	</header>
 
 	<Card class="jd-panel jd-mb-4">
@@ -61,9 +77,17 @@ const seo = getSeoMeta(page, {
 
 	<div class="jd-detail-grid">
 		<article class="jd-article-main" data-legal-content>
-			<div class="jd-prose">
-				<PortableText value={page.data.content} />
-			</div>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido pendiente de publicación"
+					description="El texto de esta página se publicará desde el CMS cuando esté disponible y aprobado."
+					icon="file-text"
+				/>
+			)}
 			<div class="jd-callout jd-callout--warning jd-mt-4">
 				<p>
 					<strong>Aviso editorial.</strong> Las afirmaciones sobre arquitectura, cifrado,
