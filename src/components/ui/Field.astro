@@ -1,0 +1,57 @@
+---
+interface SelectOption {
+	value: string;
+	label: string;
+}
+
+interface Props {
+	label: string;
+	name: string;
+	id?: string;
+	type?: "search" | "text" | "select";
+	value?: string;
+	placeholder?: string;
+	options?: SelectOption[];
+	required?: boolean;
+	class?: string;
+}
+
+const {
+	label,
+	name,
+	id,
+	type = "search",
+	value = "",
+	placeholder,
+	options = [],
+	required = false,
+	class: className,
+} = Astro.props;
+const fieldId = id ?? `field-${name}`;
+---
+
+<div class={["jd-field", className].filter(Boolean).join(" ")}>
+	<label class="jd-field-label" for={fieldId}>{label}</label>
+	{
+		type === "select" ? (
+			<select class="jd-select" id={fieldId} name={name} required={required}>
+				{options.map((option) => (
+					<option value={option.value} selected={option.value === value}>
+						{option.label}
+					</option>
+				))}
+			</select>
+		) : (
+			<input
+				class="jd-input"
+				id={fieldId}
+				name={name}
+				type={type}
+				value={value}
+				placeholder={placeholder}
+				required={required}
+				autocomplete="off"
+			/>
+		)
+	}
+</div>

@@ -1,0 +1,66 @@
+---
+interface Props {
+	contentSelector?: string;
+	label?: string;
+	title?: string;
+	headingSelector?: string;
+}
+
+const {
+	contentSelector = ".jd-prose",
+	label = "Secciones de la página",
+	title = "EN ESTA PÁGINA",
+	headingSelector = "h2, h3",
+} = Astro.props;
+---
+
+<nav
+	class="jd-panel jd-toc-panel"
+	data-toc
+	data-content={contentSelector}
+	data-headings={headingSelector}
+	aria-label={label}
+>
+	<div class="jd-panel-head">
+		<span class="jd-panel-title">{title}</span>
+	</div>
+	<div class="jd-toc-body" data-toc-body></div>
+</nav>
+
+<script>
+	function initPageToc() {
+		document.querySelectorAll<HTMLElement>("[data-toc]").forEach((nav) => {
+			const selector = nav.dataset.content || ".jd-prose";
+			const headingSelector = nav.dataset.headings || "h2, h3";
+			const body = nav.querySelector<HTMLElement>("[data-toc-body]");
+			const content = document.querySelector(selector);
+			if (!body || !content) {
+				nav.hidden = true;
+				return;
+			}
+			const headings = Array.from(content.querySelectorAll(headingSelector)).filter(
+				(el) => el.closest("[data-toc-skip]") === null,
+			);
+			if (headings.length === 0) {
+				nav.hidden = true;
+				return;
+			}
+			const list = document.createElement("ul");
+			list.className = "jd-list";
+			headings.forEach((heading, index) => {
+				if (!heading.id) heading.id = `section-${index + 1}`;
+				const li = document.createElement("li");
+				li.className =
+					heading.tagName === "H3" ? "jd-list-item jd-small jd-muted" : "jd-list-item jd-small";
+				const link = document.createElement("a");
+				link.className = "jd-link";
+				link.href = `#${heading.id}`;
+				link.textContent = heading.textContent ?? "";
+				li.appendChild(link);
+				list.appendChild(li);
+			});
+			body.appendChild(list);
+		});
+	}
+	initPageToc();
+</script>

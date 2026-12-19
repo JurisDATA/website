@@ -1,0 +1,56 @@
+---
+import type { BlockComponentProps } from "emdash/ui";
+import Heatmap from "../ui/Heatmap.astro";
+import RadarChart from "../ui/RadarChart.astro";
+import BarChart from "../ui/BarChart.astro";
+
+interface ChartItem {
+	label: string;
+	value: number;
+}
+
+interface ChartValue {
+	_type: "chart";
+	_version: number;
+	_key: string;
+	title?: string;
+	description?: string;
+	chart_type?: "heatmap" | "radar" | "bar";
+	items?: ChartItem[];
+}
+
+const { value } = Astro.props as BlockComponentProps<ChartValue>;
+const items = (Array.isArray(value.items) ? value.items : []).map((item) => ({
+	label: String(item.label ?? ""),
+	value: Number(item.value ?? 0),
+}));
+const chartType = value.chart_type ?? "bar";
+---
+
+{
+	items.length > 0 && (
+		<div class="jd-block" data-block-key={value._key}>
+			{chartType === "heatmap" && (
+				<Heatmap
+					items={items}
+					title={value.title}
+					description={value.description}
+					unit=""
+				/>
+			)}
+			{chartType === "radar" && (
+				<RadarChart
+					axes={items}
+					title={value.title}
+					description={value.description}
+				/>
+			)}
+			{chartType === "bar" && (
+				<BarChart items={items} title={value.title} />
+			)}
+			{chartType === "bar" && value.description && (
+				<p class="jd-chart-note">{value.description}</p>
+			)}
+		</div>
+	)
+}

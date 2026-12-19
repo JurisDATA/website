@@ -1,50 +1,180 @@
 {
   "$schema": "https://emdashcms.com/seed.schema.json",
   "version": "1",
+  "defaultLocale": "es",
   "meta": {
     "name": "JurisDATA",
-    "description": "Blindaje legal y seguridad jurídica para todos",
+    "description": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización para el derecho",
     "author": "JurisDATA"
   },
   "settings": {
     "title": "JurisDATA",
-    "tagline": "Legal insights and analysis"
+    "tagline": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización para el derecho.",
+    "dateFormat": "d 'de' MMMM 'de' yyyy",
+    "timezone": "America/Bogota"
   },
+  "blockTypes": [
+    {
+      "slug": "hero",
+      "label": "Hero",
+      "description": "Título, texto, imagen opcional y dos llamadas a la acción",
+      "icon": "sparkle",
+      "category": "Layout",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "eyebrow", "label": "Antetítulo", "type": "string" },
+            { "slug": "heading", "label": "Titular", "type": "string", "required": true },
+            { "slug": "body", "label": "Texto", "type": "portableText" },
+            { "slug": "image", "label": "Imagen", "type": "image" },
+            { "slug": "primary_label", "label": "CTA principal", "type": "string" },
+            { "slug": "primary_url", "label": "URL CTA principal", "type": "url" },
+            { "slug": "secondary_label", "label": "CTA secundaria", "type": "string" },
+            { "slug": "secondary_url", "label": "URL CTA secundaria", "type": "url" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "rich_text",
+      "label": "Texto enriquecido",
+      "description": "Sección de texto con Portable Text",
+      "icon": "text-aa",
+      "category": "Contenido",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "heading", "label": "Título", "type": "string" },
+            { "slug": "body", "label": "Cuerpo", "type": "portableText", "required": true }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cta",
+      "label": "Llamada a la acción",
+      "description": "Bloque de cierre con enlace",
+      "icon": "megaphone",
+      "category": "Contenido",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "heading", "label": "Título", "type": "string", "required": true },
+            { "slug": "body", "label": "Texto", "type": "portableText" },
+            { "slug": "link_label", "label": "Etiqueta del enlace", "type": "string" },
+            { "slug": "link_url", "label": "URL del enlace", "type": "url" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "metric_grid",
+      "label": "Métricas",
+      "description": "Rejilla de métricas editoriales aprobadas",
+      "icon": "chart-bar",
+      "category": "Datos",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "heading", "label": "Título", "type": "string" },
+            {
+              "slug": "items",
+              "label": "Métricas",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  { "slug": "label", "label": "Etiqueta", "type": "string", "required": true },
+                  { "slug": "value", "label": "Valor", "type": "string", "required": true },
+                  { "slug": "note", "label": "Nota", "type": "text" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "terminal_panel",
+      "label": "Panel terminal",
+      "description": "Panel con contenido técnico en tipografía monoespaciada",
+      "icon": "terminal-window",
+      "category": "Contenido",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "title", "label": "Título", "type": "string", "required": true },
+            { "slug": "content", "label": "Contenido", "type": "portableText" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chart",
+      "label": "Gráfico",
+      "description": "Datos editoriales aprobados para mapa de calor, radar o barras",
+      "icon": "chart-line",
+      "category": "Datos",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            { "slug": "title", "label": "Título", "type": "string", "required": true },
+            { "slug": "description", "label": "Descripción", "type": "text" },
+            {
+              "slug": "chart_type",
+              "label": "Tipo de gráfico",
+              "type": "select",
+              "validation": { "options": ["heatmap", "radar", "bar"] }
+            },
+            {
+              "slug": "items",
+              "label": "Datos",
+              "type": "repeater",
+              "validation": {
+                "subFields": [
+                  { "slug": "label", "label": "Etiqueta", "type": "string", "required": true },
+                  { "slug": "value", "label": "Valor", "type": "integer", "required": true }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "collections": [
     {
       "slug": "posts",
       "label": "Posts",
       "labelSingular": "Post",
-      "supports": [
-        "drafts",
-        "revisions",
-        "search",
-        "seo"
-      ],
+      "description": "Inteligencia y análisis legal",
+      "urlPattern": "/posts/{slug}",
+      "routable": true,
+      "titleField": "title",
+      "dateField": "publishedAt",
+      "supports": ["drafts", "revisions", "search", "seo"],
       "commentsEnabled": true,
       "fields": [
+        { "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+        { "slug": "featured_image", "label": "Featured Image", "type": "image" },
+        { "slug": "content", "label": "Content", "type": "portableText", "searchable": true },
+        { "slug": "excerpt", "label": "Excerpt", "type": "text" },
         {
-          "slug": "title",
-          "label": "Title",
-          "type": "string",
-          "required": true,
-          "searchable": true
-        },
-        {
-          "slug": "featured_image",
-          "label": "Featured Image",
-          "type": "image"
-        },
-        {
-          "slug": "content",
-          "label": "Content",
-          "type": "portableText",
-          "searchable": true
-        },
-        {
-          "slug": "excerpt",
-          "label": "Excerpt",
-          "type": "text"
+          "slug": "risk_level",
+          "label": "Nivel de riesgo",
+          "type": "select",
+          "validation": { "options": ["low", "medium", "high", "critical"] }
         }
       ]
     },
@@ -52,24 +182,51 @@
       "slug": "pages",
       "label": "Pages",
       "labelSingular": "Page",
-      "supports": [
-        "drafts",
-        "revisions",
-        "search"
-      ],
+      "description": "Páginas fijas, legales y guías",
+      "urlPattern": "/pages/{slug}",
+      "routable": true,
+      "titleField": "title",
+      "dateField": "updatedAt",
+      "supports": ["drafts", "revisions", "search", "seo"],
       "fields": [
+        { "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+        { "slug": "content", "label": "Content", "type": "portableText", "searchable": true },
+        { "slug": "excerpt", "label": "Resumen", "type": "text" },
         {
-          "slug": "title",
-          "label": "Title",
-          "type": "string",
-          "required": true,
-          "searchable": true
+          "slug": "template",
+          "label": "Plantilla",
+          "type": "select",
+          "defaultValue": "default",
+          "validation": {
+            "options": [
+              "default",
+              "home",
+              "legaton",
+              "terms",
+              "privacy",
+              "transparency",
+              "api_docs",
+              "about",
+              "guide"
+            ]
+          }
         },
         {
-          "slug": "content",
-          "label": "Content",
-          "type": "portableText",
-          "searchable": true
+          "slug": "guide_category",
+          "label": "Categoría de guía",
+          "type": "select",
+          "validation": {
+            "options": ["skills", "integrations", "prompt-engineering", "legal"]
+          }
+        },
+        {
+          "slug": "layout",
+          "label": "Bloques de página",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": ["hero", "rich_text", "cta", "metric_grid", "terminal_panel", "chart"],
+            "maxItems": 20
+          }
         }
       ]
     },
@@ -77,49 +234,143 @@
       "slug": "products",
       "label": "Products",
       "labelSingular": "Product",
-      "supports": [
-        "drafts",
-        "revisions"
-      ],
+      "description": "Plantillas y protocolos documentales del Marketplace",
+      "urlPattern": "/products/{slug}",
+      "routable": true,
+      "titleField": "title",
+      "dateField": "publishedAt",
+      "supports": ["drafts", "revisions", "search", "seo"],
       "fields": [
+        { "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
+        { "slug": "featured_image", "label": "Featured Image", "type": "image" },
+        { "slug": "content", "label": "Content", "type": "portableText", "searchable": true },
+        { "slug": "excerpt", "label": "Excerpt", "type": "text" },
+        { "slug": "price", "label": "Price", "type": "string" },
+        { "slug": "sale_price", "label": "Sale Price", "type": "string" },
+        { "slug": "currency", "label": "Currency", "type": "string", "defaultValue": "COP" },
+        { "slug": "protocol_version", "label": "Versión", "type": "string" },
+        { "slug": "jurisdiction", "label": "Jurisdicción", "type": "string" },
         {
-          "slug": "title",
-          "label": "Title",
-          "type": "string",
+          "slug": "complexity",
+          "label": "Complejidad",
+          "type": "select",
+          "validation": { "options": ["introductory", "intermediate", "advanced"] }
+        },
+        { "slug": "word_count", "label": "Extensión (palabras)", "type": "integer" },
+        {
+          "slug": "file_formats",
+          "label": "Formatos",
+          "type": "multiSelect",
+          "validation": { "options": ["pdf", "docx", "txt", "md"] }
+        },
+        { "slug": "popularity", "label": "Popularidad", "type": "integer", "indexed": true },
+        { "slug": "preview_content", "label": "Vista previa pública", "type": "portableText" }
+      ]
+    },
+    {
+      "slug": "skills",
+      "label": "Skills",
+      "labelSingular": "Skill",
+      "description": "Skills legales agrupadas por categoría",
+      "routable": false,
+      "titleField": "title",
+      "dateField": "publishedAt",
+      "supports": ["drafts", "revisions", "search", "seo"],
+      "fields": [
+        { "slug": "title", "label": "Nombre", "type": "string", "required": true, "searchable": true },
+        { "slug": "excerpt", "label": "Resumen", "type": "text" },
+        { "slug": "content", "label": "Documentación", "type": "portableText", "searchable": true },
+        { "slug": "featured_image", "label": "Imagen", "type": "image" },
+        { "slug": "skill_version", "label": "Versión", "type": "string" },
+        {
+          "slug": "complexity",
+          "label": "Complejidad",
+          "type": "select",
+          "validation": { "options": ["introductory", "intermediate", "advanced"] }
+        },
+        { "slug": "duration_minutes", "label": "Duración (minutos)", "type": "integer", "indexed": true },
+        {
+          "slug": "availability",
+          "label": "Estado",
+          "type": "select",
+          "indexed": true,
+          "validation": { "options": ["available", "beta", "awaiting_unlock"] }
+        }
+      ]
+    },
+    {
+      "slug": "news",
+      "label": "Noticias",
+      "labelSingular": "Noticia",
+      "description": "Monitoreo regulatorio por sector",
+      "urlPattern": "/monitoring/{slug}",
+      "routable": true,
+      "titleField": "title",
+      "dateField": "publishedAt",
+      "supports": ["drafts", "revisions", "search", "seo"],
+      "fields": [
+        { "slug": "title", "label": "Titular", "type": "string", "required": true, "searchable": true },
+        { "slug": "excerpt", "label": "Resumen", "type": "text" },
+        { "slug": "featured_image", "label": "Imagen", "type": "image" },
+        { "slug": "content", "label": "Contenido", "type": "portableText", "searchable": true },
+        {
+          "slug": "risk_level",
+          "label": "Nivel de riesgo",
+          "type": "select",
+          "validation": { "options": ["low", "medium", "high", "critical"] }
+        }
+      ]
+    },
+    {
+      "slug": "cinema_reviews",
+      "label": "Cine",
+      "labelSingular": "Reseña",
+      "description": "Reseñas de cine desde la privacidad y los derechos de IA",
+      "urlPattern": "/cine/{slug}",
+      "routable": true,
+      "titleField": "title",
+      "dateField": "publishedAt",
+      "supports": ["drafts", "revisions", "search", "seo"],
+      "fields": [
+        { "slug": "title", "label": "Título editorial", "type": "string", "required": true, "searchable": true },
+        { "slug": "movie_title", "label": "Película", "type": "string", "required": true, "searchable": true },
+        { "slug": "release_year", "label": "Año", "type": "integer" },
+        { "slug": "excerpt", "label": "Resumen", "type": "text" },
+        { "slug": "featured_image", "label": "Imagen", "type": "image" },
+        { "slug": "content", "label": "Contenido", "type": "portableText", "searchable": true },
+        {
+          "slug": "privacy_score",
+          "label": "Índice de privacidad (0-100)",
+          "type": "integer",
+          "validation": { "min": 0, "max": 100 }
+        },
+        {
+          "slug": "ai_rights_index",
+          "label": "Índice de derechos de IA (0-100)",
+          "type": "integer",
+          "validation": { "min": 0, "max": 100 }
+        }
+      ]
+    },
+    {
+      "slug": "faqs",
+      "label": "Preguntas frecuentes",
+      "labelSingular": "FAQ",
+      "description": "Preguntas y respuestas categorizadas",
+      "routable": false,
+      "titleField": "question",
+      "dateField": "updatedAt",
+      "supports": ["drafts", "revisions", "search"],
+      "fields": [
+        { "slug": "question", "label": "Pregunta", "type": "string", "required": true, "searchable": true },
+        { "slug": "answer", "label": "Respuesta", "type": "portableText", "required": true, "searchable": true },
+        {
+          "slug": "category",
+          "label": "Categoría",
+          "type": "select",
           "required": true,
-          "searchable": true
-        },
-        {
-          "slug": "featured_image",
-          "label": "Featured Image",
-          "type": "image"
-        },
-        {
-          "slug": "content",
-          "label": "Content",
-          "type": "portableText",
-          "searchable": true
-        },
-        {
-          "slug": "excerpt",
-          "label": "Excerpt",
-          "type": "text"
-        },
-        {
-          "slug": "price",
-          "label": "Price",
-          "type": "string"
-        },
-        {
-          "slug": "sale_price",
-          "label": "Sale Price",
-          "type": "string"
-        },
-        {
-          "slug": "currency",
-          "label": "Currency",
-          "type": "string",
-          "default_value": "COP"
+          "indexed": true,
+          "validation": { "options": ["billing", "technical", "legal", "security"] }
         }
       ]
     }
@@ -130,20 +381,72 @@
       "label": "Categories",
       "labelSingular": "Category",
       "hierarchical": true,
-      "collections": [
-        "posts"
-      ],
-      "terms": []
+      "collections": ["posts"],
+      "terms": [
+        { "slug": "regulacion-ia", "label": "Regulación de IA", "description": "Normas y criterios sobre sistemas de inteligencia artificial." },
+        { "slug": "privacidad-datos", "label": "Privacidad y datos", "description": "Protección de datos, transferencias y soberanía." },
+        { "slug": "gobernanza", "label": "Gobernanza", "description": "Gobierno corporativo, controles y cumplimiento." },
+        { "slug": "ciberseguridad", "label": "Ciberseguridad", "description": "Incidentes, seguridad de la información y evidencia digital." }
+      ]
     },
     {
       "name": "tag",
       "label": "Tags",
       "labelSingular": "Tag",
       "hierarchical": false,
-      "collections": [
-        "posts"
-      ],
-      "terms": []
+      "collections": ["posts"],
+      "terms": [
+        { "slug": "ia", "label": "IA" },
+        { "slug": "compliance", "label": "Compliance" },
+        { "slug": "contratos", "label": "Contratos" },
+        { "slug": "datos", "label": "Datos" }
+      ]
+    },
+    {
+      "name": "product_category",
+      "label": "Categorías de producto",
+      "labelSingular": "Categoría de producto",
+      "hierarchical": false,
+      "collections": ["products"],
+      "terms": [
+        { "slug": "corporativo", "label": "Corporativo", "description": "Documentos societarios y de gobierno." },
+        { "slug": "litigio", "label": "Litigio", "description": "Escritos, poderes y actuaciones procesales." },
+        { "slug": "propiedad-intelectual", "label": "Propiedad intelectual", "description": "Marcas, derechos de autor y licenciamiento." },
+        { "slug": "compliance", "label": "Compliance", "description": "Políticas, matrices de riesgo y controles." }
+      ]
+    },
+    {
+      "name": "skill_category",
+      "label": "Categorías de skills",
+      "labelSingular": "Categoría de skill",
+      "hierarchical": true,
+      "collections": ["skills"],
+      "terms": [
+        { "slug": "contratos", "label": "Contratos", "description": "Revisión, redacción y negociación asistida de contratos." },
+        { "slug": "datos-personales", "label": "Datos personales", "description": "Tratamiento, bases legales y transferencias de datos." },
+        { "slug": "compliance", "label": "Compliance", "description": "Controles, políticas y evidencia de cumplimiento." },
+        { "slug": "laboral", "label": "Laboral", "description": "Relaciones laborales y documentación de talento." },
+        { "slug": "societario", "label": "Societario", "description": "Constitución, actas y gobierno corporativo." },
+        { "slug": "tributario", "label": "Tributario", "description": "Obligaciones, soportes y planeación documental." },
+        { "slug": "litigio", "label": "Litigio", "description": "Escritos, líneas de tiempo y análisis procesal." },
+        { "slug": "propiedad-intelectual", "label": "Propiedad intelectual", "description": "Activos intangibles, licencias y marcas." },
+        { "slug": "migratorio", "label": "Migratorio", "description": "Requisitos y soportes documentales migratorios." }
+      ]
+    },
+    {
+      "name": "sector",
+      "label": "Sectores",
+      "labelSingular": "Sector",
+      "hierarchical": false,
+      "collections": ["news"],
+      "terms": [
+        { "slug": "salud", "label": "Salud" },
+        { "slug": "financiero", "label": "Financiero" },
+        { "slug": "construccion", "label": "Construcción" },
+        { "slug": "telecomunicaciones", "label": "Telecomunicaciones" },
+        { "slug": "tecnologia", "label": "Tecnología" },
+        { "slug": "publico", "label": "Sector público" }
+      ]
     }
   ],
   "bylines": [
@@ -156,18 +459,30 @@
   "menus": [
     {
       "name": "primary",
-      "label": "Primary Navigation",
+      "label": "Navegación principal",
       "items": [
-        {
-          "type": "custom",
-          "label": "Inicio",
-          "url": "/"
-        },
-        {
-          "type": "custom",
-          "label": "Blog",
-          "url": "/posts"
-        }
+        { "type": "custom", "label": "Home", "url": "/" },
+        { "type": "custom", "label": "Legaton", "url": "/legaton" },
+        { "type": "custom", "label": "Skills", "url": "/skills" },
+        { "type": "custom", "label": "Intelligence", "url": "/posts" },
+        { "type": "custom", "label": "Monitoreo", "url": "/monitoring" },
+        { "type": "custom", "label": "Cine", "url": "/cine" },
+        { "type": "custom", "label": "Marketplace", "url": "/marketplace" },
+        { "type": "custom", "label": "Guías", "url": "/guides" }
+      ]
+    },
+    {
+      "name": "footer",
+      "label": "Navegación del pie",
+      "items": [
+        { "type": "custom", "label": "Términos", "url": "/terms" },
+        { "type": "custom", "label": "Privacidad", "url": "/privacy" },
+        { "type": "custom", "label": "API Docs", "url": "/api-docs" },
+        { "type": "custom", "label": "Guías", "url": "/guides" },
+        { "type": "custom", "label": "FAQ", "url": "/faq" },
+        { "type": "custom", "label": "About", "url": "/about" },
+        { "type": "custom", "label": "Transparencia", "url": "/transparency" },
+        { "type": "custom", "label": "Fun", "url": "/fun" }
       ]
     }
   ],
@@ -177,38 +492,20 @@
       "label": "Sidebar",
       "description": "Widget area displayed on single post pages",
       "widgets": [
-        {
-          "type": "component",
-          "componentId": "core:search",
-          "title": "Search"
-        },
-        {
-          "type": "component",
-          "componentId": "core:categories",
-          "title": "Categories"
-        },
-        {
-          "type": "component",
-          "componentId": "core:tags",
-          "title": "Tags"
-        },
+        { "type": "component", "componentId": "core:search", "title": "Buscar" },
+        { "type": "component", "componentId": "core:categories", "title": "Categorías" },
+        { "type": "component", "componentId": "core:tags", "title": "Tags" },
         {
           "type": "component",
           "componentId": "core:recent-posts",
-          "title": "Recent Posts",
-          "settings": {
-            "count": 5,
-            "showDate": true
-          }
+          "title": "Publicaciones recientes",
+          "props": { "count": 5, "showDate": true }
         },
         {
           "type": "component",
           "componentId": "core:archives",
-          "title": "Archives",
-          "settings": {
-            "type": "monthly",
-            "limit": 6
-          }
+          "title": "Archivos",
+          "props": { "type": "monthly", "limit": 6 }
         }
       ]
     },
@@ -243,24 +540,13 @@
       "slug": "newsletter-signup",
       "title": "Newsletter Signup",
       "description": "A call-to-action block for newsletter subscriptions",
-      "keywords": [
-        "newsletter",
-        "subscribe",
-        "email",
-        "cta"
-      ],
+      "keywords": ["newsletter", "subscribe", "email", "cta"],
       "source": "theme",
       "content": [
         {
           "_type": "block",
           "style": "h3",
-          "children": [
-            {
-              "_type": "span",
-              "text": "Stay in the loop",
-              "_key": "k1"
-            }
-          ],
+          "children": [{ "_type": "span", "text": "Suscríbete al boletín", "_key": "k1" }],
           "_key": "k0"
         },
         {
@@ -269,7 +555,7 @@
           "children": [
             {
               "_type": "span",
-              "text": "Get notified when new posts are published. No spam, unsubscribe anytime.",
+              "text": "Recibe nuevas publicaciones de JurisDATA. Sin spam, cancela cuando quieras.",
               "_key": "k3"
             }
           ],
@@ -279,7 +565,1377 @@
     }
   ],
   "content": {
-    "pages": [],
-    "posts": []
+    "pages": [
+      {
+        "id": "page-home",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Home",
+          "excerpt": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización documental.",
+          "template": "home",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "h0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "h1",
+                  "text": "JurisDATA es un laboratorio de ingeniería legal: reunimos skills, monitoreo regulatorio y documentos técnicos para que el trabajo jurídico sea verificable, trazable y automatizable."
+                }
+              ]
+            }
+          ],
+          "layout": [
+            {
+              "_key": "home-hero",
+              "_type": "hero",
+              "_version": 1,
+              "eyebrow": "JURISDATA // LEGAL_ENGINEERING_LAB",
+              "heading": "Laboratorio de Ingeniería Legal",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "hb0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "hb1",
+                      "text": "Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti — bienvenido al lado feliz del derecho."
+                    }
+                  ]
+                }
+              ],
+              "primary_label": "VER SKILLS DE COMPLIANCE",
+              "primary_url": "/skills",
+              "secondary_label": "CONOCE NUESTRA MISIÓN",
+              "secondary_url": "/about"
+            },
+            {
+              "_key": "home-cta",
+              "_type": "cta",
+              "_version": 1,
+              "heading": "Documentos que pueden explicarse",
+              "body": [
+                {
+                  "_type": "block",
+                  "_key": "hc0",
+                  "style": "normal",
+                  "children": [
+                    {
+                      "_type": "span",
+                      "_key": "hc1",
+                      "text": "Explora el marketplace de plantillas y las guías para integrar skills en tu flujo de trabajo."
+                    }
+                  ]
+                }
+              ],
+              "link_label": "Ir al Marketplace",
+              "link_url": "/marketplace"
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-legaton",
+        "slug": "legaton",
+        "status": "published",
+        "data": {
+          "title": "Legaton",
+          "excerpt": "Arquitectura de agentes para crear documentos legales verificables.",
+          "template": "legaton",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "l0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "l1",
+                  "text": "Legaton es la propuesta de entorno de ejecución para agentes legales de JurisDATA: el usuario describe lo que necesita, el sistema descompone el problema, investiga la normativa aplicable, redacta un borrador y lo somete a validación antes de compilar el documento."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "l2",
+              "style": "h2",
+              "children": [{ "_type": "span", "_key": "l3", "text": "Qué está disponible hoy" }]
+            },
+            {
+              "_type": "block",
+              "_key": "l4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "l5",
+                  "text": "Esta página documenta el diseño de la interfaz. El chat en vivo, la generación de documentos y la integración con la API requieren una integración aprobada por el propietario; no se muestran respuestas ni documentos simulados."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-terms",
+        "slug": "terms",
+        "status": "published",
+        "data": {
+          "title": "Términos y condiciones",
+          "excerpt": "Borrador de términos y condiciones pendiente de aprobación legal.",
+          "template": "terms",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "t0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "t1",
+                  "text": "Aviso editorial: este texto es un marcador de estructura. Los términos y condiciones definitivos deben ser redactados y aprobados por el propietario y su asesoría legal antes de publicarse."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "t2",
+              "style": "h2",
+              "children": [{ "_type": "span", "_key": "t3", "text": "Uso de la interfaz" }]
+            },
+            {
+              "_type": "block",
+              "_key": "t4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "t5",
+                  "text": "Secciones previstas: uso de la interfaz, soberanía y titularidad de datos, responsabilidad sobre documentos generados, propiedad intelectual de skills y ley aplicable. El contenido vinculante será añadido por el propietario."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-privacy",
+        "slug": "privacy",
+        "status": "published",
+        "data": {
+          "title": "Política de privacidad",
+          "excerpt": "Borrador de política de privacidad pendiente de aprobación legal.",
+          "template": "privacy",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "pr0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "pr1",
+                  "text": "Aviso editorial: este texto es un marcador de estructura. La política de privacidad definitiva, sus plazos, encargados y garantías deben ser aprobados por el propietario antes de publicarse."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "pr2",
+              "style": "h2",
+              "children": [{ "_type": "span", "_key": "pr3", "text": "Temas previstos" }]
+            },
+            {
+              "_type": "block",
+              "_key": "pr4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "pr5",
+                  "text": "La política cubrirá entrenamiento con datos de usuarios, procesamiento localizado, cifrado y anonimización. No se publican métricas de cumplimiento ni afirmaciones de certificación sin evidencia aprobada."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-transparency",
+        "slug": "transparency",
+        "status": "published",
+        "data": {
+          "title": "Portal de transparencia",
+          "excerpt": "Qué medimos y qué estamos en capacidad de publicar.",
+          "template": "transparency",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "tr0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "tr1",
+                  "text": "Este portal explica qué información existe hoy y cuál requiere una fuente de datos aprobada. No publicamos auditorías, consumo energético, evaluación de sesgos ni ubicación de nodos en tiempo real mientras no exista un origen verificable."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "tr2",
+              "style": "h2",
+              "children": [{ "_type": "span", "_key": "tr3", "text": "Principio de evidencia" }]
+            },
+            {
+              "_type": "block",
+              "_key": "tr4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "tr5",
+                  "text": "Cada indicador que se muestre en este portal deberá corresponder a una fuente real, con fecha de corte y responsable identificable."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-api-docs",
+        "slug": "api-docs",
+        "status": "published",
+        "data": {
+          "title": "Documentación API",
+          "excerpt": "Referencia propuesta de la API de JurisDATA (pendiente de confirmación del propietario).",
+          "template": "api_docs",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "a0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "a1",
+                  "text": "Estado: borrador de referencia. Los endpoints, esquemas de autenticación, límites de tasa y códigos de error descritos aquí son propuestas de diseño y requieren confirmación del propietario antes de considerarse contrato público."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "a2",
+              "style": "h2",
+              "children": [{ "_type": "span", "_key": "a3", "text": "Autenticación" }]
+            },
+            {
+              "_type": "block",
+              "_key": "a4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "a5",
+                  "text": "Las solicitudes propuestas usan un token Bearer enviado en la cabecera Authorization. Usa un marcador como YOUR_API_KEY; nunca publiques credenciales reales en ejemplos."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-about",
+        "slug": "about",
+        "status": "published",
+        "data": {
+          "title": "About",
+          "excerpt": "Misión de JurisDATA: ingeniería legal, evidencia y automatización responsable.",
+          "template": "about",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "ab0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ab1",
+                  "text": "JurisDATA es un laboratorio de ingeniería legal. Traducimos problemas jurídicos complejos en skills, documentos y flujos verificables, con énfasis en privacidad, trazabilidad y evidencia."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ab2",
+              "style": "h2",
+              "children": [{ "_type": "span", "_key": "ab3", "text": "Directiva de misión" }]
+            },
+            {
+              "_type": "block",
+              "_key": "ab4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ab5",
+                  "text": "Construir herramientas que amplíen la capacidad del abogado sin ocultar el razonamiento ni sustituir su criterio. Cada automatización debe poder revisarse, explicarse y revertirse."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "guide-skills-llm",
+        "slug": "guia-usar-skills-en-llm",
+        "status": "published",
+        "data": {
+          "title": "Cómo usar una skill en tu LLM",
+          "excerpt": "Guía básica para preparar contexto, cargar una skill y revisar su salida.",
+          "template": "guide",
+          "guide_category": "skills",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "g0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "g1",
+                  "text": "Define el documento de entrada, indica la jurisdicción y la fecha de corte, y solicita que la salida cite las reglas utilizadas. Revisa siempre el resultado antes de usarlo."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "guide-integration",
+        "slug": "guia-integracion-api",
+        "status": "published",
+        "data": {
+          "title": "Integración con la API",
+          "excerpt": "Preparación de credenciales, entornos y manejo de errores.",
+          "template": "guide",
+          "guide_category": "integrations",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "g2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "g3",
+                  "text": "Usa un token distinto por entorno, guárdalo en un gestor de secretos y registra solicitudes sin incluir datos personales en los logs. La disponibilidad de endpoints depende de confirmación del propietario."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "guide-prompt",
+        "slug": "guia-prompt-legal",
+        "status": "published",
+        "data": {
+          "title": "Buenas prácticas de prompt legal",
+          "excerpt": "Instrucciones claras, criterios de verificación y límites explícitos.",
+          "template": "guide",
+          "guide_category": "prompt-engineering",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "g4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "g5",
+                  "text": "Pide al modelo que distinga hechos de supuestos, que marque la normativa no verificada y que devuelva una lista de comprobación para revisión humana."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "guide-legal",
+        "slug": "guia-revision-contratos",
+        "status": "published",
+        "data": {
+          "title": "Revisión asistida de contratos",
+          "excerpt": "Lista de verificación para revisiones asistidas por IA.",
+          "template": "guide",
+          "guide_category": "legal",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "g6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "g7",
+                  "text": "Confirma partes, objeto, obligaciones, terminación y solución de controversias. Documenta cada cambio y conserva la versión revisada por una persona."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": "post-regulacion-ia",
+        "slug": "regulacion-ia-enfoque-documental",
+        "status": "published",
+        "data": {
+          "title": "Regulación de IA: del principio a la evidencia documental",
+          "excerpt": "Cómo convertir obligaciones regulatorias en documentos y controles revisables.",
+          "risk_level": "medium",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p1",
+                  "text": "Las normas de inteligencia artificial suelen exigir documentación: inventario de sistemas, evaluación de riesgos y registros de decisión. La clave está en que esos documentos reflejen lo que realmente ocurre en la operación."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p2",
+              "style": "h2",
+              "children": [{ "_type": "span", "_key": "p3", "text": "Qué debería quedar registrado" }]
+            },
+            {
+              "_type": "block",
+              "_key": "p4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p5",
+                  "text": "Propósito, fuentes de datos, responsables, controles y evidencia de verificación. Un buen documento permite reconstruir por qué se tomó una decisión."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "category": ["regulacion-ia"], "tag": ["ia", "compliance"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Editorial" }]
+      },
+      {
+        "id": "post-privacidad-datos",
+        "slug": "privacidad-datos-diseno-por-defecto",
+        "status": "published",
+        "data": {
+          "title": "Privacidad de datos: diseñar por defecto",
+          "excerpt": "Tres preguntas para evaluar tratamientos de datos antes de automatizarlos.",
+          "risk_level": "high",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p7",
+                  "text": "Antes de automatizar un flujo con datos personales conviene preguntar: qué datos son indispensables, quién puede verlos y cuánto tiempo se conservan."
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "p8",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p9",
+                  "text": "La minimización y el registro de accesos reducen el impacto de un incidente y facilitan la rendición de cuentas."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "category": ["privacidad-datos"], "tag": ["datos", "compliance"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Editorial" }]
+      },
+      {
+        "id": "post-gobernanza",
+        "slug": "gobernanza-de-agentes-legales",
+        "status": "published",
+        "data": {
+          "title": "Gobernanza de agentes legales: límites explícitos",
+          "excerpt": "Por qué un agente debe saber cuándo detenerse y pedir revisión humana.",
+          "risk_level": "low",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p10",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p11",
+                  "text": "Un agente jurídico confiable declara sus límites: qué puede hacer, qué no y cuándo escala a una persona. La gobernanza empieza por diseñar esas fronteras y registrarlas."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "category": ["gobernanza"], "tag": ["ia", "compliance"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Editorial" }]
+      },
+      {
+        "id": "post-ciberseguridad",
+        "slug": "incidentes-evidencia-digital",
+        "status": "published",
+        "data": {
+          "title": "Incidentes y evidencia digital: preservar la cadena de custodia",
+          "excerpt": "Qué registrar desde el primer minuto de un incidente.",
+          "risk_level": "critical",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p12",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p13",
+                  "text": "La respuesta a incidentes exige registrar quién detectó el evento, cuándo, qué sistemas se vieron afectados y qué acciones se tomaron para contenerlo."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "category": ["ciberseguridad"], "tag": ["datos", "compliance"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Editorial" }]
+      },
+      {
+        "id": "post-contratos",
+        "slug": "contratos-clausulas-de-ia",
+        "status": "published",
+        "data": {
+          "title": "Cláusulas de IA en contratos: qué preguntar antes de firmar",
+          "excerpt": "Transparencia, datos, responsabilidad y auditoría en proveedores de IA.",
+          "risk_level": "medium",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "p14",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "p15",
+                  "text": "Cuestiones prácticas: quién es dueño de las entradas y salidas, si se usan para entrenar, qué nivel de servicio se garantiza y cómo se audita el cumplimiento."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "category": ["gobernanza"], "tag": ["contratos", "ia"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Editorial" }]
+      }
+    ],
+    "products": [
+      {
+        "id": "product-nda",
+        "slug": "nda-mutuo",
+        "status": "published",
+        "data": {
+          "title": "NDA Mutuo",
+          "excerpt": "Acuerdo de confidencialidad bilateral para negociaciones comerciales.",
+          "price": "180000",
+          "sale_price": "120000",
+          "currency": "COP",
+          "protocol_version": "v2.1",
+          "jurisdiction": "Colombia",
+          "complexity": "introductory",
+          "word_count": 1450,
+          "file_formats": ["pdf", "docx"],
+          "popularity": 95,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "nd0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "nd1",
+                  "text": "Plantilla de acuerdo de confidencialidad bilateral con definiciones de información confidencial, obligaciones de uso y excepciones."
+                }
+              ]
+            }
+          ],
+          "preview_content": [
+            {
+              "_type": "block",
+              "_key": "nd2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "nd3",
+                  "text": "VISTA PREVIA: «Información Confidencial» designa toda información revelada por una Parte a la otra…"
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "product_category": ["corporativo"] }
+      },
+      {
+        "id": "product-poder",
+        "slug": "poder-general",
+        "status": "published",
+        "data": {
+          "title": "Poder General",
+          "excerpt": "Poder general para actuaciones administrativas y contractuales.",
+          "price": "90000",
+          "currency": "COP",
+          "protocol_version": "v1.3",
+          "jurisdiction": "Colombia",
+          "complexity": "intermediate",
+          "word_count": 780,
+          "file_formats": ["pdf", "docx", "md"],
+          "popularity": 82,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "po0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "po1",
+                  "text": "Modelo de poder con facultades expresas y límites configurables."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "product_category": ["litigio"] }
+      },
+      {
+        "id": "product-politica-privacidad",
+        "slug": "politica-privacidad-datos",
+        "status": "published",
+        "data": {
+          "title": "Política de privacidad de datos",
+          "excerpt": "Estructura de política interna de tratamiento de datos personales.",
+          "price": "220000",
+          "currency": "COP",
+          "protocol_version": "v3.0",
+          "jurisdiction": "Colombia",
+          "complexity": "intermediate",
+          "word_count": 2600,
+          "file_formats": ["pdf", "docx"],
+          "popularity": 88,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "pp0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "pp1",
+                  "text": "Plantilla de política con finalidades, bases legales, conservación y derechos de titulares."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "product_category": ["compliance"] }
+      },
+      {
+        "id": "product-licencia-marca",
+        "slug": "licencia-de-marca",
+        "status": "published",
+        "data": {
+          "title": "Licencia de marca",
+          "excerpt": "Contrato de licencia de uso de marca con reglas de calidad y territorio.",
+          "price": "150000",
+          "currency": "COP",
+          "protocol_version": "v1.0",
+          "jurisdiction": "Colombia",
+          "complexity": "advanced",
+          "word_count": 1980,
+          "file_formats": ["pdf", "docx", "txt"],
+          "popularity": 70,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "lm0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "lm1",
+                  "text": "Modelo de licencia con alcance territorial, exclusividad opcional y control de calidad."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "product_category": ["propiedad-intelectual"] }
+      },
+      {
+        "id": "product-matriz-riesgo",
+        "slug": "matriz-riesgo-ia",
+        "status": "published",
+        "data": {
+          "title": "Matriz de riesgo de IA",
+          "excerpt": "Matriz editable para inventario y evaluación de sistemas de IA.",
+          "price": "260000",
+          "currency": "COP",
+          "protocol_version": "v1.1",
+          "jurisdiction": "Latinoamérica",
+          "complexity": "advanced",
+          "word_count": 1200,
+          "file_formats": ["pdf", "docx", "md"],
+          "popularity": 91,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "mr0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "mr1",
+                  "text": "Matriz con categorías de riesgo, controles sugeridos y responsable de verificación."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "product_category": ["compliance"] }
+      }
+    ],
+    "skills": [
+      {
+        "id": "skill-revision-nda",
+        "slug": "revision-nda",
+        "status": "published",
+        "data": {
+          "title": "Revisión de NDA",
+          "excerpt": "Detecta cláusulas atípicas y verifica obligaciones recíprocas.",
+          "skill_version": "v1.2",
+          "complexity": "introductory",
+          "duration_minutes": 10,
+          "availability": "available",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk1",
+                  "text": "Analiza un acuerdo de confidencialidad y devuelve observaciones sobre definiciones, plazo, excepciones y uso permitido."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["contratos"] }
+      },
+      {
+        "id": "skill-clausulas-inusuales",
+        "slug": "clausulas-inusuales",
+        "status": "published",
+        "data": {
+          "title": "Cláusulas inusuales",
+          "excerpt": "Compara un contrato contra listas de verificación configurables.",
+          "skill_version": "v0.9",
+          "complexity": "intermediate",
+          "duration_minutes": 15,
+          "availability": "beta",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk3",
+                  "text": "Identifica desviaciones frente a un modelo base y las explica con referencias a la cláusula."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["contratos"] }
+      },
+      {
+        "id": "skill-aviso-privacidad",
+        "slug": "aviso-privacidad",
+        "status": "published",
+        "data": {
+          "title": "Aviso de privacidad",
+          "excerpt": "Verifica finalidades, bases legales y canales de atención.",
+          "skill_version": "v2.0",
+          "complexity": "intermediate",
+          "duration_minutes": 12,
+          "availability": "available",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk5",
+                  "text": "Revisa un aviso de privacidad frente a requisitos de transparencia y señala campos faltantes."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["datos-personales"] }
+      },
+      {
+        "id": "skill-matriz-datos",
+        "slug": "matriz-datos",
+        "status": "published",
+        "data": {
+          "title": "Matriz de tratamiento de datos",
+          "excerpt": "Organiza actividades, sistemas y riesgos por proceso.",
+          "complexity": "advanced",
+          "duration_minutes": 20,
+          "availability": "awaiting_unlock",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk7",
+                  "text": "Estructura un inventario de tratamientos a partir de la descripción de un proceso."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["datos-personales"] }
+      },
+      {
+        "id": "skill-politica-compliance",
+        "slug": "politica-compliance",
+        "status": "published",
+        "data": {
+          "title": "Política de compliance",
+          "excerpt": "Redacta una política base con controles y responsables.",
+          "skill_version": "v1.0",
+          "complexity": "intermediate",
+          "duration_minutes": 15,
+          "availability": "available",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk8",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk9",
+                  "text": "Genera una estructura de política interna con alcance, obligaciones y mecanismos de reporte."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["compliance"] }
+      },
+      {
+        "id": "skill-contrato-laboral",
+        "slug": "revision-contrato-laboral",
+        "status": "published",
+        "data": {
+          "title": "Revisión de contrato laboral",
+          "excerpt": "Contrasta elementos esenciales y cláusulas restrictivas.",
+          "skill_version": "v1.1",
+          "complexity": "introductory",
+          "duration_minutes": 8,
+          "availability": "available",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk10",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk11",
+                  "text": "Revisa objeto, remuneración, jornada, terminación y cláusulas de confidencialidad."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["laboral"] }
+      },
+      {
+        "id": "skill-actas-societarias",
+        "slug": "actas-societarias",
+        "status": "published",
+        "data": {
+          "title": "Actas societarias",
+          "excerpt": "Prepara una estructura de acta de asamblea o junta.",
+          "skill_version": "v0.8",
+          "complexity": "intermediate",
+          "duration_minutes": 12,
+          "availability": "beta",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk12",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk13",
+                  "text": "Ordena convocatoria, quórum, decisiones y firmas en un formato revisable."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["societario"] }
+      },
+      {
+        "id": "skill-respuesta-derechos",
+        "slug": "respuesta-derechos",
+        "status": "published",
+        "data": {
+          "title": "Respuesta a solicitudes de titulares",
+          "excerpt": "Prepara una respuesta trazable a peticiones de datos personales.",
+          "skill_version": "v1.0",
+          "complexity": "advanced",
+          "duration_minutes": 18,
+          "availability": "awaiting_unlock",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "sk14",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "sk15",
+                  "text": "Clasifica la solicitud, identifica la base de respuesta y redacta un borrador sujeto a revisión humana."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "skill_category": ["compliance"] }
+      }
+    ],
+    "news": [
+      {
+        "id": "news-salud-ia",
+        "slug": "sector-salud-consulta-publica-ia",
+        "status": "published",
+        "data": {
+          "title": "Salud: consulta pública sobre uso de IA en historia clínica",
+          "excerpt": "Autoridad sanitaria abre consulta sobre trazabilidad de decisiones asistidas por IA.",
+          "risk_level": "high",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "nw0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "nw1",
+                  "text": "La consulta propone exigir registro de la intervención humana y documentación de las fuentes utilizadas por sistemas de apoyo diagnóstico."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "sector": ["salud"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Monitoreo" }]
+      },
+      {
+        "id": "news-financiero-reporte",
+        "slug": "sector-financiero-reporte-fraude",
+        "status": "published",
+        "data": {
+          "title": "Financiero: nuevos reportes de fraude con modelos generativos",
+          "excerpt": "Supervisor financiero publica guía de controles para canales digitales.",
+          "risk_level": "medium",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "nw2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "nw3",
+                  "text": "La guía recomienda verificación de identidad reforzada y monitoreo de patrones atípicos en apertura de productos."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "sector": ["financiero"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Monitoreo" }]
+      },
+      {
+        "id": "news-telecom-datos",
+        "slug": "telecomunicaciones-datos-biometricos",
+        "status": "published",
+        "data": {
+          "title": "Telecomunicaciones: borrador sobre datos biométricos",
+          "excerpt": "Borrador regulatorio aborda consentimiento y retención de datos biométricos.",
+          "risk_level": "critical",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "nw4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "nw5",
+                  "text": "El borrador fija límites de retención y exige evaluación de impacto previa a la implementación de verificación biométrica."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "sector": ["telecomunicaciones"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Monitoreo" }]
+      },
+      {
+        "id": "news-construccion",
+        "slug": "construccion-licencias-digitales",
+        "status": "published",
+        "data": {
+          "title": "Construcción: trámite de licencias digitales",
+          "excerpt": "Nuevo procedimiento para radicación electrónica de solicitudes.",
+          "risk_level": "low",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "nw6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "nw7",
+                  "text": "El procedimiento exige expediente digital completo y firmas electrónicas verificables."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "sector": ["construccion"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Monitoreo" }]
+      },
+      {
+        "id": "news-tecnologia",
+        "slug": "tecnologia-registro-algoritmos",
+        "status": "published",
+        "data": {
+          "title": "Tecnología: registro de algoritmos de alto impacto",
+          "excerpt": "Autoridad publica lineamientos para describir sistemas de alto impacto.",
+          "risk_level": "high",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "nw8",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "nw9",
+                  "text": "Los lineamientos piden describir propósito, datos de entrenamiento y medidas de supervisión humana."
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": { "sector": ["tecnologia"] },
+        "bylines": [{ "byline": "byline-jurisdata", "roleLabel": "Monitoreo" }]
+      }
+    ],
+    "cinema_reviews": [
+      {
+        "id": "cine-ex-machina",
+        "slug": "ex-machina-privacidad",
+        "status": "published",
+        "data": {
+          "title": "Ex Machina: el consentimiento encerrado en una sala",
+          "movie_title": "Ex Machina",
+          "release_year": 2014,
+          "excerpt": "Una lectura sobre consentimiento, confinamiento y evaluación de sistemas.",
+          "privacy_score": 34,
+          "ai_rights_index": 28,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "ci0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ci1",
+                  "text": "La película convierte el laboratorio en un espacio de observación donde el consentimiento se vuelve difuso y la evaluación del sistema depende de quien controla la puerta."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "cine-her",
+        "slug": "her-relaciones-asistentes",
+        "status": "published",
+        "data": {
+          "title": "Her: cuando el asistente deja de ser una herramienta",
+          "movie_title": "Her",
+          "release_year": 2013,
+          "excerpt": "Dependencia afectiva, datos íntimos y límites de los asistentes.",
+          "privacy_score": 30,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "ci2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ci3",
+                  "text": "La historia plantea qué significa confiar datos personales a un asistente que aprende de la conversación y que puede desaparecer sin previo aviso."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "cine-blade-runner",
+        "slug": "blade-runner-identidad",
+        "status": "published",
+        "data": {
+          "title": "Blade Runner: identidad, memoria y prueba",
+          "movie_title": "Blade Runner",
+          "release_year": 1982,
+          "excerpt": "Memoria fabricada y la pregunta por la identidad jurídica.",
+          "privacy_score": 42,
+          "ai_rights_index": 55,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "ci4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ci5",
+                  "text": "La cinta sugiere que la identidad no se demuestra con una prueba instrumental, sino con la capacidad de reconocer la propia historia."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "cine-minority-report",
+        "slug": "minority-report-prediccion",
+        "status": "published",
+        "data": {
+          "title": "Minority Report: castigar antes del hecho",
+          "movie_title": "Minority Report",
+          "release_year": 2002,
+          "excerpt": "Predicción algorítmica, presunción de inocencia y due process.",
+          "privacy_score": 25,
+          "ai_rights_index": 20,
+          "content": [
+            {
+              "_type": "block",
+              "_key": "ci6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ci7",
+                  "text": "La ficción explora el costo de castigar con base en una predicción y la fragilidad de una institución que no admite revisión."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "id": "faq-billing-1",
+        "slug": "como-comprar-plantilla",
+        "status": "published",
+        "data": {
+          "question": "¿Cómo adquiero una plantilla del Marketplace?",
+          "category": "billing",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq1",
+                  "text": "Las plantillas muestran su precio y moneda en la ficha. El flujo de compra y descarga está pendiente de integración con el sistema de pagos; cuando esté disponible aparecerá en la ficha del producto."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "faq-billing-2",
+        "slug": "precios-y-monedas",
+        "status": "published",
+        "data": {
+          "question": "¿Los precios incluyen impuestos?",
+          "category": "billing",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq3",
+                  "text": "Los términos de precios, impuestos y facturación deben ser confirmados por el propietario antes de publicar condiciones comerciales definitivas."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "faq-technical-1",
+        "slug": "como-funciona-legaton",
+        "status": "published",
+        "data": {
+          "question": "¿Legaton ya genera documentos?",
+          "category": "technical",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq5",
+                  "text": "La página de Legaton documenta la arquitectura prevista. La generación real y el chat requieren una integración aprobada; no se simulan respuestas en el sitio."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "faq-technical-2",
+        "slug": "api-autenticacion",
+        "status": "published",
+        "data": {
+          "question": "¿Cómo me autentico en la API?",
+          "category": "technical",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq7",
+                  "text": "El borrador de referencia propone un token Bearer en la cabecera Authorization. Los endpoints y el mecanismo definitivo deben ser confirmados por el propietario."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "faq-legal-1",
+        "slug": "informacion-no-es-asesoria",
+        "status": "published",
+        "data": {
+          "question": "¿El contenido del sitio es asesoría jurídica?",
+          "category": "legal",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq8",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq9",
+                  "text": "No. JurisDATA publica herramientas y análisis técnicos. Cada documento generado o revisado debe ser validado por un profesional responsable antes de usarse."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "faq-security-1",
+        "slug": "donde-se-almacenan-datos",
+        "status": "published",
+        "data": {
+          "question": "¿Dónde se almacenan mis datos?",
+          "category": "security",
+          "answer": [
+            {
+              "_type": "block",
+              "_key": "fq10",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "fq11",
+                  "text": "La política de privacidad definitiva debe ser aprobada por el propietario. Mientras tanto no publicamos afirmaciones de certificación ni ubicaciones de servidores no verificadas."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,68 @@
+---
+import { PortableText, Image, type BlockComponentProps } from "emdash/ui";
+import type { ImageValue, PortableTextBlock } from "emdash";
+import Button from "../ui/Button.astro";
+
+interface HeroValue {
+	_type: "hero";
+	_version: number;
+	_key: string;
+	eyebrow?: string;
+	heading?: string;
+	body?: PortableTextBlock[];
+	image?: ImageValue | null;
+	primary_label?: string;
+	primary_url?: string;
+	secondary_label?: string;
+	secondary_url?: string;
+}
+
+const { value } = Astro.props as BlockComponentProps<HeroValue>;
+const {
+	eyebrow,
+	heading,
+	body,
+	image,
+	primary_label,
+	primary_url,
+	secondary_label,
+	secondary_url,
+} = value;
+---
+
+<section class="jd-hero" data-block-key={value._key}>
+	<div class="jd-hero-copy">
+		{eyebrow && <p class="jd-eyebrow">{eyebrow}</p>}
+		{heading && <h1 class="jd-hero-title">{heading}</h1>}
+		{
+			Array.isArray(body) && body.length > 0 && (
+				<div class="jd-prose jd-hero-body">
+					<PortableText value={body} />
+				</div>
+			)
+		}
+		{
+			(primary_label || secondary_label) && (
+				<div class="jd-hero-actions">
+					{primary_label && primary_url && (
+						<Button href={primary_url} variant="primary">
+							{primary_label}
+						</Button>
+					)}
+					{secondary_label && secondary_url && (
+						<Button href={secondary_url} variant="secondary">
+							{secondary_label}
+						</Button>
+					)}
+				</div>
+			)
+		}
+	</div>
+	{
+		image && (
+			<div class="jd-hero-media">
+				<Image image={image} alt={heading ?? ""} priority />
+			</div>
+		)
+	}
+</section>

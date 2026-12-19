@@ -1,0 +1,29 @@
+---
+interface Props {
+	title?: string;
+	status?: string;
+	lines?: string[];
+	class?: string;
+	label?: string;
+}
+
+const { title = "TERMINAL", status, lines, class: className, label } = Astro.props;
+---
+
+<div class={["jd-terminal", className].filter(Boolean).join(" ")}>
+	<div class="jd-terminal-head">
+		<span>{title}</span>
+		{status && <span>{status}</span>}
+	</div>
+	{
+		lines ? (
+			<pre class="jd-terminal-body" aria-label={label}>
+				{lines.join("\n")}
+			</pre>
+		) : (
+			<div class="jd-terminal-body" aria-label={label}>
+				<slot />
+			</div>
+		)
+	}
+</div>

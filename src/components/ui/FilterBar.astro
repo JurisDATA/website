@@ -1,0 +1,84 @@
+---
+import Field from "./Field.astro";
+import Button from "./Button.astro";
+
+interface SearchField {
+	name: string;
+	label: string;
+	value?: string;
+	placeholder?: string;
+	type?: "search" | "text";
+	class?: string;
+}
+
+interface SelectField {
+	name: string;
+	label: string;
+	value?: string;
+	options: Array<{ value: string; label: string }>;
+	class?: string;
+}
+
+interface Props {
+	action: string;
+	fields?: SearchField[];
+	selects?: SelectField[];
+	hidden?: Record<string, string>;
+	submitLabel?: string;
+	resetHref?: string;
+	legend?: string;
+	class?: string;
+}
+
+const {
+	action,
+	fields = [],
+	selects = [],
+	hidden = {},
+	submitLabel = "Filtrar",
+	resetHref,
+	legend,
+	class: className,
+} = Astro.props;
+---
+
+<form method="get" action={action} class={["jd-filter-bar", className].filter(Boolean).join(" ")} role="search" aria-label={legend ?? "Buscar y filtrar"}>
+	{
+		Object.entries(hidden).map(([name, value]) => (
+			<input type="hidden" name={name} value={value} />
+		))
+	}
+	{
+		fields.map((field) => (
+			<Field
+				label={field.label}
+				name={field.name}
+				type={field.type ?? "search"}
+				value={field.value}
+				placeholder={field.placeholder}
+			/>
+		))
+	}
+	{
+		selects.map((select) => (
+			<Field
+				label={select.label}
+				name={select.name}
+				type="select"
+				value={select.value}
+				options={select.options}
+				class={select.class ?? "jd-field--sm"}
+			/>
+		))
+	}
+	<div class="jd-filter-actions">
+		<Button type="submit" variant="primary" size="sm">{submitLabel}</Button>
+		{
+			resetHref && (
+				<a class="jd-btn jd-btn--ghost jd-btn--sm" href={resetHref}>
+					Limpiar
+				</a>
+			)
+		}
+	</div>
+</form>

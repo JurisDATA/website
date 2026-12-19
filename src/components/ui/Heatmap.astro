@@ -1,0 +1,66 @@
+---
+import { sanitizeHref } from "emdash";
+
+interface HeatItem {
+	label: string;
+	value: number;
+	href?: string;
+	note?: string;
+}
+
+interface Props {
+	items: HeatItem[];
+	title?: string;
+	unit?: string;
+	description?: string;
+	class?: string;
+}
+
+const { items, title, unit = "skills", description, class: className } = Astro.props;
+const max = Math.max(1, ...items.map((item) => item.value));
+const level = (value: number) => {
+	if (value <= 0) return 0;
+	return Math.min(4, Math.max(1, Math.ceil((value / max) * 4)));
+};
+const summary = items
+	.map((item) => `${item.label}: ${item.value} ${unit}`)
+	.join("; ");
+---
+
+<div class={["jd-chart", className].filter(Boolean).join(" ")}>
+	{title && <p class="jd-chart-title">{title}</p>}
+	<ul class="jd-heatmap" aria-label={summary || "Mapa de calor"}>
+		{
+			items.map((item) => {
+				const lvl = level(item.value);
+				const content = (
+					<>
+						<strong>{item.label}</strong>
+						<span>
+							{item.value} {unit}
+							{item.note ? ` · ${item.note}` : ""}
+						</span>
+					</>
+				);
+				return (
+					<li>
+						{item.href ? (
+							<a
+								class="jd-heatmap-cell"
+								data-level={String(lvl)}
+								href={sanitizeHref(item.href)}
+							>
+								{content}
+							</a>
+						) : (
+							<div class="jd-heatmap-cell" data-level={String(lvl)}>
+								{content}
+							</div>
+						)}
+					</li>
+				);
+			})
+		}
+	</ul>
+	{description && <p class="jd-chart-note">{description}</p>}
+</div>
