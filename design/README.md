@@ -40,7 +40,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 - **Chosen pages = 21** (19 labeled pages from the Miro final columns + Home from the Miro center cluster + About from the last Stitch draft, since About is planned in the Miro sitemap with no Miro mockup). TYCO = T&C (Terms & Conditions).
 - Unlabeled Miro concept images, Login/Signup, Operator Dashboard, old duplicate iterations, unselected Skill/Protocol detail screens, and the `Silk`/`Lumina Tactile` design systems are excluded. The mapped `pages/producto/` Protocol Detail design **is** included.
 - The Stitch HTML exports are earlier than the Miro final fixes: combine both (Miro = final truth), with `IMPLEMENTATION.md` authoritative for execution decisions.
-- Final Miro mockups are embedded in [`miro/images/`](miro/images/) (25 PNGs) and linked from each page doc; About has no Miro mockup. Stitch screenshots are not included. Record any remaining visual delta rather than inventing it.
+- Final Miro mockups are embedded in [`miro/images/`](miro/images/) (25 PNGs) and linked from each page doc; About has no Miro mockup. Some PNGs still contain placeholder branding, older copy, demo metrics, or inconsistent navigation shells; `IMPLEMENTATION.md` defines what wins. Stitch screenshots are not included. Record any remaining visual delta rather than inventing it.
 
 ## Useful extras beyond DESIGN.md
 

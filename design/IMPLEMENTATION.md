@@ -39,6 +39,8 @@ About is the exception: it has no final Miro mockup, so its last Stitch draft is
 
 Final Miro mockups are embedded in [`miro/images/`](miro/images/) (25 PNGs: six Home cluster images and one for each other Miro-designed page). Open the linked PNG from each `pages/<slug>/DESIGN.md` as the primary visual reference and apply its fix comments. About has no Miro mockup and remains Stitch-only. If a detail is still ambiguous after comparing the PNG, text fixes, and Stitch export, do not invent it; record the delta in the implementation PR.
 
+**Mockup artifacts are not instructions.** Planner visual review found that some PNGs still contain placeholder `CYBER-CORE`/`LEGATONAI` branding, older hero copy, demo metrics, simulated live feeds, and inconsistent top/bottom navigation shells. Do not copy those artifacts. Use the JurisDATA identity and approved copy, the global left-sidebar/collapsible-rail and footer rules in this contract, and the no-fake-data rules below. Text fix comments override older text visible in a PNG. In particular, Home skill counts and Monitoring metrics such as audit counts or non-compliance rates must come from real content fields or be omitted.
+
 ## 3. Binding planner decisions
 
 These decisions remove ambiguity in the earlier handoff. The owner can change them in the implementation issue, but the agent must not silently choose a different interpretation.

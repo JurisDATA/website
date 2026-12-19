@@ -5,6 +5,7 @@ This matrix is binding unless the owner changes the implementation issue. It map
 ## Global rules for every row
 
 - Open the linked `design/pages/<slug>/DESIGN.md` and its final PNG in `design/miro/images/` as the primary visual reference; use the Stitch HTML/CSS as secondary structure reference and apply every unambiguous Miro fix comment. About has no Miro PNG.
+- Do not copy placeholder `CYBER-CORE`/`LEGATONAI` branding, older PNG copy, demo metrics, simulated feeds, or inconsistent top/bottom navigation from the mockups. The JurisDATA brand, text fix comments, and the global shell in `IMPLEMENTATION.md` win.
 - Use `Base.astro` and shared components; do not paste a complete Stitch HTML document into a route.
 - Query published content at request time. Handle query errors, missing entries, empty collections, and missing optional media.
 - Build links from `entry.id`, not `entry.data.slug`, and use the collection's actual public URL pattern.

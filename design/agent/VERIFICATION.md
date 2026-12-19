@@ -128,6 +128,7 @@ Recheck actual rendered foreground/background pairs, including surfaces, hover/f
 - [ ] Icons are local inline SVG/components; images are local or EmDash-managed with usage rights.
 - [ ] No remote signed/demo asset URL is copied into production templates.
 - [ ] No fake terminal stream, audit log, compliance score, chat answer, stock state, payment result, or global leaderboard is presented as real.
+- [ ] Placeholder `CYBER-CORE`/`LEGATONAI` branding, older mockup copy, demo metrics, and inconsistent mockup navigation shells were not copied over the final JurisDATA rules.
 - [ ] Legaton chat, acquisition/checkout, PDF download, human-counsel contact, and live telemetry either use real approved integrations or are explicitly omitted/owner-blocked.
 - [ ] API documentation contains no real credentials; examples use placeholders.
 - [ ] Legal, privacy, team, impact, endpoint, and classification claims have owner-approved sources.
