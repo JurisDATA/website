@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Guias (+ How To s)`
 - **Miro final image:** resource `3458764518122846584` (widget `3458764680197323731`, canvas 12852,-4638, 854×1600)
+- **Mockup file (in this repo):** [`guias.png`](../../miro/images/guias.png)
 
 ## Fix comments from Miro
 

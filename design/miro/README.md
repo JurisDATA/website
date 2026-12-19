@@ -8,7 +8,8 @@ This is the final version of the JurisDATA pages with fix comments (sticky notes
 
 | File | Contents |
 |---|---|
-| `pages.json` | Chosen pages only (21, incl. About with no Miro mockup): Miro image resource IDs, widget IDs, canvas positions/sizes, fix comments, Stitch screen mapping; plus brand notes, palette stickers and general tasks |
+| `pages.json` | Chosen pages only (21, incl. About with no Miro mockup): `mockup_files` paths in `images/`, Miro image resource IDs, widget IDs, canvas positions/sizes, fix comments, Stitch screen mapping; plus brand notes, palette stickers and general tasks |
+| `images/` | **Final Miro mockups:** 25 PNGs at original resolution (`home-1.png` … `home-6.png` + `<slug>.png` for the other 19 Miro pages) |
 | `board-content.json` | Raw board content API response: 353 widgets — `sticker` 181, `text` 66, `line` 55, `image` 31, `embed` 9, `shape` 9, `structured_document` 1, `data_table_widget` 1 (includes the sitemap connectors used for `SITE-STRUCTURE.md`) |
 | `board-outline.txt` | Plain-text outline of the board (Miro accessibility layer, ~17k chars) |
 | `product-pitch.md` | Product pitch / vision text from the board's structured document |
@@ -47,4 +48,9 @@ Table key `uXjVH043QKE=`, view `Table view`. Fields: `pic / Hito` (title), `Inic
 
 ## Images
 
-Board images render on Miro's canvas; resource IDs/positions are in `pages.json` and `board-content.json`. Original binaries were not downloaded. Right-click → Download on the board if binary copies are needed.
+All 25 chosen page mockups are downloaded from Miro at original resolution into `images/` and linked in each `pages/<slug>/DESIGN.md` and `pages.json` → `mockup_files`:
+
+- `home-1.png` … `home-6.png` — Home cluster (939×752, 604×385, 424×361, 452×431, 605×314, 374×363)
+- `<slug>.png` — one per other chosen Miro page (e.g. `legaton.png` 1600×1360, `skills.png` 1511×1600, `blogs.png` 1503×1600, …)
+
+Downloaded via Miro's right-click → Download on each focused image; dimensions match the board widget sizes in `pages.json`. About has no Miro mockup and no image.

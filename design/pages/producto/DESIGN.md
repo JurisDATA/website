@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Pagina de producto`
 - **Miro final image:** resource `3458764518122858668` (widget `3458764680198879905`, canvas 10616,4897, 1600×1280)
+- **Mockup file (in this repo):** [`producto.png`](../../miro/images/producto.png)
 
 ## Fix comments from Miro
 

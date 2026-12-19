@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Cine`
 - **Miro final image:** resource `3458764518122897023` (widget `3458764680197483977`, canvas 8584,2991, 737×1600)
+- **Mockup file (in this repo):** [`cine.png`](../../miro/images/cine.png)
 
 ## Fix comments from Miro
 

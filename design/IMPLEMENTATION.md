@@ -4,7 +4,7 @@ Everything needed to build the **21 chosen pages** in this Astro/EmDash repo. Re
 
 ## 1. Status: ready?
 
-**Yes, with one external item:** the Miro mockup image binaries are not in the repo (Miro renders them on canvas; no API download). The developer can view them on the [Miro board](https://miro.com/app/board/uXjVHByuwX8=/) or the owner downloads them via right-click → Download.
+**Yes — ready to build.** All final Miro mockups are in the repo: 25 PNGs in [`miro/images/`](miro/images/) (6 Home cluster images + one per other page; About has no Miro mockup) and linked from every `pages/<slug>/DESIGN.md`.
 
 Source of truth order:
 
@@ -84,7 +84,7 @@ Content strategy: EmDash already provides `posts`, `pages`, `products` collectio
 ### Step 4 — Per-page workflow
 
 1. Open `design/pages/<slug>/DESIGN.md`:
-   - Miro image resource ID + canvas coordinates/size (view/download from the board),
+   - final Miro mockup PNG in [`design/miro/images/`](miro/images/) (linked in the doc; original resolution),
    - **fix comments** (must-have changes),
    - mapped Stitch screen + prompt.
 2. Open `index.html` in a browser to see the Stitch reference layout (needs internet: Tailwind CDN + Google Fonts).
@@ -104,12 +104,12 @@ Content strategy: EmDash already provides `posts`, `pages`, `products` collectio
 - [ ] Responsive: desktop 12-col / mobile 4-col; headline-lg-mobile 28px/36px.
 - [ ] `npm run build` and `npm run typecheck` pass.
 
-## 4. Getting the Miro mockup images
+## 4. Miro mockup images (already included)
 
-- Open the [Miro board](https://miro.com/app/board/uXjVHByuwX8=/); page images are in the three columns (lane 1: x≈8.6k–9.4k, lane 2: x≈10.3k–11.2k, lane 3: x≈12.6k–12.9k; Home cluster at x≈6.2k–7.4k).
-- Right-click image → **Download**. Put files in `design/miro/images/<slug>.<ext>` to keep them with the docs (optional but useful for the team).
-- Each `pages/<slug>/DESIGN.md` lists the image resource ID and label to match the right mockup.
-- If Miro API access is preferred, a Miro OAuth token would let the owner pull originals via `GET https://api.miro.com/v2/boards/{board_id}/items/{item_id}`.
+- [`design/miro/images/`](miro/images/) has 25 PNGs downloaded from Miro at original resolution: `home-1.png` … `home-6.png` (Home cluster) plus `<slug>.png` for the other 19 chosen pages.
+- Each `pages/<slug>/DESIGN.md` links its mockup; [`miro/pages.json`](miro/pages.json) lists them under `mockup_files`.
+- About has no Miro mockup — design source is the Stitch export in `pages/about/`.
+- Files came from Miro's right-click → **Download** on the focused board images; dimensions match the board widget sizes. To re-download from the [Miro board](https://miro.com/app/board/uXjVHByuwX8=/), focus the image and use right-click → Download.
 
 ## 5. Known caveats
 

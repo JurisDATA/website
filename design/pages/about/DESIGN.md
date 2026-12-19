@@ -4,6 +4,10 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md) — node `About` in the Miro sitemap
 - **Miro reference:** planned in the Miro sitemap ("Mapa del sitio" → `About`). No final Miro page mockup exists; this page uses the last Stitch About draft as the design source.
 
+## Mockup
+
+- No Miro mockup exists for this page (About is only in the Miro sitemap). Design source: the Stitch export below.
+
 ## Fix comments from Miro
 
 - None (no final Miro mockup for this page).

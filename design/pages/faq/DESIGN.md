@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `FAQ`
 - **Miro final image:** resource `3458764518122879806` (widget `3458764680200325708`, canvas 8777,6750, 1070×1600)
+- **Mockup file (in this repo):** [`faq.png`](../../miro/images/faq.png)
 
 ## Fix comments from Miro
 

@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Pagina de noticias / Descripcion de la noticia`
 - **Miro final image:** resource `3458764518122850490` (widget `3458764680197695676`, canvas 11120,792, 1091×1600)
+- **Mockup file (in this repo):** [`noticia.png`](../../miro/images/noticia.png)
 
 ## Fix comments from Miro
 

@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `System truth`
 - **Miro final image:** resource `3458764518122881808` (widget `3458764680200567144`, canvas 9042,10774, 1600×1529)
+- **Mockup file (in this repo):** [`system-truth.png`](../../miro/images/system-truth.png)
 
 ## Fix comments from Miro
 

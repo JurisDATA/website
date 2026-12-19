@@ -18,7 +18,8 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 | [`stitch/design-systems/Silk-Dark.md`](stitch/design-systems/Silk-Dark.md) | The chosen Stitch design system (`DESIGN.md` with YAML tokens + rules) |
 | [`stitch/screens.json`](stitch/screens.json) | Chosen screens only: id, title, prompt, design system, HTML/CSS paths |
 | [`stitch/sessions.md`](stitch/sessions.md) | Stitch session prompts + assistant summaries (design decisions history) |
-| [`miro/pages.json`](miro/pages.json) | Chosen Miro pages: image resource IDs, fix comments, brand notes, palette, general tasks |
+| [`miro/images/`](miro/images/) | **Final Miro mockups (25 PNGs, original resolution):** `home-1..6.png` + one `<slug>.png` per page |
+| [`miro/pages.json`](miro/pages.json) | Chosen Miro pages: mockup file paths, image resource IDs, fix comments, brand notes, palette, general tasks |
 | [`miro/board-content.json`](miro/board-content.json) | Raw Miro board data: 353 widgets (texts, stickies, images, embeds, pitch, data table) |
 | [`miro/board-outline.txt`](miro/board-outline.txt) | Readable outline of every text/sticky on the Miro board |
 | [`miro/product-pitch.md`](miro/product-pitch.md) | Product pitch + vision from the board's structured document |
@@ -33,7 +34,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 
 - **Chosen pages = 21** (19 labeled pages from the Miro final columns + Home from the Miro center cluster + About from the last Stitch draft, since About is planned in the Miro sitemap with no Miro mockup). TYCO = T&C (Terms & Conditions). Unlabeled Miro concept images, other Stitch-only pages (Login/Signup, Operator Dashboard, Protocol Detail, ...) and Stitch-only design systems (`Silk`, `Lumina Tactile`) are excluded.
 - The Stitch HTML exports are earlier than the Miro final fixes: combine both (Miro = final truth).
-- Miro page images are referenced by resource ID (not embedded); Stitch screenshots are not included.
+- Final Miro mockups are embedded in `miro/images/`; Stitch screenshots are not included.
 
 ## Useful extras beyond DESIGN.md
 
