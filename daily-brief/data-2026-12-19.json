@@ -60,59 +60,26 @@
   ],
   "reg": [
     {
-      "title": "El Bundestag aprueba tres meses de retención de direcciones IP",
-      "date": "2026-12-18",
-      "tags": ["regulación", "Alemania", "privacidad", "datos"],
+      "title": "Brasil acelera su ley de IA y exigirá pagar derechos de autor",
+      "date": "2026-12-19",
+      "tags": ["latinoamérica", "Brasil", "regulación", "derechos de autor"],
       "body": [
-        "El Parlamento alemán (Bundestag) aprobó que los proveedores de internet guarden durante tres meses las direcciones IP y datos de conexión de todos los usuarios desde 2027, sin sospecha concreta. La oposición califica la medida de desproporcionada.",
-        "El Ministerio del Interior defendió la norma ante el pleno como favorable a la libertad, mientras críticos advierten sobre vigilancia masiva. La decisión reabre en Alemania el debate sobre la constitucionalidad de la retención de datos y su efecto en la privacidad."
+        "La Cámara de Diputados de Brasil aprobó el régimen de urgencia del proyecto PL 2338/23, que fija reglas generales para desarrollar y usar inteligencia artificial, límites para sistemas peligrosos y protección de derechos ciudadanos. La votación terminó con 298 votos a favor, 154 en contra y dos abstenciones.",
+        "Con la urgencia, el texto podrá ir directo al plenario sin esperar el dictamen de la comisión especial. La propuesta obliga a pagar derechos de autor por el uso de contenidos protegidos en el entrenamiento de los sistemas, uno de los puntos más discutidos por empresas y creadores."
       ],
-      "source": "netzpolitik.org",
-      "url": "https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/"
+      "source": "Infobae",
+      "url": "https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/"
     },
     {
-      "title": "El Gobierno alemán planea que la cartera d-you envíe ubicación",
+      "title": "SIC: reconocimiento facial en conjuntos no puede ser obligatorio",
       "date": "2026-12-18",
-      "tags": ["regulación", "Alemania", "privacidad", "billetera digital"],
+      "tags": ["colombia", "regulación", "datos personales", "SIC"],
       "body": [
-        "La cartera digital d-you, que prevé operar el 2 de enero de 2027, promete que los comercios no rastreen dónde se identifican los usuarios. Un documento del Ministerio Digital muestra que se planea compartir datos de ubicación con bancos, según netzpolitik.org.",
-        "La propuesta permitiría a entidades financieras recibir la ubicación de quienes usan la billetera, lo que debilita la promesa de privacidad a semanas del lanzamiento. El debate es si ese dato evita fraudes o crea una vía de seguimiento."
+        "La Superintendencia de Industria y Comercio (SIC) recordó que las cámaras con reconocimiento facial en conjuntos residenciales deben respetar los derechos de los residentes y no pueden volverse requisito obligatorio de acceso. El pronunciamiento se conoció tras ordenar a un conjunto de Bogotá ofrecer otros mecanismos de ingreso.",
+        "La decisión quedó en la Resolución 52185 de 2025, que fija condiciones para proteger los datos personales de los residentes. Administradores y propietarios deben ofrecer alternativas de acceso, informar sobre el tratamiento de datos y obtener autorización cuando corresponda."
       ],
-      "source": "netzpolitik.org",
-      "url": "https://netzpolitik.org/2026/vorstoss-der-bundesregierung-digitale-brieftasche-d-you-soll-standortdaten-uebermitteln/"
-    },
-    {
-      "title": "BGH: proveedores de cookies también responden sin consentimiento",
-      "date": "2026-12-18",
-      "tags": ["regulación", "Alemania", "RGPD", "cookies"],
-      "body": [
-        "El Tribunal Federal de Justicia de Alemania (BGH) estableció que, si se instala una cookie sin consentimiento, no solo responde el operador del sitio web, sino también el proveedor de la cookie. La decisión se conoció en un proceso de revisión del jueves.",
-        "La sentencia refuerza la responsabilidad de terceros que suministran tecnologías de seguimiento bajo el Reglamento General de Protección de Datos (RGPD) europeo. Las empresas deben revisar sus contratos y activar cookies solo con autorización."
-      ],
-      "source": "heise online",
-      "url": "https://www.heise.de/news/BGH-Cookie-Anbieter-koennen-selbst-fuer-fehlende-Einwilligung-haften-11566035.html"
-    },
-    {
-      "title": "eBay se compromete a ajustar prácticas para cumplir el DSA",
-      "date": "2026-12-18",
-      "tags": ["regulación", "Unión Europea", "DSA", "eBay"],
-      "body": [
-        "El coordinador alemán de Servicios Digitales, dependiente de la Agencia Federal de Redes, cerró el expediente abierto contra eBay tras casi un año. La plataforma asumió varios cambios para cumplir el Reglamento de Servicios Digitales (DSA) de la Unión Europea.",
-        "El caso muestra cómo las autoridades nacionales aplican las obligaciones de transparencia, moderación y gestión de riesgos para plataformas en línea. eBay deberá sostener los ajustes y la autoridad vigilará su cumplimiento efectivo."
-      ],
-      "source": "heise online",
-      "url": "https://www.heise.de/news/eBay-will-sich-DSA-Vorschriften-anpassen-11566696.html"
-    },
-    {
-      "title": "Partes del Reglamento de IA de la UE ya rigen en Irlanda del Norte",
-      "date": "2026-12-18",
-      "tags": ["regulación", "Unión Europea", "Irlanda del Norte", "inteligencia artificial"],
-      "body": [
-        "Tras la decisión conjunta entre el Reino Unido y la Unión Europea del 10 de noviembre de 2026, partes del Reglamento de Inteligencia Artificial europeo se aplican en Irlanda del Norte. La norma no rige allí por completo y las obligaciones recaen sobre todo en proveedores y fabricantes de productos físicos.",
-        "La guía británica señala que el alcance depende de sistemas de inteligencia artificial integrados en productos puestos en el mercado norirlandés, sin importar dónde se establezca la empresa. El análisis de Freshfields advierte que también pueden estar implicados proveedores de IA de terceros y otros actores de la cadena."
-      ],
-      "source": "Freshfields",
-      "url": "https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-35-application-in-northern-ireland-what-global-businesses-102of7q"
+      "source": "El Tiempo",
+      "url": "https://www.eltiempo.com/economia/finanzas-personales/pilas-si-su-conjunto-tiene-reconocimiento-facial-la-sic-hizo-advertencia-sobre-su-regulacion-3610446"
     }
   ],
   "ai": [
@@ -281,17 +248,6 @@
   ],
   "latam": [
     {
-      "title": "Brasil acelera su ley de IA y exigirá pagar derechos de autor",
-      "date": "2026-12-19",
-      "tags": ["latinoamérica", "Brasil", "regulación", "derechos de autor"],
-      "body": [
-        "La Cámara de Diputados de Brasil aprobó el régimen de urgencia del proyecto PL 2338/23, que fija reglas generales para desarrollar y usar inteligencia artificial, límites para sistemas peligrosos y protección de derechos ciudadanos. La votación terminó con 298 votos a favor, 154 en contra y dos abstenciones.",
-        "Con la urgencia, el texto podrá ir directo al plenario sin esperar el dictamen de la comisión especial. La propuesta obliga a pagar derechos de autor por el uso de contenidos protegidos en el entrenamiento de los sistemas, uno de los puntos más discutidos por empresas y creadores."
-      ],
-      "source": "Infobae",
-      "url": "https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/"
-    },
-    {
       "title": "El 41 % de los argentinos usa IA personal para tareas del trabajo",
       "date": "2026-12-18",
       "tags": ["latinoamérica", "Argentina", "inteligencia artificial", "trabajo"],
@@ -358,17 +314,6 @@
       ],
       "source": "Portafolio",
       "url": "https://www.portafolio.co/economia/colombia-lidera-en-america-latina-el-uso-de-chatbots-en-tareas-el-45-de-los-estudiantes-los-usa-cada-semana-508587"
-    },
-    {
-      "title": "SIC: reconocimiento facial en conjuntos no puede ser obligatorio",
-      "date": "2026-12-18",
-      "tags": ["colombia", "datos personales", "privacidad", "SIC"],
-      "body": [
-        "La Superintendencia de Industria y Comercio (SIC) recordó que las cámaras con reconocimiento facial en conjuntos residenciales deben respetar los derechos de los residentes y no pueden volverse requisito obligatorio de acceso. El pronunciamiento se conoció tras ordenar a un conjunto de Bogotá ofrecer otros mecanismos de ingreso.",
-        "La decisión quedó en la Resolución 52185 de 2025, que fija condiciones para proteger los datos personales de los residentes. Administradores y propietarios deben ofrecer alternativas de acceso, informar sobre el tratamiento de datos y obtener autorización cuando corresponda."
-      ],
-      "source": "El Tiempo",
-      "url": "https://www.eltiempo.com/economia/finanzas-personales/pilas-si-su-conjunto-tiene-reconocimiento-facial-la-sic-hizo-advertencia-sobre-su-regulacion-3610446"
     },
     {
       "title": "Prompt injection: el nuevo riesgo para empresas y justicia en Colombia",

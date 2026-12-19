@@ -54,57 +54,27 @@ Microsoft adelantó al final de 2027, desde 2029, la migración de sus productos
 
 La empresa se unió a la Alianza de Criptografía Poscuántica de la Linux Foundation y prevé herramientas para principios de 2027 que detecten cifrado obsoleto y riesgos en código. El plan obliga a sus clientes a revisar contratos, certificados y sistemas heredados.
 
-## 2. Regulación UE/DACH (5)
+## 2. Regulación Colombia/Latinoamérica (2)
 
-### El Bundestag aprueba tres meses de retención de direcciones IP
+### Brasil acelera su ley de IA y exigirá pagar derechos de autor
 
-- **Publicado:** 2026-12-18
-- **Fuente:** [netzpolitik.org](https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/)
-- **Etiquetas:** `regulación`, `Alemania`, `privacidad`, `datos`
+- **Publicado:** 2026-12-19
+- **Fuente:** [Infobae](https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/)
+- **Etiquetas:** `latinoamérica`, `Brasil`, `regulación`, `derechos de autor`
 
-El Parlamento alemán (Bundestag) aprobó que los proveedores de internet guarden durante tres meses las direcciones IP y datos de conexión de todos los usuarios desde 2027, sin sospecha concreta. La oposición califica la medida de desproporcionada.
+La Cámara de Diputados de Brasil aprobó el régimen de urgencia del proyecto PL 2338/23, que fija reglas generales para desarrollar y usar inteligencia artificial, límites para sistemas peligrosos y protección de derechos ciudadanos. La votación terminó con 298 votos a favor, 154 en contra y dos abstenciones.
 
-El Ministerio del Interior defendió la norma ante el pleno como favorable a la libertad, mientras críticos advierten sobre vigilancia masiva. La decisión reabre en Alemania el debate sobre la constitucionalidad de la retención de datos y su efecto en la privacidad.
+Con la urgencia, el texto podrá ir directo al plenario sin esperar el dictamen de la comisión especial. La propuesta obliga a pagar derechos de autor por el uso de contenidos protegidos en el entrenamiento de los sistemas, uno de los puntos más discutidos por empresas y creadores.
 
-### El Gobierno alemán planea que la cartera d-you envíe ubicación
-
-- **Publicado:** 2026-12-18
-- **Fuente:** [netzpolitik.org](https://netzpolitik.org/2026/vorstoss-der-bundesregierung-digitale-brieftasche-d-you-soll-standortdaten-uebermitteln/)
-- **Etiquetas:** `regulación`, `Alemania`, `privacidad`, `billetera digital`
-
-La cartera digital d-you, que prevé operar el 2 de enero de 2027, promete que los comercios no rastreen dónde se identifican los usuarios. Un documento del Ministerio Digital muestra que se planea compartir datos de ubicación con bancos, según netzpolitik.org.
-
-La propuesta permitiría a entidades financieras recibir la ubicación de quienes usan la billetera, lo que debilita la promesa de privacidad a semanas del lanzamiento. El debate es si ese dato evita fraudes o crea una vía de seguimiento.
-
-### BGH: proveedores de cookies también responden sin consentimiento
+### SIC: reconocimiento facial en conjuntos no puede ser obligatorio
 
 - **Publicado:** 2026-12-18
-- **Fuente:** [heise online](https://www.heise.de/news/BGH-Cookie-Anbieter-koennen-selbst-fuer-fehlende-Einwilligung-haften-11566035.html)
-- **Etiquetas:** `regulación`, `Alemania`, `RGPD`, `cookies`
+- **Fuente:** [El Tiempo](https://www.eltiempo.com/economia/finanzas-personales/pilas-si-su-conjunto-tiene-reconocimiento-facial-la-sic-hizo-advertencia-sobre-su-regulacion-3610446)
+- **Etiquetas:** `colombia`, `regulación`, `datos personales`, `SIC`
 
-El Tribunal Federal de Justicia de Alemania (BGH) estableció que, si se instala una cookie sin consentimiento, no solo responde el operador del sitio web, sino también el proveedor de la cookie. La decisión se conoció en un proceso de revisión del jueves.
+La Superintendencia de Industria y Comercio (SIC) recordó que las cámaras con reconocimiento facial en conjuntos residenciales deben respetar los derechos de los residentes y no pueden volverse requisito obligatorio de acceso. El pronunciamiento se conoció tras ordenar a un conjunto de Bogotá ofrecer otros mecanismos de ingreso.
 
-La sentencia refuerza la responsabilidad de terceros que suministran tecnologías de seguimiento bajo el Reglamento General de Protección de Datos (RGPD) europeo. Las empresas deben revisar sus contratos y activar cookies solo con autorización.
-
-### eBay se compromete a ajustar prácticas para cumplir el DSA
-
-- **Publicado:** 2026-12-18
-- **Fuente:** [heise online](https://www.heise.de/news/eBay-will-sich-DSA-Vorschriften-anpassen-11566696.html)
-- **Etiquetas:** `regulación`, `Unión Europea`, `DSA`, `eBay`
-
-El coordinador alemán de Servicios Digitales, dependiente de la Agencia Federal de Redes, cerró el expediente abierto contra eBay tras casi un año. La plataforma asumió varios cambios para cumplir el Reglamento de Servicios Digitales (DSA) de la Unión Europea.
-
-El caso muestra cómo las autoridades nacionales aplican las obligaciones de transparencia, moderación y gestión de riesgos para plataformas en línea. eBay deberá sostener los ajustes y la autoridad vigilará su cumplimiento efectivo.
-
-### Partes del Reglamento de IA de la UE ya rigen en Irlanda del Norte
-
-- **Publicado:** 2026-12-18
-- **Fuente:** [Freshfields](https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-35-application-in-northern-ireland-what-global-businesses-102of7q)
-- **Etiquetas:** `regulación`, `Unión Europea`, `Irlanda del Norte`, `inteligencia artificial`
-
-Tras la decisión conjunta entre el Reino Unido y la Unión Europea del 10 de noviembre de 2026, partes del Reglamento de Inteligencia Artificial europeo se aplican en Irlanda del Norte. La norma no rige allí por completo y las obligaciones recaen sobre todo en proveedores y fabricantes de productos físicos.
-
-La guía británica señala que el alcance depende de sistemas de inteligencia artificial integrados en productos puestos en el mercado norirlandés, sin importar dónde se establezca la empresa. El análisis de Freshfields advierte que también pueden estar implicados proveedores de IA de terceros y otros actores de la cadena.
+La decisión quedó en la Resolución 52185 de 2025, que fija condiciones para proteger los datos personales de los residentes. Administradores y propietarios deben ofrecer alternativas de acceso, informar sobre el tratamiento de datos y obtener autorización cuando corresponda.
 
 ## 3. Inteligencia artificial (5)
 
@@ -256,17 +226,7 @@ El truco es tratar el historial como un archivo: usa Proyectos para guardar el c
 
 Cómo aplicarlo: cuando una conversación deje una decisión, pide un resumen tipo registro de decisión de arquitectura (ADR), guárdalo en docs/decisions del repositorio y súbelo con el código. Si cambias entre asistentes, conserva los prefijos y empieza cada traslado con un resumen breve.
 
-## 6. Latinoamérica (5)
-
-### Brasil acelera su ley de IA y exigirá pagar derechos de autor
-
-- **Publicado:** 2026-12-19
-- **Fuente:** [Infobae](https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/)
-- **Etiquetas:** `latinoamérica`, `Brasil`, `regulación`, `derechos de autor`
-
-La Cámara de Diputados de Brasil aprobó el régimen de urgencia del proyecto PL 2338/23, que fija reglas generales para desarrollar y usar inteligencia artificial, límites para sistemas peligrosos y protección de derechos ciudadanos. La votación terminó con 298 votos a favor, 154 en contra y dos abstenciones.
-
-Con la urgencia, el texto podrá ir directo al plenario sin esperar el dictamen de la comisión especial. La propuesta obliga a pagar derechos de autor por el uso de contenidos protegidos en el entrenamiento de los sistemas, uno de los puntos más discutidos por empresas y creadores.
+## 6. Latinoamérica (4)
 
 ### El 41 % de los argentinos usa IA personal para tareas del trabajo
 
@@ -308,7 +268,7 @@ Los agentes de inteligencia artificial cambian la lógica de la ciberseguridad: 
 
 El artículo de Harvard Business Review difundido por Infobae recomienda inventariar qué pueden alcanzar los agentes, limitar permisos y secretos, y vigilar accesos inusuales entre sistemas. La defensa debe diseñarse para herramientas que actúan solas y encadenan acciones.
 
-## 7. Colombia (5)
+## 7. Colombia (4)
 
 ### GOV.CO estrena un buscador con IA para más de 70 trámites
 
@@ -329,16 +289,6 @@ Antes hacía falta saber qué entidad expedía cada certificado y navegar por su
 El 45 % de estudiantes colombianos de 15 años usa chatbots de inteligencia artificial al menos una vez por semana, frente al 40 % regional y el 34 % de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), según un informe de la Javeriana con datos del Programa para la Evaluación Internacional de Alumnos (PISA) 2025.
 
 Usar la IA para resumir textos o redactar tareas se asocia con puntajes más bajos; en cambio, una herramienta ajustada al currículo que da pistas en vez de respuestas subió 13,2 puntos porcentuales las tareas completadas. El estudio pide criterios pedagógicos en compras públicas y formación docente.
-
-### SIC: reconocimiento facial en conjuntos no puede ser obligatorio
-
-- **Publicado:** 2026-12-18
-- **Fuente:** [El Tiempo](https://www.eltiempo.com/economia/finanzas-personales/pilas-si-su-conjunto-tiene-reconocimiento-facial-la-sic-hizo-advertencia-sobre-su-regulacion-3610446)
-- **Etiquetas:** `colombia`, `datos personales`, `privacidad`, `SIC`
-
-La Superintendencia de Industria y Comercio (SIC) recordó que las cámaras con reconocimiento facial en conjuntos residenciales deben respetar los derechos de los residentes y no pueden volverse requisito obligatorio de acceso. El pronunciamiento se conoció tras ordenar a un conjunto de Bogotá ofrecer otros mecanismos de ingreso.
-
-La decisión quedó en la Resolución 52185 de 2025, que fija condiciones para proteger los datos personales de los residentes. Administradores y propietarios deben ofrecer alternativas de acceso, informar sobre el tratamiento de datos y obtener autorización cuando corresponda.
 
 ### Prompt injection: el nuevo riesgo para empresas y justicia en Colombia
 

@@ -48,7 +48,7 @@ LABELS = {
         "md_heading": "Resumen Diario",
         "sections": {
             "cyber": "Ciberseguridad",
-            "reg": "Regulación UE/DACH",
+            "reg": "Regulación Colombia/Latinoamérica",
             "ai": "Inteligencia artificial",
             "models": "Modelos nuevos",
             "tips": "Trucos de uso",
@@ -78,7 +78,7 @@ LABELS = {
         "md_heading": "Daily Briefing",
         "sections": {
             "cyber": "Cybersecurity",
-            "reg": "EU/DACH Regulation",
+            "reg": "Colombia/Latin America Regulation",
             "ai": "Artificial Intelligence",
             "models": "New Models",
             "tips": "Usage Tips",
