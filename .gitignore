@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Runtime data (SQLite database lives in the emdash_data Docker volume)
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Uploaded media (bind-mounted from the host, not source)
+uploads/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# EmDash local state
+.emdash/
+
+# OS / editor noise
+.DS_Store

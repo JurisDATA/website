@@ -1,0 +1,326 @@
+{
+  "version": "1",
+  "content": {
+    "posts": [
+      {
+        "id": "2023-aceleraria-aumento-precio-gasolina",
+        "slug": "2023-aceleraria-aumento-precio-gasolina",
+        "status": "published",
+        "data": {
+          "title": "En 2023 se aceleraría el aumento en el precio de la gasolina",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k0",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "En medio de su intervención en el foro ‘La verdad sobre la reforma tributaria’, de la Academia Colombiana de Ciencias Económicas, el ministro de Hacienda, José Antonio Ocampo, recordó que en 2023 se acelerará el aumento en el precio de la gasolina en el país.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "No obstante, según el anuncio del jefe de la cartera este miércoles 7 de diciembre, el aumento en el precio de la gasolina se aceleraría este 2023. Importante destacar que, el acumulado de este año, llegó a un alza de 600 pesos.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "“Esto es heredado de la decisión del Gobierno anterior de no aumentar precios de combustibles: el déficit está en 2.5. Ya el año entrante hay un presupuesto aprobado de 29 billones para pagar Fepc y estamos tratando de conseguir recursos adicionales”, agregó Ocampo en medio del evento de este miércoles.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "El Gobierno nacional ha insistido en que con esa medida lo que busca es reducir el déficit que presenta el Fondo de Estabilización de Precios de los Combustibles (Fepc).",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Colombia es uno de los países con el precio de la gasolina más bajo en el mundo. El precio promedio del galón de gasolina en el mundo es de alrededor de US$4,6. En el país, es de US$2,46, hasta 50% menor si se compara con otros países como Brasil, Perú, Canadá y España, donde el costo puede ser superior a los US$5. Esto, a causa del Fondo que ha contenido el impacto de la volatilidad de los precios y acumula, hasta agosto, un déficit de 24,7 billones de pesos.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Fuente:",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Semana",
+                  "_key": "k0"
+                }
+              ]
+            }
+          ],
+          "excerpt": "El aumento en el precio de la gasolina se aceleraría este 2023, conoce todos los detalles en nuestro sección de noticias.",
+          "featured_image": {
+            "src": "https://jurisdata.me/wp-content/uploads/2022/10/Lo-más-top-JurisDATA-min.jpeg"
+          }
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "alejandra-moncada-orrego",
+        "slug": "alejandra-moncada-orrego",
+        "status": "published",
+        "data": {
+          "title": "ALEJANDRA MONCADA ORREGO | PRÓXIMAMENTE",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k0",
+              "style": "h4",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Asesora en Gestión Ambiental y de Seguridad en el Trabajo.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Ingeniera Ambiental de la Universidad de Antioquia; Diplomada en Sistemas Integrados de Gestión HSEQ y Auditora Interna en Sistemas de Gestión ISO 9001- Calidad 14001 – Medio Ambiente y OHSAS 18001- Seguridad y Salud en el Trabajo.",
+                  "_key": "k0"
+                }
+              ]
+            }
+          ],
+          "excerpt": "Asesora en Gestión Ambiental y de Seguridad en el Trabajo. Ingeniera Ambiental de la Universidad de Antioquia; Diplomada en Sistemas Integrados de Gestión HSEQ y Auditora Interna en Sistemas de Gestión",
+          "featured_image": {
+            "src": "https://s0.wp.com/i/blank.jpg"
+          }
+        }
+      },
+      {
+        "id": "alejandro-ramirez-serna",
+        "slug": "alejandro-ramirez-serna",
+        "status": "published",
+        "data": {
+          "title": "ALEJANDRO RAMÍREZ SERNA | PRÓXIMAMENTE",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k0",
+              "style": "h4",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Asesor en Gestión de Proyectos, tecnología e innovación.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Ingeniero Administrador de la Universidad Nacional de Colombia. Diplomado en Gestión de proyectos, con trayectoria en modelos de negocio, logística y uso de nuevas herramientas tecnológicas.",
+                  "_key": "k0"
+                }
+              ]
+            }
+          ],
+          "excerpt": "Asesor en Gestión de Proyectos, tecnología e innovación. Ingeniero Administrador de la Universidad Nacional de Colombia. Diplomado en Gestión de proyectos, con trayectoria en modelos de negocio, logística y uso",
+          "featured_image": {
+            "src": "https://s0.wp.com/i/blank.jpg"
+          }
+        }
+      },
+      {
+        "id": "alicia-betancourt-mainieri",
+        "slug": "alicia-betancourt-mainieri",
+        "status": "published",
+        "data": {
+          "title": "ALICIA BETANCOURT MAINIERI | PRÓXIMAMENTE",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k0",
+              "style": "h4",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Asesora en Derecho Público y Tecnología.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Abogada Especialista en Derecho Público de la Universidad EAFIT; Investigadora en Derecho y Tecnología, Estudiante Especialización en Derecho Urbanístico U de A.",
+                  "_key": "k0"
+                }
+              ]
+            }
+          ],
+          "excerpt": "Asesora en Derecho Público y Tecnología. Abogada Especialista en Derecho Público de la Universidad EAFIT; Investigadora en Derecho y Tecnología, Estudiante Especialización en Derecho Urbanístico U de A.",
+          "featured_image": {
+            "src": "http://jurisdata.me/wp-content/uploads/2017/01/Alicia-BM-foto-EAFIT-blanco-y-negro.jpg"
+          }
+        }
+      },
+      {
+        "id": "alicia-leonor-mainieri-medina",
+        "slug": "alicia-leonor-mainieri-medina",
+        "status": "published",
+        "data": {
+          "title": "ALICIA LEONOR MAINIERI MEDINA | PRÓXIMAMENTE",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k0",
+              "style": "h4",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Asesora en Derecho Civil, Comercial e Inmobiliario.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Abogada y conciliadora de la Universidad Pontificia Bolivariana; Especialista en Derecho Inmobiliario, Especialista en Derecho Administrativo, con más de 25 años de experiencia en litigios.",
+                  "_key": "k0"
+                }
+              ]
+            }
+          ],
+          "excerpt": "Asesora en Derecho Civil, Comercial e Inmobiliario. Abogada y conciliadora de la Universidad Pontificia Bolivariana; Especialista en Derecho Inmobiliario, Especialista en Derecho Administrativo, con más de 25 años de experiencia",
+          "featured_image": {
+            "src": "https://s0.wp.com/i/blank.jpg"
+          }
+        }
+      },
+      {
+        "id": "carolina-perez-ortiz",
+        "slug": "carolina-perez-ortiz",
+        "status": "published",
+        "data": {
+          "title": "CAROLINA PÉREZ ORTÍZ | PRÓXIMAMENTE",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k0",
+              "style": "h4",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Asesora en Diseño y Freelance.",
+                  "_key": "k0"
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "children": [
+                {
+                  "_type": "span",
+                  "text": "Ingeniera de Diseño de Producto Universidad EAFIT, freelancer, experta en uso de herramienta tecnológicas aplicadas al diseño. Especiales habilidades artísticas en Ilustración, Sketch, Render, Diseño de producto, Branding y Diseño de empaques.",
+                  "_key": "k0"
+                }
+              ]
+            }
+          ],
+          "excerpt": "Asesora en Diseño y Freelance. Ingeniera de Diseño de Producto Universidad EAFIT, freelancer, experta en uso de herramienta tecnológicas aplicadas al diseño. Especiales habilidades artísticas en Ilustración, Sketch, Render, Diseño de",
+          "featured_image": {
+            "src": "http://jurisdata.me/wp-content/uploads/2017/01/Foto-Caro-Pe.jpg"
+          }
+        }
+      }
+    ]
+  },
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "lo-mas-top",
+          "label": "Lo más TOP"
+        }
+      ]
+    }
+  ],
+  "bylines": [
+    {
+      "id": "byline-carolina-del-rio",
+      "slug": "carolina-del-rio",
+      "displayName": "Carolina Del Rio"
+    },
+    {
+      "id": "byline-jurisdata-editorial",
+      "slug": "jurisdata-editorial",
+      "displayName": "JurisDATA Editorial"
+    }
+  ]
+}
