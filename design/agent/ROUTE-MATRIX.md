@@ -1,0 +1,57 @@
+# Design agent route matrix
+
+This matrix is binding unless the owner changes the implementation issue. It maps all **21 design templates** to canonical routes, actual repo files, content sources, and route-specific acceptance targets.
+
+## Global rules for every row
+
+- Use the linked `design/pages/<slug>/DESIGN.md` plus its Stitch HTML/CSS as reference; apply every unambiguous Miro fix comment.
+- Use `Base.astro` and shared components; do not paste a complete Stitch HTML document into a route.
+- Query published content at request time. Handle query errors, missing entries, empty collections, and missing optional media.
+- Build links from `entry.id`, not `entry.data.slug`, and use the collection's actual public URL pattern.
+- Keep one `<main>`, one primary `<h1>`, an appropriate `lang`, labeled controls, real links, alt text, visible focus, and reduced-motion support.
+- Invalid dynamic slugs render/rewrite to `/404`; drafts never appear publicly.
+- A button or link must perform a real action. If its backend is unavailable, omit it or escalate it as owner-blocked; do not ship a fake success state.
+
+## Route decisions
+
+- Existing public routes stay stable: `/posts`, `/posts/[slug]`, `/category/[slug]`, `/tag/[slug]`, `/products/[slug]`, `/pages/[slug]`, `/search`, `/404`, and `/rss.xml`.
+- `/posts` is the Intelligence feed. `/intelligence` is **not** introduced in this pass.
+- `/category` is added as the category overview; `/category/[slug]` remains the existing category archive.
+- Clean routes for fixed CMS pages query a known `pages` entry slug. The generic `/pages/[slug]` route remains available for other pages.
+- Route renames and redirect migrations are separate owner-approved work.
+
+## The 21 templates
+
+| # | Design spec | Canonical route and repo file | Content/query source | Route-specific acceptance target |
+|---|---|---|---|---|
+| 1 | [`home`](../pages/home/DESIGN.md) | `/` — update `src/pages/index.astro` | Fixed `pages` entry `home` for editable hero/CTAs/blocks; latest published skills, news, posts, and products for dashboard modules | Apply all Home fix notes: collapsible icon rail, `JURISDATA // LEGAL_ENGINEERING_LAB`, “Laboratorio de Ingeniería Legal”, supplied hero copy, SKILLS/NOTICIAS/FORO, both CTAs, latest skills/news split, heatmap grid, radar chart, onboarding flow, execution diagram, and four compliance fronts. Charts need text alternatives and real/approved data; no simulated live values. Empty collections produce useful empty states, not a blank dashboard. |
+| 2 | [`legaton`](../pages/legaton/DESIGN.md) | `/legaton` — add `src/pages/legaton.astro` | Fixed `pages` entry `legaton`; any real agent/session/document data requires a separately approved integration | Use the custom shell with **no footer menu** and the approved light/dark variant. Style active sessions, templates, terminal chat, and document preview. Do not fake AI responses or document generation; unavailable chat/backend behavior is owner-blocked. |
+| 3 | [`skills`](../pages/skills/DESIGN.md) | `/skills` — add `src/pages/skills/index.astro` | `skills` collection and `skill_category` taxonomy terms with counts | Render consistent category cards with title, description, and real skill count. Link each card to `/skills/<term-slug>`. Empty categories and zero skills are handled explicitly. |
+| 4 | [`categoria-skill`](../pages/categoria-skill/DESIGN.md) | `/skills/[slug]` — add `src/pages/skills/[slug].astro` | `getTerm("skill_category", slug)` plus published `skills` filtered by that term | Show category description, skills, complexity, duration, version, and status. Detail panels stay on this route; no unselected skill-detail route. Unknown terms return 404. Link to real `/api-docs`, `/faq`, and `/guides` destinations. |
+| 5 | [`blogs`](../pages/blogs/DESIGN.md) | `/posts` — update `src/pages/posts/index.astro` | Existing `posts` collection and `category` taxonomy | Present the feed as **Intelligence** while preserving `/posts`. Add GET search and category filter with shareable URLs, a responsive card grid, and empty/no-result states. The three terminal monitors may show real latest entries or approved static editorial content, never fabricated live activity. |
+| 6 | [`categorias`](../pages/categorias/DESIGN.md) | `/category` — add `src/pages/category/index.astro` | `getTaxonomyTerms("category")` with counts where displayed | Render category cards with real descriptions/counts and Explore links to the existing `/category/[slug]` archive. Style that existing archive consistently as a supporting route. |
+| 7 | [`blog-post`](../pages/blog-post/DESIGN.md) | `/posts/[slug]` — update `src/pages/posts/[slug].astro` | Existing `posts` entry, bylines, terms, `publishedAt`, optional `risk_level`; related posts from the same category | Preserve EmDash SEO, preview/edit annotations, PortableText, media, and existing comments unless the owner explicitly removes them. Add the briefing hero, metadata sidebar, legal/code extracts, risk display when supplied, and related intelligence. Do not invent an origin node or risk rating. |
+| 8 | [`monitoreo`](../pages/monitoreo/DESIGN.md) | `/monitoring` — add `src/pages/monitoring/index.astro` | New `news` collection; `sector` taxonomy; `publishedAt` | Apply all four Miro fix notes, including “Última noticia” and the approved alert line. Implement GET search plus sector/date filters and real result counts. Use responsive stacked-line/card layouts and no-result states. |
+| 9 | [`noticia`](../pages/noticia/DESIGN.md) | `/monitoring/[slug]` — add `src/pages/monitoring/[slug].astro` | New `news` entry, sector terms, bylines, optional risk level, related news | Render the technical briefing, metadata, legal snippets, risk meter when supplied, and related intelligence. Do not label public content “CLASSIFIED” or “INTERNAL USE ONLY” unless the owner confirms that classification and server-side access rules; default to a neutral “INTELLIGENCE REPORT” label. |
+| 10 | [`cine`](../pages/cine/DESIGN.md) | `/cine` — add `src/pages/cine/index.astro` | New `cinema_reviews` collection and its editorial fields/media | Render reviews with locally hosted or EmDash-managed poster media, real privacy scores, and legal/privacy context. VHS/glitch effects must have a reduced-motion alternative. Do not hotlink Stitch/Google image URLs or imply unauthorized poster assets are licensed. |
+| 11 | [`post-cine`](../pages/post-cine/DESIGN.md) | `/cine/[slug]` — add `src/pages/cine/[slug].astro` | New `cinema_reviews` entry and related reviews | Render the simulation-log hero, technological feasibility, legal precedents, AI Rights Index, outcome widget, and similar simulations from actual fields/PortableText. Hide or mark unavailable any metric that has no real value; never invent a survival probability. |
+| 12 | [`marketplace`](../pages/marketplace/DESIGN.md) | `/marketplace` — add `src/pages/marketplace/index.astro` | Existing `products`, new `product_category` taxonomy, optional `popularity`, `publishedAt` | No hero image. Implement GET search/category filters, Popular Protocols ordered by real `popularity`, Latest Acquisitions by `published_at`, and domain categories with real counts. Use existing price/currency; do not invent a token economy. |
+| 13 | [`producto`](../pages/producto/DESIGN.md) | `/products/[slug]` — update the existing route | Existing `products` entry plus approved optional metadata fields | Preserve the existing URL and repair its current type errors. Render overview, use cases, complexity, word count, jurisdiction, formats, version, sanitized preview, and existing price/currency. “ACQUIRE PROTOCOL” needs a real checkout/download route or an explicit owner-blocked state. |
+| 14 | [`faq`](../pages/faq/DESIGN.md) | `/faq` — add `src/pages/faq.astro` | New `faqs` collection with category and searchable question/answer | Provide GET search, category filters, and keyboard-accessible categorized accordions. “Contact Human Counsel” and “Visit Help Center” require real owner-supplied destinations. Do not simulate Legaton Alpha chat; unavailable support chat is owner-blocked. |
+| 15 | [`terms`](../pages/terms/DESIGN.md) | `/terms` — add `src/pages/terms.astro` | Fixed `pages` entry `terms` and its `updatedAt`/approved effective date | Render the approved legal copy with structured navigation and a truthful last-updated date. “Download PDF” appears only when a real file/endpoint exists; otherwise omit or escalate it. Legal copy needs owner approval, not agent invention. |
+| 16 | [`privacy`](../pages/privacy/DESIGN.md) | `/privacy` — add `src/pages/privacy.astro` | Fixed `pages` entry `privacy`; approved metrics only | Render the approved zero-leakage/privacy copy and accessible section navigation. Any Privacy Health dashboard must use real approved data or clearly editorial static content; never fabricated live compliance levels or quantum-resistance claims. |
+| 17 | [`system-truth`](../pages/system-truth/DESIGN.md) | `/transparency` — add `src/pages/transparency.astro` | Fixed `pages` entry `transparency` plus an explicitly approved metrics source | Render model audits, energy, bias matrix, and node locations only from real/approved data. No simulated audit logs or invented server locations. SVG charts/maps need accessible text equivalents. |
+| 18 | [`fun`](../pages/fun/DESIGN.md) | `/fun` — add `src/pages/fun.astro` and a small client-side game component | Static route; optional local-only scores | Implement the terminal Snake game with keyboard and touch controls, pause/restart, score, and a reduced-motion option. High scores may be local-only (`localStorage`) and labeled accordingly; do not fake a global leaderboard or collect personal data. |
+| 19 | [`guias`](../pages/guias/DESIGN.md) | `/guides` — add `src/pages/guides/index.astro` | `pages` entries with `template="guide"` and optional `guide_category` | Render structured guide sections with working anchor navigation and GET search/category filtering. Do not create dead detail links; a future detail-route design is separate work. Include a real General FAQ link to `/faq`. |
+| 20 | [`api-docs`](../pages/api-docs/DESIGN.md) | `/api-docs` — add `src/pages/api-docs.astro` | Fixed `pages` entry `api-docs` with PortableText/code content | Implement accessible Python/JSON tabs and technical tables. Endpoints, auth, rate limits, and errors must match the real API or be clearly marked as proposed pending owner confirmation. Use placeholders such as `YOUR_API_KEY`; never commit real credentials. |
+| 21 | [`about`](../pages/about/DESIGN.md) | `/about` — add `src/pages/about.astro` | Fixed `pages` entry `about` | Treat the Stitch draft as **not final**. Obtain owner visual approval and approved history/team/impact copy before publishing. Implement the mission directive and infrastructure/network visual without invented facts; CTAs link to real `/legaton` and `/skills` routes. |
+
+## Supporting routes that must not regress
+
+These are not additional design specs, but they remain part of the site:
+
+- `/category/[slug]` and `/tag/[slug]`: restyle with shared cards/shell and preserve working archives.
+- `/pages/[slug]`: retain the generic PortableText page renderer for non-fixed pages.
+- `/search`: preserve EmDash search and update result URLs/collections as the content model evolves.
+- `/404`: apply the global shell and brand.
+- `/rss.xml`: keep valid and ensure its URLs match the canonical routes that remain public.

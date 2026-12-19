@@ -1,120 +1,191 @@
-# Implementation guide — for the developer building the JurisDATA site
+# Design agent implementation contract — JurisDATA
 
-Everything needed to build the **21 chosen pages** in this Astro/EmDash repo. Read this first, then `SITE-STRUCTURE.md`, then `brand/DESIGN.md`.
+This is the **authoritative execution brief** for the design agent implementing the JurisDATA redesign. It supersedes the earlier implementation notes in this file and resolves route, content-model, accessibility, and validation ambiguities found during planner review.
 
-## 1. Status: ready?
+The design sources remain in this branch. The branch now also contains current `main`, including **EmDash 1.8.0**, so implementation must target the 1.8 APIs and the existing Node/SQLite deployment.
 
-**Yes, with one external item:** the Miro mockup image binaries are not in the repo (Miro renders them on canvas; no API download). The developer can view them on the [Miro board](https://miro.com/app/board/uXjVHByuwX8=/) or the owner downloads them via right-click → Download.
+## 1. Mission
 
-Source of truth order:
+Turn the **21 chosen design templates** into production Astro/EmDash routes and reusable components. Do not ship the Stitch HTML files as the site.
 
-1. **Miro board (final)** — final page designs + fix comments + final palette/typography + sitemap.
-2. **`design/SITE-STRUCTURE.md`** — planned structure from the Miro sitemap graph, nav/footer/theme rules.
-3. **`design/brand/`** — palette, typography, tokens, `theme.css`.
-4. **`design/pages/<slug>/index.html` + `styles.css` + `tailwind.config.js`** — Stitch exports: useful markup/CSS reference, **older than Miro fixes**.
+The finished implementation must:
 
-> Stitch exports are earlier iterations. Where a Miro fix comment exists, the comment wins. Stitch HTML is not production code: it uses Tailwind CDN (`cdn.tailwindcss.com`), Google Fonts, Material Symbols and `Plus Jakarta Sans`; this repo has no Tailwind and the final fonts are `Josefin Sans` + `Poppins`.
+- preserve EmDash server rendering and CMS editing;
+- preserve existing public URLs where they already fit;
+- apply the final Miro brand rules and per-page fix comments;
+- use real content queries and real interactions, not demo behavior;
+- work with seeded content, newly created content, missing optional media, and empty collections;
+- meet the responsive, keyboard, screen-reader, contrast, and reduced-motion requirements in [`agent/VERIFICATION.md`](agent/VERIFICATION.md).
 
 ## 2. Read in this order
 
-| Order | File | Why |
-|---|---|---|
-| 1 | [`SITE-STRUCTURE.md`](SITE-STRUCTURE.md) | What pages exist, how they connect, nav/footer/theme/search rules |
-| 2 | [`brand/DESIGN.md`](brand/DESIGN.md) | Brand + design system rules (palette, type, spacing, elevation, shapes, components, copy) |
-| 3 | [`brand/theme.css`](brand/theme.css) + [`brand/tokens.json`](brand/tokens.json) | Ready overrides + machine tokens |
-| 4 | [`pages/README.md`](pages/README.md) | Page → Miro image → Stitch screen table |
-| 5 | [`pages/<slug>/DESIGN.md`](pages/) | Per page: Miro image ref, fix comments, Stitch source + prompt |
-| 6 | [`miro/pages.json`](miro/pages.json) | Fix comments as data, general tasks, brand notes, palette stickers |
-| 7 | [`miro/product-pitch.md`](miro/product-pitch.md) | Product context / copy source |
+1. **This file** — binding execution rules and delivery phases.
+2. [`agent/ROUTE-MATRIX.md`](agent/ROUTE-MATRIX.md) — canonical route, source spec, data source, and acceptance target for every template.
+3. [`SITE-STRUCTURE.md`](SITE-STRUCTURE.md) — Miro information architecture and global navigation rules.
+4. [`brand/DESIGN.md`](brand/DESIGN.md), [`brand/tokens.json`](brand/tokens.json), and [`brand/theme.css`](brand/theme.css) — final palette, typography, spacing, and component direction.
+5. [`agent/CONTENT-MODEL.md`](agent/CONTENT-MODEL.md) — required content types, fields, taxonomies, menus, seed synchronization, and production-migration guardrails.
+6. [`pages/README.md`](pages/README.md) and each `pages/<slug>/DESIGN.md` — page-to-source mapping and Miro fix comments.
+7. Each page's `index.html`, `styles.css`, and `tailwind.config.js` — older Stitch implementation reference.
+8. [`agent/VERIFICATION.md`](agent/VERIFICATION.md) — required proof before handing work back.
 
-## 3. Implement in this repo — step by step
+### Source-of-truth order
 
-### Step 1 — Apply the brand theme
+1. **Miro final designs and fix comments** win over Stitch.
+2. **Final brand rules** in `brand/DESIGN.md` win over fonts/colors in generated HTML.
+3. **This contract and its route/content matrices** win for canonical URLs, data modeling, safety, and acceptance criteria.
+4. **Stitch HTML/CSS** is a structural reference only.
 
-1. Copy `design/brand/theme.css` → `src/styles/theme.css` (it overrides `src/styles/tokens.css` via unlayered declarations).
-2. Update the `fonts` array in `astro.config.mjs`:
-   - `--font-heading` / `--font-body`: **Poppins** (body) and **Josefin Sans** (headings — `theme.css` sets `--font-heading: "Josefin Sans", var(--font-body)`).
-   - keep `--font-mono`: **JetBrains Mono** (already loaded).
-   - The current config loads `Inter` for `--font-body`; replace/add the fonts.
-3. The theme switcher already exists in `src/layouts/Base.astro` (`light` / `dark` / `system`, cookie + `:root.light` / `:root.dark`). Brand default is **dark** (dark blue `#1c1b40`); light mode is for public info (teal `#34dca2`). Keep `light-dark()` tokens intact.
+About is the exception: it has no final Miro mockup, so its last Stitch draft is the design reference and needs explicit owner visual approval.
 
-### Step 2 — Layout, navigation, footer (per Miro)
+The Miro image binaries are not embedded in this repository. If a fix cannot be evaluated from its text comment and the Stitch export, do not invent the final visual. Implement the unambiguous parts and record the remaining visual delta in the implementation PR.
 
-Current `Base.astro` is a top nav + footer. Planned (see `SITE-STRUCTURE.md` §3):
+## 3. Binding planner decisions
 
-- **Left sidebar navigation**, collapsible to a thin icon-only rail (must not disappear completely).
-- **Top-left:** only the JurisDATA horizontal logo.
-- **Footer:** Terms and conditions, Privacy, API documentation, Guides, FAQs, About, social links, Fun (snake game).
-- **Legaton page:** no footer menu; has a light/dark mode switch.
-- **Theme:** dark mode = private info (dark blue), light mode = public info (teal); purple `#5a42a3` for highlights/logo/accents.
-- Reuse the existing EmDash menu (`menu?.items` in `Base.astro`, managed in Admin → Menus) or replace with the planned structure.
+These decisions remove ambiguity in the earlier handoff. The owner can change them in the implementation issue, but the agent must not silently choose a different interpretation.
 
-### Step 3 — Build only the 21 chosen pages
+### Routes
 
-Do **not** create pages outside this list. Suggested routes are proposals — keep existing repo routes where they already fit (`/posts`, `/pages/[slug]`, `/products/[slug]`).
+- “21 pages” means **21 design templates**, not exactly 21 URLs. Dynamic routes, `/search`, `/404`, and `/rss.xml` remain supported.
+- Preserve existing URLs where they fit: `/posts`, `/posts/[slug]`, `/category/[slug]`, `/tag/[slug]`, `/products/[slug]`, and `/pages/[slug]`.
+- The Intelligence feed remains at `/posts`; do not rename it to `/intelligence` in this design pass.
+- Add only the net-new routes listed in [`agent/ROUTE-MATRIX.md`](agent/ROUTE-MATRIX.md).
+- Do not introduce a round of route renames, redirects, or SEO migrations unless the owner explicitly adds them to the issue.
 
-| # | Page (Miro name) | Page doc | Suggested route | Notes from Miro |
-|---|---|---|---|---|
-| 1 | Home / Home Privacy | [`pages/home/`](pages/home/) | `/` | Replace current home; dashboard style; 15 fix notes |
-| 2 | Legaton (AI Agent Command) | [`pages/legaton/`](pages/legaton/) | `/legaton` | No footer menu; light mode variant |
-| 3 | Skills (grouped by categories) | [`pages/skills/`](pages/skills/) | `/skills` | Skill cards grouped by domain |
-| 4 | Skill category page | [`pages/categoria-skill/`](pages/categoria-skill/) | `/skills/[slug]` | Category + skills + detail; links to API Docs / FAQs / Guides |
-| 5 | Blogs / Intelligence feed | [`pages/blogs/`](pages/blogs/) | `/intelligence` | Search + category dropdown |
-| 6 | Blog categories | [`pages/categorias/`](pages/categorias/) | `/intelligence/categories` | — |
-| 7 | Blog post | [`pages/blog-post/`](pages/blog-post/) | `/intelligence/[slug]` | — |
-| 8 | Monitoreo (news) | [`pages/monitoreo/`](pages/monitoreo/) | `/monitoring` | Search + date/category filter; 4 fix notes |
-| 9 | News page | [`pages/noticia/`](pages/noticia/) | `/monitoring/[slug]` | — |
-| 10 | Cine | [`pages/cine/`](pages/cine/) | `/cine` | — |
-| 11 | Cinema post | [`pages/post-cine/`](pages/post-cine/) | `/cine/[slug]` | — |
-| 12 | Marketplace (Tienda) | [`pages/marketplace/`](pages/marketplace/) | `/marketplace` | No hero image; latest/popular docs; search + category filter |
-| 13 | Product page | [`pages/producto/`](pages/producto/) | `/marketplace/[slug]` (or existing `/products/[slug]`) | — |
-| 14 | FAQ | [`pages/faq/`](pages/faq/) | `/faq` | Search box |
-| 15 | Terms and conditions (TYCO) | [`pages/terms/`](pages/terms/) | `/terms` | Footer link |
-| 16 | Privacy | [`pages/privacy/`](pages/privacy/) | `/privacy` | Footer link |
-| 17 | System truth / Home Transparency | [`pages/system-truth/`](pages/system-truth/) | `/transparency` | Footer link |
-| 18 | Fun (snake terminal) | [`pages/fun/`](pages/fun/) | `/fun` | Snake game |
-| 19 | Guías (+ How-Tos) | [`pages/guias/`](pages/guias/) | `/guides` | Search box |
-| 20 | API documentation | [`pages/api-docs/`](pages/api-docs/) | `/api-docs` | — |
-| 21 | About | [`pages/about/`](pages/about/) | `/about` | No Miro mockup; design = last Stitch draft |
+### Content and schema
 
-**Ignore:** the 3 unlabeled Miro images at the bottom of the board (not pages), Stitch-only screens (Login/Signup, Operator Dashboard, Skill Details, Protocol Detail, old iterations), `Silk`/`Lumina` design systems.
+- Reuse `posts`, `pages`, and `products` where the route matrix says so.
+- Add the explicitly listed content types and taxonomies for Skills, Monitoring, Cinema, and FAQs. Guides use `pages`; they do not require another collection.
+- Seed changes initialize **fresh databases only**. They do not evolve the production database.
+- Use additive schema changes only in this design pass. No field, collection, taxonomy, relation, or content removals.
+- Never run schema or content writes against staging/production without explicit owner approval. Rehearse any proposed live migration on a disposable copy first.
+- Keep one authoritative seed at `seed/seed.json`; do not leave a competing `.emdash/seed.json` that silently overrides it.
+- Regenerate `emdash-env.d.ts`; never hand-edit that generated file.
 
-Content strategy: EmDash already provides `posts`, `pages`, `products` collections (Admin → Content) and Astro pages (`src/pages/posts`, `pages/[slug]`, `products/[slug]`, `category/[slug]`, `tag/[slug]`, `search`). Build the marketing/static pages above as Astro routes; use EmDash collections for repeatable content (blog posts/news/products/guides) or model static pages as EmDash Pages — keep the 21-page inventory as the scope.
+### Presentation and behavior
 
-### Step 4 — Per-page workflow
+- Default the visual theme to **dark**, while retaining an accessible light/dark/system preference control.
+- “Light = public information” and “dark = private information” are visual classification rules, **not authorization**. Private data must be protected by server-side EmDash authentication/authorization and must never be exposed merely because a user switches themes.
+- Use Spanish as the default document language (`lang="es"`, or `es-CO` when appropriate), with a page-level override for genuinely English content.
+- Use Miro's Spanish copy where supplied. Do not invent legal claims, team facts, impact metrics, certifications, endpoints, or customer results.
+- Do not ship Tailwind CDN, remote runtime font stylesheets, Material Symbols font loading, remote image hotlinks, Stitch demo scripts, or `href="#"` placeholder links. The existing Astro build-time font provider is fine.
+- Do not simulate live audits, compliance levels, system logs, chat responses, prices, stock, or leaderboard data. Unsupported services must be omitted, replaced with an honest empty/owner-confirmation state, or escalated in the issue.
 
-1. Open `design/pages/<slug>/DESIGN.md`:
-   - Miro image resource ID + canvas coordinates/size (view/download from the board),
-   - **fix comments** (must-have changes),
-   - mapped Stitch screen + prompt.
-2. Open `index.html` in a browser to see the Stitch reference layout (needs internet: Tailwind CDN + Google Fonts).
-3. Port the layout/structure into `.astro` components using the site's tokens (`brand/theme.css`) and Astro components (`src/components/`, `src/layouts/Base.astro`). Do not ship the Tailwind CDN script or Material Symbols dependency; use the site's CSS system or add a build-time Tailwind if the team decides.
-4. Apply Miro fix comments on top of the Stitch layout. Key examples:
-   - **Home:** nav collapses to thin icon rail; columns `SKILLS / NOTICIAS / FORO`; headline "Laboratorio de Ingeniería Legal"; hero copy; CTAs `[ VER SKILLS DE COMPLIANCE ]` / `[ CONOCE NUESTRA MISIÓN ]`; heatmap grid, radar chart, skill onboarding flow, skill execution diagram, 4 compliance fronts.
-   - **Monitoreo:** "Última noticia", alert line "Algo pasó que probablemente te afecta a TI…", filter by sector list, stacked short-lines column idea.
-5. Keep copy in Spanish where the page content is Spanish (Miro copy is Spanish); use strings from `brand/tokens.json` → `copy` and `pages/*/DESIGN.md`.
+## 4. Current baseline and known debt
 
-### Step 5 — Validate before handing back
+- `emdash`: **1.8.0**
+- `astro`: **7.5.2**
+- Rendering: `output: "server"` with `@astrojs/node` standalone
+- Database/storage: local SQLite and local media
+- Existing collections: `posts`, `pages`, `products`
+- `npm run build`: passing on the merged baseline
+- `npm run typecheck`: **64 pre-existing errors** on the baseline:
+  - 46 in `scripts/wp-to-emdash.js`;
+  - 19 in `src/utils/html-to-portable-text.ts`, including a corrupted line 8;
+  - 6 in `src/pages/products/[slug].astro`.
+- `emdash-env.d.ts` is stale and currently declares only `pages` and `posts`, not `products`.
 
-- [ ] `brand/theme.css` applied; `Josefin Sans`, `Poppins`, `JetBrains Mono` loaded; dark default + light mode working.
-- [ ] Left sidebar nav (collapsible to icon rail), logo-only top-left, footer links per rules, Legaton without footer.
-- [ ] Exactly the 21 pages exist; no unchosen pages created.
-- [ ] All Miro fix comments resolved (Home 15, Monitoreo 4, general tasks in `miro/pages.json`).
-- [ ] Search/filters: Blogs search + category dropdown; Monitoreo search + date/category; FAQ & Guides search; Marketplace search + category filter.
-- [ ] Responsive: desktop 12-col / mobile 4-col; headline-lg-mobile 28px/36px.
-- [ ] `npm run build` and `npm run typecheck` pass.
+The agent must not claim a green typecheck unless it actually passes. Compare against this baseline, fix errors in files touched by the redesign, regenerate types after schema work, and report any remaining legacy errors explicitly. Do not rewrite the WordPress migration tooling as an unrequested side quest.
 
-## 4. Getting the Miro mockup images
+## 5. Delivery phases
 
-- Open the [Miro board](https://miro.com/app/board/uXjVHByuwX8=/); page images are in the three columns (lane 1: x≈8.6k–9.4k, lane 2: x≈10.3k–11.2k, lane 3: x≈12.6k–12.9k; Home cluster at x≈6.2k–7.4k).
-- Right-click image → **Download**. Put files in `design/miro/images/<slug>.<ext>` to keep them with the docs (optional but useful for the team).
-- Each `pages/<slug>/DESIGN.md` lists the image resource ID and label to match the right mockup.
-- If Miro API access is preferred, a Miro OAuth token would let the owner pull originals via `GET https://api.miro.com/v2/boards/{board_id}/items/{item_id}`.
+Complete the phases in order. Small, reviewable commits are preferred.
 
-## 5. Known caveats
+### Phase 0 — Baseline and implementation setup
 
-- Stitch HTML ≠ final: Miro comments (especially Home and Monitoreo) are newer than every Stitch export.
-- About has no Miro mockup — it uses the last Stitch About draft (`About — Neural Command Center (Enhanced)`); treat it as a design reference, not a finalized layout.
-- Stitch screens use `Plus Jakarta Sans`; final brand typography is `Josefin Sans` (headings) + `Poppins` (body) + `JetBrains Mono` (code/meta).
-- Miro fix notes are in Spanish; `miro/pages.json` has the full text; `miro/board-outline.txt` has all board text for context.
-- Accessibility & contrast: `brand/theme.css` is a first pass from the palette — adjust if contrast fails in a real check.
+- Confirm the EmDash 1.8 dependency baseline and record build/typecheck results.
+- Regenerate stale content types from the active local schema.
+- Repair type errors in templates that the redesign will touch, especially `src/pages/products/[slug].astro`.
+- Create the shared component/style structure required by the phases below.
+- Do not change production data or deployment configuration.
+
+**Exit:** build passes; baseline differences are documented; no generated file is hand-edited.
+
+### Phase 1 — Brand tokens and fonts
+
+- Apply the JurisDATA palette and type scale through `src/styles/theme.css` and the existing token system; keep `src/styles/tokens.css` as the default layer.
+- Load **Poppins** for body, **Josefin Sans** for headings, and **JetBrains Mono** for code/metadata through `astro.config.mjs` and the Astro font components in `Base.astro`.
+- Implement dark-first behavior and mirror fallback values for browsers without `light-dark()` support.
+- Correct the semantic contrast failures documented in [`agent/VERIFICATION.md`](agent/VERIFICATION.md). The original brand palette can remain for decorative accents; text and meaningful icons need accessible semantic variants.
+
+**Exit:** both themes use the final fonts/palette, default dark works without a cookie, and normal/large text meet WCAG AA contrast.
+
+### Phase 2 — Global shell and shared components
+
+Rework `src/layouts/Base.astro` and add reusable components for:
+
+- left sidebar navigation with an expanded state and a thin, icon-only collapsed rail;
+- the horizontal JurisDATA logo from site settings/media;
+- CMS-managed primary, footer, and optional social menus;
+- the existing EmDash search and admin/editing hooks;
+- footer variants, including no footer menu on Legaton;
+- buttons/links, cards, chips, form fields, filters, terminals, metadata lists, accordions, data tables, empty states, and accessible SVG icons/charts.
+
+Use local inline SVG icons with `currentColor`; do not add a runtime icon-font dependency. Keep one `<main>` landmark and one primary `<h1>` per route. Add a skip link, visible focus states, accessible names, and `prefers-reduced-motion` handling.
+
+**Exit:** the shell works at desktop and mobile widths, navigation remains operable when collapsed, and no page nests a second `<main>` inside the base layout.
+
+### Phase 3 — Content model and fresh-seed fixtures
+
+Implement [`agent/CONTENT-MODEL.md`](agent/CONTENT-MODEL.md) locally:
+
+- additive collection/field/taxonomy/menu changes;
+- versioned page blocks where structured landing-page content is needed;
+- representative Spanish sample entries for fresh-database design verification;
+- generated TypeScript types;
+- empty states for every collection-driven route.
+
+Sample content is for fresh local setups only. It must not be pushed into an existing production database as a side effect of deployment.
+
+**Exit:** a disposable fresh database can complete `/_emdash/admin/setup` with and without sample content, and every route renders correctly in both cases.
+
+### Phase 4 — Routes and interactions
+
+Implement the route matrix in this order:
+
+1. Home and Legaton;
+2. Intelligence, Monitoring, and Cinema editorial routes;
+3. Skills index and category detail;
+4. Marketplace and product detail;
+5. FAQ, Terms, Privacy, Transparency, Guides, API Docs, and About;
+6. Fun/Snake last, after the shared shell and accessibility patterns are stable.
+
+Use GET forms and URL search parameters for shareable server-side search/filter states. Use EmDash collection/entry/search/taxonomy APIs rather than loading entire collections into browser JavaScript. Every control must have a real destination or an explicitly documented owner-blocked state.
+
+**Exit:** every row in [`agent/ROUTE-MATRIX.md`](agent/ROUTE-MATRIX.md) meets its route-specific acceptance target.
+
+### Phase 5 — Verification and handoff
+
+- Run all automated and manual checks in [`agent/VERIFICATION.md`](agent/VERIFICATION.md).
+- Verify content editing in Admin changes the public route.
+- Verify invalid slugs return the site 404 and drafts are never public.
+- Check keyboard, touch, responsive, contrast, reduced-motion, and empty/missing-media states.
+- Update the implementation PR with route evidence, remaining visual deltas, schema/migration notes, and any owner decisions still needed.
+
+**Exit:** all applicable checklist items are proven, not merely marked complete.
+
+## 6. Out of scope
+
+Unless the owner adds them explicitly to the implementation issue:
+
+- Login/Signup, Operator Dashboard, old duplicate screens, and unselected Skill/Protocol detail screens;
+- unlabeled Miro concept images and the unused `Silk`/`Lumina Tactile` systems;
+- the unclear “fotomultas” general tasks;
+- real Legaton AI/chat inference, payments/token economy, PDF generation, live infrastructure telemetry, or a global leaderboard backend;
+- production schema writes, content imports, deployments, DNS, or secret changes;
+- wholesale route/SEO migrations and destructive content-model cleanup.
+
+Only the mapped `design/pages/producto/` Protocol Detail design is in scope; other Stitch-only protocol/skill screens are not.
+
+## 7. Definition of done
+
+The implementation is ready for owner review only when:
+
+- all 21 route-matrix rows are implemented and checked;
+- all unambiguous Miro fix comments are addressed, especially Home and Monitoreo;
+- global navigation/footer/theme rules work, including the Legaton footer exception;
+- CMS-managed copy, menus, media, and collection entries are editable rather than hardcoded;
+- search/filter/accordion/tab/game interactions are real, keyboard-operable, and honest about data sources;
+- there are no dead links, fake live metrics, remote demo dependencies, or exposed secrets;
+- `npm run build` passes and typecheck has no new errors versus the documented baseline;
+- fresh-setup, existing-schema, empty-content, missing-media, responsive, and accessibility checks are documented;
+- any remaining Miro visual delta or owner-blocked backend integration is listed explicitly in the PR.
