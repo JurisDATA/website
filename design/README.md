@@ -9,6 +9,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 
 | Path | What it is |
 |---|---|
+| [`IMPLEMENTATION.md`](IMPLEMENTATION.md) | **Start here (developer):** what's ready, source-of-truth order, step-by-step build in this repo, 21-page scope, validation checklist |
 | [`SITE-STRUCTURE.md`](SITE-STRUCTURE.md) | Website structure as planned in Miro: sitemap graph, page mapping, nav/footer/theme rules |
 | [`brand/DESIGN.md`](brand/DESIGN.md) | Master brand + design system: palette, mode rule, typography, spacing, elevation, shapes, components, copy |
 | [`brand/tokens.json`](brand/tokens.json) | Machine-readable tokens (brand palette, semantic light/dark, Silk Dark tokens, type scale, spacing, copy) |
