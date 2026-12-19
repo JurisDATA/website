@@ -1,12 +1,12 @@
 # Chosen pages — final Miro designs + Stitch HTML/CSS
 
-Only the pages chosen in Miro are included. Each folder has `DESIGN.md` (Miro final reference + fix comments), `index.html` (Stitch export), `styles.css` (extracted CSS) and `tailwind.config.js` (extracted theme).
+21 pages: the 20 pages chosen from Miro plus **About** (in the Miro sitemap, design taken from the last Stitch About draft because Miro has no mockup for it). Each folder has `DESIGN.md`, `index.html` (Stitch export), `styles.css` (extracted CSS) and `tailwind.config.js` (extracted theme).
 
 Site map: [`../SITE-STRUCTURE.md`](../SITE-STRUCTURE.md). Brand: [`../brand/DESIGN.md`](../brand/DESIGN.md).
 
 | Page | Folder | Miro final image (resource) | Fix comments | Stitch screen |
 |---|---|---|---|---|
-| Home | [`home/`](home/) | `3458764518122870104` +5 | 15 | Home — Optimized Command Center |
+| Home | [`home/`](home/) | `3458764518122870104` (+5) | 15 | Home — Optimized Command Center |
 | Legaton (AI Agent Command) | [`legaton/`](legaton/) | `3458764518122864227` | 0 | Legaton — AI Agent Command |
 | Skills (grouped by categories) | [`skills/`](skills/) | `3458764518122871103` | 0 | Skill Forge — Categories |
 | Skill category — category, skills and detail | [`categoria-skill/`](categoria-skill/) | `3458764518122853339` | 0 | Compliance Skill Cluster |
@@ -26,3 +26,4 @@ Site map: [`../SITE-STRUCTURE.md`](../SITE-STRUCTURE.md). Brand: [`../brand/DESI
 | Fun (Snake terminal) | [`fun/`](fun/) | `3458764518122928383` | 0 | SNAKE_PROTOCOL — Terminal Fun |
 | Guides (+ How-Tos) | [`guias/`](guias/) | `3458764518122846584` | 0 | Guides & How-Tos |
 | API documentation | [`api-docs/`](api-docs/) | `3458764518122852380` | 0 | API Documentation |
+| About | [`about/`](about/) | — (sitemap only) | 0 | About — Neural Command Center (Enhanced) |

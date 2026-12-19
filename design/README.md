@@ -2,7 +2,7 @@
 
 Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on dark blue), limited to the **pages chosen in Miro**.
 
-- **Miro (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — final page designs + fix comments, final palette and typography.
+- **Miro (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — final page designs + fix comments, final palette, typography and sitemap.
 - **Stitch (system + HTML/CSS):** [Galactic Privacy Legal Hub](https://stitch.google.com/projects/8177823146573612939) — `Silk Dark` design system and the chosen page exports.
 
 ## Contents
@@ -13,7 +13,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 | [`brand/DESIGN.md`](brand/DESIGN.md) | Master brand + design system: palette, mode rule, typography, spacing, elevation, shapes, components, copy |
 | [`brand/tokens.json`](brand/tokens.json) | Machine-readable tokens (brand palette, semantic light/dark, Silk Dark tokens, type scale, spacing, copy) |
 | [`brand/theme.css`](brand/theme.css) | Ready-to-apply overrides for `src/styles/theme.css` |
-| [`pages/`](pages/) | **20 chosen pages.** Each folder: `DESIGN.md`, `index.html`, `styles.css`, `tailwind.config.js` |
+| [`pages/`](pages/) | **21 chosen pages.** Each folder: `DESIGN.md`, `index.html`, `styles.css`, `tailwind.config.js` (About uses the last Stitch draft; no Miro mockup) |
 | [`stitch/design-systems/Silk-Dark.md`](stitch/design-systems/Silk-Dark.md) | The chosen Stitch design system (`DESIGN.md` with YAML tokens + rules) |
 | [`stitch/screens.json`](stitch/screens.json) | Chosen screens only: id, title, prompt, design system, HTML/CSS paths |
 | [`stitch/sessions.md`](stitch/sessions.md) | Stitch session prompts + assistant summaries (design decisions history) |
@@ -30,7 +30,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 
 ## Scope decisions
 
-- **Chosen pages = 20** (19 labeled pages from the Miro final columns + Home from the Miro center cluster). Unlabeled Miro concept images, Stitch-only pages (About, Login/Signup, Operator Dashboard, Protocol Detail, ...) and Stitch-only design systems (`Silk`, `Lumina Tactile`) are excluded.
+- **Chosen pages = 21** (19 labeled pages from the Miro final columns + Home from the Miro center cluster + About from the last Stitch draft, since About is planned in the Miro sitemap with no Miro mockup). TYCO = T&C (Terms & Conditions). Unlabeled Miro concept images, other Stitch-only pages (Login/Signup, Operator Dashboard, Protocol Detail, ...) and Stitch-only design systems (`Silk`, `Lumina Tactile`) are excluded.
 - The Stitch HTML exports are earlier than the Miro final fixes: combine both (Miro = final truth).
 - Miro page images are referenced by resource ID (not embedded); Stitch screenshots are not included.
 

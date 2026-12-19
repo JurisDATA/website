@@ -2,6 +2,8 @@
 
 Source: Miro board [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/), diagram **"Mapa del sitio"** (`x≈4537–5657, y≈-2934…-1655`) plus the final page columns and the Stitch session notes.
 
+> Miro node **TYCO = T&C (Terms & Conditions)**, confirmed. **About** is in the Miro sitemap but has no final Miro mockup; its design comes from the last Stitch About draft (`About — Neural Command Center (Enhanced)`).
+
 ## 1. Sitemap graph (Miro connectors)
 
 ```mermaid
@@ -71,17 +73,16 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 | Tienda | Marketplace | [`marketplace/`](pages/marketplace/) | Storefront for documents/skills |
 | Página de producto | Página de producto | [`producto/`](pages/producto/) | Product/document detail |
 | FAQ / FAQs | FAQ | [`faq/`](pages/faq/) | Search box |
-| — (footer link) | Terms and conditions | [`terms/`](pages/terms/) | In final Miro column + footer |
+| TYCO (T&C) | Terms and conditions | [`terms/`](pages/terms/) | TYCO = Terms & Conditions; in final Miro column + footer |
 | Privacy | Privacy | [`privacy/`](pages/privacy/) | In final Miro column + footer |
 | Home Transparency | System truth | [`system-truth/`](pages/system-truth/) | Transparency portal |
 | fun → snake (terminal) | Fun | [`fun/`](pages/fun/) | Snake terminal game |
 | Guides | Guías (+ How To's) | [`guias/`](pages/guias/) | Search box |
 | API Docs | Documentación API | [`api-docs/`](pages/api-docs/) | API reference |
+| About | — (no final Miro mockup) | [`about/`](pages/about/) | Planned in Miro sitemap; design = last Stitch About draft (`About — Neural Command Center (Enhanced)`) |
 
 ### Not in the chosen set
 
-- **About** — planned in the Miro sitemap but has **no final Miro page image**; Stitch has drafts (`About — ...`). Not included in `design/pages/`.
-- **TYCO** — node label as written on the Miro board; clarify what page it is (possibly Terms & Conditions?).
 - Unlabeled concept images at the bottom of the Miro columns were excluded.
 
 ## 3. Global layout and navigation rules
@@ -103,7 +104,7 @@ From Miro comments and Stitch session prompts:
 
 ## 4. Page detail docs
 
-Each chosen page folder has:
+Chosen pages: **21** (19 labeled pages from the Miro final columns + Home from the Miro center cluster + About from Stitch). Each folder has:
 
 - `DESIGN.md` — Miro final image reference, fix comments, Stitch HTML/CSS source and prompt.
 - `index.html` — Stitch export (Tailwind CDN markup).

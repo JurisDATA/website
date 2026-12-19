@@ -8,12 +8,12 @@ This is the final version of the JurisDATA pages with fix comments (sticky notes
 
 | File | Contents |
 |---|---|
-| `pages.json` | Chosen pages only (20): Miro image resource IDs, widget IDs, canvas positions/sizes, fix comments, Stitch screen mapping; plus brand notes, palette stickers and general tasks |
+| `pages.json` | Chosen pages only (21, incl. About with no Miro mockup): Miro image resource IDs, widget IDs, canvas positions/sizes, fix comments, Stitch screen mapping; plus brand notes, palette stickers and general tasks |
 | `board-content.json` | Raw board content API response: 353 widgets — `sticker` 181, `text` 66, `line` 55, `image` 31, `embed` 9, `shape` 9, `structured_document` 1, `data_table_widget` 1 (includes the sitemap connectors used for `SITE-STRUCTURE.md`) |
 | `board-outline.txt` | Plain-text outline of the board (Miro accessibility layer, ~17k chars) |
 | `product-pitch.md` | Product pitch / vision text from the board's structured document |
 
-## Chosen final pages (20)
+## Chosen final pages (21)
 
 See [`../pages/README.md`](../pages/README.md). Miro lanes:
 
@@ -21,6 +21,7 @@ See [`../pages/README.md`](../pages/README.md). Miro lanes:
 - **Lane 2 (x≈10.3k–11.2k):** página de categoría con skills, página de categorías, página de noticias/descripción, página post cine, página de producto.
 - **Lane 3 (x≈12.6k–12.9k):** Guías (+ How-To's), Documentación API, Blog post.
 - **Center (x≈6.2k–7.4k):** Home cluster — 6 images + 15 fix notes (nav-bar collapse, section columns SKILLS/NOTICIAS/FORO, headline, hero copy, CTAs, heatmap grid, radar chart, onboarding flow, skill execution diagram, 4 compliance fronts).
+- **Sitemap only:** About (no Miro mockup; design from the last Stitch About draft). TYCO in the sitemap = T&C (Terms & Conditions).
 
 Excluded: 3 unlabeled concept images at the bottom row (y≈16504–16559) and other non-chosen board content remains only in the raw `board-content.json` / `board-outline.txt`.
 

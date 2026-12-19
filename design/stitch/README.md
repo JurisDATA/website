@@ -9,7 +9,7 @@ Only the design system and screens that correspond to the **pages chosen in Miro
 | Path | Contents |
 |---|---|
 | `design-systems/Silk-Dark.md` | The chosen Stitch `DESIGN.md` (the one used by the final screens): YAML tokens (colors, typography, rounded, spacing) + Brand & Style / Colors / Typography / Layout / Elevation / Shapes / Components |
-| `screens.json` | Chosen screens only (20): `page`, `screen_id`, `title`, `generator`, `design_system`, `prompt`, paths to `index.html` / `styles.css` / `tailwind.config.js` |
+| `screens.json` | Chosen screens only (21 — includes About, last Stitch draft): `page`, `screen_id`, `title`, `generator`, `design_system`, `prompt`, paths to `index.html` / `styles.css` / `tailwind.config.js` |
 | `sessions.md` / `sessions.json` | Project chat history: 22 prompts + assistant summaries + suggestions (site requirements, page requests, footer/nav rules, light-mode requests) |
 
 ## How the chosen pages were exported
@@ -22,7 +22,7 @@ For each chosen page (`../pages/<slug>/`):
 
 ## What was excluded (not chosen in Miro)
 
-- Stitch-only pages: About drafts, Login/Signup, Operator Dashboard, Protocol Detail, Skill Details, old duplicates/iterations, Wayd/Compliance duplicates, etc.
+- Stitch-only pages: Login/Signup, Operator Dashboard, Protocol Detail, Skill Details, old duplicates/iterations, etc. (About is included: the last About draft is the design for the Miro-planned About page.)
 - Unchosen design systems: `Silk` (early light neomorphic) and `Lumina Tactile` (unused light).
 - Asset/research files: Web Assets.md, app icons, manifest.json, extracted skills.sh text.
 - Screenshot thumbnails (signed Google URLs).

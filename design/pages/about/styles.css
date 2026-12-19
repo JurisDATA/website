@@ -1,0 +1,25 @@
+/* styles.css — inline CSS extracted from the Stitch export index.html
+ * Page: About (about)
+ * Source: Stitch project 8177823146573612939 — screen "About — Neural Command Center (Enhanced)"
+ */
+
+@layer base { body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } } 
+  ::-webkit-scrollbar { display: none; }
+  
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  .scan-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-effect::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to bottom, transparent, rgba(79, 219, 200, 0.1) 50%, transparent);
+    animation: scanline 2.5s linear infinite;
+    pointer-events: none;
+    z-index: 20;
+  }
