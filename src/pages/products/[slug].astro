@@ -3,6 +3,7 @@ import {
 	getEmDashEntry,
 	getSeoMeta,
 	getSiteSettings,
+	getTermsForEntries,
 	decodeSlug,
 } from "emdash";
 import { Image, PortableText } from "emdash/ui";
@@ -15,12 +16,13 @@ import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs, formatPriceEs, complexityLabel } from "../../utils/nav";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { contentImageUrl } from "../../utils/image";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
 
 const { entry: product, cacheHint } = await getEmDashEntry("products", slug);
-if (!product) return Astro.rewrite("/404");
+if (!product || !product.data.title?.trim()) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
@@ -37,7 +39,13 @@ const saleLabel = product.data.sale_price
 	? formatPriceEs(product.data.sale_price, currency)
 	: "";
 const formats = product.data.file_formats ?? [];
-const categories = product.data.terms?.product_category ?? [];
+let categories = product.data.terms?.product_category ?? [];
+if (categories.length === 0) {
+	const legacyCategories = await getTermsForEntries("products", [product.data.id], "product_cat").catch(
+		backendFallback("product detail legacy categories", new Map()),
+	);
+	categories = legacyCategories.get(product.data.id) ?? [];
+}
 ---
 
 <Base

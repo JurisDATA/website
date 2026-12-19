@@ -23,23 +23,34 @@ import { backendFallback } from "../../utils/backend";
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
 
-const [{ entries: products }, categoriesRaw] = await Promise.all([
+const [{ entries: productsRaw }, categoriesRaw] = await Promise.all([
 	getEmDashCollection("products", { orderBy: { published_at: "desc" }, limit: 100 }),
 	getTaxonomyTerms("product_category", { includeCounts: true }).catch(
 		backendFallback("marketplace taxonomy terms", []),
 	),
 ]);
-const categories = categoriesRaw as TaxonomyTermLike[];
-
-const categoryTerm = categoryParam
-	? categories.find((term) => term.slug === categoryParam) ?? null
-	: null;
-
-const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
+const products = productsRaw.filter((product) => product.data.title?.trim());
+let categories = categoriesRaw as TaxonomyTermLike[];
+let categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 	"products",
 	products.map((p) => p.data.id),
 	"product_category",
 ).catch(backendFallback("marketplace category assignments", new Map()));
+
+if (categories.length === 0) {
+	categories = await getTaxonomyTerms("product_cat", { includeCounts: true }).catch(
+		backendFallback("marketplace legacy taxonomy terms", []),
+	);
+	categoriesByEntry = await getTermsForEntries(
+		"products",
+		products.map((p) => p.data.id),
+		"product_cat",
+	).catch(backendFallback("marketplace legacy category assignments", new Map()));
+}
+
+const categoryTerm = categoryParam
+	? categories.find((term) => term.slug === categoryParam) ?? null
+	: null;
 
 let filtered = products;
 if (categoryParam) {

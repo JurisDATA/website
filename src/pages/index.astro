@@ -27,7 +27,7 @@ const [
 	{ entries: skills },
 	{ entries: news },
 	{ entries: posts },
-	{ entries: products },
+	{ entries: productsRaw },
 	skillTerms,
 	guideCount,
 	settings,
@@ -35,7 +35,7 @@ const [
 	getEmDashCollection("skills", { orderBy: { published_at: "desc" }, limit: 6 }),
 	getEmDashCollection("news", { orderBy: { published_at: "desc" }, limit: 6 }),
 	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 6 }),
-	getEmDashCollection("products", { orderBy: { popularity: "desc" }, limit: 4 }),
+	getEmDashCollection("products", { orderBy: { published_at: "desc" }, limit: 100 }),
 	getTaxonomyTerms("skill_category", { includeCounts: true }).catch(
 		backendFallback("home taxonomy terms", []),
 	),
@@ -44,6 +44,11 @@ const [
 	),
 	getSiteSettings().catch(backendFallback("home site settings", undefined)),
 ]);
+
+const products = productsRaw
+	.filter((product) => product.data.title?.trim())
+	.sort((a, b) => (b.data.popularity ?? -1) - (a.data.popularity ?? -1));
+const featuredProducts = products.slice(0, 4);
 
 const siteIdentity = resolveBlogSiteIdentity(settings);
 const blocks = home && Array.isArray(home.data.layout) ? home.data.layout : [];
@@ -374,7 +379,7 @@ const complianceFronts: Array<{
 			linkLabel="Ver Marketplace"
 		/>
 		{
-			products.length === 0 ? (
+			featuredProducts.length === 0 ? (
 				<EmptyState
 					title="Sin protocolos publicados"
 					description="Los productos del Marketplace aparecerán aquí."
@@ -384,7 +389,7 @@ const complianceFronts: Array<{
 				/>
 			) : (
 				<ul class="jd-grid jd-grid--dash">
-					{products.map((product) => (
+					{featuredProducts.map((product) => (
 						<li class="jd-col-3">
 							<Card>
 								<CardImage image={product.data.featured_image} alt={product.data.title} />
