@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}input:focus{outline:none;box-shadow:inset 0 -2px 0 0 #4fdbc8;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#ddb7ff","background":"#121222","on-secondary":"#003731","outline-variant":"#4d4354","error":"#ffb4ab","on-background":"#e3e0f8","on-surface-variant":"#cfc2d6","surface-dim":"#121222","surface-variant":"#333345","surface":"#121222","on-primary-fixed-variant":"#6900b3","secondary":"#4fdbc8","surface-bright":"#38374a","secondary-container":"#04b4a2","primary-fixed":"#f0dbff","primary-fixed-dim":"#ddb7ff","on-secondary-fixed-variant":"#005048","on-tertiary-container":"#003111","outline":"#988d9f","secondary-fixed-dim":"#4fdbc8","on-secondary-container":"#003f38","on-error-container":"#ffdad6","inverse-primary":"#842bd2","on-primary":"#490080","surface-container-highest":"#333345","surface-container-high":"#29283a","on-secondary-fixed":"#00201c","error-container":"#93000a","surface-container-low":"#1a1a2b","tertiary-fixed-dim":"#4ae176","on-tertiary-fixed":"#002109","on-primary-fixed":"#2c0051","tertiary-container":"#00a74b","on-error":"#690005","primary-container":"#b76dff","inverse-surface":"#e3e0f8","secondary-fixed":"#71f8e4","on-tertiary-fixed-variant":"#005321","tertiary":"#4ae176","tertiary-fixed":"#6bff8f","on-surface":"#e3e0f8","surface-container-lowest":"#0c0c1d","surface-tint":"#ddb7ff","inverse-on-surface":"#2f2f40","on-primary-container":"#400071","on-tertiary":"#003915","surface-container":"#1e1e2f"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-mobile":"16px","container-max":"1440px",unit:"4px",gutter:"16px","margin-desktop":"32px"},fontFamily:{"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"mono-label":["JetBrains Mono"],"body-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"mono-data":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"headline-md":["24px",{lineHeight:"32px",fontWeight:"700"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"mono-label":["13px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"mono-data":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",fontWeight:"700"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col pt-spacing-margin-desktop"><div class="px-spacing-margin-desktop flex items-center gap-3 mb-10"><img alt="Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLtSihTTaKiyplYafmHhi8Pn0lOq750h0CSaOSsxuTVXFMksn88116iDOr_8MCA-Fk3WycwWLP7kuC4akWgmFhX7q1YJ80IrGsmOC7KBjGDKSPo5b7krux5E_3XH2mr4O-a4Tp5InqI_GH7BUQxQ6XHBcPXmodOagxbfYNHngFTbXNFT_2G1MQFilhVehQTz4d3E2asygywq2i4whZpbOFHOy2qPzLwhzvM8A613zyZD1H3n11Bc2PfZwho"/><span class="font-headline-md text-headline-md tracking-tighter text-primary">SYSTEM_CORE</span></div><nav class="flex-1 px-4 space-y-2" data-active-classes="bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(221,183,255,0.3)]"><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-4">dashboard</span>DASHBOARD</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="intelligence" href="#"><span class="material-symbols-outlined mr-4">psychology</span>INTELLIGENCE</a><a aria-current="page" class="flex items-center px-6 py-4 rounded-lg transition-all font-mono-label bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(221,183,255,0.3)]" data-path="skill-forge" href="#"><span class="material-symbols-outlined mr-4">hardware</span>SKILL_FORGE</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="cinema-ai" href="#"><span class="material-symbols-outlined mr-4">movie</span>CINEMA_AI</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="terminal" href="#"><span class="material-symbols-outlined mr-4">terminal</span>TERMINAL</a></nav><div class="p-6 border-t border-outline-variant/20"><div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl"><div class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_#4ae176]"></div><span class="text-mono-data text-tertiary text-xs uppercase">Uplink Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 z-40 flex items-center justify-between px-spacing-margin-desktop"><div class="flex items-center gap-4 bg-surface-container-low rounded-lg px-4 py-1.5 border border-outline-variant/30"><span class="material-symbols-outlined text-on-surface-variant text-sm">search</span><span class="text-mono-label text-on-surface-variant/60">CMD + K TO SEARCH...</span></div><div class="flex items-center gap-6"><div class="flex flex-col items-end"><span class="text-mono-label text-secondary">OPERATOR_ALPHA</span><span class="text-[10px] text-on-surface-variant/50 font-mono-label">LEVEL 04 ACCESS</span></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover border border-primary/40 p-0.5" src="https://lh3.googleusercontent.com/aida/AP1WRLuyKJ_gaapIJBRvz6xLKxG9dpQXEfe4eb3kgf_W9Swfbdr302PRsizv89Nh9XSyKpuzbcMbn-LYaHibEWC_pWrt4QaQAmSEnwpAduqbVa1MiPKzEJVreE6bUWjnyQY8s8Bj6BIpirnsYAjerUXuzFCsTERe1fxzeGUG-kreJwGJAFk2TXb4PeuJlRd3OPF-T7dlRHVkFpCQC_Dhqa_R99oc9TIssZURDwD_W4lar7GtNJ_4jczzRw-UX04"/></div></header><main class="flex-1 pt-16 bg-surface p-spacing-margin-desktop"><div class="flex flex-col w-full gap-spacing-margin-desktop">
+<!-- Header Section with Typographic Texture -->
+<div class="relative flex flex-col md:flex-row justify-between items-end gap-6 overflow-hidden pb-12">
+<div class="z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-12 h-[1px] bg-secondary shadow-[0_0_8px_#4fdbc8]"></span>
+<span class="font-mono-label text-secondary text-xs uppercase tracking-[0.2em]">Competency Acquisition Phase</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tighter">
+        SKILL<span class="text-primary">_FORGE</span>
+</h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl mt-4">
+        Augment your legal intelligence with high-fidelity neural patterns. Forge expert-level capabilities in the intersection of law and synthetic cognition.
+      </p>
+</div>
+<div class="hidden lg:flex flex-col items-end z-10">
+<div class="font-mono-data text-on-surface-variant/40 text-[10px] mb-1">SYSTEM_LOAD: 42.8%</div>
+<div class="w-48 h-1 bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary w-2/5 shadow-[0_0_10px_#ddb7ff] animate-[pulse_2s_infinite]"></div>
+</div>
+<div class="mt-4 flex gap-4">
+<div class="flex flex-col items-end">
+<span class="font-mono-label text-secondary text-[10px]">CORES_ACTIVE</span>
+<span class="font-mono-data text-headline-md text-on-surface">12</span>
+</div>
+<div class="flex flex-col items-end border-l border-outline-variant/30 pl-4">
+<span class="font-mono-label text-primary text-[10px]">FORGE_V2.0</span>
+<span class="font-mono-data text-headline-md text-on-surface">STABLE</span>
+</div>
+</div>
+</div>
+<!-- Background Grid Decoration -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #4fdbc8 1px, transparent 0); background-size: 24px 24px;"></div>
+</div>
+<!-- Course Marketplace Grid -->
+<div class="grid grid-cols-1 gap-8">
+<!-- Course Card 01: Mastering AI Depositions -->
+<div class="group relative bg-surface-container-low border border-outline-variant/30 overflow-hidden transition-all duration-500 hover:border-secondary/50">
+<div class="flex flex-col lg:flex-row h-full">
+<!-- Visual Section -->
+<div class="relative w-full lg:w-1/3 min-h-[240px] overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A cinematic close-up of a holographic interface showing neural pathways connecting to a legal transcript. The color palette is deep midnight navy with sharp neon violet and cyan highlights. The lighting is cold and clinical, resembling a high-stakes digital forensics lab. Intricate data structures float in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5d9Cj-fjYrvquCVi6UFk_vGUvFdXc_9pzgFPNs4oktLTfVbFjgMtYGae5RtKGvqxGdG5IOS5h3xhzxABOzLav6g3A9Y_WkNyP8luV_Km5EWp_uZT5Q56flOQNkNM20SKeHA1ke7ChZWSvg2zSRSFGvN1-QzoVcaXCOQTcKXYC6mejV5ogpBsXbyvucDg4v5sceGpL1NWPO80JOTa8X-QS2evfp9iEYx-p6C7QMMrzD1ZctRBo8tG6"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-surface-container-low/20 to-surface-container-low"></div>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/80 backdrop-blur px-3 py-1 border border-primary/30">
+<span class="font-mono-label text-primary text-[10px]">MODULE_001</span>
+</div>
+</div>
+<!-- Content Section -->
+<div class="flex-1 p-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight group-hover:text-secondary transition-colors">Mastering AI Depositions</h2>
+<div class="flex items-center gap-2 font-mono-data text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                CORE_SKILL
+              </div>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-2xl mb-6">
+              Learn the architectural nuances of cross-examining synthetic witnesses. Master the prompt-injection techniques required to unveil underlying logic biases in AI-generated testimony.
+            </p>
+<div class="flex flex-wrap gap-3 mb-8">
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Neural Forensics</span>
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Prompt Engineering</span>
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Litigation Strategy</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant/20 pt-6">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="font-mono-label text-[10px] text-on-surface-variant/60 uppercase">Duration</span>
+<span class="font-mono-data text-on-surface">12.5 HRS</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/20 pl-6">
+<span class="font-mono-label text-[10px] text-on-surface-variant/60 uppercase">Complexity</span>
+<span class="font-mono-data text-secondary">TIER_03</span>
+</div>
+</div>
+<button class="relative px-8 py-3 bg-primary text-on-primary font-mono-label font-bold overflow-hidden transition-all hover:shadow-[0_0_20px_rgba(221,183,255,0.4)] hover:scale-[1.02] active:scale-95 group/btn">
+<span class="relative z-10 flex items-center gap-2">
+                EXECUTE_UNLOCK
+                <span class="material-symbols-outlined text-sm">bolt</span>
+</span>
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover/btn:translate-x-[100%] transition-transform duration-500 skew-x-12"></div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 02: Privacy Audit Pro -->
+<div class="group relative bg-surface-container-low border border-outline-variant/30 overflow-hidden transition-all duration-500 hover:border-primary/50">
+<div class="flex flex-col lg:flex-row h-full">
+<!-- Visual Section -->
+<div class="relative w-full lg:w-1/3 min-h-[240px] overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Cybersecurity infrastructure visualization. Intricate layers of encryption keys floating in a digital void. Glowing teal lines form a protective web around a central data core. Aesthetic is hyper-detailed, technical, and clean. Colors: deep blue, emerald green, and sharp violet accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdaibedmmnySNXCh5fAqiHZyCYdsNJLT6xwEUtRXaNag4emYWvKHqiR3mk-d9ub4BRWXPgW5jwj3gBYzoptX_pO5ZIkZ5X9MbcynbDmZy1NZv8wKCUAH1eZ0As-Zsx_HlZu_GZ3cL_kIz2C2S_2rHIfHnejNGewfSLrFf6MsBzZEcAvwzFeuckSQp3m-Ip5drOI3NPN3QtzKLX2N3lZaBXU2oSQ9seEsUmY-11wWCXimgAhSphItQ-"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-surface-container-low/20 to-surface-container-low"></div>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/80 backdrop-blur px-3 py-1 border border-secondary/30">
+<span class="font-mono-label text-secondary text-[10px]">MODULE_004</span>
+</div>
+</div>
+<!-- Content Section -->
+<div class="flex-1 p-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight group-hover:text-primary transition-colors">Privacy Audit Pro</h2>
+<div class="flex items-center gap-2 font-mono-data text-primary">
+<span class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#ddb7ff]"></span>
+                LEVEL_EXPANSION
+              </div>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-2xl mb-6">
+              Establish a proactive compliance framework for multi-agent LLM systems. Deep dive into GDPR-X guidelines and automated data-leakage detection protocols for legal departments.
+            </p>
+<div class="flex flex-wrap gap-3 mb-8">
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">GDPR Compliance</span>
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Zero-Trust Architecture</span>
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Automated Governance</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant/20 pt-6">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="font-mono-label text-[10px] text-on-surface-variant/60 uppercase">Duration</span>
+<span class="font-mono-data text-on-surface">18.2 HRS</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/20 pl-6">
+<span class="font-mono-label text-[10px] text-on-surface-variant/60 uppercase">Complexity</span>
+<span class="font-mono-data text-secondary">TIER_05</span>
+</div>
+</div>
+<button class="relative px-8 py-3 bg-secondary text-on-secondary font-mono-label font-bold overflow-hidden transition-all hover:shadow-[0_0_20px_rgba(79,219,200,0.4)] hover:scale-[1.02] active:scale-95 group/btn">
+<span class="relative z-10 flex items-center gap-2">
+                EXECUTE_UNLOCK
+                <span class="material-symbols-outlined text-sm">lock_open</span>
+</span>
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover/btn:translate-x-[100%] transition-transform duration-500 skew-x-12"></div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 03: Neural Architecture for Lawyers -->
+<div class="group relative bg-surface-container-low border border-outline-variant/30 overflow-hidden transition-all duration-500 hover:border-secondary/50">
+<div class="flex flex-col lg:flex-row h-full">
+<!-- Visual Section -->
+<div class="relative w-full lg:w-1/3 min-h-[240px] overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Abstract 3D representation of a complex neural network that transitions into a rigid legal structure (columns and scales). The aesthetic is brutalist and high-contrast, with neon purple wires weaving through dark obsidian blocks. Volumetric lighting and floating particles add depth. Colors: Electric purple, deep charcoal, and silver." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp1hbpc0GBdQMHVpLAxLmVqDbDQjcyLCK4SSfCAPTbvighYk5o80QusANiTJFTrlMMmInF8M8ziXS38sEbsnFlJco5p_WNHqFDCqVygNy9CkNAAVgVZIxieDNyG0T0g72shu9nECpOJSpdsULDVUkt-_ZL42H7qc2bZoDGlvlspvDwtFxObfAK22_Vi4w7XqudYO7EW4wlp-9tIELj_m5me-p0M9RDawk6Rs3t9eQuq-K5VdFZYvml"/>
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-surface-container-low/20 to-surface-container-low"></div>
+<div class="absolute top-4 left-4 bg-surface-container-lowest/80 backdrop-blur px-3 py-1 border border-primary/30">
+<span class="font-mono-label text-primary text-[10px]">MODULE_009</span>
+</div>
+</div>
+<!-- Content Section -->
+<div class="flex-1 p-8 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight group-hover:text-secondary transition-colors">Neural Architecture for Lawyers</h2>
+<div class="flex items-center gap-2 font-mono-data text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_#4fdbc8]"></span>
+                EXPERT_FORGE
+              </div>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-2xl mb-6">
+              A foundational guide to understanding transformer models from a liability perspective. Learn to decipher weight distributions and attention maps to prove algorithmic intent in commercial disputes.
+            </p>
+<div class="flex flex-wrap gap-3 mb-8">
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Model Interpretability</span>
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Algorithmic Liability</span>
+<span class="px-3 py-1 bg-surface-container-highest font-mono-label text-on-surface-variant text-[11px] uppercase border border-outline-variant/30">Weight Analysis</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant/20 pt-6">
+<div class="flex items-center gap-6">
+<div class="flex flex-col">
+<span class="font-mono-label text-[10px] text-on-surface-variant/60 uppercase">Duration</span>
+<span class="font-mono-data text-on-surface">34.0 HRS</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/20 pl-6">
+<span class="font-mono-label text-[10px] text-on-surface-variant/60 uppercase">Complexity</span>
+<span class="font-mono-data text-secondary">TIER_09</span>
+</div>
+</div>
+<button class="relative px-8 py-3 bg-primary text-on-primary font-mono-label font-bold overflow-hidden transition-all hover:shadow-[0_0_20px_rgba(221,183,255,0.4)] hover:scale-[1.02] active:scale-95 group/btn">
+<span class="relative z-10 flex items-center gap-2">
+                EXECUTE_UNLOCK
+                <span class="material-symbols-outlined text-sm">psychology</span>
+</span>
+<div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover/btn:translate-x-[100%] transition-transform duration-500 skew-x-12"></div>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Terminal Sidebar Overlay (Static Decoration) -->
+<div class="fixed right-8 top-1/4 w-12 flex flex-col gap-8 items-center pointer-events-none hidden xl:flex">
+<div class="[writing-mode:vertical-rl] font-mono-label text-on-surface-variant/20 text-[10px] tracking-[0.5em] uppercase">Security_Protocol_V3</div>
+<div class="w-[1px] h-32 bg-outline-variant/20"></div>
+<div class="flex flex-col gap-2">
+<div class="w-1.5 h-1.5 border border-secondary"></div>
+<div class="w-1.5 h-1.5 border border-primary bg-primary"></div>
+<div class="w-1.5 h-1.5 border border-secondary"></div>
+</div>
+</div>
+<script>
+    // Micro-interaction for buttons
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<span class="flex items-center gap-2 animate-pulse"><span class="material-symbols-outlined text-sm">sync</span>INITIALIZING...</span>';
+        btn.classList.add('opacity-80');
+        
+        setTimeout(() => {
+          btn.innerHTML = '<span class="flex items-center gap-2 text-tertiary">FORGED_SUCCESSFULLY</span>';
+          btn.style.backgroundColor = 'rgba(74, 225, 118, 0.1)';
+          btn.style.border = '1px solid #4ae176';
+          btn.style.color = '#4ae176';
+          
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.style.backgroundColor = '';
+            btn.style.border = '';
+            btn.style.color = '';
+            btn.classList.remove('opacity-80');
+          }, 3000);
+        }, 1500);
+      });
+    });
+
+    // Parallax-ish grid effect on mouse move
+    const gridBackground = document.querySelector('.relative.flex.flex-col');
+    window.addEventListener('mousemove', (e) => {
+      const moveX = (e.clientX / window.innerWidth) * 10;
+      const moveY = (e.clientY / window.innerHeight) * 10;
+      const grid = document.querySelector('.absolute.inset-0.opacity-10');
+      if(grid) {
+        grid.style.backgroundPosition = `${moveX}px ${moveY}px`;
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/20 py-4 px-spacing-margin-desktop flex items-center justify-between"><div class="flex items-center gap-8"><div class="flex items-center gap-2"><span class="text-mono-label text-on-surface-variant text-xs">UPTIME:</span><span class="text-mono-data text-tertiary text-xs">99.998%</span></div><div class="flex items-center gap-2"><span class="text-mono-label text-on-surface-variant text-xs">LATENCY:</span><span class="text-mono-data text-secondary text-xs">14ms</span></div></div><div class="flex items-center gap-4"><div class="px-3 py-1 bg-tertiary/10 border border-tertiary/30 rounded text-[10px] text-tertiary font-mono-label">DATA_RIGHTS_ACTIVE</div><span class="text-mono-label text-on-surface-variant/40 text-[10px]">v2.0.4-STABLE</span></div></footer></div></body></html>

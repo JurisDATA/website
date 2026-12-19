@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}input:focus{outline:none;box-shadow:inset 0 -2px 0 0 #4fdbc8;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#ddb7ff","background":"#121222","on-secondary":"#003731","outline-variant":"#4d4354","error":"#ffb4ab","on-background":"#e3e0f8","on-surface-variant":"#cfc2d6","surface-dim":"#121222","surface-variant":"#333345","surface":"#121222","on-primary-fixed-variant":"#6900b3","secondary":"#4fdbc8","surface-bright":"#38374a","secondary-container":"#04b4a2","primary-fixed":"#f0dbff","primary-fixed-dim":"#ddb7ff","on-secondary-fixed-variant":"#005048","on-tertiary-container":"#003111","outline":"#988d9f","secondary-fixed-dim":"#4fdbc8","on-secondary-container":"#003f38","on-error-container":"#ffdad6","inverse-primary":"#842bd2","on-primary":"#490080","surface-container-highest":"#333345","surface-container-high":"#29283a","on-secondary-fixed":"#00201c","error-container":"#93000a","surface-container-low":"#1a1a2b","tertiary-fixed-dim":"#4ae176","on-tertiary-fixed":"#002109","on-primary-fixed":"#2c0051","tertiary-container":"#00a74b","on-error":"#690005","primary-container":"#b76dff","inverse-surface":"#e3e0f8","secondary-fixed":"#71f8e4","on-tertiary-fixed-variant":"#005321","tertiary":"#4ae176","tertiary-fixed":"#6bff8f","on-surface":"#e3e0f8","surface-container-lowest":"#0c0c1d","surface-tint":"#ddb7ff","inverse-on-surface":"#2f2f40","on-primary-container":"#400071","on-tertiary":"#003915","surface-container":"#1e1e2f"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-mobile":"16px","container-max":"1440px",unit:"4px",gutter:"16px","margin-desktop":"32px"},fontFamily:{"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"mono-label":["JetBrains Mono"],"body-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"mono-data":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"headline-md":["24px",{lineHeight:"32px",fontWeight:"700"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"mono-label":["13px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"mono-data":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",fontWeight:"700"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col pt-spacing-margin-desktop"><div class="px-spacing-margin-desktop flex items-center gap-3 mb-10"><img alt="Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLtSihTTaKiyplYafmHhi8Pn0lOq750h0CSaOSsxuTVXFMksn88116iDOr_8MCA-Fk3WycwWLP7kuC4akWgmFhX7q1YJ80IrGsmOC7KBjGDKSPo5b7krux5E_3XH2mr4O-a4Tp5InqI_GH7BUQxQ6XHBcPXmodOagxbfYNHngFTbXNFT_2G1MQFilhVehQTz4d3E2asygywq2i4whZpbOFHOy2qPzLwhzvM8A613zyZD1H3n11Bc2PfZwho"/><span class="font-headline-md text-headline-md tracking-tighter text-primary">SYSTEM_CORE</span></div><nav class="flex-1 px-4 space-y-2" data-active-classes="bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(221,183,255,0.3)]"><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-4">dashboard</span>DASHBOARD</a><a aria-current="page" class="flex items-center px-6 py-4 rounded-lg transition-all font-mono-label bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(221,183,255,0.3)]" data-path="intelligence" href="#"><span class="material-symbols-outlined mr-4">psychology</span>INTELLIGENCE</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="skill-forge" href="#"><span class="material-symbols-outlined mr-4">hardware</span>SKILL_FORGE</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="cinema-ai" href="#"><span class="material-symbols-outlined mr-4">movie</span>CINEMA_AI</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="terminal" href="#"><span class="material-symbols-outlined mr-4">terminal</span>TERMINAL</a></nav><div class="p-6 border-t border-outline-variant/20"><div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl"><div class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_#4ae176]"></div><span class="text-mono-data text-tertiary text-xs uppercase">Uplink Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 z-40 flex items-center justify-between px-spacing-margin-desktop"><div class="flex items-center gap-4 bg-surface-container-low rounded-lg px-4 py-1.5 border border-outline-variant/30"><span class="material-symbols-outlined text-on-surface-variant text-sm">search</span><span class="text-mono-label text-on-surface-variant/60">CMD + K TO SEARCH...</span></div><div class="flex items-center gap-6"><div class="flex flex-col items-end"><span class="text-mono-label text-secondary">OPERATOR_ALPHA</span><span class="text-[10px] text-on-surface-variant/50 font-mono-label">LEVEL 04 ACCESS</span></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover border border-primary/40 p-0.5" src="https://lh3.googleusercontent.com/aida/AP1WRLuyKJ_gaapIJBRvz6xLKxG9dpQXEfe4eb3kgf_W9Swfbdr302PRsizv89Nh9XSyKpuzbcMbn-LYaHibEWC_pWrt4QaQAmSEnwpAduqbVa1MiPKzEJVreE6bUWjnyQY8s8Bj6BIpirnsYAjerUXuzFCsTERe1fxzeGUG-kreJwGJAFk2TXb4PeuJlRd3OPF-T7dlRHVkFpCQC_Dhqa_R99oc9TIssZURDwD_W4lar7GtNJ_4jczzRw-UX04"/></div></header><main class="flex-1 pt-16 bg-surface p-spacing-margin-desktop"><div class="flex flex-col w-full">
+<!-- Header Section: Contextual Intelligence Metadata -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 px-4">
+<div class="space-y-2">
+<div class="flex items-center gap-3">
+<span class="px-2 py-1 bg-primary/10 text-primary font-mono-label text-[10px] tracking-widest uppercase">Protocol: 802.11_INTEL</span>
+<div class="h-px w-12 bg-primary/30"></div>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface tracking-tighter">LEGAL_INTELLIGENCE_FEED</h2>
+<p class="font-mono-data text-on-surface-variant max-w-xl opacity-70">
+                Real-time monitoring of global regulatory shifts, AI governance frameworks, and data sovereignty litigation. Verified for Operator Alpha.
+            </p>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex gap-2">
+<div class="h-2 w-2 rounded-full bg-secondary animate-pulse"></div>
+<div class="h-2 w-2 rounded-full bg-secondary/40"></div>
+<div class="h-2 w-2 rounded-full bg-secondary/20"></div>
+</div>
+<span class="font-mono-label text-secondary text-xs">SCANNING_GLOBAL_NODES...</span>
+</div>
+</div>
+<!-- Masonry Grid via Columns -->
+<div class="columns-1 md:columns-2 lg:columns-3 gap-gutter space-y-gutter px-4">
+<!-- Card 1: GDPR 2.0 -->
+<div class="break-inside-avoid group relative">
+<div class="absolute -inset-0.5 bg-gradient-to-br from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 rounded-xl"></div>
+<div class="relative flex flex-col bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden">
+<!-- Terminal Header -->
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-high border-b border-outline-variant/20">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+</div>
+<span class="font-mono-label text-[10px] text-on-surface-variant/50">~/litigation/privacy/gdpr_v2.md</span>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-tertiary font-mono-label text-xs">#EU_REGULATION</span>
+<span class="text-on-surface-variant/30 font-mono-label text-xs">|</span>
+<span class="text-on-surface-variant/60 font-mono-label text-xs">12 MIN READ</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">The Architectures of GDPR 2.0: Structural Decoupling</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        An in-depth analysis of the upcoming structural changes to the General Data Protection Regulation, focusing on mandatory algorithmic transparency and cross-border data portability mandates.
+                    </p>
+<div class="pt-4 flex items-center justify-between border-t border-outline-variant/10">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-primary">verified_user</span>
+</div>
+<span class="font-mono-data text-xs text-on-surface-variant">TRUST_SCORE: 0.98</span>
+</div>
+<button class="text-secondary font-mono-label text-xs hover:underline flex items-center gap-1">
+                            EXECUTE_READ <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Visual Spotlight -->
+<div class="break-inside-avoid group relative">
+<div class="relative flex flex-col bg-surface-container-lowest rounded-xl border border-primary/20 overflow-hidden shadow-xl">
+<div class="h-48 overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A high-contrast cinematic shot of a server farm glowing with electric purple and teal lights. The aesthetic is cyber-legal, featuring sharp lines, glass reflections, and a sense of cold, high-tech power. Soft atmospheric fog drifts between the racks, illuminated by the radioactive glow of data indicators." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvCGus5XdFERKTCujkQmRQFfTQqK8ruJ5_Qpbbaj2qGwnE37n84REDNJ_nCS9oimW84B4GnQYQ1GIOQkjMRyPQ9cTqnpR9rboitKIxHfLY32-L-_saO4kDgaZDgwHrS_1H0V8_debSiDXmjkipKJlxhVE2UFBGU5a26lPeOHVV5CGw2vin51MkppjHrt1Yi9OgWOLoxFKJVsBtjapsaYJusV_FX9mQjPnvm5Nyduq5mG5qAk5i4x9m"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent"></div>
+</div>
+<div class="p-6 -mt-8 relative z-10">
+<div class="bg-primary text-on-primary w-fit px-3 py-1 font-mono-label text-[10px] mb-4">CRITICAL_UPDATE</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Sovereignty Protocols in Distributed Nodes</h3>
+<p class="font-body-sm text-on-surface-variant mb-4">New standards for edge computing data localization.</p>
+<div class="flex gap-2">
+<span class="px-2 py-0.5 bg-surface-variant rounded text-on-surface-variant font-mono-label text-[10px]">#SECURITY</span>
+<span class="px-2 py-0.5 bg-surface-variant rounded text-on-surface-variant font-mono-label text-[10px]">#NODES</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: LLM Liability -->
+<div class="break-inside-avoid group relative">
+<div class="relative flex flex-col bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-high border-b border-outline-variant/20">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+</div>
+<span class="font-mono-label text-[10px] text-on-surface-variant/50">~/litigation/ai/liability_v4.md</span>
+</div>
+<div class="p-6">
+<div class="mb-4">
+<span class="text-secondary font-mono-label text-xs">#AI_ETHICS</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-2">LLM Liability: The "Black Box" Defense</h3>
+</div>
+<div class="space-y-3 font-mono-data text-sm text-on-surface-variant/80">
+<div class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>CASE_ID:</span>
+<span class="text-primary">884-X-2024</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>JURISDICTION:</span>
+<span class="text-on-surface">FEDERAL_CIRCUIT</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/10 pb-1">
+<span>STATUS:</span>
+<span class="text-tertiary">PENDING_REVIEW</span>
+</div>
+</div>
+<p class="mt-6 font-body-sm text-on-surface-variant">
+                        Who is responsible when a generative model outputs defamatory or legally binding misinformation? Tracking the shift from developer to operator liability.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Card 4: Terminal Snippet -->
+<div class="break-inside-avoid">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-l-4 border-secondary shadow-inner relative overflow-hidden">
+<div class="absolute top-0 right-0 p-2">
+<span class="material-symbols-outlined text-secondary/20 text-4xl">terminal</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-3 h-3 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-mono-label text-secondary text-sm">LIVE_LOG: PRIVACY_WATCH</span>
+</div>
+<div class="font-mono-data text-xs space-y-1 text-on-surface-variant">
+<div class="text-tertiary">[14:02:44] RECV: Data Sovereignty Draft 0.4</div>
+<div>[14:02:45] ADDR: Singapore_Regional_Node</div>
+<div>[14:02:46] STATUS: Analyzing_Syntax...</div>
+<div class="pt-2 text-primary">&gt; New clause detected in section 4.1</div>
+<div class="opacity-40">&gt; No significant threats identified in recent batch.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 5: Data Sovereignty -->
+<div class="break-inside-avoid group relative">
+<div class="relative flex flex-col bg-surface-container-low rounded-xl border border-outline-variant/30 overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-high border-b border-outline-variant/20">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary/40"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-tertiary/40"></div>
+</div>
+<span class="font-mono-label text-[10px] text-on-surface-variant/50">~/legal/sovereignty/global.pdf</span>
+</div>
+<div class="p-6">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4">Digital Borders: The Rise of Data Residency</h3>
+<div class="w-full h-40 bg-cover bg-center rounded-lg mb-4 opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0" data-location="Brussels, Belgium"></div>
+<p class="font-body-md text-on-surface-variant mb-6">
+                        As nations push for digital sovereignty, the architectural reality of the internet is fragmenting into regional silos. Impact report on hyper-scale providers.
+                    </p>
+<div class="flex items-center gap-4">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-variant flex items-center justify-center font-mono-label text-[10px]">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary/40 flex items-center justify-center font-mono-label text-[10px]">MS</div>
+</div>
+<span class="font-mono-label text-[10px] text-on-surface-variant/60">COLLABORATORS: +4 LEGAL_AI</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 6: Interactive Prompt -->
+<div class="break-inside-avoid">
+<div class="bg-primary/5 border-2 border-dashed border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-primary/10 transition-colors">
+<div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl text-primary">add_link</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">SYNC_EXTERNAL_FEED</h4>
+<p class="font-mono-data text-xs text-on-surface-variant mt-2">Connect RSS, Terminal Logs, or Legal API Endpoints</p>
+</div>
+</div>
+</div>
+<!-- Background Decorative Elements -->
+<div class="fixed bottom-0 right-0 -z-10 pointer-events-none opacity-20 overflow-hidden w-full h-full">
+<svg class="absolute bottom-0 right-0 translate-x-1/3 translate-y-1/3" height="100%" width="100%">
+<circle cx="100%" cy="100%" fill="url(#grad1)" r="600"></circle>
+<defs>
+<radialgradient cx="100%" cy="100%" id="grad1" r="100%">
+<stop offset="0%" style="stop-color:var(--primary);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:transparent;stop-opacity:0"></stop>
+</radialgradient>
+</defs>
+</svg>
+</div>
+</div>
+<script>
+    // Micro-interaction: Mimic "scanning" effect on load
+    document.addEventListener('DOMContentLoaded', () => {
+        const cards = document.querySelectorAll('.break-inside-avoid');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 100);
+        });
+
+        // Search highlight interaction
+        const searchBox = document.querySelector('header span.text-mono-label');
+        if(searchBox) {
+            searchBox.addEventListener('mouseover', () => {
+                searchBox.classList.add('text-secondary');
+            });
+            searchBox.addEventListener('mouseout', () => {
+                searchBox.classList.remove('text-secondary');
+            });
+        }
+    });
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/20 py-4 px-spacing-margin-desktop flex items-center justify-between"><div class="flex items-center gap-8"><div class="flex items-center gap-2"><span class="text-mono-label text-on-surface-variant text-xs">UPTIME:</span><span class="text-mono-data text-tertiary text-xs">99.998%</span></div><div class="flex items-center gap-2"><span class="text-mono-label text-on-surface-variant text-xs">LATENCY:</span><span class="text-mono-data text-secondary text-xs">14ms</span></div></div><div class="flex items-center gap-4"><div class="px-3 py-1 bg-tertiary/10 border border-tertiary/30 rounded text-[10px] text-tertiary font-mono-label">DATA_RIGHTS_ACTIVE</div><span class="text-mono-label text-on-surface-variant/40 text-[10px]">v2.0.4-STABLE</span></div></footer></div></body></html>

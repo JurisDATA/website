@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"inverse-on-surface": "#2f2f40", "on-secondary-fixed-variant": "#005048", "on-secondary-fixed": "#00201c", surface: "#121222", "on-tertiary-fixed-variant": "#005321", "primary-container": "#b76dff", "tertiary-container": "#00a74b", "secondary-fixed": "#71f8e4", "tertiary-fixed": "#6bff8f", "inverse-primary": "#842bd2", "on-error-container": "#ffdad6", "on-tertiary-fixed": "#002109", "on-primary-container": "#400071", "primary-fixed-dim": "#ddb7ff", "surface-container": "#1e1e2f", "error-container": "#93000a", "on-primary": "#490080", "on-secondary": "#003731", "inverse-surface": "#e3e0f8", "surface-bright": "#38374a", "surface-container-lowest": "#0c0c1d", background: "#121222", "on-error": "#690005", "surface-container-high": "#29283a", primary: "#ddb7ff", "on-primary-fixed-variant": "#6900b3", "on-secondary-container": "#003f38", secondary: "#4fdbc8", "tertiary-fixed-dim": "#4ae176", "on-tertiary": "#003915", "outline-variant": "#4d4354", "surface-container-highest": "#333345", "surface-variant": "#333345", "surface-tint": "#ddb7ff", "surface-container-low": "#1a1a2b", error: "#ffb4ab", "on-surface": "#e3e0f8", "secondary-container": "#04b4a2", tertiary: "#4ae176", "on-primary-fixed": "#2c0051", "on-background": "#e3e0f8", "secondary-fixed-dim": "#4fdbc8", "surface-dim": "#121222", "primary-fixed": "#f0dbff", outline: "#988d9f", "on-surface-variant": "#cfc2d6", "on-tertiary-container": "#003111"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"container-max": "1440px", unit: "4px", "margin-mobile": "16px", gutter: "16px", "margin-desktop": "32px"}, fontFamily: {"headline-xl": ["Plus Jakarta Sans"], "mono-label": ["JetBrains Mono"], "body-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "mono-data": ["JetBrains Mono"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], headline: ["Plus Jakarta Sans"], display: ["Plus Jakarta Sans"], body: ["Plus Jakarta Sans"], label: ["Jetbrains Mono"]}, fontSize: {}}}};</script><style>@layer base { body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } .recessed-surface { box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4), inset -1px -1px 2px rgba(255,255,255,0.05); } } ::-webkit-scrollbar { display: none; }</style></head><body class="bg-surface font-body-md text-on-surface min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-unit"><div class="w-8 h-8 bg-primary rounded-xl flex items-center justify-center shadow-[0_0_10px_rgba(221,183,255,0.4)]"><span class="material-symbols-outlined text-on-primary text-[20px]">gavel</span></div><span class="font-headline-md tracking-tight uppercase text-primary text-sm ml-2">Legaton AI</span></div><button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-high border border-outline-variant/50"><span class="material-symbols-outlined text-secondary">account_circle</span></button></div></header><main class="relative w-full pt-16 pb-32"><div class="flex flex-col w-full relative overflow-hidden bg-background">
+<!-- Ambient Background Elements -->
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-primary-container blur-[100px] rounded-full"></div>
+<div class="absolute bottom-[20%] left-[-10%] w-[500px] h-[500px] bg-secondary blur-[120px] rounded-full opacity-30"></div>
+</div>
+<!-- Ticker Section -->
+<div class="w-full bg-surface-container-lowest py-2 border-b-2 border-primary overflow-hidden relative z-10 flex items-center shadow-[0_4px_20px_rgba(221,183,255,0.1)]">
+<div class="flex absolute whitespace-nowrap animate-[ticker_30s_linear_infinite] group">
+<div class="flex items-center gap-8 px-4 text-mono-label font-mono-label text-error uppercase tracking-widest">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span> ALERT: CVSS 9.8 IN OPEN-SOURCE LLM FRAMEWORK</span>
+<span class="text-outline-variant">///</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span> COMPLIANCE: SEC MANDATES AI AUDIT LOGS BY Q4</span>
+<span class="text-outline-variant">///</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span> ALERT: ZERO-DAY EXPLOIT DETECTED IN RAG IMPLEMENTATIONS</span>
+<span class="text-outline-variant">///</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> NEWS: EU AI ACT ENFORCEMENT METRICS PUBLISHED</span>
+</div>
+<!-- Duplicate for seamless loop -->
+<div aria-hidden="true" class="flex items-center gap-8 px-4 text-mono-label font-mono-label text-error uppercase tracking-widest">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span> ALERT: CVSS 9.8 IN OPEN-SOURCE LLM FRAMEWORK</span>
+<span class="text-outline-variant">///</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span> COMPLIANCE: SEC MANDATES AI AUDIT LOGS BY Q4</span>
+<span class="text-outline-variant">///</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error animate-pulse"></span> ALERT: ZERO-DAY EXPLOIT DETECTED IN RAG IMPLEMENTATIONS</span>
+<span class="text-outline-variant">///</span>
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> NEWS: EU AI ACT ENFORCEMENT METRICS PUBLISHED</span>
+</div>
+</div>
+</div>
+<style>
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .group:hover { animation-play-state: paused; }
+    </style>
+<div class="max-w-[1440px] mx-auto w-full px-margin-desktop py-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Header -->
+<div class="col-span-full mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<p class="font-mono-label text-mono-label text-secondary mb-2 tracking-widest uppercase">Global Surveillance</p>
+<h1 class="font-headline-xl text-headline-xl text-on-surface">THREAT &amp; COMPLIANCE <span class="text-primary italic">MONITOR</span></h1>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container px-4 py-2 rounded-sm shadow-md">
+<span class="font-mono-label text-mono-label text-outline block mb-1">SYSTEM STATUS</span>
+<span class="font-mono-data text-mono-data text-tertiary flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#4ae176]"></span> OPERATIONAL</span>
+</div>
+<div class="bg-surface-container px-4 py-2 rounded-sm shadow-md">
+<span class="font-mono-label text-mono-label text-outline block mb-1">THREAT LEVEL</span>
+<span class="font-mono-data text-mono-data text-error flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-error shadow-[0_0_8px_#ffb4ab]"></span> ELEVATED</span>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Left Column (Critical Alerts & Featured) -->
+<div class="col-span-1 lg:col-span-8 flex flex-col gap-8">
+<!-- Featured Analysis Bento -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">policy</span>
+                        Regulatory Shifts
+                    </h2>
+<span class="font-mono-label text-mono-label text-primary hover:text-secondary cursor-pointer transition-colors">VIEW ALL ARCHIVES &gt;</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Major Feature Card -->
+<div class="col-span-1 md:col-span-2 relative group overflow-hidden rounded-lg bg-surface-container shadow-xl">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-luminosity group-hover:opacity-60 transition-opacity duration-500" data-alt="A stark, abstract representation of the European Union flag mixed with digital nodes and glowing neon purple and teal circuitry lines, conveying a sense of rigid law meeting advanced technology in a dark cyber aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAl5ktZBxZ_HrwXd9NBQWFlaxmivKp2CUGi0FoUa-COG6U0ON8nmSNwIuxBWZbD482b8WOKa8cP3cjlE7vqNg2PyI_nI3hOE704opWBhj1fUNmdj0nTklFIRYo-nYwg21j2x-qURCM7rO_6Nmt368sXHjNz07D7yQ0OWG_Fmji0_NzTALqiv-UDmLz6YTLYMUvRnA-GbQ82PiCnOn0IpBOglwu3zprwVqsOB6i_m4uApSYvJyY4XuMP')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/80 to-transparent"></div>
+<div class="relative p-8 flex flex-col justify-end h-[400px]">
+<div class="mb-4 flex gap-2">
+<span class="bg-primary/20 text-primary font-mono-label text-mono-label px-2 py-1 rounded-sm border border-primary/30 backdrop-blur-sm shadow-[0_0_10px_rgba(221,183,255,0.2)]">EU AI ACT</span>
+<span class="bg-secondary/20 text-secondary font-mono-label text-mono-label px-2 py-1 rounded-sm border border-secondary/30 backdrop-blur-sm">ENFORCEMENT</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4 group-hover:text-primary transition-colors duration-300">Enforcement Metrics Publication: High-Risk System Audits Surge</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-6">Initial data from Q1 reveals a 340% increase in mandatory compliance audits for Generative AI systems deployed in financial and healthcare sectors across the Eurozone.</p>
+<!-- Mini Data Viz -->
+<div class="flex gap-8 border-t border-outline-variant/30 pt-4">
+<div>
+<span class="font-mono-label text-mono-label text-outline block">AUDITS INITIATED</span>
+<span class="font-headline-md text-headline-md text-on-surface">1,248</span>
+</div>
+<div>
+<span class="font-mono-label text-mono-label text-outline block">NON-COMPLIANCE RATE</span>
+<span class="font-headline-md text-headline-md text-error">14.2%</span>
+</div>
+<div class="flex-grow flex items-end pb-1">
+<svg class="w-full h-8 text-primary" preserveaspectratio="none" viewbox="0 0 100 20">
+<polyline fill="none" points="0,15 20,12 40,18 60,5 80,8 100,2" stroke="currentColor" stroke-width="2"></polyline>
+<circle class="animate-pulse" cx="100" cy="2" fill="currentColor" r="2"></circle>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Cards -->
+<div class="bg-surface-container p-6 rounded-lg shadow-md group hover:bg-surface-container-high transition-colors">
+<span class="font-mono-label text-mono-label text-secondary block mb-2">SEC REGULATION</span>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-secondary transition-colors">Mandatory Audit Logs Proposed for Public Firms</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">New SEC proposals require public companies to maintain immutable 5-year logs of all automated trading decisions driven by machine learning.</p>
+<div class="flex justify-between items-center mt-auto">
+<span class="font-mono-data text-mono-data text-outline">T-MINUS 60 DAYS</span>
+<button class="text-secondary p-2 rounded-full hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-lg shadow-md group hover:bg-surface-container-high transition-colors">
+<span class="font-mono-label text-mono-label text-tertiary block mb-2">COPYRIGHT LAW</span>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3 group-hover:text-tertiary transition-colors">Supreme Court Denies Cert in Scraping Case</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">The long-standing dispute over fair use in training data takes a turn as the highest court declines to intervene in the lower court's ruling.</p>
+<div class="flex justify-between items-center mt-auto">
+<span class="font-mono-data text-mono-data text-outline">PRECEDENT SET</span>
+<button class="text-tertiary p-2 rounded-full hover:bg-tertiary/10 transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Vulnerability Terminal -->
+<section class="mt-4">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-error">bug_report</span>
+                        Critical LLM Vulnerabilities
+                    </h2>
+</div>
+<div class="bg-[#020203] rounded-lg p-1 shadow-[inset_0_4px_20px_rgba(0,0,0,0.8)] border border-outline-variant/20 relative overflow-hidden">
+<!-- Scanline effect -->
+<div class="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,3px_100%] z-10 opacity-20"></div>
+<div class="bg-[#020203] p-6 font-mono-data text-mono-data h-[300px] overflow-y-auto" id="vuln-terminal">
+<div class="text-outline mb-4">root@legaton-sec:~# scan-intel --type=vulnerability --severity=critical</div>
+<div class="mb-4">
+<span class="text-error">[CRITICAL]</span> <span class="text-on-surface">CVE-2024-8991</span> - <span class="text-secondary">Prompt Injection via RAG Document Poisoning</span>
+<div class="text-outline pl-4 mt-1">Impact: Remote Code Execution (RCE) on processing server.</div>
+<div class="text-outline pl-4">Vectors: PDF metadata, hidden markdown tables.</div>
+<div class="text-tertiary pl-4 mt-1">&gt; Patch available in v2.4.1. Immediate update recommended.</div>
+</div>
+<div class="mb-4">
+<span class="text-error">[CRITICAL]</span> <span class="text-on-surface">CVE-2024-9102</span> - <span class="text-secondary">Model Extraction via Timing Attack</span>
+<div class="text-outline pl-4 mt-1">Impact: Confidential model weights exposed through inference latency analysis.</div>
+<div class="text-outline pl-4">Vectors: High-frequency API calls.</div>
+<div class="text-primary pl-4 mt-1">&gt; Mitigated by implementing request jitter (see SEC-CONF-04).</div>
+</div>
+<div class="mb-4">
+<span class="text-error">[CRITICAL]</span> <span class="text-on-surface">UNASSIGNED</span> - <span class="text-secondary">System Prompt Leakage in Multimodal Agents</span>
+<div class="text-outline pl-4 mt-1">Impact: Exposure of proprietary instructions and API keys injected into context.</div>
+<div class="text-outline pl-4">Vectors: Adversarial image inputs containing specific pixel patterns.</div>
+<div class="text-error pl-4 mt-1">&gt; ZERO-DAY. Active exploitation detected in the wild. Implement strict output filtering.</div>
+</div>
+<div class="flex items-center text-primary mt-6">
+<span>monitoring active</span><span class="w-2 h-4 bg-primary ml-2 animate-[pulse_1s_step-end_infinite]"></span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar: Live Feed -->
+<div class="col-span-1 lg:col-span-4 flex flex-col h-full">
+<div class="bg-surface-container flex flex-col h-full rounded-lg shadow-xl border-l-2 border-primary/50 relative overflow-hidden">
+<!-- Blurred accent behind feed -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[50px] rounded-full pointer-events-none"></div>
+<div class="p-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-container-high z-10">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary animate-pulse">sensors</span>
+                        Live Intel Feed
+                    </h3>
+<div class="flex gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_5px_#ddb7ff]"></span>
+</div>
+</div>
+<div class="flex-grow p-4 overflow-y-auto space-y-6 z-10 custom-scrollbar" id="live-feed">
+<!-- Feed Item 1 -->
+<div class="relative pl-4 border-l border-secondary/30 group hover:border-secondary transition-colors">
+<div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-secondary group-hover:shadow-[0_0_8px_#4fdbc8] transition-shadow"></div>
+<span class="font-mono-label text-mono-label text-outline text-[10px] block mb-1">JUST NOW • REUTERS</span>
+<p class="font-body-sm text-body-sm text-on-surface">Major cloud provider announces automated compliance checks for all deployed fine-tuned models starting next month.</p>
+</div>
+<!-- Feed Item 2 -->
+<div class="relative pl-4 border-l border-error/30 group hover:border-error transition-colors">
+<div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-error group-hover:shadow-[0_0_8px_#ffb4ab] transition-shadow"></div>
+<span class="font-mono-label text-mono-label text-outline text-[10px] block mb-1">12 MIN AGO • CISA ALERT</span>
+<p class="font-body-sm text-body-sm text-on-surface">Warning issued regarding targeted phishing campaigns using deepfake voice synthesis of corporate executives.</p>
+</div>
+<!-- Feed Item 3 -->
+<div class="relative pl-4 border-l border-primary/30 group hover:border-primary transition-colors">
+<div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-primary group-hover:shadow-[0_0_8px_#ddb7ff] transition-shadow"></div>
+<span class="font-mono-label text-mono-label text-outline text-[10px] block mb-1">45 MIN AGO • LEGAL TECH INSIDER</span>
+<p class="font-body-sm text-body-sm text-on-surface">Top 50 law firm integrates proprietary contract analysis AI; claims 40% reduction in review times.</p>
+</div>
+<!-- Feed Item 4 -->
+<div class="relative pl-4 border-l border-outline-variant group hover:border-on-surface transition-colors opacity-70">
+<div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-outline-variant"></div>
+<span class="font-mono-label text-mono-label text-outline text-[10px] block mb-1">1 HR AGO • BLOOMBERG LAW</span>
+<p class="font-body-sm text-body-sm text-on-surface">Patent office rejects latest application attempting to name an AI system as sole inventor.</p>
+</div>
+<!-- Feed Item 5 -->
+<div class="relative pl-4 border-l border-outline-variant group hover:border-on-surface transition-colors opacity-50">
+<div class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-outline-variant"></div>
+<span class="font-mono-label text-mono-label text-outline text-[10px] block mb-1">3 HRS AGO • TECHCRUNCH</span>
+<p class="font-body-sm text-body-sm text-on-surface">New startup raises $50M to build 'constitutional' guardrails for open-source AI deployment.</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-high border-t border-outline-variant/30 z-10">
+<button class="w-full py-2 bg-transparent border border-secondary text-secondary font-mono-label text-mono-label rounded-sm hover:bg-secondary/10 transition-colors shadow-[0_0_10px_rgba(79,219,200,0.1)]">
+                        FILTER FEED BY SECTOR
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<style>
+    /* Custom scrollbar for specific containers */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+        display: block;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(30, 30, 47, 0.5); /* surface-container */
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(152, 141, 159, 0.5); /* outline */
+        border-radius: 4px;
+    }
+    #vuln-terminal::-webkit-scrollbar {
+        width: 8px;
+        display: block;
+    }
+    #vuln-terminal::-webkit-scrollbar-track {
+        background: #020203;
+    }
+    #vuln-terminal::-webkit-scrollbar-thumb {
+        background: rgba(221, 183, 255, 0.2); /* primary */
+        border-radius: 0px;
+    }
+</style>
+<script>
+    // Simple script to slightly randomize terminal scroll to feel alive
+    document.addEventListener('DOMContentLoaded', () => {
+        const terminal = document.getElementById('vuln-terminal');
+        if(terminal) {
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+    });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest border-t border-outline-variant/30" data-active-classes="text-primary border-t-2 border-primary bg-primary/5"><div class="flex justify-around items-center h-16 px-unit"><a class="flex flex-col items-center justify-center flex-1 h-full transition-all text-on-surface-variant" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-mono-label text-[10px] mt-1">HOME</span></a><a class="flex flex-col items-center justify-center flex-1 h-full transition-all text-on-surface-variant" data-path="intel" href="#"><span class="material-symbols-outlined text-[22px]">analytics</span><span class="font-mono-label text-[10px] mt-1">INTEL</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 h-full transition-all text-primary border-t-2 border-primary bg-primary/5" data-path="monitoring" href="#"><span class="material-symbols-outlined text-[22px]">visibility</span><span class="font-mono-label text-[10px] mt-1">MONITOR</span></a><a class="flex flex-col items-center justify-center flex-1 h-full transition-all text-on-surface-variant" data-path="legaton" href="#"><span class="material-symbols-outlined text-[22px]">smart_toy</span><span class="font-mono-label text-[10px] mt-1">AI</span></a><a class="flex flex-col items-center justify-center flex-1 h-full transition-all text-on-surface-variant" data-path="forge" href="#"><span class="material-symbols-outlined text-[22px]">terminal</span><span class="font-mono-label text-[10px] mt-1">FORGE</span></a></div></nav></body></html>

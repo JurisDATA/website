@@ -1,0 +1,51 @@
+:root {
+	/*
+	  JurisDATA — Galactic / Cyber-Legal theme overrides
+	  Source: Miro board uXjVHByuwX8= (final palette + typography rules)
+	          Stitch project 8177823146573612939 (Silk Dark system)
+
+	  Rule: dark mode = private info (dark blue base),
+	        light mode = public info (teal-green accent),
+	        purple = highlights, logo, small accents.
+
+	  Drop-in replacement for src/styles/theme.css. Adjust contrast as needed.
+	*/
+
+	/* Brand palette */
+	--jd-dark-blue: #1c1b40;
+	--jd-purple: #5a42a3;
+	--jd-lilac: #baaee9;
+	--jd-teal: #34dca2;
+	--jd-light-gray: #f1f2f4;
+	--jd-ultra-light-lilac: #e4e4f2;
+
+	/* Core surfaces and text */
+	--color-bg: light-dark(var(--jd-light-gray), var(--jd-dark-blue));
+	--color-bg-subtle: light-dark(#ffffff, #23214f);
+	--color-text: light-dark(var(--jd-dark-blue), var(--jd-light-gray));
+	--color-text-secondary: light-dark(#46436b, var(--jd-lilac));
+	--color-muted: light-dark(#6d6a8f, #9a95c0);
+	--color-border: light-dark(#d8d6ea, #38356a);
+	--color-border-subtle: light-dark(var(--jd-ultra-light-lilac), #2b2957);
+	--color-surface: light-dark(var(--jd-ultra-light-lilac), #24224f);
+
+	/* Brand / links / buttons.
+	   Light = public info -> teal; dark = private -> lilac readable on dark blue;
+	   purple stays for highlights and the logo. */
+	--color-brand: light-dark(#0e8f74, var(--jd-lilac));
+	--color-brand-hover: light-dark(#0b7761, #d4ccf5);
+	--color-on-brand: light-dark(#ffffff, var(--jd-dark-blue));
+	--color-brand-ring: color-mix(in srgb, var(--jd-purple) 35%, transparent);
+
+	/* Typography — load these families in astro.config.mjs (fonts array) */
+	--font-heading: "Josefin Sans", var(--font-body);
+	--font-body: "Poppins", sans-serif;
+	--font-mono: "JetBrains Mono", monospace;
+
+	/* Accent used for highlights and "toques coquetos" */
+	--jd-accent: var(--jd-purple);
+
+	/* Shape / density from Silk Dark */
+	--radius: 4px;
+	--radius-lg: 8px;
+}

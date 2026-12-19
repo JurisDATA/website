@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}input:focus{outline:none;box-shadow:inset 0 -2px 0 0 #4fdbc8;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"error-container": "#93000a", "on-tertiary-fixed": "#002109", "on-secondary-fixed": "#00201c", "on-surface": "#e3e0f8", "primary-container": "#b76dff", "on-primary": "#490080", "on-secondary": "#003731", "on-primary-container": "#400071", "surface-variant": "#333345", "tertiary-container": "#00a74b", outline: "#988d9f", "inverse-on-surface": "#2f2f40", "on-error": "#690005", "on-tertiary-fixed-variant": "#005321", "surface-container-highest": "#333345", "on-surface-variant": "#cfc2d6", "on-primary-fixed": "#2c0051", "secondary-fixed-dim": "#4fdbc8", "outline-variant": "#4d4354", "secondary-container": "#04b4a2", "on-background": "#e3e0f8", "surface-tint": "#ddb7ff", "on-secondary-fixed-variant": "#005048", "inverse-surface": "#e3e0f8", primary: "#ddb7ff", "on-secondary-container": "#003f38", "surface-bright": "#38374a", "primary-fixed-dim": "#ddb7ff", error: "#ffb4ab", "on-tertiary": "#003915", "on-primary-fixed-variant": "#6900b3", "surface-dim": "#121222", surface: "#121222", tertiary: "#4ae176", "surface-container-low": "#1a1a2b", "surface-container": "#1e1e2f", "primary-fixed": "#f0dbff", "inverse-primary": "#842bd2", background: "#121222", "secondary-fixed": "#71f8e4", secondary: "#4fdbc8", "surface-container-high": "#29283a", "on-error-container": "#ffdad6", "tertiary-fixed": "#6bff8f", "tertiary-fixed-dim": "#4ae176", "on-tertiary-container": "#003111", "surface-container-lowest": "#0c0c1d"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"container-max": "1440px", "margin-mobile": "16px", unit: "4px", "margin-desktop": "32px", gutter: "16px"}, fontFamily: {"headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "mono-data": ["JetBrains Mono"], "headline-xl": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "mono-label": ["JetBrains Mono"], "headline-lg-mobile": ["Plus Jakarta Sans"], headline: ["Plus Jakarta Sans"], display: ["Plus Jakarta Sans"], body: ["Plus Jakarta Sans"], label: ["Jetbrains Mono"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "mono-data": ["14px", {lineHeight: "20px", fontWeight: "400"}], "headline-xl": ["40px", {lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "800"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "700"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "mono-label": ["13px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", fontWeight: "700"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface flex min-h-screen overflow-hidden">
+<aside class="w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col pt-margin-desktop hidden lg:flex">
+<div class="px-margin-desktop flex items-center gap-3 mb-10">
+<div class="w-8 h-8 bg-primary-container flex items-center justify-center rounded-lg shadow-[0_0_10px_rgba(183,109,255,0.3)]">
+<span class="material-symbols-outlined text-on-primary-container text-xl">terminal</span>
+</div>
+<span class="font-headline-md tracking-tighter text-primary">CYBER-CORE</span>
+</div>
+<nav class="flex-1 px-4 space-y-2"><a aria-current="page" class="flex items-center px-6 py-4 rounded-lg transition-all font-mono-label bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(221,183,255,0.3)]" data-path="home" href="#"><span class="material-symbols-outlined mr-4">home</span>HOME</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="legaton" href="#"><span class="material-symbols-outlined mr-4">chat</span>LEGATON</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="monitoring" href="#"><span class="material-symbols-outlined mr-4">monitoring</span>MONITORING</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="intelligence" href="#"><span class="material-symbols-outlined mr-4">psychology</span>INTEL</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="skill-forge" href="#"><span class="material-symbols-outlined mr-4">build</span>FORGE</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="cinema-ai" href="#"><span class="material-symbols-outlined mr-4">movie</span>CINEMA</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="about" href="#"><span class="material-symbols-outlined mr-4">info</span>ABOUT</a></nav>
+<div class="p-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
+<div class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_#4ae176]"></div>
+<span class="text-mono-data text-tertiary text-xs uppercase">System Online</span>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col h-screen overflow-y-auto">
+<header class="sticky top-0 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 z-40 flex items-center justify-between px-gutter lg:px-margin-desktop">
+<div class="lg:hidden flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<span class="font-headline-md tracking-tighter text-primary text-sm">CYBER-CORE</span>
+</div>
+<div class="hidden lg:flex items-center gap-4 bg-surface-container-low rounded-lg px-4 py-1.5 border border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<span class="text-mono-label text-on-surface-variant/60">CMD + K TO SEARCH...</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex flex-col items-end">
+<span class="text-mono-label text-secondary">GUEST_USER</span>
+<span class="text-[10px] text-on-surface-variant/50 font-mono-label">READ_ONLY ACCESS</span>
+</div>
+<div class="w-8 h-8 rounded-full border border-primary/50 overflow-hidden bg-surface-container">
+<div class="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 p-gutter lg:p-margin-desktop bg-surface relative">
+<!-- Interactive Background Shader -->
+<div class="fixed inset-0 pointer-events-none opacity-10 z-0">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="cyberGrid" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#ddb7ff" stop-opacity="0.1"></stop>
+<stop offset="100%" stop-color="#4fdbc8" stop-opacity="0.1"></stop>
+</lineargradient>
+<pattern height="4" id="gridPattern" patternunits="userSpaceOnUse" width="4">
+<path d="M 4 0 L 0 0 0 4" fill="none" stroke="#333345" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#cyberGrid)" height="100" width="100"></rect>
+<rect fill="url(#gridPattern)" height="100" width="100"></rect>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col w-full gap-gutter max-w-container-max mx-auto">
+<!-- Top Header Row / Status Bar -->
+<div class="flex flex-col md:flex-row justify-between items-end gap-gutter mb-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-3 mb-2">
+<span class="text-mono-label text-secondary uppercase tracking-[0.2em]">System Status</span>
+<div class="h-[1px] w-12 bg-secondary/30"></div>
+</div>
+<h1 class="font-headline-xl text-headline-lg md:text-headline-xl text-on-surface tracking-tighter">NEURAL_COMMAND_CENTER</h1>
+</div>
+<div class="flex gap-8 items-center bg-surface-container-lowest p-4 border-b-2 border-primary shadow-[inset_0_-2px_10px_rgba(221,183,255,0.1)] rounded-t-lg">
+<div class="flex flex-col items-end">
+<span class="text-mono-label text-on-surface-variant/50 text-[10px]">UPLINK_STABILITY</span>
+<span class="text-mono-data text-tertiary">NOMINAL_99.2%</span>
+</div>
+<div class="flex flex-col items-end border-l border-outline-variant/30 pl-8">
+<span class="text-mono-label text-on-surface-variant/50 text-[10px]">ACTIVE_NODES</span>
+<span class="text-mono-data text-primary">1,204_SYNCED</span>
+</div>
+</div>
+</div>
+<!-- Main Knowledge Matrix Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- LEFT PANEL: Terminal & Advantages -->
+<div class="col-span-12 lg:col-span-3 flex flex-col gap-gutter">
+<div class="flex-1 bg-surface-container-lowest border border-outline-variant/20 rounded-lg overflow-hidden flex flex-col shadow-[0_10px_30px_rgba(0,0,0,0.5)] min-h-[300px]">
+<div class="bg-surface-container px-4 py-2 border-b border-outline-variant/30 flex justify-between items-center">
+<span class="text-mono-label text-on-surface text-xs flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span> SYSTEM_LOG
+</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">terminal</span>
+</div>
+<div class="flex-1 p-4 font-mono-data text-[12px] leading-relaxed text-secondary/80 overflow-y-auto space-y-3 bg-[#020203] shadow-[inset_0_0_20px_rgba(0,0,0,1)]" id="terminal-stream"><div class="transform transition-all duration-500 text-tertiary">&gt; [14:34:01] SYNCING Compliance Matrix... 92% achieved.</div><div class="transform transition-all duration-500 text-on-surface">&gt; [14:34:05] AI REGULATION: New directive regarding LLM discovery.</div><div class="transform transition-all duration-500 text-on-surface-variant">&gt; [14:34:09] NEURAL NETWORK: Stabilizing latent clusters.</div><div class="transform transition-all duration-500 text-secondary">&gt; [14:34:14] SCANNING Global Legal Repositories...</div><div class="transform transition-all duration-500 text-error">&gt; [14:34:18] ENCRYPTION VULNERABILITY detected in client port 8802.</div><div class="transform transition-all duration-500 text-primary">&gt; [14:34:21] UPDATING skillforge: Arbitration Synthesis (v4.2).</div><div class="transform transition-all duration-500 text-error">&gt; [14:34:26] PRIVACY BREACH: Sector 9 data-leaked. Isolated.</div><div class="transform transition-all duration-500 text-tertiary">&gt; [14:34:30] SYNCING Compliance Matrix... 92% achieved.</div><div class="transform transition-all duration-500 text-on-surface">&gt; [14:34:34] AI REGULATION: New directive regarding LLM discovery.</div><div class="transform transition-all duration-500 text-on-surface-variant">&gt; [14:34:38] NEURAL NETWORK: Stabilizing latent clusters.</div><div class="transform transition-all duration-500 text-secondary">&gt; [14:34:42] SCANNING Global Legal Repositories...</div><div class="transform transition-all duration-500 text-error">&gt; [14:34:45] ENCRYPTION VULNERABILITY detected in client port 8802.</div><div class="transform transition-all duration-500 text-primary">&gt; [14:34:49] UPDATING skillforge: Arbitration Synthesis (v4.2).</div><div class="transform transition-all duration-500 text-error">&gt; [14:34:53] PRIVACY BREACH: Sector 9 data-leaked. Isolated.</div><div class="transform transition-all duration-500 text-tertiary">&gt; [14:34:57] SYNCING Compliance Matrix... 92% achieved.</div><div class="transform transition-all duration-500 text-on-surface">&gt; [14:35:01] AI REGULATION: New directive regarding LLM discovery.</div></div>
+</div>
+<div class="bg-surface-container rounded-lg border border-outline-variant/20 p-5 flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary via-transparent to-transparent"></div>
+<div class="flex items-center gap-3 mb-2 relative z-10">
+<span class="material-symbols-outlined text-primary">speed</span>
+<h3 class="font-headline-md text-sm uppercase text-on-surface">High-Velocity</h3>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant relative z-10">
+Optimized tensor routing reduces latency by 47% compared to standard API calls. Localized caching ensures immediate response times.
+</p>
+</div>
+</div>
+<!-- CENTER PANEL: Hero & Radial -->
+<div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter"><div class="bg-gradient-to-r from-primary/20 to-secondary/20 border border-primary/30 rounded-xl p-6 mb-gutter flex items-center justify-between group hover:border-primary transition-all cursor-pointer"><div class="flex items-center gap-6"><div class="w-16 h-16 bg-primary-container rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(183,109,255,0.4)] group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-on-primary-container text-3xl">chat_bubble</span></div><div><h3 class="font-headline-md text-xl text-on-surface mb-1">Launch Legaton Chat</h3><p class="text-on-surface-variant text-sm">Agent Document Collaboration &amp; Synthesis</p></div></div><button class="px-8 py-3 bg-primary text-on-primary font-mono-label rounded-lg shadow-[0_0_15px_rgba(221,183,255,0.3)] hover:shadow-[0_0_25px_rgba(221,183,255,0.5)] transition-all flex items-center gap-2">INITIALIZE_CHAT <span class="material-symbols-outlined text-sm">arrow_forward</span></button></div>
+<div class="relative flex-1 bg-surface-container-low border border-primary/30 rounded-xl overflow-hidden flex flex-col items-center justify-center p-8 group min-h-[500px]">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary/10 blur-[100px] rounded-full group-hover:bg-primary/20 transition-all"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-secondary/10 blur-[100px] rounded-full group-hover:bg-secondary/20 transition-all"></div>
+<div class="relative z-10 text-center w-full">
+<h2 class="font-headline-xl text-3xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-container to-secondary mb-4 tracking-tight">
+Deploy Precision Intelligence
+</h2>
+<p class="font-body-md text-sm text-on-surface-variant max-w-md mx-auto mb-8">
+Engineered neural patterns for high-stakes environments. Mitigate hallucination risk, automate compliance, and scale your cognitive architecture securely.
+</p>
+<div class="relative w-64 h-64 mx-auto flex items-center justify-center mb-8">
+<svg class="absolute inset-0 w-full h-full -rotate-90 transform" viewbox="0 0 100 100">
+<circle class="text-surface-variant" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="2"></circle>
+<circle class="text-primary drop-shadow-[0_0_8px_rgba(221,183,255,0.8)]" cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-dasharray="282.7" stroke-dashoffset="22.6" stroke-width="3"></circle>
+<circle class="text-secondary/40" cx="50" cy="50" fill="none" r="38" stroke="currentColor" stroke-dasharray="238.7" stroke-dashoffset="40" stroke-width="1"></circle>
+</svg>
+<div class="flex flex-col items-center">
+<span class="text-mono-data text-primary text-4xl font-headline-xl leading-none">99.9%</span>
+<span class="text-mono-label text-on-surface-variant mt-2">PINPOINT ACCURACY</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="px-6 py-3 bg-primary text-on-primary font-mono-label rounded-lg shadow-[0_0_20px_rgba(221,183,255,0.2)] hover:shadow-[0_0_30px_rgba(221,183,255,0.4)] transition-all">
+INITIALIZE_FORGE
+</button>
+<button class="px-6 py-3 bg-transparent border border-secondary text-secondary font-mono-label rounded-lg hover:bg-secondary/10 transition-colors">
+VIEW_DOCUMENTATION
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT PANEL: Deployment Pathways -->
+<div class="col-span-12 lg:col-span-3 flex flex-col gap-gutter">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-mono-label text-secondary text-sm tracking-widest uppercase">Deployment Pathways</h3>
+<span class="material-symbols-outlined text-secondary text-sm">account_tree</span>
+</div>
+<!-- Free Tier -->
+<div class="group bg-surface-container border border-outline-variant/30 hover:border-primary/50 transition-all rounded-lg p-5 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-surface-variant rounded flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">code_blocks</span>
+</div>
+<span class="text-mono-data text-[10px] text-on-surface-variant bg-surface-variant px-2 py-0.5 rounded">OPEN_ACCESS</span>
+</div>
+<div>
+<div class="text-primary font-headline-md text-sm mb-1 uppercase tracking-tighter">Customizable by User</div>
+<div class="font-mono-label text-[10px] text-outline mb-2">$0.00 / FOREVER</div>
+<div class="text-on-surface-variant/70 text-xs font-body-sm">Access raw neural patterns. Build, test, and deploy custom frameworks on your own infrastructure.</div>
+</div>
+<button class="w-full py-2 mt-2 bg-surface-variant text-on-surface font-mono-label text-[10px] rounded hover:bg-outline-variant/30 transition-colors">
+START_BUILDING
+</button>
+</div>
+<!-- Paid Tier -->
+<div class="group bg-surface-container border border-secondary/30 hover:border-secondary transition-all rounded-lg p-5 flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute top-0 inset-x-0 h-0.5 bg-gradient-to-r from-secondary to-tertiary"></div>
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 bg-secondary/20 rounded flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<span class="text-mono-data text-[10px] text-secondary bg-secondary/10 px-2 py-0.5 rounded border border-secondary/30">ENTERPRISE</span>
+</div>
+<div>
+<div class="text-secondary font-headline-md text-sm mb-1 uppercase tracking-tighter">Done-For-You Integration</div>
+<div class="font-mono-label text-[10px] text-outline mb-2">CUSTOM_PRICING</div>
+<div class="text-on-surface-variant/70 text-xs font-body-sm">Fully managed, legally compliant AI deployment. We handle infrastructure and security audits.</div>
+</div>
+<button class="w-full py-2 mt-2 bg-secondary text-on-secondary font-mono-label text-[10px] rounded hover:shadow-[0_0_15px_rgba(79,219,200,0.5)] transition-all">
+REQUEST_PROPOSAL
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom FAQ / Extra Info Overlay -->
+<div class="mt-8 border-t border-outline-variant/20 pt-8">
+<div class="flex items-center gap-4 mb-6">
+<h2 class="font-headline-md text-lg text-on-surface">Frequently Asked Questions</h2>
+<div class="flex-1 h-px bg-gradient-to-r from-outline-variant/30 to-transparent"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-5 rounded-lg border border-outline-variant/20">
+<h4 class="font-mono-label text-sm text-primary mb-2">Hallucination Prevention?</h4>
+<p class="text-xs text-on-surface-variant">Constrained decoding architecture coupled with Retrieval-Augmented Generation (RAG) strictly bounded to verified legal databases.</p>
+</div>
+<div class="bg-surface-container-low p-5 rounded-lg border border-outline-variant/20">
+<h4 class="font-mono-label text-sm text-primary mb-2">Data Privacy?</h4>
+<p class="text-xs text-on-surface-variant">Strict Zero-Retention policy for inputs. Enterprise deployments run on isolated VPCs ensuring proprietary data never leaves your environment.</p>
+</div>
+<div class="bg-surface-container-low p-5 rounded-lg border border-outline-variant/20">
+<h4 class="font-mono-label text-sm text-primary mb-2">Integration Timeline?</h4>
+<p class="text-xs text-on-surface-variant">Standard enterprise deployments are operational within 14-21 days, including infrastructure provisioning and security audits.</p>
+</div>
+</div>
+</div>
+<footer class="mt-12 py-6 border-t border-outline-variant/20 flex flex-col sm:flex-row justify-between items-center gap-4">
+<div class="flex gap-4 text-xs font-mono-label text-outline">
+<a class="hover:text-secondary" href="#">API DOCS</a>
+<a class="hover:text-secondary" href="#">GUIDES</a>
+<a class="hover:text-secondary" href="#">FAQ</a>
+</div>
+<p class="text-[10px] font-mono-label text-outline/50">© 2024 CYBER-CORE SYSTEMS. ALL RIGHTS RESERVED.</p>
+</footer>
+</div>
+</main>
+</div>
+<script>
+    const terminal = document.getElementById('terminal-stream');
+    const logs = [
+      { m: "SCANNING Global Legal Repositories...", c: "text-secondary" },
+      { m: "ENCRYPTION VULNERABILITY detected in client port 8802.", c: "text-error" },
+      { m: "UPDATING skillforge: Arbitration Synthesis (v4.2).", c: "text-primary" },
+      { m: "PRIVACY BREACH: Sector 9 data-leaked. Isolated.", c: "text-error" },
+      { m: "SYNCING Compliance Matrix... 92% achieved.", c: "text-tertiary" },
+      { m: "AI REGULATION: New directive regarding LLM discovery.", c: "text-on-surface" },
+      { m: "NEURAL NETWORK: Stabilizing latent clusters.", c: "text-on-surface-variant" }
+    ];
+
+    let currentLog = 0;
+    function addLog() {
+      if(!terminal) return;
+      const log = logs[currentLog];
+      const div = document.createElement('div');
+      div.className = `opacity-0 transform translate-y-2 transition-all duration-500 ${log.c}`;
+      div.innerHTML = `> [${new Date().toLocaleTimeString('en-GB', { hour12: false })}] ${log.m}`;
+      terminal.appendChild(div);
+      
+      div.offsetHeight;
+      div.classList.remove('opacity-0', 'translate-y-2');
+      
+      if(terminal.children.length > 8) {
+          terminal.removeChild(terminal.firstChild);
+      }
+      terminal.scrollTop = terminal.scrollHeight;
+      currentLog = (currentLog + 1) % logs.length;
+    }
+
+    setInterval(addLog, 4000);
+</script>
+</body></html>

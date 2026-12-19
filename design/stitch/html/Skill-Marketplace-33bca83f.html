@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#c4b5fd", "inverse-primary": "#a5b4fc", "inverse-surface": "#2e3040", "error-container": "#fee2e2", "on-surface-variant": "#585a68", "tertiary-container": "#a78bfa", "on-secondary-container": "#585a68", "secondary": "#6c6e7e", "on-secondary-fixed": "#1a1b26", "outline-variant": "#d0d2dc", "surface-variant": "#dcdee4", "surface-bright": "#edeef4", "primary-fixed-dim": "#a5b4fc", "on-surface": "#2e3040", "tertiary-fixed": "#ede9fe", "on-error-container": "#991b1b", "surface-dim": "#d4d6dc", "primary-fixed": "#e0e2ff", "background": "#e8eaf0", "on-background": "#2e3040", "on-primary-fixed": "#1e1b4b", "surface": "#e8eaf0", "on-secondary-fixed-variant": "#404252", "secondary-container": "#d8dae6", "primary-container": "#818cf8", "inverse-on-surface": "#e8eaf0", "on-primary": "#ffffff", "on-primary-fixed-variant": "#4338ca", "secondary-fixed": "#d8dae6", "primary": "#6366f1", "on-tertiary-fixed-variant": "#5b21b6", "surface-container": "#e2e4ea", "tertiary": "#7c3aed", "surface-container-high": "#dcdee4", "on-tertiary-container": "#3b1f63", "error": "#dc2626", "on-tertiary": "#ffffff", "on-primary-container": "#e0e2ff", "on-error": "#ffffff", "on-tertiary-fixed": "#2e1065", "surface-tint": "#6366f1", "surface-container-low": "#e5e7ed", "surface-container-highest": "#d6d8de", "on-secondary": "#ffffff", "secondary-fixed-dim": "#b8baca", "outline": "#8a8c9a", "surface-container-lowest": "#f0f2f8" }, "fontFamily": { "headline": ["Plus Jakarta Sans"], "display": ["Plus Jakarta Sans"], "body": ["Plus Jakarta Sans"], "label": ["Plus Jakarta Sans"] } } } }</script><style>@layer base { body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } .neo-raised { box-shadow: 6px 6px 12px rgba(0,0,0,0.08), -6px -6px 12px rgba(255,255,255,0.6); } .neo-inset { box-shadow: inset 4px 4px 8px rgba(0,0,0,0.06), inset -4px -4px 8px rgba(255,255,255,0.5); } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body text-on-surface min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-6 flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 flex items-center justify-center neo-raised rounded-xl text-primary"><span class="material-symbols-outlined font-semibold">shield_lock</span></div><span class="font-headline font-semibold text-lg tracking-tight">Store</span></div><div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-md"><span class="material-symbols-outlined text-on-primary text-[20px]">person</span></div></div></header><main class="relative w-full pt-16 pb-32 min-h-screen"><div class="flex flex-col w-full px-6 space-y-8">
+<!-- Hero / Introduction -->
+<section class="flex flex-col gap-2 mt-4">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span class="text-xs font-semibold tracking-widest uppercase">The Neural Exchange</span>
+</div>
+<h1 class="font-headline text-3xl font-semibold text-on-surface leading-tight">
+      Acquire the <span class="text-primary">Intelligence</span> of Tomorrow.
+    </h1>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-[90%]">
+      Tactile access to curated neural patterns and high-order logic skills.
+    </p>
+</section>
+<!-- Category Filter (Tactile Controls) -->
+<section class="w-full">
+<div class="flex gap-4 overflow-x-auto pb-4 -mx-6 px-6 no-scrollbar" id="category-scroller">
+<button class="category-btn flex-shrink-0 px-5 py-3 rounded-xl neo-inset text-primary text-sm font-semibold transition-all" onclick="filterSkills('all')">
+        All Skills
+      </button>
+<button class="category-btn flex-shrink-0 px-5 py-3 rounded-xl neo-raised text-on-surface-variant text-sm font-semibold transition-all active:shadow-none" onclick="filterSkills('ml')">
+        Machine Learning
+      </button>
+<button class="category-btn flex-shrink-0 px-5 py-3 rounded-xl neo-raised text-on-surface-variant text-sm font-semibold transition-all active:shadow-none" onclick="filterSkills('prompt')">
+        Prompt Engineering
+      </button>
+<button class="category-btn flex-shrink-0 px-5 py-3 rounded-xl neo-raised text-on-surface-variant text-sm font-semibold transition-all active:shadow-none" onclick="filterSkills('ethics')">
+        Ethics
+      </button>
+</div>
+</section>
+<!-- Skill Grid -->
+<section class="grid grid-cols-1 gap-8">
+<!-- Skill Card 1 -->
+<div class="flex flex-col rounded-3xl neo-raised p-5 space-y-4 group">
+<div class="relative w-full h-48 rounded-2xl overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="A cinematic, high-detail digital art piece of a futuristic courtroom where a glowing blue holographic brain is being cross-examined. The lighting is moody with deep indigo and violet hues, resembling a high-tech cyberpunk legal setting. Sharp focus on digital light particles and sleek metallic surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvQDK9u0n_-jCgkCYSVex1ZfTazQl8cxjXuUic7nqdDSX9Xap-rHBCUR1Z0M-uqGilpWnD0eeeevSO0RoU4lx4OOQLAyT5Qkr_cnmI2uqLtnahvAIKUUbAVbf44FOjVsSL0lP56Sop9OxIOxYTF7bQjwVRgG_JMShRcRT-XufHg9OkV7qFxxj382zorkVtyqyO496J3mVcXG-vWnoPStPTWJJhKQm5EWhvbOj-APx8XEKya8OxtEog">
+<div class="absolute top-3 right-3 px-3 py-1 bg-surface/80 backdrop-blur-md rounded-full text-[10px] font-bold text-primary uppercase tracking-tighter">Legal Tech</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline font-semibold text-lg text-on-surface">Mastering AI Depositions</h3>
+<span class="text-primary font-bold">$149</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2">Protocol for utilizing LLMs to simulate and analyze witness testimony with 98% accuracy.</p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary-container flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-tertiary-container flex items-center justify-center text-[10px] font-bold">AI</div>
+</div>
+<button class="w-12 h-12 rounded-full neo-raised flex items-center justify-center text-primary hover:text-tertiary transition-colors active:shadow-inner">
+<span class="material-symbols-outlined">add_shopping_cart</span>
+</button>
+</div>
+</div>
+<!-- Skill Card 2 -->
+<div class="flex flex-col rounded-3xl neo-raised p-5 space-y-4 group">
+<div class="relative w-full h-48 rounded-2xl overflow-hidden shadow-inner">
+<img class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" data-alt="Abstract visualization of data privacy. A glowing violet shield made of complex geometric nodes protecting a core of light. Dark galactic background with distant nebulas in magenta and indigo. Minimalist, sophisticated, and highly technological aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6H1KxXmdgwuLDzNdJ1Qu_z5H1Wsz0S1g8OTRjAZzBePub4kGcyvtH_fTFzbASbZFZv9MooGd2lGQrxYUhZn8NE52ZitvOgZPEpeosWZTpeYup5KbiFysMPAhmxrI-krcWhVD8-PgH7oU9jgMsKNYDortWLqB9UUmTB8l8rt7O6Ift4pqu-EfZrpUEb4XDAd9mtujr5u1qXoyQKVXRhPTAXDQYhqhP59-Umnb9DgRtlKO2Cn8RFqlY">
+<div class="absolute top-3 right-3 px-3 py-1 bg-surface/80 backdrop-blur-md rounded-full text-[10px] font-bold text-primary uppercase tracking-tighter">Compliance</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<h3 class="font-headline font-semibold text-lg text-on-surface">Privacy Audit Pro</h3>
+<span class="text-primary font-bold">$210</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2">End-to-end framework for auditing black-box models for GDPR and CCPA data leakage.</p>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-tertiary">star</span>
+<span class="text-xs font-semibold text-on-surface-variant">4.9 (1.2k enrollees)</span>
+</div>
+<button class="w-12 h-12 rounded-full neo-raised flex items-center justify-center text-primary hover:text-tertiary transition-colors active:shadow-inner">
+<span class="material-symbols-outlined">bolt</span>
+</button>
+</div>
+</div>
+<!-- Skill Card 3 (Bento Style Variation) -->
+<div class="flex flex-col rounded-3xl neo-raised p-6 bg-gradient-to-br from-surface to-surface-container-low border-none">
+<div class="flex gap-4 items-center mb-4">
+<div class="w-14 h-14 rounded-2xl neo-inset flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<div>
+<h3 class="font-headline font-semibold text-on-surface">Neural Architecture</h3>
+<p class="text-xs text-on-surface-variant">Advanced ML Mastery</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mb-4">
+<div class="p-3 rounded-xl neo-inset bg-surface/50 text-center">
+<span class="block text-xl font-bold text-primary">12</span>
+<span class="text-[10px] uppercase text-on-surface-variant">Modules</span>
+</div>
+<div class="p-3 rounded-xl neo-inset bg-surface/50 text-center">
+<span class="block text-xl font-bold text-tertiary">40h</span>
+<span class="text-[10px] uppercase text-on-surface-variant">Video</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-2xl neo-raised font-semibold text-on-surface-variant active:shadow-inner flex items-center justify-center gap-2 transition-all">
+        View Syllabus <span class="material-symbols-outlined text-sm">arrow_forward_ios</span>
+</button>
+</div>
+</section>
+<!-- Special Offer (Empty State Style Highlight) -->
+<section class="neo-inset rounded-[2.5rem] p-8 flex flex-col items-center text-center space-y-4">
+<div class="w-20 h-20 rounded-full neo-raised flex items-center justify-center text-primary bg-surface animate-pulse">
+<span class="material-symbols-outlined text-4xl">rocket_launch</span>
+</div>
+<div class="space-y-1">
+<h4 class="font-headline font-semibold text-xl text-on-surface">Skill Bundling is Live</h4>
+<p class="text-sm text-on-surface-variant px-4">Combine 3 ML skills and get "Ethics in AGI" as a free augment.</p>
+</div>
+<button class="px-8 py-3 rounded-full bg-primary text-on-primary font-semibold shadow-lg shadow-primary/20 flex items-center gap-2">
+      Explore Bundles <span class="material-symbols-outlined text-sm">auto_fix_high</span>
+</button>
+</section>
+<script>
+    function filterSkills(category) {
+      const btns = document.querySelectorAll('.category-btn');
+      btns.forEach(btn => {
+        btn.classList.remove('neo-inset', 'text-primary');
+        btn.classList.add('neo-raised', 'text-on-surface-variant');
+      });
+      
+      const activeBtn = event.currentTarget;
+      activeBtn.classList.remove('neo-raised', 'text-on-surface-variant');
+      activeBtn.classList.add('neo-inset', 'text-primary');
+
+      // Haptic-like feedback
+      if (window.navigator && window.navigator.vibrate) {
+        window.navigator.vibrate(10);
+      }
+    }
+
+    // Scroll reveal logic
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-4');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.neo-raised').forEach(el => {
+      el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+      observer.observe(el);
+    });
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .floating {
+      animation: float 4s ease-in-out infinite;
+    }
+  </style>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl" data-active-classes="text-primary neo-inset"><div class="flex justify-around items-center h-20 px-4 gap-2"><a class="flex flex-col items-center justify-center w-16 h-16 rounded-xl transition-all text-on-surface-variant" data-path="home" href="#"><span class="material-symbols-outlined">home</span><span class="text-[10px] font-semibold mt-1">Home</span></a><a class="flex flex-col items-center justify-center w-16 h-16 rounded-xl transition-all text-on-surface-variant" data-path="blog" href="#"><span class="material-symbols-outlined">article</span><span class="text-[10px] font-semibold mt-1">Blog</span></a><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-16 rounded-xl transition-all text-primary neo-inset" data-path="store" href="#"><span class="material-symbols-outlined">grid_view</span><span class="text-[10px] font-semibold mt-1">Store</span></a><a class="flex flex-col items-center justify-center w-16 h-16 rounded-xl transition-all text-on-surface-variant" data-path="me" href="#"><span class="material-symbols-outlined">account_circle</span><span class="text-[10px] font-semibold mt-1">Me</span></a></div></nav></body></html>
