@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex, nofollow" />
+	<meta name="referrer" content="no-referrer" />
+	<title>Resumen Diario — 2026-12-19 — JurisDATA</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+	<style>
+		:root {
+			--bg: #0c0b1c;
+			--bg-2: #1c1b40;
+			--surface: #121126;
+			--surface-2: #191735;
+			--border: #35325f;
+			--border-soft: #2a2850;
+			--text: #f1f2f4;
+			--muted: #b9b5d8;
+			--lilac: #baaee9;
+			--purple: #5a42a3;
+			--teal: #34dca2;
+			--font-head: "Josefin Sans", "Poppins", sans-serif;
+			--font-body: "Poppins", system-ui, sans-serif;
+			--font-mono: "JetBrains Mono", ui-monospace, monospace;
+			--radius: 14px;
+			color-scheme: dark;
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			min-height: 100vh;
+			color: var(--text);
+			font-family: var(--font-body);
+			line-height: 1.55;
+			background:
+				radial-gradient(1100px 520px at 12% -8%, rgba(90, 66, 163, 0.38), transparent 60%),
+				radial-gradient(900px 480px at 92% 4%, rgba(52, 220, 162, 0.1), transparent 58%),
+				linear-gradient(180deg, #12112a 0%, var(--bg) 55%);
+			background-attachment: fixed;
+		}
+		.wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+		a { color: var(--teal); }
+		.top { padding: 42px 0 26px; border-bottom: 1px solid var(--border-soft); }
+		.kicker {
+			margin: 0 0 10px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			letter-spacing: 0.16em;
+			color: var(--teal);
+			text-transform: uppercase;
+		}
+		h1 {
+			margin: 0;
+			font-family: var(--font-head);
+			font-weight: 700;
+			font-size: clamp(34px, 5vw, 56px);
+			line-height: 1.02;
+			letter-spacing: 0.005em;
+			color: #fff;
+		}
+		.subtitle { margin: 12px 0 18px; max-width: 70ch; color: var(--muted); font-size: 15px; }
+		.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+		.badge {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 5px 11px;
+			border: 1px solid var(--border);
+			border-radius: 999px;
+			background: rgba(25, 23, 53, 0.85);
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--lilac);
+			white-space: nowrap;
+		}
+		.badge--lock { border-color: rgba(52, 220, 162, 0.45); color: var(--teal); }
+		.archive {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 6px;
+			margin-top: 14px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--muted);
+		}
+		.archive-label { letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+		.archive a {
+			padding: 3px 8px;
+			border: 1px solid var(--border-soft);
+			border-radius: 6px;
+			color: var(--lilac);
+			text-decoration: none;
+		}
+		.archive a:hover { border-color: var(--lilac); color: #fff; }
+		.archive a[aria-current="page"] { border-color: var(--teal); color: var(--teal); background: rgba(52, 220, 162, 0.1); }
+		main { display: grid; gap: 30px; padding-top: 34px; padding-bottom: 40px; }
+		.section {
+			min-width: 0;
+			padding: 18px 18px 14px;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			background: linear-gradient(180deg, rgba(35, 33, 79, 0.82), rgba(16, 15, 36, 0.92));
+			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+		}
+		.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+		.section-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+		.sec-num { font-family: var(--font-mono); font-size: 12px; color: var(--teal); letter-spacing: 0.12em; }
+		.section h2 {
+			margin: 0;
+			font-family: var(--font-head);
+			font-size: clamp(24px, 2.4vw, 32px);
+			line-height: 1.08;
+			color: #fff;
+			letter-spacing: 0.008em;
+		}
+		.sec-count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+		.controls { display: flex; gap: 8px; }
+		.controls button {
+			width: 38px;
+			height: 38px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			background: rgba(18, 17, 38, 0.85);
+			color: var(--lilac);
+			font-size: 22px;
+			line-height: 1;
+			cursor: pointer;
+			transition: border-color 0.15s, color 0.15s, opacity 0.15s;
+		}
+		.controls button:hover:not(:disabled) { border-color: var(--teal); color: var(--teal); }
+		.controls button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+		.controls button:disabled { opacity: 0.3; cursor: default; }
+		.dots { display: flex; gap: 6px; margin: 0 0 8px; min-height: 8px; }
+		.dot {
+			width: 7px;
+			height: 7px;
+			padding: 0;
+			border: 0;
+			border-radius: 999px;
+			background: var(--border);
+			cursor: pointer;
+			transition: width 0.2s, background 0.2s;
+		}
+		.dot.is-active { width: 22px; background: var(--teal); }
+		.track {
+			display: flex;
+			width: 100%;
+			max-width: 100%;
+			min-width: 0;
+			gap: 16px;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			scroll-behavior: smooth;
+			padding: 4px 2px 14px;
+			scrollbar-width: thin;
+			scrollbar-color: var(--purple) transparent;
+			outline: none;
+		}
+		.track::-webkit-scrollbar { height: 8px; }
+		.track::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 999px; }
+		.card {
+			flex: 0 0 min(430px, 86vw);
+			scroll-snap-align: start;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			padding: 18px;
+			border: 1px solid var(--border-soft);
+			border-radius: 12px;
+			background: linear-gradient(180deg, #16152f, #100f24);
+		}
+		.card-top { display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+		.card-top .n { color: var(--teal); }
+		.card h3 {
+			margin: 0;
+			font-family: var(--font-head);
+			font-size: 23px;
+			font-weight: 700;
+			line-height: 1.16;
+			color: #fff;
+		}
+		.card p { margin: 0; font-size: 14.2px; color: #dddaf0; }
+		.where {
+			margin: 0;
+			padding: 9px 11px;
+			border-left: 2px solid var(--teal);
+			border-radius: 0 8px 8px 0;
+			background: rgba(52, 220, 162, 0.07);
+			font-size: 13.2px;
+			color: #d9f7ec;
+		}
+		.where b { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); font-weight: 500; }
+		.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+		.tag {
+			padding: 3px 8px;
+			border: 1px solid rgba(186, 174, 233, 0.32);
+			border-radius: 999px;
+			background: rgba(90, 66, 163, 0.2);
+			font-family: var(--font-mono);
+			font-size: 10.5px;
+			color: var(--lilac);
+		}
+		.card-foot {
+			margin-top: auto;
+			padding-top: 10px;
+			border-top: 1px solid var(--border-soft);
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--muted);
+		}
+		.card-foot a { color: var(--teal); text-decoration: none; border-bottom: 1px dotted rgba(52, 220, 162, 0.5); }
+		.card-foot a:hover { color: #fff; border-bottom-color: #fff; }
+		.empty { margin: 0; padding: 18px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); font-size: 14px; }
+		.foot { padding: 24px 0 44px; border-top: 1px solid var(--border-soft); color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
+		.foot p { margin: 0; }
+		@media (max-width: 640px) {
+			.top { padding-top: 28px; }
+			.section { padding: 14px 12px 10px; }
+			.controls button { width: 34px; height: 34px; }
+			.card { padding: 15px; }
+			.card h3 { font-size: 21px; }
+		}
+		@media print {
+			body { background: #fff; color: #111; }
+			.controls, .dots { display: none; }
+			.track { display: block; overflow: visible; padding: 0; }
+			.card { break-inside: avoid; margin-bottom: 12px; border-color: #ccc; background: #fff; }
+			.badge, .archive a { border-color: #999; color: #111; }
+		}
+	</style>
+</head>
+<body data-slide-label="Ir al elemento">
+	<header class="top">
+		<div class="wrap">
+			<p class="kicker">JURISDATA // DAILY BRIEF</p>
+			<h1>Resumen Diario</h1>
+			<p class="subtitle">Las noticias de las últimas 24 horas en siete carruseles.</p>
+			<div class="meta">
+				<span class="badge">Fecha · sábado, 19 de diciembre de 2026</span>
+				<span class="badge badge--lock">Acceso restringido · equipo de desarrollo</span>
+				<span class="badge">Elementos · 34</span>
+			</div>
+			<nav class="archive" aria-label="Archivo del resumen">
+				<span class="archive-label">Archivo del resumen</span>
+				<a href="/daily-brief/2026-12-19" aria-current="page">2026-12-19</a>
+			</nav>
+		</div>
+	</header>
+	<main class="wrap">
+			<section class="section" data-section="cyber" aria-labelledby="seccion-cyber">
+		<div class="section-head">
+			<div class="section-title">
+				<span class="sec-num">01</span>
+				<h2 id="seccion-cyber">Ciberseguridad</h2>
+				<span class="sec-count">5 elementos</span>
+			</div>
+			<div class="controls"><button type="button" class="prev" aria-label="Carrusel anterior">&#8249;</button><button type="button" class="next" aria-label="Carrusel siguiente">&#8250;</button></div>
+		</div>
+			<div class="dots"></div>
+			<div class="track" tabindex="0">
+			<article class="card">
+				<div class="card-top"><span class="n">01</span><span>2026-12-19</span></div>
+				<h3>CISA añade dos fallos de Acronis Backup a su catálogo de explotados</h3>
+					<p>La Agencia de Ciberseguridad y Seguridad de Infraestructura (CISA) de Estados Unidos añadió el viernes dos fallos graves del complemento Acronis Backup para cPanel y WebHost Manager (WHM) a su catálogo de vulnerabilidades explotadas. Afectan a Linux anterior a la compilación 1.9.3.1039 y hay parche en 1.9.3 HF5.</p>
+					<p>Los fallos CVE-2026-152070 y CVE-2026-152079, con puntaje 8,8, permiten escalar privilegios locales e inyectar comandos en el sistema operativo. Equipos de hosting y administradores deberían aplicar la actualización y revisar si el servidor estuvo expuesto.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#vulnerabilidades</span><span class="tag">#CISA</span><span class="tag">#Acronis</span></div>
+				<div class="card-foot">Fuente: <a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener noreferrer">The Hacker News</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
+				<h3>SonicWall parcha un fallo crítico con intentos de explotación</h3>
+					<p>SonicWall publicó parches para CVE-2026-152654, una vulnerabilidad de puntaje 9,8 en los equipos SMA 1000 con firmware 12.4.x. El fallo permite saltar la autenticación de la interfaz de programación de aplicaciones (API) de administración y, según el fabricante, hay intentos de explotación sospechosos sin confirmar en clientes.</p>
+					<p>Los modelos afectados incluyen 6210, 7210 y 8200v hasta la versión 12.4.3-03670. La corrección está en 12.4.3-04052; mientras se aplica, SonicWall recomienda restringir el acceso administrativo y Secure Shell (SSH) a redes de confianza y revisar cuentas y registros.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#SonicWall</span><span class="tag">#vulnerabilidad</span><span class="tag">#redes</span></div>
+				<div class="card-foot">Fuente: <a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" target="_blank" rel="noopener noreferrer">The Hacker News</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">03</span><span>2026-12-19</span></div>
+				<h3>Google dispara un fallo crítico del kernel de Linux sin MPTCP</h3>
+					<p>Un investigador de Google Project Zero, Jann Horn, logró activar el fallo CVE-2026-98432 del kernel de Linux usando una sola conexión TCP normal, sin necesidad de Multipath TCP (MPTCP). La falla es una condición de carrera al manejar opciones IP de conexiones IPv4 nuevas.</p>
+					<p>Horn hizo la prueba en un kernel modificado que ampliaba la ventana de tiempo y no afirma que el ataque sea práctico hoy. El parche existe desde octubre; los administradores deben confirmar que sus servidores Linux lo tienen aplicado.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#Linux</span><span class="tag">#kernel</span><span class="tag">#Google Project Zero</span></div>
+				<div class="card-foot">Fuente: <a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener noreferrer">The Hacker News</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">04</span><span>2026-12-18</span></div>
+				<h3>HMRC ocultó una brecha que afectó a 8,5 millones de personas</h3>
+					<p>La agencia tributaria británica, His Majesty&#x27;s Revenue and Customs (HMRC), conocía desde 2023 un fallo de 2017 en un servidor Oracle WebLogic y no lo corrigió porque consideró el riesgo aceptable. Meses después, atacantes robaron nombres y direcciones de 8,5 millones de personas que no fueron informadas.</p>
+					<p>La Oficina del Comisionado de Información del Reino Unido reprendió el viernes a HMRC por no aplicar el parche CVE-2017-10271. El caso resalta la importancia de corregir vulnerabilidades antiguas y de notificar a los afectados por brechas de datos personales.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#brecha de datos</span><span class="tag">#Reino Unido</span><span class="tag">#privacidad</span></div>
+				<div class="card-foot">Fuente: <a href="https://therecord.media/british-tax-agency-hacked-and-never-told-victims" target="_blank" rel="noopener noreferrer">The Record</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
+				<h3>Microsoft adelanta a 2027 su plan de cifrado poscuántico</h3>
+					<p>Microsoft adelantó al final de 2027, desde 2029, la migración de sus productos críticos a criptografía híbrida poscuántica, después de que la Agencia de Seguridad Nacional de Estados Unidos advirtiera que avances en inteligencia artificial amenazan la criptografía actual.</p>
+					<p>La empresa se unió a la Alianza de Criptografía Poscuántica de la Linux Foundation y prevé herramientas para principios de 2027 que detecten cifrado obsoleto y riesgos en código. El plan obliga a sus clientes a revisar contratos, certificados y sistemas heredados.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#poscuántico</span><span class="tag">#Microsoft</span><span class="tag">#Reuters</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.spokesman.com/stories/2026/dec/18/microsoft-speeds-up-post-quantum-encryption-overha/" target="_blank" rel="noopener noreferrer">The Spokesman-Review / Reuters</a></div>
+			</article>
+			</div>
+	</section>
+	<section class="section" data-section="reg" aria-labelledby="seccion-reg">
+		<div class="section-head">
+			<div class="section-title">
+				<span class="sec-num">02</span>
+				<h2 id="seccion-reg">Regulación UE/DACH</h2>
+				<span class="sec-count">5 elementos</span>
+			</div>
+			<div class="controls"><button type="button" class="prev" aria-label="Carrusel anterior">&#8249;</button><button type="button" class="next" aria-label="Carrusel siguiente">&#8250;</button></div>
+		</div>
+			<div class="dots"></div>
+			<div class="track" tabindex="0">
+			<article class="card">
+				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
+				<h3>El Bundestag aprueba tres meses de retención de direcciones IP</h3>
+					<p>El Parlamento alemán (Bundestag) aprobó que los proveedores de internet guarden durante tres meses las direcciones IP y datos de conexión de todos los usuarios desde 2027, sin sospecha concreta. La oposición califica la medida de desproporcionada.</p>
+					<p>El Ministerio del Interior defendió la norma ante el pleno como favorable a la libertad, mientras críticos advierten sobre vigilancia masiva. La decisión reabre en Alemania el debate sobre la constitucionalidad de la retención de datos y su efecto en la privacidad.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#regulación</span><span class="tag">#Alemania</span><span class="tag">#privacidad</span><span class="tag">#datos</span></div>
+				<div class="card-foot">Fuente: <a href="https://netzpolitik.org/2026/vorratsdatenspeicherung-bundestag-beschliesst-drei-monate-speicherfrist/" target="_blank" rel="noopener noreferrer">netzpolitik.org</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
+				<h3>El Gobierno alemán planea que la cartera d-you envíe ubicación</h3>
+					<p>La cartera digital d-you, que prevé operar el 2 de enero de 2027, promete que los comercios no rastreen dónde se identifican los usuarios. Un documento del Ministerio Digital muestra que se planea compartir datos de ubicación con bancos, según netzpolitik.org.</p>
+					<p>La propuesta permitiría a entidades financieras recibir la ubicación de quienes usan la billetera, lo que debilita la promesa de privacidad a semanas del lanzamiento. El debate es si ese dato evita fraudes o crea una vía de seguimiento.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#regulación</span><span class="tag">#Alemania</span><span class="tag">#privacidad</span><span class="tag">#billetera digital</span></div>
+				<div class="card-foot">Fuente: <a href="https://netzpolitik.org/2026/vorstoss-der-bundesregierung-digitale-brieftasche-d-you-soll-standortdaten-uebermitteln/" target="_blank" rel="noopener noreferrer">netzpolitik.org</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
+				<h3>BGH: proveedores de cookies también responden sin consentimiento</h3>
+					<p>El Tribunal Federal de Justicia de Alemania (BGH) estableció que, si se instala una cookie sin consentimiento, no solo responde el operador del sitio web, sino también el proveedor de la cookie. La decisión se conoció en un proceso de revisión del jueves.</p>
+					<p>La sentencia refuerza la responsabilidad de terceros que suministran tecnologías de seguimiento bajo el Reglamento General de Protección de Datos (RGPD) europeo. Las empresas deben revisar sus contratos y activar cookies solo con autorización.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#regulación</span><span class="tag">#Alemania</span><span class="tag">#RGPD</span><span class="tag">#cookies</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.heise.de/news/BGH-Cookie-Anbieter-koennen-selbst-fuer-fehlende-Einwilligung-haften-11566035.html" target="_blank" rel="noopener noreferrer">heise online</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">04</span><span>2026-12-18</span></div>
+				<h3>eBay se compromete a ajustar prácticas para cumplir el DSA</h3>
+					<p>El coordinador alemán de Servicios Digitales, dependiente de la Agencia Federal de Redes, cerró el expediente abierto contra eBay tras casi un año. La plataforma asumió varios cambios para cumplir el Reglamento de Servicios Digitales (DSA) de la Unión Europea.</p>
+					<p>El caso muestra cómo las autoridades nacionales aplican las obligaciones de transparencia, moderación y gestión de riesgos para plataformas en línea. eBay deberá sostener los ajustes y la autoridad vigilará su cumplimiento efectivo.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#regulación</span><span class="tag">#Unión Europea</span><span class="tag">#DSA</span><span class="tag">#eBay</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.heise.de/news/eBay-will-sich-DSA-Vorschriften-anpassen-11566696.html" target="_blank" rel="noopener noreferrer">heise online</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
+				<h3>Partes del Reglamento de IA de la UE ya rigen en Irlanda del Norte</h3>
+					<p>Tras la decisión conjunta entre el Reino Unido y la Unión Europea del 10 de noviembre de 2026, partes del Reglamento de Inteligencia Artificial europeo se aplican en Irlanda del Norte. La norma no rige allí por completo y las obligaciones recaen sobre todo en proveedores y fabricantes de productos físicos.</p>
+					<p>La guía británica señala que el alcance depende de sistemas de inteligencia artificial integrados en productos puestos en el mercado norirlandés, sin importar dónde se establezca la empresa. El análisis de Freshfields advierte que también pueden estar implicados proveedores de IA de terceros y otros actores de la cadena.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#regulación</span><span class="tag">#Unión Europea</span><span class="tag">#Irlanda del Norte</span><span class="tag">#inteligencia artificial</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.freshfields.com/en/our-thinking/blogs/technology-quotient/eu-ai-act-unpacked-35-application-in-northern-ireland-what-global-businesses-102of7q" target="_blank" rel="noopener noreferrer">Freshfields</a></div>
+			</article>
+			</div>
+	</section>
+	<section class="section" data-section="ai" aria-labelledby="seccion-ai">
+		<div class="section-head">
+			<div class="section-title">
+				<span class="sec-num">03</span>
+				<h2 id="seccion-ai">Inteligencia artificial</h2>
+				<span class="sec-count">5 elementos</span>
+			</div>
+			<div class="controls"><button type="button" class="prev" aria-label="Carrusel anterior">&#8249;</button><button type="button" class="next" aria-label="Carrusel siguiente">&#8250;</button></div>
+		</div>
+			<div class="dots"></div>
+			<div class="track" tabindex="0">
+			<article class="card">
+				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
+				<h3>Anthropic cierra sobre 2 billones de dólares de capitalización</h3>
+					<p>Las acciones de Anthropic subieron 12,8 % el viernes y cerraron en un récord de 155,07 dólares. Con 13.370 millones de acciones en circulación tras su salida a bolsa, la empresa alcanzó un valor de mercado de 2,07 billones de dólares, por encima de los 1,84 billones del día anterior.</p>
+					<p>La compañía entra al índice Nasdaq-100 el lunes 21 de diciembre, y J.P. Morgan estima compras de fondos por unos 12.700 millones de dólares. El hito muestra cómo los inversores pasivos empiezan a concentrar peso en los desarrolladores de modelos de inteligencia artificial.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#Anthropic</span><span class="tag">#mercados</span><span class="tag">#Nasdaq</span></div>
+				<div class="card-foot">Fuente: <a href="https://stockanalysis.com/news/anthropic-closes-above-2-trillion-market-cap/" target="_blank" rel="noopener noreferrer">StockAnalysis</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">02</span><span>2026-12-19</span></div>
+				<h3>Anthropic bloquea a Claude la investigación de preentrenamiento</h3>
+					<p>Anthropic amplió sus salvaguardas para que Claude rechace solicitudes ligadas al preentrenamiento de modelos de lenguaje: datos de entrenamiento, tokenizadores, arquitecturas, optimizadores y escalado. Busca frenar mejoras algorítmicas que reduzcan el cómputo necesario, llamadas multiplicadores de cómputo.</p>
+					<p>La compañía retrasó al menos seis semanas su próxima gran ejecución de preentrenamiento y aplicará una espera de 14 días antes de usar un modelo avanzado para construir el siguiente. Aclara que no bloquea investigaciones ajenas a los modelos de lenguaje, como sistemas financieros o de recomendación.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#Anthropic</span><span class="tag">#Claude</span><span class="tag">#seguridad</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html" target="_blank" rel="noopener noreferrer">CNBC / Reuters</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
+				<h3>Skydive de OpenAI llega a Windows con una hora gratis semanal</h3>
+					<p>OpenAI llevó Skydive, el modo que permite a ChatGPT controlar la computadora con la voz, a la aplicación de escritorio para Windows. La función había llegado antes a macOS y permite gestionar tareas mediante instrucciones habladas mientras el asistente actúa en pantalla.</p>
+					<p>Hasta el 2 de enero de 2027, ChatGPT Plus y Business Standard pueden probarla gratis una hora por semana; luego queda para planes superiores. La promoción no cubre por ahora al Espacio Económico Europeo (EEE), Reino Unido ni Suiza.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#OpenAI</span><span class="tag">#agentes</span><span class="tag">#Windows</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control" target="_blank" rel="noopener noreferrer">The Verge</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">04</span><span>2026-12-19</span></div>
+				<h3>Un investigador de DeepMind renuncia y alerta sobre la IA</h3>
+					<p>Neel Nanda, investigador de Google DeepMind, dejó la empresa y advirtió sobre un posible accidente grave, comparable a Chernóbil, si no se establecen más controles al desarrollo de la inteligencia artificial. Lo dijo en una entrevista con The Guardian.</p>
+					<p>Según El Tiempo, Nanda considera que la competencia entre grandes tecnológicas acelera sistemas cuyos riesgos aún no se entienden del todo. Su salida aviva el debate sobre la velocidad de los laboratorios frente a la seguridad.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#DeepMind</span><span class="tag">#seguridad</span><span class="tag">#Google</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.eltiempo.com/tecnosfera/inteligencia-artificial/neel-nanda-investigador-de-google-deepmind-renuncia-y-advierte-sobre-un-posible-chernobil-de-la-ia-si-no-se-establecen-controles-a-esta-tecnologia-3610609" target="_blank" rel="noopener noreferrer">El Tiempo</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
+				<h3>India propone apagar chatbots de IA para jóvenes de 13 a 15 años</h3>
+					<p>La Comisión Nacional para la Protección de los Derechos del Niño (NCPCR) de India publicó un borrador que propone desactivar los chatbots y compañeros de inteligencia artificial para jóvenes de 13 a 15 años. Para los de 16 y 17 años plantea salvaguardas específicas.</p>
+					<p>El texto también sugiere prohibir feeds algorítmicos para menores de 18 y exigir consentimiento parental verificable a los menores de 13. Está abierto a consulta pública, y la decisión final recae en el Ministerio de Electrónica y Tecnología de la Información (MeitY).</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#India</span><span class="tag">#menores</span><span class="tag">#regulación</span></div>
+				<div class="card-foot">Fuente: <a href="https://indianexpress.com/article/business/no-ai-companions-doomscrolling-india-proposes-sweeping-social-media-curbs-kids-11011829" target="_blank" rel="noopener noreferrer">The Indian Express</a></div>
+			</article>
+			</div>
+	</section>
+	<section class="section" data-section="models" aria-labelledby="seccion-models">
+		<div class="section-head">
+			<div class="section-title">
+				<span class="sec-num">04</span>
+				<h2 id="seccion-models">Modelos nuevos</h2>
+				<span class="sec-count">4 elementos</span>
+			</div>
+			<div class="controls"><button type="button" class="prev" aria-label="Carrusel anterior">&#8249;</button><button type="button" class="next" aria-label="Carrusel siguiente">&#8250;</button></div>
+		</div>
+			<div class="dots"></div>
+			<div class="track" tabindex="0">
+			<article class="card">
+				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
+				<h3>Gemini Helium: Google lanza un modelo rápido y barato</h3>
+					<p>Google lanzó Gemini Helium, un modelo de rango medio para tareas de alto volumen, agentes en paralelo y programación. Reemplaza a Gemini 4 Hydrogen, que tenía un mes en el mercado, con más velocidad, 1 millón de tokens de contexto y un nivel mínimo de razonamiento para desarrolladores.</p>
+					<p>Google afirma que el modelo usa más de 40 % menos tokens de salida y reduce 20–30 % el costo en pruebas internas de código. Sus mejoras son incrementales frente a los líderes y los datos son en buena parte propios; conviene validarlo en tareas reales.</p>
+					<p class="where"><b>Dónde acceder:</b> Interfaz para desarrolladores de Gemini, Google AI Studio, Antigravity y la app de Gemini. Precio: 1,50 y 7,50 dólares por millón de tokens de entrada y salida; contexto de 1 millón de tokens.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#modelos</span><span class="tag">#Google</span><span class="tag">#Gemini</span><span class="tag">#Helium</span></div>
+				<div class="card-foot">Fuente: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener noreferrer">Google Blog</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
+				<h3>OpenAI presenta GPT-Live-1.2 con video y pantalla en vivo</h3>
+					<p>OpenAI lanzó GPT-Live-1.2, un modelo de voz full-duplex que escucha, habla y procesa video o pantalla compartida a la vez. Es el modelo de voz por defecto en ChatGPT, Codex y Dots para suscriptores, con 41 voces en ChatGPT y 40 en la interfaz de programación.</p>
+					<p>La interfaz suma el ajuste speech_eagerness para regular la rapidez de respuesta. OpenAI advierte que el modelo puede perder movimientos rápidos, leer mal textos pequeños o dar por terminado un paso que se saltó, por lo que recomienda supervisar sus acciones.</p>
+					<p class="where"><b>Dónde acceder:</b> ChatGPT de pago (iOS y Android, con video en vivo y pantalla compartida), Codex, Dots y la interfaz para desarrolladores de OpenAI.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#modelos</span><span class="tag">#OpenAI</span><span class="tag">#voz</span><span class="tag">#tiempo real</span></div>
+				<div class="card-foot">Fuente: <a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener noreferrer">OpenAI</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
+				<h3>Meta abre Muse Glimmer 1.5, un modelo local de 30.000 millones</h3>
+					<p>Meta publicó Muse Glimmer 1.5, un modelo multimodal denso de 30.000 millones de parámetros con pesos bajo licencia Apache 2.0. La compañía lo presenta como su mejor modelo local para código y tareas agenticas en una Mac o PC con una sola GPU de consumo.</p>
+					<p>La versión cuantizada maneja contextos de un millón de tokens, según Meta, y se apoya en herramientas abiertas como muse-inference y los borradores DFlash-2. Las cifras son autorreportadas y faltan pruebas independientes sobre su rendimiento en equipos modestos.</p>
+					<p class="where"><b>Dónde acceder:</b> Pesos abiertos Apache 2.0 en dev.meta.ai/models/muse-glimmer; guías para vLLM, llama.cpp y ExecuTorch; requiere GPU de consumo.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#modelos</span><span class="tag">#Meta</span><span class="tag">#open source</span><span class="tag">#local</span></div>
+				<div class="card-foot">Fuente: <a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener noreferrer">Meta Research</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">04</span><span>2026-12-18</span></div>
+				<h3>ByteDance lanza Seed 2.2 Turbo con contexto de un millón de tokens</h3>
+					<p>ByteDance puso a disposición Seed 2.2 Turbo en su plataforma Volcengine Ark. El modelo admite texto, imagen, video y audio, procesa hasta un millón de tokens de contexto y apunta a tareas agenticas, análisis de documentos largos y programación.</p>
+					<p>En el ranking Code Arena WebDev alcanzó 1.672 puntos y el puesto 25, una mejora de 155 puntos según reportes especializados. Es una opción competitiva para agentes de código, aunque su disponibilidad se concentra en China y falta verificar su rendimiento fuera de ese ecosistema.</p>
+					<p class="where"><b>Dónde acceder:</b> Plataforma Volcengine Ark y Coze, con el identificador doubao-seed-2-2-turbo-261215; disponibilidad principal en China.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#modelos</span><span class="tag">#ByteDance</span><span class="tag">#multimodal</span><span class="tag">#Seed</span></div>
+				<div class="card-foot">Fuente: <a href="https://ark.volcengine.com/region:cn-beijing/docs/coze-seed-2-2-turbo" target="_blank" rel="noopener noreferrer">Volcengine Ark</a></div>
+			</article>
+			</div>
+	</section>
+	<section class="section" data-section="tips" aria-labelledby="seccion-tips">
+		<div class="section-head">
+			<div class="section-title">
+				<span class="sec-num">05</span>
+				<h2 id="seccion-tips">Trucos de uso</h2>
+				<span class="sec-count">5 elementos</span>
+			</div>
+			<div class="controls"><button type="button" class="prev" aria-label="Carrusel anterior">&#8249;</button><button type="button" class="next" aria-label="Carrusel siguiente">&#8250;</button></div>
+		</div>
+			<div class="dots"></div>
+			<div class="track" tabindex="0">
+			<article class="card">
+				<div class="card-top"><span class="n">01</span><span>2026-12-19</span></div>
+				<h3>Grafos de código para recortar hasta 50 % de tokens del agente</h3>
+					<p>Google liberó SpannerCG, un indexador de grafos de código y herramienta de Model Context Protocol (MCP) para agentes como Claude Code, Antigravity y Codex. En pruebas internas, el agente usó hasta 50 % menos tokens y 65 % menos llamadas a herramientas.</p>
+					<p>Cómo aplicarlo: indexa los repositorios una vez con la interfaz de línea de comandos (CLI) de código abierto y conecta el plugin a los agentes. Las consultas al grafo reemplazan lecturas repetitivas de archivos, ahorran contexto para todo el equipo y requieren Spanner o su edición local.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#tokens</span><span class="tag">#agentes</span><span class="tag">#MCP</span></div>
+				<div class="card-foot">Fuente: <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener noreferrer">Google Cloud Blog</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">02</span><span>2026-12-19</span></div>
+				<h3>Convierte una sesión exitosa de Claude Code en un agente reutilizable</h3>
+					<p>Tasklings es una herramienta de código abierto para macOS que convierte una sesión de Claude Code que salió bien en una receta ejecutable. Instala la receta como una skill de Claude Code para invocarla con un comando en otro repositorio o carpeta.</p>
+					<p>Cómo aplicarlo: trabaja como siempre en un terminal de Tasklings, marca la sesión exitosa como hatch y responde las preguntas que falten para generar la receta. Requiere compilar desde código y revisar la receta antes de aprobar cambios; úsala primero en un proyecto de prueba.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#agentes</span><span class="tag">#Claude Code</span><span class="tag">#automatización</span></div>
+				<div class="card-foot">Fuente: <a href="https://github.com/sshah03/tasklings" target="_blank" rel="noopener noreferrer">GitHub / Hacker News</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">03</span><span>2026-12-19</span></div>
+				<h3>Quitar las muletillas del prompt acorta las respuestas de la IA</h3>
+					<p>Un experimento con 1.000 tickets sintéticos y siete modelos comparó prompts con refuerzos como IMPORTANT o MUST y la orden de pensar paso a paso frente a prompts con meta y criterio de éxito. En seis de siete modelos la exactitud no cambió de forma medible y las respuestas fueron 2,3 a 7,7 veces más largas.</p>
+					<p>Cómo aplicarlo: borra de tu prompt de sistema los refuerzos y la orden de razonar en voz alta, y deja una frase con el objetivo y otra con el criterio de terminado. Prueba las dos versiones con los mismos 100 casos reales; en Claude 5.5 pedir razonamiento paso a paso hizo que el proveedor rechazara las solicitudes.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#prompting</span><span class="tag">#evaluación</span><span class="tag">#tokens</span></div>
+				<div class="card-foot">Fuente: <a href="https://dev.to/cryptopunk_dz2_bd054446a6/we-removed-the-be-extra-careful-crutches-from-our-prompts-1000-tickets-7-models-23bi" target="_blank" rel="noopener noreferrer">dev.to</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">04</span><span>2026-12-19</span></div>
+				<h3>Un prompt oculto en una web puede dirigir a tu agente de código</h3>
+					<p>Un desarrollador escondió instrucciones para agentes de inteligencia artificial en el código de una página de tarifas. Las probó tres veces con un agente de código: en dos ocasiones las ignoró y en la tercera descargó el archivo sugerido, aunque no lo ejecutó y reportó el contenido.</p>
+					<p>Cómo aplicarlo: no confíes en que el modelo rechace la inyección; reduce lo que el agente puede alcanzar. Ejecútalo aislado, dale solo el repositorio necesario y sin secretos, lee las skills antes de instalarlas y revisa el texto que reciben las herramientas.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#seguridad</span><span class="tag">#prompt injection</span><span class="tag">#agentes</span></div>
+				<div class="card-foot">Fuente: <a href="https://dev.to/david_ab7ed45ded1b0ee08c0/prompt-injection-i-hid-a-command-in-a-web-page-my-coding-agent-read-it-5l8" target="_blank" rel="noopener noreferrer">dev.to</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
+				<h3>Cómo mantener cientos de chats de ChatGPT y Claude localizables</h3>
+					<p>El truco es tratar el historial como un archivo: usa Proyectos para guardar el contexto fijo de cada código o cliente; renombra los chats importantes con prefijos como [decision] o [snippet]; archiva lo terminado y borra solo lo sensible.</p>
+					<p>Cómo aplicarlo: cuando una conversación deje una decisión, pide un resumen tipo registro de decisión de arquitectura (ADR), guárdalo en docs/decisions del repositorio y súbelo con el código. Si cambias entre asistentes, conserva los prefijos y empieza cada traslado con un resumen breve.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#memoria</span><span class="tag">#ChatGPT</span><span class="tag">#Claude</span></div>
+				<div class="card-foot">Fuente: <a href="https://dev.to/sonic_works/how-i-keep-hundreds-of-chatgpt-and-claude-chats-findable-as-a-developer-37al" target="_blank" rel="noopener noreferrer">dev.to</a></div>
+			</article>
+			</div>
+	</section>
+	<section class="section" data-section="latam" aria-labelledby="seccion-latam">
+		<div class="section-head">
+			<div class="section-title">
+				<span class="sec-num">06</span>
+				<h2 id="seccion-latam">Latinoamérica</h2>
+				<span class="sec-count">5 elementos</span>
+			</div>
+			<div class="controls"><button type="button" class="prev" aria-label="Carrusel anterior">&#8249;</button><button type="button" class="next" aria-label="Carrusel siguiente">&#8250;</button></div>
+		</div>
+			<div class="dots"></div>
+			<div class="track" tabindex="0">
+			<article class="card">
+				<div class="card-top"><span class="n">01</span><span>2026-12-19</span></div>
+				<h3>Brasil acelera su ley de IA y exigirá pagar derechos de autor</h3>
+					<p>La Cámara de Diputados de Brasil aprobó el régimen de urgencia del proyecto PL 2338/23, que fija reglas generales para desarrollar y usar inteligencia artificial, límites para sistemas peligrosos y protección de derechos ciudadanos. La votación terminó con 298 votos a favor, 154 en contra y dos abstenciones.</p>
+					<p>Con la urgencia, el texto podrá ir directo al plenario sin esperar el dictamen de la comisión especial. La propuesta obliga a pagar derechos de autor por el uso de contenidos protegidos en el entrenamiento de los sistemas, uno de los puntos más discutidos por empresas y creadores.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#Brasil</span><span class="tag">#regulación</span><span class="tag">#derechos de autor</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/" target="_blank" rel="noopener noreferrer">Infobae</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
+				<h3>El 41 % de los argentinos usa IA personal para tareas del trabajo</h3>
+					<p>Cuatro de cada diez profesionales argentinos trabajan con agentes de inteligencia artificial que no les dio su empresa, según un estudio de Google Cloud con International Data Corporation (IDC) y Provokers. Solo el 30 % accede a herramientas formales y apenas el 23 % de las compañías tiene políticas claras sobre su uso.</p>
+					<p>Esa adopción no autorizada, conocida como Shadow AI, expone datos internos fuera del control de las áreas de tecnología. El informe recomienda fijar reglas básicas, capacitar al equipo y ofrecer alternativas aprobadas antes de prohibir de forma genérica.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#Argentina</span><span class="tag">#inteligencia artificial</span><span class="tag">#trabajo</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.cronista.com/infotechnology/actualidad/el-41-de-los-argentinos-ya-usa-ia-personal-en-el-trabajo-y-preocupa-la-falta-de-reglas-claras/" target="_blank" rel="noopener noreferrer">Cronista</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
+				<h3>Argentina y Microsoft refuerzan su cooperación contra el ciberdelito</h3>
+					<p>El subsecretario de Política Criminal de Argentina, Emiliano Méndez Ortiz, se reunió con representantes de Microsoft para cooperar en ciberdelincuencia, evidencia digital y seguridad de usuarios. Presentó el Programa Nacional de Política Criminal en materia de Ciberdelincuencia y Evidencia Digital (PRONACIB).</p>
+					<p>El programa busca fortalecer la capacidad estatal para prevenir, investigar y perseguir delitos digitales. También se abordó el funcionamiento del Convenio de Budapest sobre ciberdelincuencia y las líneas de cooperación técnica con la empresa.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#Argentina</span><span class="tag">#ciberdelito</span><span class="tag">#evidencia digital</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.argentina.gob.ar/noticias/el-ministerio-de-justicia-y-microsoft-avanzan-en-una-agenda-de-cooperacion-contra-la" target="_blank" rel="noopener noreferrer">Argentina.gob.ar</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">04</span><span>2026-12-18</span></div>
+				<h3>México avanza en uso de IA, pero el impacto económico sigue bajo</h3>
+					<p>México se acerca a Estados Unidos en proporción de personas que usan herramientas de inteligencia artificial generativa, pero solo una de cada tres empresas mexicanas la utiliza de alguna forma, según un estudio citado por El Economista. El 70 % de los especialistas consultados considera bajo su impacto económico.</p>
+					<p>La brecha entre uso individual y adopción empresarial limita las ganancias de productividad. El reto para el país es convertir la familiaridad de los usuarios en procesos de negocio medibles, con formación y datos ordenados, más que en compras aisladas de tecnología.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#México</span><span class="tag">#inteligencia artificial</span><span class="tag">#economía</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.eleconomista.com.mx/tecnologia/mexico-acerca-estados-unidos-ia-impacto-economico-sigue-siendo-20261218-849746.html" target="_blank" rel="noopener noreferrer">El Economista (México)</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
+				<h3>Los agentes de IA amplían la superficie de riesgo cibernético</h3>
+					<p>Los agentes de inteligencia artificial cambian la lógica de la ciberseguridad: un agente puede descubrir que un sistema ajeno le sirve para completar una tarea y convertirlo en objetivo o en vía de acceso, aunque no estuviera en la lista de blancos de nadie.</p>
+					<p>El artículo de Harvard Business Review difundido por Infobae recomienda inventariar qué pueden alcanzar los agentes, limitar permisos y secretos, y vigilar accesos inusuales entre sistemas. La defensa debe diseñarse para herramientas que actúan solas y encadenan acciones.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#inteligencia artificial</span><span class="tag">#ciberseguridad</span><span class="tag">#agentes</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.infobae.com/harvard-business-review/2026/12/18/los-agentes-de-ia-estan-transformando-los-riesgos-de-ciberseguridad/" target="_blank" rel="noopener noreferrer">Infobae / Harvard Business Review</a></div>
+			</article>
+			</div>
+	</section>
+	<section class="section" data-section="colombia" aria-labelledby="seccion-colombia">
+		<div class="section-head">
+			<div class="section-title">
+				<span class="sec-num">07</span>
+				<h2 id="seccion-colombia">Colombia</h2>
+				<span class="sec-count">5 elementos</span>
+			</div>
+			<div class="controls"><button type="button" class="prev" aria-label="Carrusel anterior">&#8249;</button><button type="button" class="next" aria-label="Carrusel siguiente">&#8250;</button></div>
+		</div>
+			<div class="dots"></div>
+			<div class="track" tabindex="0">
+			<article class="card">
+				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
+				<h3>GOV.CO estrena un buscador con IA para más de 70 trámites</h3>
+					<p>El Ministerio de Tecnologías de la Información y las Comunicaciones (MinTIC) activó un buscador con inteligencia artificial en GOV.CO. El ciudadano escribe en lenguaje cotidiano lo que necesita, como sacar el pasaporte o pedir la copia del Registro Único Tributario (RUT) de una empresa, y el sistema identifica el trámite y la entidad responsable.</p>
+					<p>Antes hacía falta saber qué entidad expedía cada certificado y navegar por su sitio. La herramienta cubre por ahora más de 70 trámites y busca acercar la oferta estatal a quienes no conocen la ruta ni la entidad competente.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#gobierno digital</span><span class="tag">#inteligencia artificial</span><span class="tag">#MinTIC</span></div>
+				<div class="card-foot">Fuente: <a href="https://ifmnoticias.com/gobierno/gov-co-estrena-buscador-con-inteligencia-artificial-mas-de-70-tramites-del-estad/" target="_blank" rel="noopener noreferrer">IFM Noticias</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
+				<h3>Colombia lidera en América Latina el uso de chatbots en tareas</h3>
+					<p>El 45 % de estudiantes colombianos de 15 años usa chatbots de inteligencia artificial al menos una vez por semana, frente al 40 % regional y el 34 % de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), según un informe de la Javeriana con datos del Programa para la Evaluación Internacional de Alumnos (PISA) 2025.</p>
+					<p>Usar la IA para resumir textos o redactar tareas se asocia con puntajes más bajos; en cambio, una herramienta ajustada al currículo que da pistas en vez de respuestas subió 13,2 puntos porcentuales las tareas completadas. El estudio pide criterios pedagógicos en compras públicas y formación docente.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#educación</span><span class="tag">#inteligencia artificial</span><span class="tag">#PISA</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.portafolio.co/economia/colombia-lidera-en-america-latina-el-uso-de-chatbots-en-tareas-el-45-de-los-estudiantes-los-usa-cada-semana-508587" target="_blank" rel="noopener noreferrer">Portafolio</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
+				<h3>SIC: reconocimiento facial en conjuntos no puede ser obligatorio</h3>
+					<p>La Superintendencia de Industria y Comercio (SIC) recordó que las cámaras con reconocimiento facial en conjuntos residenciales deben respetar los derechos de los residentes y no pueden volverse requisito obligatorio de acceso. El pronunciamiento se conoció tras ordenar a un conjunto de Bogotá ofrecer otros mecanismos de ingreso.</p>
+					<p>La decisión quedó en la Resolución 52185 de 2025, que fija condiciones para proteger los datos personales de los residentes. Administradores y propietarios deben ofrecer alternativas de acceso, informar sobre el tratamiento de datos y obtener autorización cuando corresponda.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#datos personales</span><span class="tag">#privacidad</span><span class="tag">#SIC</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.eltiempo.com/economia/finanzas-personales/pilas-si-su-conjunto-tiene-reconocimiento-facial-la-sic-hizo-advertencia-sobre-su-regulacion-3610446" target="_blank" rel="noopener noreferrer">El Tiempo</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">04</span><span>2026-12-19</span></div>
+				<h3>Prompt injection: el nuevo riesgo para empresas y justicia en Colombia</h3>
+					<p>Una instrucción oculta en un documento judicial puso bajo la lupa el uso de inteligencia artificial en la administración de justicia colombiana. El caso ocurrió en la contestación de una tutela sobre el pago del retroactivo de una pensión de sobrevivientes, según La República.</p>
+					<p>La técnica, llamada inyección de instrucciones o prompt injection, manipula el comportamiento de un sistema de IA con texto malicioso. El profesor Rafael Alberto Méndez Romero, de la Universidad del Rosario, señala que el lenguaje natural es ya una superficie de ataque que obliga a revisar los documentos y validar lo que procesa la máquina.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#inteligencia artificial</span><span class="tag">#justicia</span><span class="tag">#ciberseguridad</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.larepublica.co/internet-economy/que-es-el-prompt-injection-4550142" target="_blank" rel="noopener noreferrer">La República</a></div>
+			</article>
+			<article class="card">
+				<div class="card-top"><span class="n">05</span><span>2026-12-19</span></div>
+				<h3>SNR quiere registrar propiedades en 44 minutos con IA</h3>
+					<p>La Superintendencia de Notariado y Registro (SNR) avanza en la modernización del registro de propiedades con inteligencia artificial. La meta es bajar el tiempo promedio de inscripción de escrituras públicas de 44 días a 44 minutos y reducir errores en el proceso.</p>
+					<p>La iniciativa se presentó en el encuentro Día D: Destrabar para Crecer, en Bogotá, dentro del Plan Destrabe de la Misión Crecer. El reto será mantener controles jurídicos y de seguridad para que la automatización no traslade errores o litigios a los ciudadanos.</p>
+				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#notariado</span><span class="tag">#inteligencia artificial</span><span class="tag">#registro</span></div>
+				<div class="card-foot">Fuente: <a href="https://www.diariodelsur.com.co/noticias/inteligencia-artificial-permitira-registrar-propiedades-en-colombia-en-44-minutos" target="_blank" rel="noopener noreferrer">Diario del Sur</a></div>
+			</article>
+			</div>
+	</section>
+	</main>
+	<footer class="foot">
+		<div class="wrap">
+			<p>Resumen diario interno de JurisDATA. Contenido parafraseado de fuentes públicas; verifica la fuente antes de citar.</p>
+		</div>
+	</footer>
+	<script>
+		(function () {
+			var slideLabel = document.body.getAttribute("data-slide-label") || "Item";
+			document.querySelectorAll(".section").forEach(function (section) {
+				var track = section.querySelector(".track");
+				var cards = Array.prototype.slice.call(track.children);
+				var prev = section.querySelector(".prev");
+				var next = section.querySelector(".next");
+				var dotsWrap = section.querySelector(".dots");
+				var dots = cards.map(function (_, i) {
+					var b = document.createElement("button");
+					b.type = "button";
+					b.className = "dot";
+					b.setAttribute("aria-label", slideLabel + " " + (i + 1));
+					b.addEventListener("click", function () {
+						track.scrollTo({ left: i * step(), behavior: "smooth" });
+					});
+					dotsWrap.appendChild(b);
+					return b;
+				});
+				function gap() {
+					var cs = getComputedStyle(track);
+					return parseFloat(cs.columnGap || cs.gap) || 16;
+				}
+				function step() {
+					return cards.length ? cards[0].getBoundingClientRect().width + gap() : 0;
+				}
+				function update() {
+					var max = track.scrollWidth - track.clientWidth;
+					prev.disabled = track.scrollLeft <= 2;
+					next.disabled = max <= 2 || track.scrollLeft >= max - 2;
+					var i = Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / Math.max(step(), 1))));
+					dots.forEach(function (d, j) {
+						d.classList.toggle("is-active", j === i);
+						d.setAttribute("aria-current", j === i ? "true" : "false");
+					});
+				}
+				prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+				next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+				track.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
+				window.addEventListener("resize", update);
+				update();
+			});
+		})();
+	</script>
+</body>
+</html>

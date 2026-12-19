@@ -24,3 +24,6 @@ uploads/
 
 # OS / editor noise
 .DS_Store
+# Python bytecode (daily-brief/build.py)
+__pycache__/
+*.pyc
