@@ -10,12 +10,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     g++ \
     && rm -rf /var/lib/apt/lists/*
 
-COPY package.json ./
+COPY package.json package-lock.json ./
 COPY seed/ seed/
 COPY emdash-env.d.ts ./
 COPY tsconfig.json ./
 
-RUN npm install
+RUN npm ci
 
 # ---- build stage ----
 FROM node:22-slim AS build
@@ -42,6 +42,7 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./
 COPY --from=build /app/seed ./seed
+COPY --from=build /app/.emdash ./.emdash
 
 ENV HOST=0.0.0.0
 ENV PORT=4321
