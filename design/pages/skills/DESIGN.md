@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Skills (agrupadas en categorias)`
 - **Miro final image:** resource `3458764518122871103` (widget `3458764680197095221`, canvas 8971,-3207, 1511×1600)
+- **Mockup file (in this repo):** [`skills.png`](../../miro/images/skills.png)
 
 ## Fix comments from Miro
 

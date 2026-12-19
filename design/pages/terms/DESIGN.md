@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Terms and conditions`
 - **Miro final image:** resource `3458764518122923425` (widget `3458764680200451189`, canvas 8662,8779, 841×1600)
+- **Mockup file (in this repo):** [`terms.png`](../../miro/images/terms.png)
 
 ## Fix comments from Miro
 

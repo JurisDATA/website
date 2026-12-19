@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Pagina de categorias`
 - **Miro final image:** resource `3458764518122871376` (widget `3458764680198411396`, canvas 10713,-1349, 1600×1308)
+- **Mockup file (in this repo):** [`categorias.png`](../../miro/images/categorias.png)
 
 ## Fix comments from Miro
 

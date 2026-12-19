@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Monitoreo (noticias)`
 - **Miro final image:** resource `3458764518122849588` (widget `3458764680197625436`, canvas 8892,792, 1371×1600)
+- **Mockup file (in this repo):** [`monitoreo.png`](../../miro/images/monitoreo.png)
 
 ## Fix comments from Miro
 

@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Blog post`
 - **Miro final image:** resource `3458764518122866445` (widget `3458764680198411547`, canvas 12639,-628, 714×1600)
+- **Mockup file (in this repo):** [`blog-post.png`](../../miro/images/blog-post.png)
 
 ## Fix comments from Miro
 

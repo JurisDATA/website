@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Documentacion API`
 - **Miro final image:** resource `3458764518122852380` (widget `3458764680197323070`, canvas 12841,-2734, 833×1600)
+- **Mockup file (in this repo):** [`api-docs.png`](../../miro/images/api-docs.png)
 
 ## Fix comments from Miro
 

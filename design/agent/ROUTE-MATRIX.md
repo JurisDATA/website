@@ -4,7 +4,7 @@ This matrix is binding unless the owner changes the implementation issue. It map
 
 ## Global rules for every row
 
-- Use the linked `design/pages/<slug>/DESIGN.md` plus its Stitch HTML/CSS as reference; apply every unambiguous Miro fix comment.
+- Open the linked `design/pages/<slug>/DESIGN.md` and its final PNG in `design/miro/images/` as the primary visual reference; use the Stitch HTML/CSS as secondary structure reference and apply every unambiguous Miro fix comment. About has no Miro PNG.
 - Use `Base.astro` and shared components; do not paste a complete Stitch HTML document into a route.
 - Query published content at request time. Handle query errors, missing entries, empty collections, and missing optional media.
 - Build links from `entry.id`, not `entry.data.slug`, and use the collection's actual public URL pattern.

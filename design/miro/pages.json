@@ -284,7 +284,15 @@
     "html": "design/pages/home/index.html",
     "css": "design/pages/home/styles.css",
     "tailwind_config": "design/pages/home/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/home-1.png",
+    "design/miro/images/home-2.png",
+    "design/miro/images/home-3.png",
+    "design/miro/images/home-4.png",
+    "design/miro/images/home-5.png",
+    "design/miro/images/home-6.png"
+   ]
   },
   {
    "slug": "legaton",
@@ -310,7 +318,10 @@
     "html": "design/pages/legaton/index.html",
     "css": "design/pages/legaton/styles.css",
     "tailwind_config": "design/pages/legaton/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/legaton.png"
+   ]
   },
   {
    "slug": "skills",
@@ -336,7 +347,10 @@
     "html": "design/pages/skills/index.html",
     "css": "design/pages/skills/styles.css",
     "tailwind_config": "design/pages/skills/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/skills.png"
+   ]
   },
   {
    "slug": "categoria-skill",
@@ -362,7 +376,10 @@
     "html": "design/pages/categoria-skill/index.html",
     "css": "design/pages/categoria-skill/styles.css",
     "tailwind_config": "design/pages/categoria-skill/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/categoria-skill.png"
+   ]
   },
   {
    "slug": "blogs",
@@ -388,7 +405,10 @@
     "html": "design/pages/blogs/index.html",
     "css": "design/pages/blogs/styles.css",
     "tailwind_config": "design/pages/blogs/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/blogs.png"
+   ]
   },
   {
    "slug": "categorias",
@@ -414,7 +434,10 @@
     "html": "design/pages/categorias/index.html",
     "css": "design/pages/categorias/styles.css",
     "tailwind_config": "design/pages/categorias/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/categorias.png"
+   ]
   },
   {
    "slug": "blog-post",
@@ -440,7 +463,10 @@
     "html": "design/pages/blog-post/index.html",
     "css": "design/pages/blog-post/styles.css",
     "tailwind_config": "design/pages/blog-post/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/blog-post.png"
+   ]
   },
   {
    "slug": "monitoreo",
@@ -491,7 +517,10 @@
     "html": "design/pages/monitoreo/index.html",
     "css": "design/pages/monitoreo/styles.css",
     "tailwind_config": "design/pages/monitoreo/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/monitoreo.png"
+   ]
   },
   {
    "slug": "noticia",
@@ -517,7 +546,10 @@
     "html": "design/pages/noticia/index.html",
     "css": "design/pages/noticia/styles.css",
     "tailwind_config": "design/pages/noticia/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/noticia.png"
+   ]
   },
   {
    "slug": "cine",
@@ -543,7 +575,10 @@
     "html": "design/pages/cine/index.html",
     "css": "design/pages/cine/styles.css",
     "tailwind_config": "design/pages/cine/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/cine.png"
+   ]
   },
   {
    "slug": "post-cine",
@@ -569,7 +604,10 @@
     "html": "design/pages/post-cine/index.html",
     "css": "design/pages/post-cine/styles.css",
     "tailwind_config": "design/pages/post-cine/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/post-cine.png"
+   ]
   },
   {
    "slug": "marketplace",
@@ -595,7 +633,10 @@
     "html": "design/pages/marketplace/index.html",
     "css": "design/pages/marketplace/styles.css",
     "tailwind_config": "design/pages/marketplace/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/marketplace.png"
+   ]
   },
   {
    "slug": "producto",
@@ -621,7 +662,10 @@
     "html": "design/pages/producto/index.html",
     "css": "design/pages/producto/styles.css",
     "tailwind_config": "design/pages/producto/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/producto.png"
+   ]
   },
   {
    "slug": "faq",
@@ -647,7 +691,10 @@
     "html": "design/pages/faq/index.html",
     "css": "design/pages/faq/styles.css",
     "tailwind_config": "design/pages/faq/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/faq.png"
+   ]
   },
   {
    "slug": "terms",
@@ -673,7 +720,10 @@
     "html": "design/pages/terms/index.html",
     "css": "design/pages/terms/styles.css",
     "tailwind_config": "design/pages/terms/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/terms.png"
+   ]
   },
   {
    "slug": "system-truth",
@@ -699,7 +749,10 @@
     "html": "design/pages/system-truth/index.html",
     "css": "design/pages/system-truth/styles.css",
     "tailwind_config": "design/pages/system-truth/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/system-truth.png"
+   ]
   },
   {
    "slug": "privacy",
@@ -725,7 +778,10 @@
     "html": "design/pages/privacy/index.html",
     "css": "design/pages/privacy/styles.css",
     "tailwind_config": "design/pages/privacy/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/privacy.png"
+   ]
   },
   {
    "slug": "fun",
@@ -751,7 +807,10 @@
     "html": "design/pages/fun/index.html",
     "css": "design/pages/fun/styles.css",
     "tailwind_config": "design/pages/fun/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/fun.png"
+   ]
   },
   {
    "slug": "guias",
@@ -777,7 +836,10 @@
     "html": "design/pages/guias/index.html",
     "css": "design/pages/guias/styles.css",
     "tailwind_config": "design/pages/guias/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/guias.png"
+   ]
   },
   {
    "slug": "api-docs",
@@ -803,7 +865,10 @@
     "html": "design/pages/api-docs/index.html",
     "css": "design/pages/api-docs/styles.css",
     "tailwind_config": "design/pages/api-docs/tailwind.config.js"
-   }
+   },
+   "mockup_files": [
+    "design/miro/images/api-docs.png"
+   ]
   },
   {
    "slug": "about",
@@ -825,7 +890,8 @@
     "html": "design/pages/about/index.html",
     "css": "design/pages/about/styles.css",
     "tailwind_config": "design/pages/about/tailwind.config.js"
-   }
+   },
+   "mockup_files": []
   }
  ]
 }

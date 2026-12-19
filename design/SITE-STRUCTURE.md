@@ -107,6 +107,7 @@ From Miro comments and Stitch session prompts:
 Chosen pages: **21** (19 labeled pages from the Miro final columns + Home from the Miro center cluster + About from Stitch). Each folder has:
 
 - `DESIGN.md` — Miro final image reference, fix comments, Stitch HTML/CSS source and prompt.
+- Mockup PNG — final Miro image in [`miro/images/`](miro/images/) (`<slug>.png`; Home: `home-1.png` … `home-6.png`; none for About).
 - `index.html` — Stitch export (Tailwind CDN markup).
 - `styles.css` — inline CSS extracted from the export.
 - `tailwind.config.js` — theme (colors, fonts) extracted from the export.

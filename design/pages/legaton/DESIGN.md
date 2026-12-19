@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Legaton`
 - **Miro final image:** resource `3458764518122864227` (widget `3458764680197004496`, canvas 8793,-5146, 1600×1360)
+- **Mockup file (in this repo):** [`legaton.png`](../../miro/images/legaton.png)
 
 ## Fix comments from Miro
 

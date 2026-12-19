@@ -21,7 +21,8 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 | [`stitch/design-systems/Silk-Dark.md`](stitch/design-systems/Silk-Dark.md) | The chosen Stitch design system (`DESIGN.md` with YAML tokens + rules) |
 | [`stitch/screens.json`](stitch/screens.json) | Chosen screens only: id, title, prompt, design system, HTML/CSS paths |
 | [`stitch/sessions.md`](stitch/sessions.md) | Stitch session prompts + assistant summaries (design decisions history) |
-| [`miro/pages.json`](miro/pages.json) | Chosen Miro pages: image resource IDs, fix comments, brand notes, palette, general tasks |
+| [`miro/images/`](miro/images/) | **Final Miro mockups (25 PNGs):** six Home cluster images plus one per other Miro-designed page; About has none |
+| [`miro/pages.json`](miro/pages.json) | Chosen Miro pages: mockup file paths, image resource IDs, fix comments, brand notes, palette, general tasks |
 | [`miro/board-content.json`](miro/board-content.json) | Raw Miro board data: 353 widgets (texts, stickies, images, embeds, pitch, data table) |
 | [`miro/board-outline.txt`](miro/board-outline.txt) | Readable outline of every text/sticky on the Miro board |
 | [`miro/product-pitch.md`](miro/product-pitch.md) | Product pitch + vision from the board's structured document |
@@ -31,7 +32,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 1. Read `IMPLEMENTATION.md` first, then the three files in `agent/`. They resolve route, content-model, safety, and acceptance ambiguities in the raw handoff.
 2. Read `SITE-STRUCTURE.md` and `brand/DESIGN.md` for the planned information architecture and final brand rules.
 3. Use `brand/theme.css` as the starting point for `src/styles/theme.css`, apply the contrast corrections in `agent/VERIFICATION.md`, and load `Josefin Sans`, `Poppins`, and `JetBrains Mono` through `astro.config.mjs` plus the font components in `Base.astro`.
-4. For each route in `agent/ROUTE-MATRIX.md`, open `pages/<slug>/DESIGN.md`; use `index.html` + `styles.css` + `tailwind.config.js` as older implementation references and Miro fix comments as the final visual direction.
+4. For each route in `agent/ROUTE-MATRIX.md`, open `pages/<slug>/DESIGN.md` and its linked final PNG in `miro/images/`; use `index.html` + `styles.css` + `tailwind.config.js` as older implementation references and the PNG + Miro fix comments as the final visual direction. About uses its Stitch draft because it has no Miro PNG.
 5. Prove completion with `agent/VERIFICATION.md`; do not mark routes complete from visual inspection alone.
 
 ## Scope decisions
@@ -39,7 +40,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 - **Chosen pages = 21** (19 labeled pages from the Miro final columns + Home from the Miro center cluster + About from the last Stitch draft, since About is planned in the Miro sitemap with no Miro mockup). TYCO = T&C (Terms & Conditions).
 - Unlabeled Miro concept images, Login/Signup, Operator Dashboard, old duplicate iterations, unselected Skill/Protocol detail screens, and the `Silk`/`Lumina Tactile` design systems are excluded. The mapped `pages/producto/` Protocol Detail design **is** included.
 - The Stitch HTML exports are earlier than the Miro final fixes: combine both (Miro = final truth), with `IMPLEMENTATION.md` authoritative for execution decisions.
-- Miro page images are referenced by resource ID (not embedded); Stitch screenshots are not included. Record any remaining visual delta rather than inventing it.
+- Final Miro mockups are embedded in [`miro/images/`](miro/images/) (25 PNGs) and linked from each page doc; About has no Miro mockup. Stitch screenshots are not included. Record any remaining visual delta rather than inventing it.
 
 ## Useful extras beyond DESIGN.md
 

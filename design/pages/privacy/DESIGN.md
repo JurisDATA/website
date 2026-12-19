@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Privacy`
 - **Miro final image:** resource `3458764518122922445` (widget `3458764680200567623`, canvas 8639,12672, 794×1600)
+- **Mockup file (in this repo):** [`privacy.png`](../../miro/images/privacy.png)
 
 ## Fix comments from Miro
 

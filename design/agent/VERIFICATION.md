@@ -145,6 +145,6 @@ The implementation PR must include:
 - [ ] fresh-setup results with and without samples;
 - [ ] existing-schema rehearsal result, or a clear note that deployed migration is still owner-blocked;
 - [ ] responsive/keyboard/contrast/reduced-motion evidence;
-- [ ] remaining Miro visual deltas caused by unavailable image binaries;
+- [ ] remaining visual deltas after comparison with the local Miro PNG mockups, or confirmation that none remain;
 - [ ] every owner-blocked integration or content decision, linked to the implementation issue;
 - [ ] confirmation that no production data, schema, secrets, or deployment configuration was changed.

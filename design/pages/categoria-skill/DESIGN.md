@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Pagina de la categoria con las skills que tiene y su detalle`
 - **Miro final image:** resource `3458764518122853339` (widget `3458764680197139076`, canvas 10899,-3299, 1600×1416)
+- **Mockup file (in this repo):** [`categoria-skill.png`](../../miro/images/categoria-skill.png)
 
 ## Fix comments from Miro
 

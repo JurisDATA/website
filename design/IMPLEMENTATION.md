@@ -24,7 +24,7 @@ The finished implementation must:
 3. [`SITE-STRUCTURE.md`](SITE-STRUCTURE.md) — Miro information architecture and global navigation rules.
 4. [`brand/DESIGN.md`](brand/DESIGN.md), [`brand/tokens.json`](brand/tokens.json), and [`brand/theme.css`](brand/theme.css) — final palette, typography, spacing, and component direction.
 5. [`agent/CONTENT-MODEL.md`](agent/CONTENT-MODEL.md) — required content types, fields, taxonomies, menus, seed synchronization, and production-migration guardrails.
-6. [`pages/README.md`](pages/README.md) and each `pages/<slug>/DESIGN.md` — page-to-source mapping and Miro fix comments.
+6. [`pages/README.md`](pages/README.md), each `pages/<slug>/DESIGN.md`, and its linked final PNG in `miro/images/` — page-to-source mapping, final visual reference, and Miro fix comments (About has no PNG).
 7. Each page's `index.html`, `styles.css`, and `tailwind.config.js` — older Stitch implementation reference.
 8. [`agent/VERIFICATION.md`](agent/VERIFICATION.md) — required proof before handing work back.
 
@@ -37,7 +37,7 @@ The finished implementation must:
 
 About is the exception: it has no final Miro mockup, so its last Stitch draft is the design reference and needs explicit owner visual approval.
 
-The Miro image binaries are not embedded in this repository. If a fix cannot be evaluated from its text comment and the Stitch export, do not invent the final visual. Implement the unambiguous parts and record the remaining visual delta in the implementation PR.
+Final Miro mockups are embedded in [`miro/images/`](miro/images/) (25 PNGs: six Home cluster images and one for each other Miro-designed page). Open the linked PNG from each `pages/<slug>/DESIGN.md` as the primary visual reference and apply its fix comments. About has no Miro mockup and remains Stitch-only. If a detail is still ambiguous after comparing the PNG, text fixes, and Stitch export, do not invent it; record the delta in the implementation PR.
 
 ## 3. Binding planner decisions
 

@@ -10,6 +10,7 @@
   - resource `3458764518147060315` (widget `3458764681244976833`, canvas 7156,929, 452×431)
   - resource `3458764518147057496` (widget `3458764681245116220`, canvas 7224,1154, 605×314)
   - resource `3458764518147055897` (widget `3458764681245320931`, canvas 7195,1424, 374×363)
+- **Mockup files (in this repo):** [`home-1.png`](../../miro/images/home-1.png), [`home-2.png`](../../miro/images/home-2.png), [`home-3.png`](../../miro/images/home-3.png), [`home-4.png`](../../miro/images/home-4.png), [`home-5.png`](../../miro/images/home-5.png), [`home-6.png`](../../miro/images/home-6.png)
 
 ## Fix comments from Miro
 

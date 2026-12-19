@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Fun`
 - **Miro final image:** resource `3458764518122928383` (widget `3458764680200567407`, canvas 9042,14610, 1600×1594)
+- **Mockup file (in this repo):** [`fun.png`](../../miro/images/fun.png)
 
 ## Fix comments from Miro
 

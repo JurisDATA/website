@@ -4,6 +4,7 @@
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
 - **Miro board (final):** [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/) — label `Marketplace`
 - **Miro final image:** resource `3458764518122922083` (widget `3458764680198776617`, canvas 8788,4871, 1145×1600)
+- **Mockup file (in this repo):** [`marketplace.png`](../../miro/images/marketplace.png)
 
 ## Fix comments from Miro
 
