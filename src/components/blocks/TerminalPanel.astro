@@ -1,0 +1,27 @@
+---
+import { PortableText, type BlockComponentProps } from "emdash/ui";
+import type { PortableTextBlock } from "emdash";
+import Terminal from "../ui/Terminal.astro";
+
+interface TerminalValue {
+	_type: "terminal_panel";
+	_version: number;
+	_key: string;
+	title?: string;
+	content?: PortableTextBlock[];
+}
+
+const { value } = Astro.props as BlockComponentProps<TerminalValue>;
+---
+
+<div class="jd-block" data-block-key={value._key}>
+	<Terminal title={value.title ?? "TERMINAL"}>
+		{
+			Array.isArray(value.content) && value.content.length > 0 ? (
+				<div class="jd-prose">
+					<PortableText value={value.content} />
+				</div>
+			) : null
+		}
+	</Terminal>
+</div>

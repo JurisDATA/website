@@ -2,15 +2,18 @@ import type { APIRoute } from "astro";
 import { getEmDashCollection, getSiteSettings } from "emdash";
 
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
 export const GET: APIRoute = async ({ site, url }) => {
 	const siteUrl = site?.toString() || url.origin;
-	const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings());
+	const { siteTitle, siteTagline } = resolveBlogSiteIdentity(
+		await getSiteSettings().catch(backendFallback("rss site settings", undefined)),
+	);
 
 	const { entries: posts } = await getEmDashCollection("posts", {
 		orderBy: { published_at: "desc" },
 		limit: 20,
-	});
+	}).catch(backendFallback("rss posts collection", { entries: [] }));
 
 	const items = posts
 		.map((post) => {
@@ -18,7 +21,7 @@ export const GET: APIRoute = async ({ site, url }) => {
 			const pubDate = post.data.publishedAt.toUTCString();
 
 			const postUrl = `${siteUrl}/posts/${post.id}`;
-			const title = escapeXml(post.data.title || "Untitled");
+			const title = escapeXml(post.data.title || "Sin título");
 			const description = escapeXml(post.data.excerpt || "");
 
 			return `    <item>
@@ -39,7 +42,7 @@ export const GET: APIRoute = async ({ site, url }) => {
     <description>${escapeXml(siteTagline)}</description>
     <link>${siteUrl}</link>
     <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml"/>
-    <language>en-us</language>
+    <language>es</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
   </channel>

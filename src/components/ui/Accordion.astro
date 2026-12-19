@@ -1,0 +1,43 @@
+---
+import type { PortableTextBlock } from "emdash";
+import { PortableText } from "emdash/ui";
+import Icon from "./Icon.astro";
+
+interface AccordionItem {
+	id: string;
+	title: string;
+	meta?: string;
+	content?: PortableTextBlock[];
+	text?: string;
+}
+
+interface Props {
+	items: AccordionItem[];
+	class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<div class={["jd-accordion", className].filter(Boolean).join(" ")}>
+	{
+		items.map((item) => (
+			<details class="jd-accordion-item" id={item.id}>
+				<summary class="jd-accordion-summary">
+					<span>{item.title}</span>
+					{item.meta && <span class="jd-accordion-meta">{item.meta}</span>}
+					<Icon name="chevron-down" size={18} />
+				</summary>
+				<div class="jd-accordion-body">
+					{item.content ? (
+						<div class="jd-prose">
+							<PortableText value={item.content} />
+						</div>
+					) : (
+						<p>{item.text}</p>
+					)}
+				</div>
+			</details>
+		))
+	}
+</div>

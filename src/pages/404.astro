@@ -1,33 +1,50 @@
 ---
 import Base from "../layouts/Base.astro";
+import Button from "../components/ui/Button.astro";
+import Icon from "../components/ui/Icon.astro";
+
+Astro.response.status = 404;
 ---
 
-<Base title="Page not found">
-	<div class="not-found">
-		<h1>404</h1>
-		<p>The page you're looking for doesn't exist.</p>
-		<a href="/">Go back home</a>
-	</div>
+<Base
+	title="Página no encontrada (404)"
+	description="La página solicitada no existe o no está disponible."
+>
+	<section class="jd-not-found" aria-labelledby="not-found-title">
+		<p class="jd-eyebrow jd-mono">SEÑAL PERDIDA // ERROR 404</p>
+		<h1 class="jd-page-title" id="not-found-title">404</h1>
+		<p class="jd-page-desc">
+			La página que buscas no existe, cambió de ruta o no está publicada. No se encontró ninguna
+			señal en esta coordenada.
+		</p>
+		<div class="jd-not-found-actions">
+			<Button href="/" variant="primary"><Icon name="home" size={16} /> Volver al inicio</Button>
+			<Button href="/search" variant="secondary"><Icon name="search" size={16} /> Buscar contenido</Button>
+			<Button href="/posts" variant="ghost"><Icon name="newspaper" size={16} /> Ver Intelligence</Button>
+		</div>
+	</section>
 </Base>
 
 <style>
-	.not-found {
-		text-align: center;
-		padding: var(--spacing-24) var(--spacing-6);
+	.jd-not-found {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+		max-width: 640px;
+		padding: 32px 0;
 	}
 
-	.not-found h1 {
-		font-size: var(--font-size-5xl);
-		margin-bottom: var(--spacing-2);
-		color: var(--color-border);
+	.jd-not-found .jd-page-title {
+		font-size: clamp(4rem, 12vw, 7rem);
+		line-height: 1;
+		margin: 0;
 	}
 
-	.not-found p {
-		color: var(--color-muted);
-		margin-bottom: var(--spacing-6);
-	}
-
-	.not-found a {
-		color: var(--color-text);
+	.jd-not-found-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-top: 8px;
 	}
 </style>

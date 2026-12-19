@@ -1,0 +1,27 @@
+---
+import { sanitizeHref } from "emdash";
+
+interface Props {
+	label: string;
+	href?: string;
+	tone?: "neutral" | "teal" | "lilac" | "warning" | "danger";
+	class?: string;
+}
+
+const { label, href, tone = "neutral", class: className } = Astro.props;
+const classes = [
+	"jd-chip",
+	tone !== "neutral" ? `jd-chip--${tone}` : "",
+	className,
+]
+	.filter(Boolean)
+	.join(" ");
+---
+
+{
+	href ? (
+		<a href={sanitizeHref(href)} class={classes}>{label}</a>
+	) : (
+		<span class={classes}>{label}</span>
+	)
+}

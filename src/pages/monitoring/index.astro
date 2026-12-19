@@ -1,0 +1,210 @@
+---
+import {
+	getEmDashCollection,
+	getTaxonomyTerms,
+	getTermsForEntries,
+	search,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import FilterBar from "../../components/ui/FilterBar.astro";
+import RiskMeter from "../../components/ui/RiskMeter.astro";
+import CardImage from "../../components/ui/CardImage.astro";
+import { formatDateShortEs, type TaxonomyTermLike } from "../../utils/nav";
+import { backendFallback } from "../../utils/backend";
+
+const q = (Astro.url.searchParams.get("q") ?? "").trim();
+const sectorParam = (Astro.url.searchParams.get("sector") ?? "").trim();
+const range = (Astro.url.searchParams.get("range") ?? "all").trim();
+
+const [{ entries: allNews }, sectorsRaw] = await Promise.all([
+	getEmDashCollection("news", { orderBy: { published_at: "desc" }, limit: 100 }),
+	getTaxonomyTerms("sector", { includeCounts: true }).catch(
+		backendFallback("monitoring taxonomy terms", []),
+	),
+]);
+const sectors = sectorsRaw as TaxonomyTermLike[];
+
+const sectorTerm = sectorParam ? sectors.find((s) => s.slug === sectorParam) ?? null : null;
+
+const sectorsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
+	"news",
+	allNews.map((n) => n.data.id),
+	"sector",
+).catch(backendFallback("monitoring sector assignments", new Map()));
+
+let news = allNews;
+if (sectorParam) {
+	news = sectorTerm
+		? news.filter((n) => (sectorsByEntry.get(n.data.id) ?? []).some((t) => t.slug === sectorTerm.slug))
+		: [];
+}
+
+if (q) {
+	const { items } = await search(q, { collections: ["news"], limit: 60 }).catch(
+		backendFallback("monitoring search", { items: [] }),
+	);
+	const ids = new Set(items.filter((item) => item.collection === "news").map((item) => item.id));
+	news = news.filter((n) => ids.has(n.data.id));
+}
+
+if (range === "today" || range === "7d" || range === "30d") {
+	const now = new Date();
+	let cutoff: Date;
+	if (range === "today") {
+		cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+	} else {
+		const days = range === "7d" ? 7 : 30;
+		cutoff = new Date(now.getTime() - days * 24 * 60 * 60 * 1000);
+	}
+	news = news.filter((n) => n.data.publishedAt && n.data.publishedAt >= cutoff);
+}
+
+const latest = allNews[0] ?? null;
+const hasFilters = Boolean(q || sectorParam || range !== "all");
+
+const rangeOptions = [
+	{ value: "all", label: "Todo el histórico" },
+	{ value: "today", label: "Hoy" },
+	{ value: "7d", label: "Últimos 7 días" },
+	{ value: "30d", label: "Últimos 30 días" },
+];
+const sectorOptions = [
+	{ value: "", label: "Todos los sectores" },
+	...sectors.map((sector) => ({ value: sector.slug, label: sector.label })),
+];
+---
+
+<Base
+	title="Monitoreo regulatorio"
+	description="Alertas y noticias regulatorias por sector: salud, financiero, construcción, telecomunicaciones y tecnología."
+>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">MONITOREO // SEÑALES REGULATORIAS</p>
+		<h1 class="jd-page-title">Monitoreo</h1>
+		<p class="jd-page-desc">
+			Algo pasó que probablemente te afecta a TI directamente y necesitas actuar.
+		</p>
+	</header>
+
+	{
+		latest ? (
+			<section class="jd-panel jd-mb-4" aria-labelledby="latest-news-title">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title" id="latest-news-title">ÚLTIMA NOTICIA</span>
+					<Chip label={formatDateShortEs(latest.data.publishedAt) || "Sin fecha"} tone="warning" />
+				</div>
+				<div class="jd-latest-news">
+					<CardImage
+						image={latest.data.featured_image}
+						alt={latest.data.title}
+						class="jd-latest-media"
+					/>
+					<div>
+						<h2 class="jd-card-title">
+							<a href={`/monitoring/${latest.id}`}>{latest.data.title}</a>
+						</h2>
+						{latest.data.excerpt && <p class="jd-card-desc">{latest.data.excerpt}</p>}
+						<div class="jd-card-meta">
+							{(sectorsByEntry.get(latest.data.id) ?? []).map((sector) => (
+								<Chip label={sector.label} href={`/monitoring?sector=${sector.slug}`} tone="lilac" />
+							))}
+							<RiskMeter level={latest.data.risk_level} />
+						</div>
+					</div>
+					<p class="jd-alert-line jd-mono">⚠ {latest.data.title}</p>
+				</div>
+			</section>
+		) : (
+			<EmptyState
+				title="Sin noticias publicadas"
+				description="Las señales regulatorias aparecerán aquí cuando se publiquen."
+				icon="activity"
+			/>
+		)
+	}
+
+	<FilterBar
+		action="/monitoring"
+		legend="Buscar y filtrar noticias regulatorias"
+		fields={[{ name: "q", label: "Buscar", value: q, placeholder: "Buscar noticia…" }]}
+		selects={[
+			{ name: "sector", label: "Sector", value: sectorTerm?.slug ?? "", options: sectorOptions },
+			{ name: "range", label: "Fecha", value: range, options: rangeOptions },
+		]}
+		resetHref="/monitoring"
+		submitLabel="Filtrar"
+	/>
+
+	<p class="jd-result-count" role="status">
+		{news.length} {news.length === 1 ? "alerta" : "alertas"}
+		{hasFilters ? " con los filtros aplicados" : " publicadas"}
+	</p>
+
+	{
+		news.length === 0 ? (
+			<EmptyState
+				title={allNews.length === 0 ? "Sin noticias publicadas" : "Sin resultados"}
+				description={
+					allNews.length === 0
+						? "El monitoreo regulatorio aparecerá aquí cuando haya contenido publicado."
+						: "Ninguna noticia coincide con la búsqueda, el sector o la fecha seleccionados."
+				}
+				icon="search"
+				linkHref={allNews.length === 0 ? undefined : "/monitoring"}
+				linkLabel={allNews.length === 0 ? undefined : "Limpiar filtros"}
+			/>
+		) : (
+			<ul class="jd-alert-stack" aria-label="Alertas regulatorias">
+				{news.map((item) => (
+					<li class="jd-alert-item">
+						<a class="jd-alert-row" href={`/monitoring/${item.id}`}>
+							<CardImage
+								image={item.data.featured_image}
+								alt={item.data.title}
+								class="jd-alert-media"
+							/>
+							<span class="jd-alert-mark" aria-hidden="true">⚠</span>
+							<span class="jd-alert-copy">
+								<strong>{item.data.title}</strong>
+								<span class="jd-alert-meta jd-mono jd-small">
+									{(sectorsByEntry.get(item.data.id) ?? []).map((s) => s.label).join(" · ") || "General"}
+									{formatDateShortEs(item.data.publishedAt)
+										? ` — ${formatDateShortEs(item.data.publishedAt)}`
+										: ""}
+								</span>
+							</span>
+							<RiskMeter level={item.data.risk_level} />
+						</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	<section class="jd-section" aria-labelledby="monitor-sectors-title">
+		<h2 class="jd-section-title" id="monitor-sectors-title">Sectores monitoreados</h2>
+		{
+			sectors.length === 0 ? (
+				<Card class="jd-panel"><p class="jd-small jd-muted">Sin sectores configurados todavía.</p></Card>
+			) : (
+				<ul class="jd-grid jd-grid--4">
+					{sectors.map((sector) => (
+						<li>
+							<Card flat>
+								<a class="jd-list-link" href={`/monitoring?sector=${sector.slug}`}>
+									<strong>{sector.label}</strong>
+									<span class="jd-mono jd-small">
+										{sector.count ?? 0} {sector.count === 1 ? "alerta" : "alertas"}
+									</span>
+								</a>
+							</Card>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</section>
+</Base>

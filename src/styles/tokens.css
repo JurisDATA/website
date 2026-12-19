@@ -131,16 +131,17 @@
 	@supports not (color: light-dark(#000, #fff)) {
 		:root {
 			color-scheme: light;
-			--color-bg: #ffffff;
-			--color-bg-subtle: #fafafa;
-			--color-text: #1a1a1a;
-			--color-text-secondary: #525252;
-			--color-muted: #8b8b8b;
-			--color-border: #e5e5e5;
-			--color-border-subtle: #f0f0f0;
-			--color-surface: #f7f7f7;
-			--color-brand: #0066cc;
-			--color-brand-hover: #0052a3;
+			--color-bg: #f1f2f4;
+			--color-bg-subtle: #ffffff;
+			--color-text: #1c1b40;
+			--color-text-secondary: #46436b;
+			--color-muted: #5a5778;
+			--color-border: #c9c6e0;
+			--color-border-subtle: #dedcee;
+			--color-surface: #e4e4f2;
+			--color-brand: #096a57;
+			--color-brand-hover: #085a4a;
+			--color-on-brand: #ffffff;
 		}
 	}
 }

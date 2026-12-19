@@ -1,108 +1,86 @@
 ---
-import { getEmDashEntry, decodeSlug } from "emdash";
+import {
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettings,
+	decodeSlug,
+} from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import TocNav from "../../components/ui/TocNav.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import { formatDateEs } from "../../utils/nav";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
-
-if (!slug) {
-	return Astro.redirect("/404");
-}
+if (!slug) return Astro.rewrite("/404");
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
-
-if (!page) {
-	return Astro.redirect("/404");
-}
-
+if (!page) return Astro.rewrite("/404");
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("generic page site settings", undefined)),
+);
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: `/pages/${slug}`,
+});
 ---
 
 <Base
-	title={page.data.title}
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="website"
 	content={{ collection: "pages", id: page.data.id, slug }}
 >
-	<article class="page-article">
-		<header class="page-header">
-			<h1 class="page-title" {...page.edit.title}>{page.data.title}</h1>
-		</header>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: page.data.title },
+		]}
+	/>
+	<header class="jd-page-header">
+		{page.data.template && page.data.template !== "default" && (
+			<div class="jd-card-meta">
+				<Chip label="Página" tone="lilac" />
+			</div>
+		)}
+		<p class="jd-eyebrow">JURISDATA // PÁGINA</p>
+		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		{page.data.excerpt && (
+			<p class="jd-page-desc" {...page.edit.excerpt}>{page.data.excerpt}</p>
+		)}
+		<p class="jd-mono jd-small jd-muted">
+			Actualizado: {formatDateEs(page.data.updatedAt) || "sin fecha"}
+		</p>
+	</header>
 
-		<div class="page-content">
-			<PortableText value={page.data.content} />
-		</div>
-	</article>
+	<div class="jd-detail-grid">
+		<article class="jd-article-main" data-page-content>
+			<div class="jd-prose">
+				<PortableText value={page.data.content} />
+			</div>
+		</article>
+		<aside class="jd-detail-aside" aria-label="Navegación de la página">
+			<TocNav contentSelector="[data-page-content]" label="Secciones de la página" />
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">NAVEGACIÓN</span>
+				</div>
+				<ul class="jd-list">
+					<li class="jd-list-item"><a class="jd-list-link" href="/"><strong>Inicio</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/search"><strong>Buscar</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/faq"><strong>Preguntas frecuentes</strong></a></li>
+				</ul>
+			</Card>
+		</aside>
+	</div>
 </Base>
-
-<style>
-	.page-article {
-		max-width: var(--max-width);
-		margin: 0 auto;
-		padding: var(--spacing-16) var(--spacing-6) var(--spacing-16);
-	}
-
-	.page-header {
-		margin-bottom: var(--spacing-8);
-	}
-
-	.page-title {
-		font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
-		font-weight: var(--font-weight-display);
-		line-height: var(--leading-tight);
-	}
-
-	.page-content :global(p) {
-		margin-bottom: 1.5em;
-	}
-
-	.page-content :global(h2) {
-		font-size: var(--font-size-2xl);
-		margin-top: 2em;
-		margin-bottom: 0.75em;
-	}
-
-	.page-content :global(h3) {
-		font-size: var(--font-size-xl);
-		margin-top: 1.75em;
-		margin-bottom: 0.5em;
-	}
-
-	.page-content :global(blockquote) {
-		margin: 1.5em 0;
-		padding-left: var(--spacing-6);
-		border-left: 3px solid var(--color-border);
-		color: var(--color-muted);
-	}
-
-	.page-content :global(pre) {
-		margin: 1.5em 0;
-		padding: var(--spacing-4);
-		background: var(--color-surface);
-		border-radius: var(--radius);
-		overflow-x: auto;
-		font-family: var(--font-mono);
-		font-size: var(--font-size-sm);
-	}
-
-	.page-content :global(code) {
-		font-family: var(--font-mono);
-		font-size: 0.9em;
-		background: var(--color-surface);
-		padding: 0.15em 0.3em;
-		border-radius: var(--radius);
-	}
-
-	.page-content :global(pre code) {
-		background: none;
-		padding: 0;
-	}
-
-	.page-content :global(ul),
-	.page-content :global(ol) {
-		margin-bottom: 1.5em;
-		padding-left: var(--spacing-5);
-	}
-
-	.page-content :global(li) {
-		margin-bottom: 0.5em;
-	}
-</style>

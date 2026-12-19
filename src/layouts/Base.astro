@@ -1,5 +1,5 @@
 ---
-import { getMenu, getEmDashCollection, getSiteSettings } from "emdash";
+import { getMenu, getSiteSettings, sanitizeHref } from "emdash";
 import {
 	WidgetArea,
 	EmDashHead,
@@ -10,6 +10,8 @@ import { createPublicPageContext } from "emdash/page";
 import LiveSearch from "emdash/ui/search";
 import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { isActivePath, navIconFor } from "../utils/nav";
+import Icon from "../components/ui/Icon.astro";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -26,6 +28,10 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
+	/** Hide the footer menu on routes that opt out (Legaton). */
+	footerMenu?: boolean;
+	/** Page-level language override; Spanish is the site default. */
+	lang?: string;
 }
 
 const {
@@ -40,24 +46,28 @@ const {
 	modifiedTime,
 	author,
 	content,
+	footerMenu = true,
+	lang = "es",
 } = Astro.props;
-const { siteTitle, siteTagline, siteLogo } = resolveBlogSiteIdentity(await getSiteSettings());
-// If title already includes site title (from getSeoMeta), use as-is
+
+const [{ siteTitle, siteTagline, siteLogo }, menu, footerMenuData, socialMenu] =
+	await Promise.all([
+		getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
+		getMenu("primary"),
+		getMenu("footer"),
+		getMenu("social"),
+	]);
+
 const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
 
-// Fetch primary menu defined in seed
-const menu = await getMenu("primary");
+// Dark is the default when no preference cookie exists.
+const themeCookie = Astro.cookies.get("theme")?.value;
+const activeTheme =
+	themeCookie === "light" || themeCookie === "system" ? themeCookie : "dark";
+const htmlClass =
+	activeTheme === "light" ? "light" : activeTheme === "dark" ? "dark" : undefined;
+const htmlLang = lang;
 
-// Optional "social" menu. If a site defines a `social` menu in its seed,
-// it'll render in the footer's "Connect" column. Otherwise that column
-// just shows RSS, avoiding duplication with the "Navigate" column above.
-const socialMenu = await getMenu("social");
-
-// Fetch pages for footer
-const { entries: pages } = await getEmDashCollection("pages");
-
-// Build public page context for plugin contributions
-// SEO data is passed here and rendered securely by EmDashHead
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
@@ -73,815 +83,471 @@ const pageCtx = createPublicPageContext({
 	siteName: siteTitle,
 });
 
-// Check if user is logged in (for showing admin link)
 const isLoggedIn = !!Astro.locals.user;
+const currentPath = Astro.url.pathname;
+const year = new Date().getFullYear();
+
+const searchCollections = [
+	"posts",
+	"pages",
+	"products",
+	"skills",
+	"news",
+	"cinema_reviews",
+	"faqs",
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang} class={htmlClass}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="color-scheme" content="dark light" />
 		<Font cssVariable="--font-body" preload />
+		<Font cssVariable="--font-heading" />
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
 		<script is:inline>
-			// Apply an explicit theme choice immediately to prevent flash.
-			// With no cookie, color-scheme: light dark follows the OS.
+			// Apply theme + sidebar state before first paint.
 			(function () {
+				var root = document.documentElement;
+				try {
+					var collapsed = localStorage.getItem("jd:sidebar-collapsed");
+					var narrow = window.matchMedia("(max-width: 1024px)").matches;
+					if (collapsed === "1" && !narrow) {
+						root.setAttribute("data-sidebar", "collapsed");
+					}
+				} catch (e) {}
 				var c = document.cookie;
 				var i = c.indexOf("theme=");
 				var theme = i >= 0 ? c.slice(i + 6).split(";")[0] : null;
-				if (theme === "dark" || theme === "light") {
-					document.documentElement.classList.add(theme);
+				root.classList.remove("light", "dark");
+				if (theme === "light") {
+					root.classList.add("light");
+				} else if (theme === "system") {
+					// Follow OS preference (no class).
+				} else {
+					root.classList.add("dark");
 				}
 			})();
 		</script>
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
-		<header class="site-header">
-			<nav class="nav">
-				<a href="/" class="site-title">
-					{siteLogo
-						? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} class="site-logo-img" />
-						: siteTitle
-					}
-				</a>
-				<div class="nav-right">
-					<LiveSearch
-						placeholder="Search..."
-						class="site-search"
-						inputClass="site-search-input"
-						resultsClass="site-search-results"
-						resultClass="site-search-result"
-						collections={["posts", "pages", "products"]}
-					/>
-					<div class="nav-links">
+		<a class="jd-skip-link" href="#main-content">Saltar al contenido principal</a>
+		<div class="jd-shell" id="jd-shell">
+			<div class="jd-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
+			<aside class="jd-sidebar" id="jd-sidebar" aria-label="Navegación principal">
+				<div class="jd-sidebar-head">
+					<a href="/" class="jd-brand" aria-label={`${siteTitle} — inicio`}>
 						{
-							menu?.items.map((item) => (
-								<a href={item.url} target={item.target}>
-									{item.label}
+							siteLogo ? (
+								<img
+									src={siteLogo.url}
+									alt={siteLogo.alt || siteTitle}
+									class="jd-brand-logo"
+								/>
+							) : (
+								<>
+									<span class="jd-rail-mark" aria-hidden="true">JD</span>
+									<span class="jd-brand-text jd-brand-logo">
+										<span class="jd-brand-name">JURISDATA</span>
+										<span class="jd-brand-sub">// LEGAL_ENGINEERING_LAB</span>
+									</span>
+								</>
+							)
+						}
+					</a>
+					<button
+						type="button"
+						class="jd-collapse-btn"
+						id="jd-collapse-btn"
+						aria-controls="jd-sidebar"
+						aria-expanded="true"
+						aria-label="Colapsar navegación lateral"
+					>
+						<Icon name="panel-close" size={18} />
+					</button>
+					<button
+						type="button"
+						class="jd-mobile-drawer-close"
+						data-drawer-close
+						aria-label="Cerrar navegación"
+					>
+						<Icon name="close" size={18} />
+					</button>
+				</div>
+
+				<nav class="jd-nav" aria-label="Principal">
+					<span class="jd-sidebar-section-label">Navegación</span>
+					{
+						menu?.items.map((item) => {
+							const href = sanitizeHref(item.url);
+							const active = isActivePath(currentPath, item.url);
+							return (
+								<a
+									href={href}
+									class="jd-nav-link"
+									aria-current={active ? "page" : undefined}
+									target={item.target || undefined}
+									rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+								>
+									<Icon name={navIconFor(item.url, item.label)} size={18} />
+									<span class="jd-sidebar-label">{item.label}</span>
 								</a>
-							))
+							);
+						})
+					}
+				</nav>
+
+				<div class="jd-sidebar-footer">
+					<div class="jd-theme-switcher" role="group" aria-label="Tema de color">
+						<button
+							type="button"
+							class="jd-theme-btn"
+							data-theme="light"
+							aria-pressed={activeTheme === "light" ? "true" : "false"}
+							aria-label="Tema claro"
+							title="Tema claro"
+						>
+							<Icon name="sun" size={16} />
+						</button>
+						<button
+							type="button"
+							class="jd-theme-btn"
+							data-theme="dark"
+							aria-pressed={activeTheme === "dark" ? "true" : "false"}
+							aria-label="Tema oscuro"
+							title="Tema oscuro"
+						>
+							<Icon name="moon" size={16} />
+						</button>
+						<button
+							type="button"
+							class="jd-theme-btn"
+							data-theme="system"
+							aria-pressed={activeTheme === "system" ? "true" : "false"}
+							aria-label="Tema del sistema"
+							title="Tema del sistema"
+						>
+							<Icon name="monitor" size={16} />
+						</button>
+					</div>
+					<p class="jd-sidebar-footnote">
+						JURISDATA // LEGAL_ENGINEERING_LAB
+					</p>
+				</div>
+			</aside>
+
+			<div class="jd-body-col">
+				<header class="jd-topbar">
+					<button
+						type="button"
+						class="jd-mobile-menu-btn"
+						id="jd-drawer-btn"
+						aria-controls="jd-sidebar"
+						aria-expanded="false"
+						aria-label="Abrir navegación"
+					>
+						<Icon name="menu" size={20} />
+					</button>
+					<a href="/" class="jd-mobile-brand">JURISDATA</a>
+					<div class="jd-topbar-search">
+						<span class="jd-search-icon"><Icon name="search" size={16} /></span>
+						<LiveSearch
+							placeholder="Buscar en JurisDATA…"
+							collections={searchCollections}
+							inputClass="jd-topbar-search-input"
+							resultsClass="jd-topbar-search-results"
+							resultClass="jd-topbar-search-result"
+						/>
+					</div>
+					<div class="jd-topbar-actions">
+						{
+							isLoggedIn && (
+								<a href="/_emdash/admin" class="jd-admin-link">
+									<Icon name="lock" size={14} /> Admin
+								</a>
+							)
 						}
 					</div>
-				</div>
+				</header>
+
+				<main class="jd-main" id="main-content" tabindex="-1">
+					<slot />
+				</main>
+
 				{
-					isLoggedIn && (
-						<a href="/_emdash/admin" class="nav-admin">
-							Admin
-						</a>
+					footerMenu && (
+						<footer class="jd-footer">
+							<div class="jd-footer-inner">
+								<div class="jd-footer-grid">
+									<div>
+										<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
+										<p class="jd-footer-tagline">{siteTagline}</p>
+									</div>
+									<div>
+										<h2 class="jd-footer-heading">Explorar</h2>
+										<ul class="jd-footer-links">
+											{(footerMenuData?.items ?? []).map((item) => (
+												<li>
+													<a
+														href={sanitizeHref(item.url)}
+														target={item.target || undefined}
+														rel={
+															item.target === "_blank"
+																? "noopener noreferrer"
+																: undefined
+														}
+													>
+														{item.label}
+													</a>
+												</li>
+											))}
+										</ul>
+									</div>
+									<div>
+										<h2 class="jd-footer-heading">
+											{(socialMenu?.items?.length ?? 0) > 0 ? "Conecta" : "Feeds"}
+										</h2>
+										<ul class="jd-footer-links">
+											{(socialMenu?.items ?? []).map((item) => (
+												<li>
+													<a
+														href={sanitizeHref(item.url)}
+														target={item.target || undefined}
+														rel={
+															item.target === "_blank"
+																? "noopener noreferrer"
+																: undefined
+														}
+													>
+														{item.label}
+													</a>
+												</li>
+											))}
+											<li><a href="/rss.xml">RSS</a></li>
+											<li><a href="/search">Buscar</a></li>
+										</ul>
+									</div>
+								</div>
+								<div class="jd-footer-bottom">
+									<span>© {year} {siteTitle} · JurisDATA</span>
+									<span>Información legal técnica · No es asesoría jurídica</span>
+								</div>
+								<div class="jd-footer-widgets">
+									<WidgetArea name="footer" />
+								</div>
+							</div>
+						</footer>
 					)
 				}
-			</nav>
-		</header>
-
-		<main>
-			<slot />
-		</main>
-
-		<footer class="site-footer">
-			<div class="footer-inner">
-				<div class="footer-grid">
-					<div class="footer-brand">
-						<a href="/" class="footer-logo">
-							{siteLogo
-								? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} class="footer-logo-img" />
-								: siteTitle
-							}
-						</a>
-						<p class="footer-tagline">{siteTagline}</p>
-					</div>
-					<div class="footer-nav">
-						<h4 class="footer-heading">Navigate</h4>
-						<ul class="footer-links">
-							<li><a href="/">Home</a></li>
-							<li><a href="/posts">All Posts</a></li>
-							{
-								pages.slice(0, 3).map((page) => (
-									<li>
-										<a href={`/pages/${page.data.slug || page.id}`}>
-											{page.data.title}
-										</a>
-									</li>
-								))
-							}
-						</ul>
-					</div>
-					<div class="footer-nav">
-						<h4 class="footer-heading">Connect</h4>
-						<ul class="footer-links">
-							{
-								socialMenu?.items.map((item) => (
-									<li>
-										<a
-											href={item.url}
-											target={item.target}
-											rel={
-												item.target === "_blank"
-													? "noopener noreferrer"
-													: undefined
-											}
-										>
-											{item.label}
-										</a>
-									</li>
-								))
-							}
-							<li><a href="/rss.xml">RSS Feed</a></li>
-						</ul>
-					</div>
-					<div class="footer-widgets-section">
-						<WidgetArea name="footer" />
-					</div>
-				</div>
-				<div class="footer-bottom">
-					<p class="footer-copyright">
-						Powered by <a href="https://emdashcms.com">EmDash</a>
-					</p>
-					<div class="theme-switcher">
-						<button
-							type="button"
-							class="theme-btn"
-							data-theme="light"
-							aria-label="Light mode"
-						>
-							<svg
-								width="16"
-								height="16"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								><circle cx="12" cy="12" r="5"></circle><line
-									x1="12"
-									y1="1"
-									x2="12"
-									y2="3"></line><line x1="12" y1="21" x2="12" y2="23"
-								></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"
-								></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"
-								></line><line x1="1" y1="12" x2="3" y2="12"></line><line
-									x1="21"
-									y1="12"
-									x2="23"
-									y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"
-								></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"
-								></line></svg
-							>
-						</button>
-						<button
-							type="button"
-							class="theme-btn"
-							data-theme="dark"
-							aria-label="Dark mode"
-						>
-							<svg
-								width="16"
-								height="16"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
-								></path></svg
-							>
-						</button>
-						<button
-							type="button"
-							class="theme-btn"
-							data-theme="system"
-							aria-label="System theme"
-						>
-							<svg
-								width="16"
-								height="16"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								><rect x="2" y="3" width="20" height="14" rx="2" ry="2"
-								></rect><line x1="8" y1="21" x2="16" y2="21"></line><line
-									x1="12"
-									y1="17"
-									x2="12"
-									y2="21"></line></svg
-							>
-						</button>
-					</div>
-				</div>
 			</div>
-		</footer>
+		</div>
 
 		<script>
-			// Theme switcher
-			const THEME_REGEX = /theme=([^;]+)/;
-			const themeBtns =
-				document.querySelectorAll<HTMLButtonElement>(".theme-btn");
+			// Theme switcher (cookie + html class)
 			const root = document.documentElement;
-
-			function setCookie(
-				name: string,
-				value: string,
-				maxAge: number = 31536000
-			) {
-				const secure = location.protocol === "https:" ? "; Secure" : "";
-				if (value === "") {
-					document.cookie = `${name}=; path=/; max-age=0; SameSite=Lax${secure}`;
-				} else {
-					document.cookie = `${name}=${value}; path=/; max-age=${maxAge}; SameSite=Lax${secure}`;
-				}
-			}
-
+			const themeButtons = Array.from(
+				document.querySelectorAll<HTMLButtonElement>(".jd-theme-btn"),
+			);
 			function setTheme(theme: string) {
-				if (theme === "system") {
-					setCookie("theme", "");
-					root.classList.remove("light", "dark");
-				} else {
-					setCookie("theme", theme);
-					root.classList.remove("light", "dark");
-					root.classList.add(theme);
-				}
-				updateActiveBtn(theme);
-			}
-
-			function updateActiveBtn(theme: string) {
-				themeBtns.forEach((btn) => {
-					btn.classList.toggle("active", btn.dataset.theme === theme);
+				const value = theme === "light" || theme === "system" ? theme : "dark";
+				const secure = location.protocol === "https:" ? "; Secure" : "";
+				document.cookie = `theme=${value}; path=/; max-age=31536000; SameSite=Lax${secure}`;
+				root.classList.remove("light", "dark");
+				if (value === "light") root.classList.add("light");
+				if (value === "dark") root.classList.add("dark");
+				themeButtons.forEach((btn) => {
+					btn.setAttribute(
+						"aria-pressed",
+						btn.dataset.theme === value ? "true" : "false",
+					);
 				});
 			}
-
-			function getStoredTheme(): string {
-				const match = document.cookie.match(THEME_REGEX);
-				return match ? match[1] : "system";
-			}
-
-			// Initialize
-			const storedTheme = getStoredTheme();
-			setTheme(storedTheme);
-
-			themeBtns.forEach((btn) => {
-				btn.addEventListener("click", () => {
-					setTheme(btn.dataset.theme || "system");
-				});
+			themeButtons.forEach((btn) => {
+				btn.addEventListener("click", () => setTheme(btn.dataset.theme || "dark"));
 			});
-		</script>
 
-		<style is:global>
-			/*
-			 * Establish layer order: "base" has lower priority than unlayered
-			 * styles, so theme.css overrides always win regardless of source
-			 * order in the bundled CSS.
-			 */
-			@layer base;
-
-			@layer base {
-				*:where(:not([class*="emdash"]):not([class*="ec-"])),
-				*:where(:not([class*="emdash"]):not([class*="ec-"]))::before,
-				*:where(:not([class*="emdash"]):not([class*="ec-"]))::after {
-					box-sizing: border-box;
+			// Sidebar collapse (desktop) persisted in localStorage
+			const collapseBtn = document.getElementById(
+				"jd-collapse-btn",
+			) as HTMLButtonElement | null;
+			function applyCollapsed(collapsed: boolean) {
+				if (collapsed) {
+					root.setAttribute("data-sidebar", "collapsed");
+				} else {
+					root.removeAttribute("data-sidebar");
 				}
-
-				body,
-				h1,
-				h2,
-				h3,
-				h4,
-				h5,
-				h6,
-				p,
-				ul,
-				ol,
-				figure,
-				blockquote,
-				dl,
-				dd {
-					margin: 0;
+				if (collapseBtn) {
+					collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+					collapseBtn.setAttribute(
+						"aria-label",
+						collapsed
+							? "Expandir navegación lateral"
+							: "Colapsar navegación lateral",
+					);
+					collapseBtn.innerHTML = collapsed
+						? '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m13 9 3 3-3 3"/></svg>'
+						: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="m15 9-3 3 3 3"/></svg>';
 				}
+			}
+			if (collapseBtn) {
+				const isCollapsed = () =>
+					root.getAttribute("data-sidebar") === "collapsed";
+				applyCollapsed(isCollapsed());
+				collapseBtn.addEventListener("click", () => {
+					const next = !isCollapsed();
+					applyCollapsed(next);
+					try {
+						localStorage.setItem("jd:sidebar-collapsed", next ? "1" : "0");
+					} catch (e) {}
+				});
+			}
 
-				ul,
-				ol {
-					padding: 0;
-				}
+			// Mobile drawer (inert when closed, focus moved/trapped when open)
+			const shell = document.getElementById("jd-shell");
+			const drawerBtn = document.getElementById(
+				"jd-drawer-btn",
+			) as HTMLButtonElement | null;
+			const sidebar = document.getElementById("jd-sidebar") as HTMLElement | null;
+			const drawerCloseBtn = sidebar?.querySelector<HTMLElement>(
+				".jd-mobile-drawer-close",
+			) ?? null;
+			const bodyCol = document.querySelector<HTMLElement>(".jd-body-col");
+			const footer = document.querySelector<HTMLElement>(".jd-footer");
+			const mobileDrawerQuery = window.matchMedia("(max-width: 1024px)");
+			const drawerFocusableSelector =
+				'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+			let drawerReturnFocus: HTMLElement | null = null;
 
-				/*
-				 * Design tokens live in src/styles/tokens.css. Colors are
-				 * defined with light-dark(); these rules pin the scheme when
-				 * the footer switcher sets an explicit choice. With no class,
-				 * color-scheme: light dark follows the OS preference. The
-				 * @supports guard keeps the toggle from forcing dark UA form
-				 * controls on browsers stuck on the plain-light fallback.
-				 */
-				@supports (color: light-dark(#000, #fff)) {
-					:root.light {
-						color-scheme: light;
+			function isDrawerOpen(): boolean {
+				return shell?.getAttribute("data-drawer") === "open";
+			}
+
+			function syncDrawerInert() {
+				const isMobile = mobileDrawerQuery.matches;
+				const open = isMobile && isDrawerOpen();
+				if (sidebar) {
+					const hidden = isMobile && !open;
+					sidebar.inert = hidden;
+					if (hidden) {
+						sidebar.setAttribute("aria-hidden", "true");
+					} else {
+						sidebar.removeAttribute("aria-hidden");
 					}
-
-					:root.dark {
-						color-scheme: dark;
+				}
+				for (const el of [bodyCol, footer]) {
+					if (!el) continue;
+					el.inert = open;
+					if (open) {
+						el.setAttribute("aria-hidden", "true");
+					} else {
+						el.removeAttribute("aria-hidden");
 					}
 				}
+			}
 
-				html {
-					scroll-behavior: smooth;
+			function setDrawer(open: boolean) {
+				if (!shell) return;
+				const wasOpen = isDrawerOpen();
+				const isMobile = mobileDrawerQuery.matches;
+				if (open && isMobile && !wasOpen) {
+					drawerReturnFocus =
+						document.activeElement instanceof HTMLElement
+							? document.activeElement
+							: drawerBtn;
 				}
-
-				body {
-					font-family: var(--font-body);
-					font-size: var(--font-size-base);
-					line-height: var(--leading-relaxed);
-					color: var(--color-text);
-					background: var(--color-bg);
-					-webkit-font-smoothing: antialiased;
-					-moz-osx-font-smoothing: grayscale;
-					min-height: 100vh;
+				if (open && isMobile) {
+					shell.setAttribute("data-drawer", "open");
+				} else {
+					shell.removeAttribute("data-drawer");
 				}
-
-				a:where(:not([class*="emdash"]):not([class*="ec-"])) {
-					color: var(--color-brand);
-					text-decoration: none;
-					transition: color var(--transition-fast);
-				}
-
-				a:where(:not([class*="emdash"]):not([class*="ec-"])):hover {
-					color: var(--color-brand-hover);
-				}
-
-				img {
-					max-width: 100%;
-					height: auto;
-					display: block;
-				}
-
-				h1,
-				h2,
-				h3,
-				h4,
-				h5,
-				h6 {
-					font-family: var(--font-heading);
-					line-height: var(--leading-tight);
-					font-weight: var(--font-weight-heading);
-					letter-spacing: var(--tracking-snug);
-				}
-
-				h1 {
-					font-weight: var(--font-weight-display);
-					letter-spacing: var(--tracking-tight);
-				}
-
-				::selection {
-					background: var(--color-brand);
-					color: var(--color-on-brand);
+				drawerBtn?.setAttribute("aria-expanded", String(open && isMobile));
+				drawerBtn?.setAttribute(
+					"aria-label",
+					open && isMobile ? "Cerrar navegación" : "Abrir navegación",
+				);
+				syncDrawerInert();
+				if (open && isMobile) {
+					const target =
+						drawerCloseBtn ??
+						sidebar?.querySelector<HTMLElement>(drawerFocusableSelector) ??
+						sidebar;
+					requestAnimationFrame(() => target?.focus());
+				} else if (wasOpen && isMobile) {
+					const restore =
+						drawerReturnFocus && document.contains(drawerReturnFocus)
+							? drawerReturnFocus
+							: drawerBtn;
+					drawerReturnFocus = null;
+					requestAnimationFrame(() => restore?.focus());
 				}
 			}
-		</style>
-
-		<style>
-			.site-header {
-				position: sticky;
-				top: 0;
-				z-index: 100;
-				background: color-mix(in srgb, var(--color-bg) 65%, transparent);
-				backdrop-filter: blur(12px);
-				-webkit-backdrop-filter: blur(12px);
-				border-bottom: 1px solid var(--color-border-subtle);
-			}
-
-			.nav {
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-				max-width: var(--wide-width);
-				margin: 0 auto;
-				padding: var(--spacing-4) var(--spacing-6);
-				height: var(--nav-height);
-			}
-
-			.site-title {
-				font-size: var(--font-size-lg);
-				font-weight: 600;
-				color: var(--color-text);
-				text-decoration: none;
-				letter-spacing: var(--tracking-snug);
-			}
-
-			.site-title:hover {
-				color: var(--color-brand);
-			}
-
-			.site-logo-img {
-				height: 48px;
-				width: auto;
-				display: block;
-				margin: -8px 0;
-			}
-
-			.nav-right {
-				display: flex;
-				align-items: center;
-				gap: var(--spacing-6);
-				margin-inline-start: auto;
-			}
-
-			.nav-links {
-				display: flex;
-				gap: var(--spacing-5);
-				font-size: var(--font-size-sm);
-			}
-
-			.nav-links a {
-				text-decoration: none;
-				color: var(--color-text);
-				transition: color var(--transition-fast);
-			}
-
-			.nav-links a:hover {
-				color: var(--color-brand);
-			}
-
-			.nav-admin {
-				font-size: var(--font-size-sm);
-				color: var(--color-text-secondary);
-				text-decoration: none;
-				transition: color var(--transition-fast);
-			}
-
-			.nav-admin:hover {
-				color: var(--color-text);
-			}
-
-			/* Search styling */
-			.site-search {
-				position: relative;
-				width: var(--search-input-width);
-				--emdash-search-border-focus: var(--color-brand);
-			}
-
-			:global(.site-search-input) {
-				width: var(--search-input-width);
-				padding: var(--spacing-2) var(--spacing-3);
-				font-family: var(--font-body);
-				font-size: var(--font-size-sm);
-				border: 1px solid var(--color-border);
-				border-radius: var(--radius);
-				background: var(--color-bg);
-				color: var(--color-text);
-				transition:
-					border-color var(--transition-fast),
-					box-shadow var(--transition-fast);
-			}
-
-			:global(.site-search-input)::placeholder {
-				color: var(--color-muted);
-			}
-
-			:global(.site-search-input):focus,
-			:global(.site-search-input):focus-visible {
-				outline: none;
-				border-color: var(--color-brand) !important;
-				box-shadow: 0 0 0 3px var(--color-brand-ring);
-			}
-
-			:global(.site-search-results) {
-				position: absolute;
-				top: 100%;
-				left: 0;
-				right: 0;
-				margin-top: var(--spacing-2);
-				background: var(--color-bg);
-				border: 1px solid var(--color-border);
-				border-radius: var(--radius-lg);
-				box-shadow: var(--shadow-lg);
-				max-height: 400px;
-				overflow-y: auto;
-				z-index: 1000;
-			}
-
-			:global(.site-search-results .emdash-live-search-loading),
-			:global(.site-search-results .emdash-live-search-no-results) {
-				padding: var(--spacing-4);
-				text-align: center;
-				color: var(--color-muted);
-				font-size: var(--font-size-sm);
-			}
-
-			:global(.site-search-result) {
-				display: block;
-				padding: var(--spacing-3) var(--spacing-4);
-				text-decoration: none;
-				color: var(--color-text);
-				border-bottom: 1px solid var(--color-border-subtle);
-				transition: background var(--transition-fast);
-			}
-
-			:global(.site-search-result):last-child {
-				border-bottom: none;
-			}
-
-			:global(.site-search-result):hover,
-			:global(.site-search-result):focus,
-			:global(.site-search-result.focused) {
-				background: var(--color-surface);
-				outline: none;
-			}
-
-			:global(.site-search-result .emdash-live-search-result-title) {
-				display: block;
-				font-weight: 500;
-				font-size: var(--font-size-sm);
-			}
-
-			:global(.site-search-result .emdash-live-search-result-collection) {
-				display: block;
-				font-size: var(--font-size-xs);
-				color: var(--color-muted);
-				text-transform: uppercase;
-				letter-spacing: var(--tracking-wide);
-				margin-top: 2px;
-			}
-
-			:global(.site-search-result .emdash-live-search-result-snippet) {
-				display: block;
-				font-size: var(--font-size-sm);
-				color: var(--color-muted);
-				margin-top: var(--spacing-1);
-				line-height: var(--leading-snug);
-			}
-
-			:global(.site-search-result .emdash-live-search-result-snippet mark) {
-				font-weight: 600;
-				color: var(--color-text);
-			}
-
-			main {
-				min-height: calc(100vh - var(--nav-height) - 300px);
-			}
-
-			/* Footer */
-			.site-footer {
-				background: var(--color-bg-subtle);
-				border-top: 1px solid var(--color-border-subtle);
-			}
-
-			.footer-inner {
-				max-width: var(--wide-width);
-				margin: 0 auto;
-				padding: var(--spacing-16) var(--spacing-6) var(--spacing-8);
-			}
-
-			.footer-grid {
-				display: grid;
-				grid-template-columns: 2fr 1fr 1fr 1fr;
-				gap: var(--spacing-12);
-				margin-bottom: var(--spacing-12);
-			}
-
-			.footer-brand {
-				max-width: 280px;
-			}
-
-			.footer-logo {
-				font-size: var(--font-size-lg);
-				font-weight: 600;
-				color: var(--color-text);
-				text-decoration: none;
-				letter-spacing: var(--tracking-snug);
-			}
-
-			.footer-logo-img {
-				height: 24px;
-				width: auto;
-			}
-
-			.footer-tagline {
-				margin-top: var(--spacing-3);
-				font-size: var(--font-size-sm);
-				color: var(--color-muted);
-				line-height: var(--leading-relaxed);
-			}
-
-			.footer-nav {
-				min-width: 0;
-			}
-
-			.footer-heading {
-				font-size: var(--font-size-xs);
-				font-weight: 500;
-				text-transform: uppercase;
-				letter-spacing: var(--tracking-wider);
-				color: var(--color-muted);
-				margin-bottom: var(--spacing-4);
-			}
-
-			.footer-links {
-				list-style: none;
-			}
-
-			.footer-links li {
-				margin-bottom: var(--spacing-2);
-			}
-
-			.footer-links a {
-				color: var(--color-text-secondary);
-				text-decoration: none;
-				font-size: var(--font-size-sm);
-				transition: color var(--transition-fast);
-			}
-
-			.footer-links a:hover {
-				color: var(--color-text);
-			}
-
-			.footer-widgets-section :global(.widget-area) {
-				display: block;
-			}
-
-			.footer-widgets-section :global(.widget) {
-				color: var(--color-text-secondary);
-			}
-
-			.footer-widgets-section :global(.widget__title) {
-				font-size: var(--font-size-xs);
-				font-weight: 500;
-				text-transform: uppercase;
-				letter-spacing: var(--tracking-wider);
-				color: var(--color-muted);
-				margin-bottom: var(--spacing-4);
-			}
-
-			.footer-widgets-section :global(.widget__content) {
-				color: var(--color-text-secondary);
-				font-size: var(--font-size-sm);
-				line-height: var(--leading-relaxed);
-			}
-
-			.footer-bottom {
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-				padding-top: var(--spacing-6);
-				border-top: 1px solid var(--color-border);
-			}
-
-			.footer-copyright {
-				font-size: var(--font-size-sm);
-				color: var(--color-muted);
-			}
-
-			.footer-copyright a {
-				color: var(--color-text-secondary);
-			}
-
-			/* Theme switcher */
-			.theme-switcher {
-				display: flex;
-				gap: var(--spacing-1);
-				padding: var(--spacing-1);
-				background: var(--color-surface);
-				border-radius: var(--radius);
-			}
-
-			.theme-btn {
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				width: 32px;
-				height: 28px;
-				background: transparent;
-				border: none;
-				color: var(--color-muted);
-				border-radius: var(--radius);
-				cursor: pointer;
-				transition: all var(--transition-fast);
-			}
-
-			.theme-btn:hover {
-				color: var(--color-text-secondary);
-			}
-
-			.theme-btn.active {
-				background: var(--color-bg);
-				color: var(--color-text);
-				box-shadow: var(--shadow-sm);
-			}
-
-			.theme-btn svg {
-				width: 16px;
-				height: 16px;
-			}
-
-			@media (max-width: 900px) {
-				.footer-grid {
-					grid-template-columns: 1fr 1fr;
-					gap: var(--spacing-8);
-				}
-
-				.footer-brand {
-					grid-column: span 2;
-					max-width: none;
-				}
-			}
-
-			@media (max-width: 640px) {
-				.site-header {
-					position: relative;
-					border-bottom: none;
-				}
-
-				.nav {
-					display: grid;
-					grid-template-columns: minmax(0, 1fr) auto;
-					align-items: center;
-					height: auto;
-					column-gap: var(--spacing-3);
-					row-gap: var(--spacing-2);
-					padding: var(--spacing-3) var(--spacing-4);
-				}
-
-				.site-title {
-					grid-column: 1;
-					grid-row: 1;
-					font-size: var(--font-size-base);
-					min-width: 0;
-				}
-
-				.nav-right {
-					grid-column: 1 / -1;
-					grid-row: 2;
-					display: grid;
-					row-gap: var(--spacing-2);
-				}
-
-				.site-search {
-					grid-column: 1;
-					width: 100%;
-					max-width: none;
-				}
-
-				:global(.site-search-input) {
-					width: 100% !important;
-					padding: var(--spacing-1) var(--spacing-2) !important;
-					font-size: var(--font-size-sm) !important;
-				}
-
-				.nav-links {
-					grid-column: 1;
-					display: flex;
-					column-gap: var(--spacing-3);
-					row-gap: var(--spacing-1);
-					flex-wrap: wrap;
-					justify-content: flex-start;
-				}
-
-				.nav-admin {
-					grid-column: 2;
-					grid-row: 1;
-					justify-self: end;
-					font-size: var(--font-size-xs);
-					margin-inline-start: 0;
-					white-space: nowrap;
-				}
-
-				.footer-grid {
-					grid-template-columns: 1fr;
-				}
-
-				.footer-brand {
-					grid-column: span 1;
-				}
-
-				.footer-bottom {
-					flex-direction: column;
-					gap: var(--spacing-4);
-					text-align: center;
-				}
-
-				.footer-controls {
-					flex-wrap: wrap;
-					justify-content: center;
-				}
-			}
-		</style>
-
-		<script>
-			// ⌘K / Ctrl+K to focus search
+			drawerBtn?.addEventListener("click", () => {
+				const open = isDrawerOpen();
+				setDrawer(!open);
+			});
+			document.querySelectorAll("[data-drawer-close]").forEach((el) => {
+				el.addEventListener("click", () => setDrawer(false));
+			});
 			document.addEventListener("keydown", (e) => {
-				if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+				if (e.key === "Escape" && isDrawerOpen()) {
+					setDrawer(false);
+					return;
+				}
+				if (e.key !== "Tab" || !isDrawerOpen() || !mobileDrawerQuery.matches || !sidebar) {
+					return;
+				}
+				const focusables = Array.from(
+					sidebar.querySelectorAll<HTMLElement>(drawerFocusableSelector),
+				).filter((el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0);
+				if (focusables.length === 0) {
 					e.preventDefault();
-					const searchInput = document.querySelector(
-						".site-search-input"
-					) as HTMLInputElement;
-					if (searchInput) {
-						searchInput.focus();
+					sidebar.focus();
+					return;
+				}
+				const first = focusables[0];
+				const last = focusables[focusables.length - 1];
+				const active = document.activeElement;
+				if (e.shiftKey) {
+					if (active === first || !sidebar.contains(active)) {
+						e.preventDefault();
+						last.focus();
 					}
+				} else if (active === last || !sidebar.contains(active)) {
+					e.preventDefault();
+					first.focus();
+				}
+			});
+			document.querySelectorAll(".jd-sidebar a").forEach((link) => {
+				link.addEventListener("click", () => setDrawer(false));
+			});
+			const onDrawerViewportChange = () => {
+				if (!mobileDrawerQuery.matches) {
+					shell?.removeAttribute("data-drawer");
+					drawerBtn?.setAttribute("aria-expanded", "false");
+					drawerBtn?.setAttribute("aria-label", "Abrir navegación");
+					drawerReturnFocus = null;
+				} else if (!isDrawerOpen() && sidebar?.contains(document.activeElement)) {
+					// If the sidebar becomes an inert drawer while focused, move focus out.
+					drawerBtn?.focus();
+				}
+				syncDrawerInert();
+			};
+			mobileDrawerQuery.addEventListener("change", onDrawerViewportChange);
+			syncDrawerInert();
+
+			// ⌘K / Ctrl+K focuses search
+			document.addEventListener("keydown", (e) => {
+				if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+					e.preventDefault();
+					const input = document.querySelector(
+						".jd-topbar-search input",
+					) as HTMLInputElement | null;
+					input?.focus();
 				}
 			});
 		</script>

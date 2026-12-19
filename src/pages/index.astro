@@ -1,463 +1,407 @@
 ---
 import {
 	getEmDashCollection,
+	getEmDashEntry,
+	getTaxonomyTerms,
 	getTermsForEntries,
 	getSiteSettings,
 } from "emdash";
-import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
-import PostCard from "../components/PostCard.astro";
-import { getReadingTime } from "../utils/reading-time";
+import PageBlocks from "../components/blocks/PageBlocks.astro";
+import SectionHeader from "../components/ui/SectionHeader.astro";
+import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import Heatmap from "../components/ui/Heatmap.astro";
+import RadarChart from "../components/ui/RadarChart.astro";
+import Icon from "../components/ui/Icon.astro";
+import CardImage from "../components/ui/CardImage.astro";
+import { formatDateEs, statusLabel, complexityLabel } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
 
-// Limit to what we render (1 featured + 6 grid). The DB does the slicing
-// instead of fetching every post and discarding the tail in JS.
-const POSTS_PER_PAGE = 7;
+const { entry: home } = await getEmDashEntry("pages", "home");
+const homeTitle = home?.data.title ?? "Laboratorio de Ingeniería Legal";
 
-const [{ entries: posts, cacheHint }, settings] = await Promise.all([
-	getEmDashCollection("posts", {
-		orderBy: { published_at: "desc" },
-		limit: POSTS_PER_PAGE + 1, // +1 to detect "view all" need
-	}),
-	getSiteSettings(),
+const [
+	{ entries: skills },
+	{ entries: news },
+	{ entries: posts },
+	{ entries: products },
+	skillTerms,
+	guideCount,
+	settings,
+] = await Promise.all([
+	getEmDashCollection("skills", { orderBy: { published_at: "desc" }, limit: 6 }),
+	getEmDashCollection("news", { orderBy: { published_at: "desc" }, limit: 6 }),
+	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 6 }),
+	getEmDashCollection("products", { orderBy: { popularity: "desc" }, limit: 4 }),
+	getTaxonomyTerms("skill_category", { includeCounts: true }).catch(
+		backendFallback("home taxonomy terms", []),
+	),
+	getEmDashCollection("pages", { where: { template: "guide" }, limit: 100 }).catch(
+		backendFallback("home guides collection", { entries: [] }),
+	),
+	getSiteSettings().catch(backendFallback("home site settings", undefined)),
 ]);
-const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
 
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+const siteIdentity = resolveBlogSiteIdentity(settings);
+const blocks = home && Array.isArray(home.data.layout) ? home.data.layout : [];
+const heroBlocks = blocks.filter((block) => block._type === "hero");
+const tailBlocks = blocks.filter((block) => block._type !== "hero");
 
-// Trim the lookahead post used to detect overflow
-const visiblePosts = posts.slice(0, POSTS_PER_PAGE);
-const hasMorePosts = posts.length > POSTS_PER_PAGE;
+const skillIds = skills.map((entry) => entry.data.id);
+const skillCats = await getTermsForEntries("skills", skillIds, "skill_category").catch(
+	backendFallback("home skill category assignments", new Map()),
+);
+const skillsWithLinks = skills.map((entry) => {
+	const cat = (skillCats.get(entry.data.id) ?? [])[0];
+	return {
+		entry,
+		href: cat ? `/skills/${cat.slug}` : "/skills",
+		category: cat?.label ?? "Skill",
+	};
+});
 
-// Find the first post with a featured image for the hero
-const featuredPost = visiblePosts.find((p) => p.data.featured_image);
-const featuredIndex = featuredPost ? visiblePosts.indexOf(featuredPost) : -1;
-
-// Get remaining posts (exclude featured if found, limit to 6 for grid)
-const gridPosts = visiblePosts.filter((_, i) => i !== featuredIndex).slice(0, 6);
-
-// Single batched query for tags across the featured post + grid posts.
-// Avoids the N+1 pattern of calling getEntryTerms() per entry.
-// Bylines are already hydrated on entry.data.bylines by getEmDashCollection.
-const tagEntryIds = [
-	...(featuredPost ? [featuredPost.data.id] : []),
-	...gridPosts.map((p) => p.data.id),
-];
-const tagsByEntry = await getTermsForEntries("posts", tagEntryIds, "tag");
-
-const featuredTags = featuredPost
-	? (tagsByEntry.get(featuredPost.data.id) ?? []).map((t) => ({
-			slug: t.slug,
-			label: t.label,
-		}))
-	: [];
-const featuredBylines = featuredPost?.data.bylines ?? [];
-
-const gridPostsWithTags = gridPosts.map((post) => ({
-	post,
-	tags: (tagsByEntry.get(post.data.id) ?? []).map((t) => ({
-		slug: t.slug,
-		label: t.label,
-	})),
-	bylines: post.data.bylines ?? [],
+const heatItems = skillTerms.map((term) => ({
+	label: term.label,
+	value: term.count ?? 0,
+	href: `/skills/${term.slug}`,
 }));
 
-// Format date helper
-function formatDate(date: Date | null | undefined) {
-	if (!date) return null;
-	return date.toLocaleDateString("en-US", {
-		year: "numeric",
-		month: "long",
-		day: "numeric",
-	});
-}
+const moduleCoverage = [
+	{ label: "Skills", value: skills.length },
+	{ label: "Noticias", value: news.length },
+	{ label: "Intelligence", value: posts.length },
+	{ label: "Marketplace", value: products.length },
+	{ label: "Guías", value: guideCount.entries.length },
+];
+
+const onboardingSteps = [
+	{ title: "Explorar el Forge", text: "Identifica la categoría de skill que corresponde a tu problema legal." },
+	{ title: "Revisar requisitos", text: "Comprueba jurisdicción, complejidad y duración antes de instalar." },
+	{ title: "Instalar y configurar", text: "Carga la skill en tu entorno de IA con los datos del asunto." },
+	{ title: "Probar con caso real", text: "Valida la salida contra un documento y una fuente verificable." },
+	{ title: "Activar en tu flujo", text: "Documenta el control humano y registra la versión usada." },
+];
+
+const executionSteps = [
+	{ title: "Documento + Base legal", text: "Entrada del asunto y normativa aplicable" },
+	{ title: "Modelo de IA", text: "Descompone y analiza con la skill" },
+	{ title: "Borrador", text: "Salida estructurada y revisable" },
+	{ title: "Validación", text: "Revisión humana y contraste de fuentes" },
+	{ title: "Salida", text: "Documento final trazable" },
+];
+
+const complianceFronts: Array<{
+	title: string;
+	tone: "teal" | "lilac" | "warning" | "danger";
+	items: string[];
+}> = [
+	{
+		title: "Prevención y detección",
+		tone: "danger",
+		items: ["Debida diligencia", "Prevención LA/FT", "Monitoreo transaccional"],
+	},
+	{
+		title: "Gobierno y normativa",
+		tone: "lilac",
+		items: ["Gobierno corporativo", "Códigos de conducta", "Gestión regulatoria"],
+	},
+	{
+		title: "Datos y tecnología",
+		tone: "teal",
+		items: ["Protección de datos", "Seguridad de la información", "Auditoría de IA"],
+	},
+	{
+		title: "Riesgo y respuesta",
+		tone: "warning",
+		items: ["Gestión de riesgo", "Canal de denuncias", "Respuesta a incidentes"],
+	},
+];
 ---
 
-<Base title={siteTitle} description={siteTagline}>
-	{
-		posts.length === 0 ? (
-			<section class="empty-state">
-				<h2>No posts yet</h2>
-				<p>Create your first post in the admin panel.</p>
-				<a href="/_emdash/admin/content/posts/new" class="btn">
-					Create a post
-				</a>
-			</section>
-		) : (
-			<div class="home-content">
-				{/* Featured Post - Side by side */}
-				{featuredPost && (
-					<section class="featured-section">
-						<div class="featured-grid">
-							<a href={`/posts/${featuredPost.id}`} class="featured-image-link">
-								<div class="featured-image">
-									<Image image={featuredPost.data.featured_image} />
-								</div>
-							</a>
-							<div class="featured-content">
-								<div class="featured-meta">
-									{featuredBylines.length > 0 && (
-										<>
-											<div class="featured-bylines">
-												{featuredBylines.slice(0, 2).map((credit, index) => (
-													<>
-														{index > 0 && <span class="byline-sep">,</span>}
-														<span class="featured-byline">
-															{credit.byline.avatarMediaId && (
-																<img
-																	src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
-																	alt={credit.byline.displayName}
-																	class="featured-byline-avatar"
-																/>
-															)}
-															<span class="featured-byline-name">
-																{credit.byline.displayName}
-															</span>
-														</span>
-													</>
-												))}
-												{featuredBylines.length > 2 && (
-													<span class="byline-more">
-														+{featuredBylines.length - 2}
-													</span>
-												)}
-											</div>
-											<span class="meta-dot" />
-										</>
-									)}
-									{formatDate(featuredPost.data.publishedAt) && (
-										<time>{formatDate(featuredPost.data.publishedAt)}</time>
-									)}
-									<span class="meta-dot" />
-									<span>
-										{getReadingTime(featuredPost.data.content)} min read
-									</span>
-								</div>
-								<a
-									href={`/posts/${featuredPost.id}`}
-									class="featured-title-link"
-								>
-									<h1 class="featured-title">{featuredPost.data.title}</h1>
-								</a>
-								{featuredPost.data.excerpt && (
-									<p class="featured-excerpt">{featuredPost.data.excerpt}</p>
-								)}
-								{featuredTags.length > 0 && (
-									<div class="featured-tags">
-										{featuredTags.map((tag) => (
-											<a href={`/tag/${tag.slug}`} class="featured-tag">
-												{tag.label}
-											</a>
-										))}
-									</div>
-								)}
-							</div>
-						</div>
-					</section>
-				)}
+<Base
+	title={homeTitle}
+	description={home?.data.excerpt || siteIdentity.siteTagline}
+	content={home ? { collection: "pages", id: home.data.id, slug: "home" } : undefined}
+>
+	{heroBlocks.length > 0 ? (
+		<PageBlocks blocks={heroBlocks} />
+	) : (
+		<header class="jd-page-header">
+			<p class="jd-eyebrow">JURISDATA // LEGAL_ENGINEERING_LAB</p>
+			<h1 class="jd-page-title">{homeTitle}</h1>
+			<p class="jd-page-desc">
+				{home?.data.excerpt || siteIdentity.siteTagline || "Contenido del sitio pendiente de publicación."}
+			</p>
+		</header>
+	)}
 
-				{/* Latest Posts */}
-				{gridPostsWithTags.length > 0 && (
-					<section class="posts-section">
-						<header class="section-header">
-							<h2 class="section-title">Latest</h2>
-							{hasMorePosts && (
-								<a href="/posts" class="section-link">
-									View all
-								</a>
-							)}
-						</header>
-						<div class="posts-grid">
-							{gridPostsWithTags.map(({ post, tags, bylines }) => (
-								<PostCard
-									title={post.data.title ?? "Untitled"}
-									excerpt={post.data.excerpt}
-									featuredImage={post.data.featured_image}
-									href={`/posts/${post.id}`}
-									date={post.data.publishedAt ?? undefined}
-									readingTime={getReadingTime(post.data.content)}
-									tags={tags}
-									bylines={bylines}
+	<section class="jd-section" aria-labelledby="home-dashboard-title">
+		<SectionHeader
+			id="home-dashboard-title"
+			eyebrow="JURISDATA // PANEL"
+			title="Últimas piezas del laboratorio"
+			description="Contenido publicado en este sitio: skills, noticias regulatorias, análisis y protocolos."
+			linkHref="/skills"
+			linkLabel="Ver todas las skills"
+		/>
+		<div class="jd-grid jd-grid--dash">
+			<div class="jd-col-8">
+				<div class="jd-grid jd-grid--2">
+					<Card class="jd-panel">
+						<div class="jd-panel-head">
+							<span class="jd-panel-title">SKILLS</span>
+							<span class="jd-mono">{skills.length}</span>
+						</div>
+						{
+							skillsWithLinks.length === 0 ? (
+								<EmptyState
+									title="Sin skills publicadas"
+									description="Las skills aparecerán aquí cuando estén publicadas."
+									icon="sparkles"
+									linkHref="/skills"
+									linkLabel="Ver categorías"
 								/>
-							))}
+							) : (
+								<ul class="jd-list">
+									{skillsWithLinks.map(({ entry, href, category }) => (
+										<li class="jd-list-item">
+											<a href={href} class="jd-list-link">
+												<strong>{entry.data.title}</strong>
+												<span class="jd-mono jd-small">
+													{category}
+													{entry.data.complexity
+														? ` · ${complexityLabel(entry.data.complexity)}`
+														: ""}
+													{entry.data.availability
+														? ` · ${statusLabel(entry.data.availability)}`
+														: ""}
+												</span>
+											</a>
+										</li>
+									))}
+								</ul>
+							)
+						}
+					</Card>
+
+					<Card class="jd-panel">
+						<div class="jd-panel-head">
+							<span class="jd-panel-title">NOTICIAS</span>
+							<span class="jd-mono">{news.length}</span>
 						</div>
-					</section>
-				)}
+						{
+							news.length === 0 ? (
+								<EmptyState
+									title="Sin noticias publicadas"
+									description="El monitoreo regulatorio aparecerá aquí."
+									icon="activity"
+									linkHref="/monitoring"
+									linkLabel="Ir a monitoreo"
+								/>
+							) : (
+								<ul class="jd-list">
+									{news.map((item) => (
+										<li class="jd-list-item">
+											<a href={`/monitoring/${item.id}`} class="jd-list-link">
+												<strong>{item.data.title}</strong>
+												<span class="jd-mono jd-small">
+													{formatDateEs(item.data.publishedAt)}
+												</span>
+											</a>
+										</li>
+									))}
+								</ul>
+							)
+						}
+					</Card>
+				</div>
 			</div>
-		)
-	}
+			<div class="jd-col-4">
+				<Card class="jd-panel">
+					<div class="jd-panel-head">
+						<span class="jd-panel-title">RUTAS RÁPIDAS</span>
+					</div>
+					<ul class="jd-list">
+						<li class="jd-list-item"><a class="jd-list-link" href="/skills"><strong>Skills</strong><span class="jd-mono jd-small">catálogo por categoría</span></a></li>
+						<li class="jd-list-item"><a class="jd-list-link" href="/monitoring"><strong>Monitoreo</strong><span class="jd-mono jd-small">alertas regulatorias</span></a></li>
+						<li class="jd-list-item"><a class="jd-list-link" href="/marketplace"><strong>Marketplace</strong><span class="jd-mono jd-small">protocolos documentales</span></a></li>
+						<li class="jd-list-item"><a class="jd-list-link" href="/guides"><strong>Guías</strong><span class="jd-mono jd-small">cómo aplicar cada skill</span></a></li>
+					</ul>
+				</Card>
+			</div>
+		</div>
+	</section>
+
+	<section class="jd-section" aria-labelledby="home-intelligence-title">
+		<SectionHeader
+			id="home-intelligence-title"
+			eyebrow="FORO"
+			title="Intelligence"
+			description="Análisis legal y técnico publicado en el sitio."
+			linkHref="/posts"
+			linkLabel="Ver Intelligence"
+		/>
+		{
+			posts.length === 0 ? (
+				<EmptyState
+					title="Sin análisis publicados"
+					description="Los análisis de Intelligence aparecerán aquí."
+					icon="newspaper"
+					linkHref="/posts"
+					linkLabel="Ir a Intelligence"
+				/>
+			) : (
+				<ul class="jd-grid jd-grid--dash">
+					{posts.slice(0, 3).map((post) => (
+						<li class="jd-col-4">
+							<Card>
+								<CardImage image={post.data.featured_image} alt={post.data.title} />
+								<span class="jd-card-meta jd-mono">{formatDateEs(post.data.publishedAt)}</span>
+								<h3 class="jd-card-title">
+									<a href={`/posts/${post.id}`}>{post.data.title}</a>
+								</h3>
+								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
+								<div class="jd-card-footer">
+									<a class="jd-link" href={`/posts/${post.id}`}>Leer análisis →</a>
+								</div>
+							</Card>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</section>
+
+	<section class="jd-section" aria-labelledby="home-charts-title">
+		<SectionHeader
+			id="home-charts-title"
+			eyebrow="DATOS DEL SITIO"
+			title="Cobertura actual"
+			description="Recuentos reales calculados a partir del contenido publicado."
+		/>
+		<div class="jd-grid jd-grid--2">
+			<Card class="jd-panel">
+				<Heatmap
+					items={heatItems}
+					title="Mapa de calor · categorías de skills"
+					unit="skills"
+					description={heatItems.length === 0 ? "Sin categorías de skills con contenido todavía." : undefined}
+				/>
+			</Card>
+			<Card class="jd-panel">
+				<RadarChart
+					axes={moduleCoverage}
+					title="Radar · módulos con contenido publicado"
+					description="Cada eje muestra cuántas entradas publicadas hay en ese módulo."
+				/>
+			</Card>
+		</div>
+	</section>
+
+	<section class="jd-section" aria-labelledby="home-flow-title">
+		<SectionHeader
+			id="home-flow-title"
+			eyebrow="MÉTODO"
+			title="De la duda al documento revisado"
+			description="Cinco pasos para adoptar una skill y el flujo de ejecución que debe quedar documentado."
+		/>
+		<div class="jd-grid jd-grid--2">
+			<Card class="jd-panel">
+				<h3 class="jd-panel-title">Instalar una skill · 5 pasos</h3>
+				<ol class="jd-steps">
+					{onboardingSteps.map((step, index) => (
+						<li class="jd-step">
+							<span class="jd-step-num jd-mono">0{index + 1}</span>
+							<div>
+								<strong>{step.title}</strong>
+								<p class="jd-small jd-muted">{step.text}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</Card>
+			<Card class="jd-panel">
+				<h3 class="jd-panel-title">Flujo de ejecución</h3>
+				<ol class="jd-flow">
+					{executionSteps.map((step, index) => (
+						<li class="jd-flow-node">
+							<span class="jd-flow-index jd-mono">{index + 1}</span>
+							<div>
+								<strong>{step.title}</strong>
+								<p class="jd-small jd-muted">{step.text}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+				<p class="jd-small jd-muted">La validación humana es obligatoria antes de usar cualquier salida.</p>
+			</Card>
+		</div>
+	</section>
+
+	<section class="jd-section" aria-labelledby="home-fronts-title">
+		<SectionHeader
+			id="home-fronts-title"
+			eyebrow="COMPLIANCE"
+			title="Cuatro frentes de cumplimiento"
+			description="Áreas de trabajo que agrupan las skills y los protocolos del laboratorio."
+		/>
+		<div class="jd-grid jd-grid--4">
+			{complianceFronts.map((front) => (
+				<Card>
+					<Chip label={front.title} tone={front.tone} />
+					<ul class="jd-list jd-mt-4">
+						{front.items.map((item) => (
+							<li class="jd-list-item jd-small">
+								<Icon name="check" size={14} /> <span>{item}</span>
+							</li>
+						))}
+					</ul>
+				</Card>
+			))}
+		</div>
+	</section>
+
+	<section class="jd-section" aria-labelledby="home-market-title">
+		<SectionHeader
+			id="home-market-title"
+			eyebrow="MARKETPLACE"
+			title="Protocolos documentales"
+			description="Plantillas listas para adaptar y revisar."
+			linkHref="/marketplace"
+			linkLabel="Ver Marketplace"
+		/>
+		{
+			products.length === 0 ? (
+				<EmptyState
+					title="Sin protocolos publicados"
+					description="Los productos del Marketplace aparecerán aquí."
+					icon="store"
+					linkHref="/marketplace"
+					linkLabel="Ir al Marketplace"
+				/>
+			) : (
+				<ul class="jd-grid jd-grid--dash">
+					{products.map((product) => (
+						<li class="jd-col-3">
+							<Card>
+								<CardImage image={product.data.featured_image} alt={product.data.title} />
+								<h3 class="jd-card-title">
+									<a href={`/products/${product.id}`}>{product.data.title}</a>
+								</h3>
+								{product.data.excerpt && <p class="jd-card-desc">{product.data.excerpt}</p>}
+								<div class="jd-card-footer">
+									<a class="jd-link" href={`/products/${product.id}`}>Ver protocolo →</a>
+								</div>
+							</Card>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</section>
+
+	<PageBlocks blocks={tailBlocks} />
 </Base>
-
-<style>
-	.home-content {
-		max-width: var(--wide-width);
-		margin: 0 auto;
-		padding: var(--spacing-16) var(--spacing-6);
-	}
-
-	/* Featured Section - Side by side */
-	.featured-section {
-		margin-bottom: var(--spacing-16);
-	}
-
-	.featured-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--spacing-8);
-		align-items: center;
-	}
-
-	.featured-image-link {
-		grid-column: 1 / 3;
-		display: block;
-		/* Extend to viewport edge, but cap at -6rem minimum extension */
-		margin-left: min(
-			-6rem,
-			calc(-1 * (var(--spacing-6) + (100vw - var(--wide-width)) / 2))
-		);
-	}
-
-	.featured-image {
-		overflow: hidden;
-		border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-		background: var(--color-surface);
-	}
-
-	.featured-image img {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-		transition: transform 0.4s ease;
-	}
-
-	.featured-image-link:hover .featured-image img,
-	.featured-grid:has(.featured-title-link:hover) .featured-image img {
-		transform: scale(1.02);
-	}
-
-	.featured-content {
-		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-4);
-	}
-
-	.featured-meta {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		column-gap: var(--spacing-3);
-		row-gap: var(--spacing-1);
-		font-size: var(--font-size-sm);
-		color: var(--color-muted);
-	}
-
-	.meta-dot {
-		width: 3px;
-		height: 3px;
-		border-radius: 50%;
-		background: var(--color-muted);
-	}
-
-	/* Featured bylines */
-	.featured-bylines {
-		display: flex;
-		align-items: center;
-		gap: 2px;
-	}
-
-	.featured-byline {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-2);
-	}
-
-	.featured-byline-avatar {
-		width: var(--avatar-size-md);
-		height: var(--avatar-size-md);
-		border-radius: 50%;
-		object-fit: cover;
-	}
-
-	.featured-byline-name {
-		font-weight: 500;
-		color: var(--color-text-secondary);
-	}
-
-	.byline-sep {
-		color: var(--color-muted);
-		margin-right: 2px;
-	}
-
-	.byline-more {
-		font-size: var(--font-size-xs);
-		color: var(--color-muted);
-		margin-left: 2px;
-	}
-
-	.featured-title-link {
-		text-decoration: none;
-		color: inherit;
-	}
-
-	.featured-title {
-		font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
-		font-weight: var(--font-weight-display);
-		line-height: var(--leading-tight);
-		letter-spacing: var(--tracking-tight);
-		transition: color var(--transition-fast);
-	}
-
-	.featured-title-link:hover .featured-title,
-	.featured-grid:has(.featured-image-link:hover) .featured-title {
-		color: var(--color-brand);
-	}
-
-	.featured-excerpt {
-		font-size: var(--font-size-lg);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
-	}
-
-	.featured-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-2);
-		margin-top: var(--spacing-2);
-	}
-
-	.featured-tag {
-		display: inline-block;
-		padding: var(--tag-padding-y) var(--spacing-2);
-		font-size: var(--font-size-xs);
-		color: var(--color-text-secondary);
-		background: var(--color-surface);
-		border-radius: var(--radius);
-		text-decoration: none;
-		transition:
-			color var(--transition-fast),
-			background var(--transition-fast);
-	}
-
-	.featured-tag:hover {
-		color: var(--color-text);
-		background: var(--color-border);
-	}
-
-	/* Section header */
-	.section-header {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		margin-bottom: var(--spacing-8);
-		padding-bottom: var(--spacing-4);
-		border-bottom: 1px solid var(--color-border-subtle);
-	}
-
-	.section-title {
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-muted);
-	}
-
-	.section-link {
-		font-size: var(--font-size-sm);
-		color: var(--color-brand);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.section-link:hover {
-		color: var(--color-brand-hover);
-	}
-
-	/* Posts Grid */
-	.posts-section {
-	}
-
-	.posts-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--spacing-12) var(--spacing-8);
-	}
-
-	/* Empty State */
-	.empty-state {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: var(--spacing-3);
-		text-align: center;
-		padding: var(--spacing-20) var(--spacing-6);
-		max-width: 400px;
-		margin: 0 auto;
-	}
-
-	.empty-state h2 {
-		font-size: var(--font-size-2xl);
-		font-weight: var(--font-weight-heading);
-	}
-
-	.empty-state p {
-		color: var(--color-muted);
-	}
-
-	.btn {
-		display: inline-block;
-		margin-top: var(--spacing-4);
-		padding: var(--spacing-3) var(--spacing-6);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		text-decoration: none;
-		border-radius: var(--radius);
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-		transition: background var(--transition-fast);
-	}
-
-	.btn:hover {
-		background: var(--color-brand-hover);
-	}
-
-	/* Responsive */
-	@media (max-width: 900px) {
-		.home-content {
-			padding: var(--spacing-6) var(--spacing-4) var(--spacing-12);
-		}
-
-		.featured-image-link {
-			margin-left: 0;
-		}
-
-		.featured-grid {
-			grid-template-columns: 1fr;
-			gap: var(--spacing-6);
-		}
-
-		.featured-image {
-			border-radius: var(--radius-lg);
-		}
-
-		.featured-image img {
-			aspect-ratio: 16 / 9;
-		}
-
-		.posts-grid {
-			grid-template-columns: repeat(2, 1fr);
-			gap: var(--spacing-8) var(--spacing-6);
-		}
-	}
-
-	@media (max-width: 600px) {
-		.featured-title {
-			font-size: var(--font-size-2xl);
-		}
-
-		.posts-grid {
-			grid-template-columns: 1fr;
-			gap: var(--spacing-8);
-		}
-	}
-</style>

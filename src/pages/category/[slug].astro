@@ -6,14 +6,20 @@ import {
 	decodeSlug,
 } from "emdash";
 import Base from "../../layouts/Base.astro";
-import PostCard from "../../components/PostCard.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import CardImage from "../../components/ui/CardImage.astro";
+import { formatDateEs, type TaxonomyTermLike } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
+import { backendFallback } from "../../utils/backend";
 
 const slug = decodeSlug(Astro.params.slug);
 const term = slug ? await getTerm("category", slug) : null;
 
 if (!term) {
-	return Astro.redirect("/404");
+	return Astro.rewrite("/404");
 }
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
@@ -23,107 +29,73 @@ const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-// Single batched query for tags on every post in this category, rather
-// than calling getEntryTerms() per post (which would be one round-trip
-// per post).
-const tagsByEntry = await getTermsForEntries(
+const tagsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 	"posts",
 	posts.map((p) => p.data.id),
 	"tag",
-);
-const filteredPosts = posts.map((post) => ({
-	post,
-	tags: tagsByEntry.get(post.data.id) ?? [],
-}));
+).catch(backendFallback("category detail tags", new Map()));
 ---
 
-<Base title={`${term.label} posts`} description={`All posts in ${term.label}`}>
-	<section class="archive-section">
-		<header class="archive-header">
-			<span class="archive-label">Category</span>
-			<h1 class="archive-title">{term.label}</h1>
-			<p class="archive-count">
-				{filteredPosts.length}
-				{filteredPosts.length === 1 ? "post" : "posts"}
-			</p>
-		</header>
+<Base
+	title={`Categoría · ${term.label}`}
+	description={term.description || `Análisis de ${term.label} en JurisDATA Intelligence.`}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Intelligence", href: "/posts" },
+			{ label: "Categorías", href: "/category" },
+			{ label: term.label },
+		]}
+	/>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">CATEGORÍA // INTELLIGENCE</p>
+		<h1 class="jd-page-title">{term.label}</h1>
+		{term.description && <p class="jd-page-desc">{term.description}</p>}
+		<p class="jd-result-count">
+			{posts.length} {posts.length === 1 ? "publicación" : "publicaciones"}
+		</p>
+	</header>
 
-		{
-			filteredPosts.length === 0 ? (
-				<p class="no-posts">No posts in this category yet.</p>
-			) : (
-				<div class="posts-grid">
-					{filteredPosts.map(({ post, tags }) => (
-						<PostCard
-							title={post.data.title}
-							excerpt={post.data.excerpt}
-							featuredImage={post.data.featured_image}
-							href={`/posts/${post.id}`}
-							date={post.data.publishedAt ?? undefined}
-							readingTime={getReadingTime(post.data.content)}
-							tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
-						/>
-					))}
-				</div>
-			)
-		}
-	</section>
+	{
+		posts.length === 0 ? (
+			<EmptyState
+				title="Sin publicaciones en esta categoría"
+				description="Todavía no hay análisis publicados en esta categoría."
+				icon="newspaper"
+				linkHref="/posts"
+				linkLabel="Ver Intelligence"
+			/>
+		) : (
+			<ul class="jd-grid jd-grid--3">
+				{posts.map((post) => {
+					const tags = tagsByEntry.get(post.data.id) ?? [];
+					return (
+						<li>
+							<Card>
+								<CardImage image={post.data.featured_image} alt={post.data.title} />
+								<div class="jd-card-meta">
+									<Chip label={term.label} tone="lilac" />
+								</div>
+								<h2 class="jd-card-title">
+									<a href={`/posts/${post.id}`}>{post.data.title}</a>
+								</h2>
+								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
+								<div class="jd-card-footer">
+									<span class="jd-mono jd-small">
+										{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
+									</span>
+									<span class="jd-tags-inline">
+										{tags.slice(0, 2).map((tag) => (
+											<a class="jd-link jd-small" href={`/tag/${tag.slug}`}>#{tag.label}</a>
+										))}
+									</span>
+								</div>
+							</Card>
+						</li>
+					);
+				})}
+			</ul>
+		)
+	}
 </Base>
-
-<style>
-	.archive-section {
-		max-width: var(--wide-width);
-		margin: 0 auto;
-		padding: var(--spacing-12) var(--spacing-6);
-	}
-
-	.archive-header {
-		margin-bottom: var(--spacing-12);
-		padding-bottom: var(--spacing-8);
-		border-bottom: 1px solid var(--color-border-subtle);
-	}
-
-	.archive-label {
-		display: block;
-		font-size: var(--font-size-xs);
-		font-weight: 500;
-		color: var(--color-brand);
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		margin-bottom: var(--spacing-2);
-	}
-
-	.archive-title {
-		font-size: var(--font-size-4xl);
-		font-weight: var(--font-weight-display);
-		letter-spacing: var(--tracking-tight);
-		margin-bottom: var(--spacing-2);
-	}
-
-	.archive-count {
-		font-size: var(--font-size-sm);
-		color: var(--color-muted);
-	}
-
-	.posts-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--spacing-12) var(--spacing-8);
-	}
-
-	.no-posts {
-		color: var(--color-muted);
-	}
-
-	@media (max-width: 900px) {
-		.posts-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-
-	@media (max-width: 600px) {
-		.posts-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>

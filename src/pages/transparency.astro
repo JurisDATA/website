@@ -1,0 +1,127 @@
+---
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
+import TocNav from "../components/ui/TocNav.astro";
+import Chip from "../components/ui/Chip.astro";
+import Card from "../components/ui/Card.astro";
+import Icon from "../components/ui/Icon.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import { formatDateEs } from "../utils/nav";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
+
+const fixedSlug = "transparency";
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
+
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("transparency site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/transparency",
+		})
+	: {
+			title: "Transparencia",
+			ogTitle: "Transparencia",
+			description: "Transparencia de JurisDATA (contenido pendiente de publicación).",
+			canonical: new URL("/transparency", Astro.url.origin).href,
+		};
+
+const pillars = [
+	{ title: "Auditorías de modelo", icon: "shield", text: "Registro de auditorías verificables." },
+	{ title: "Consumo energético", icon: "zap", text: "Medición del consumo de cómputo." },
+	{ title: "Matriz de sesgos", icon: "radar", text: "Evaluación de sesgos por dimensión." },
+	{ title: "Ubicación de nodos", icon: "globe", text: "Mapa de nodos de procesamiento." },
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	type="website"
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Transparencia" },
+		]}
+	/>
+	<header class="jd-page-header">
+		<div class="jd-card-meta">
+			<Chip label="Solo datos verificables" tone="teal" />
+		</div>
+		<p class="jd-eyebrow">TRANSPARENCIA // SYSTEM TRUTH</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Transparencia</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page && (
+			<p class="jd-mono jd-small jd-muted">
+				Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
+			</p>
+		)}
+	</header>
+
+	<section class="jd-section" aria-labelledby="transparency-pillars-title">
+		<h2 class="jd-section-title" id="transparency-pillars-title">Indicadores del sistema</h2>
+		<p class="jd-small jd-muted">
+			Cada indicador se publica únicamente si existe una fuente de datos real y aprobada. En este
+			momento ninguno tiene fuente activa, por lo que se muestran como no disponibles.
+		</p>
+		<ul class="jd-grid jd-grid--4">
+			{pillars.map((pillar) => (
+				<li>
+					<Card>
+						<div class="jd-card-meta">
+							<Icon name={pillar.icon} size={18} />
+							<Chip label="No disponible" tone="warning" />
+						</div>
+						<h3 class="jd-card-title">{pillar.title}</h3>
+						<p class="jd-card-desc">{pillar.text}</p>
+						<p class="jd-small jd-muted">
+							Sin datos aprobados todavía. No se muestran registros, cifras ni ubicaciones estimadas.
+						</p>
+					</Card>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<div class="jd-detail-grid">
+		<article class="jd-article-main" data-legal-content>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido pendiente de publicación"
+					description="El texto de esta página se publicará desde el CMS cuando esté disponible y aprobado."
+					icon="file-text"
+				/>
+			)}
+		</article>
+		<aside class="jd-detail-aside" aria-label="Navegación del documento">
+			<TocNav contentSelector="[data-legal-content]" label="Secciones de transparencia" />
+			<div class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">DOCUMENTOS LEGALES</span>
+				</div>
+				<ul class="jd-list">
+					<li class="jd-list-item"><a class="jd-list-link" href="/terms"><strong>Términos y condiciones</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/privacy"><strong>Política de privacidad</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/transparency"><strong>Transparencia</strong></a></li>
+				</ul>
+			</div>
+		</aside>
+	</div>
+</Base>

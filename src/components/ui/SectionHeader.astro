@@ -1,0 +1,37 @@
+---
+interface Props {
+	eyebrow?: string;
+	title: string;
+	description?: string;
+	linkHref?: string;
+	linkLabel?: string;
+	id?: string;
+	level?: "h2" | "h3";
+}
+
+const {
+	eyebrow,
+	title,
+	description,
+	linkHref,
+	linkLabel,
+	id,
+	level = "h2",
+} = Astro.props;
+const Heading = level;
+---
+
+<div class="jd-section-head" id={id}>
+	<div>
+		{eyebrow && <span class="jd-eyebrow">{eyebrow}</span>}
+		<Heading class="jd-section-title">{title}</Heading>
+		{description && <p class="jd-section-desc">{description}</p>}
+	</div>
+	{
+		linkHref && linkLabel && (
+			<a class="jd-section-link" href={linkHref}>
+				{linkLabel} →
+			</a>
+		)
+	}
+</div>

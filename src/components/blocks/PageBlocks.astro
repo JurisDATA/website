@@ -1,0 +1,27 @@
+---
+import { Blocks } from "emdash/ui";
+import {
+	layoutBlockComponents,
+	layoutBlockFallback,
+	type LayoutBlock,
+} from "./registry";
+
+interface Props {
+	blocks?: unknown[] | null;
+}
+
+const { blocks } = Astro.props;
+const value = (Array.isArray(blocks) ? blocks : []) as unknown as LayoutBlock[];
+---
+
+{
+	value.length > 0 && (
+		<div class="jd-page-blocks">
+			<Blocks
+				value={value}
+				components={layoutBlockComponents}
+				fallback={layoutBlockFallback}
+			/>
+		</div>
+	)
+}

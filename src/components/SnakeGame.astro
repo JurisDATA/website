@@ -1,0 +1,693 @@
+---
+/**
+ * SNAKE_PROTOCOL_V1.0 — local-only terminal Snake game.
+ * No network calls, no personal data, high scores stored in localStorage only.
+ */
+---
+
+<section class="jd-snake" data-snake data-reduced-motion="false" tabindex="0" aria-label="Juego Snake de terminal">
+	<div class="jd-snake-head">
+		<div class="jd-mono">
+			<span class="jd-snake-prompt">root@jurisdata:~$</span> SNAKE_PROTOCOL_V1.0
+		</div>
+		<div class="jd-mono jd-snake-score">
+			BITS_COLLECTED: <strong data-snake-score>0</strong>
+		</div>
+	</div>
+
+	<div class="jd-snake-body">
+		<div class="jd-snake-stage">
+			<canvas
+				class="jd-snake-canvas"
+				data-snake-canvas
+				width="400"
+				height="400"
+				role="img"
+				aria-label="Tablero del juego Snake: serpiente de nodos que recoge documentos legales"
+			>
+				Tu navegador no permite dibujar el tablero del juego.
+			</canvas>
+			<div class="jd-snake-scan" aria-hidden="true"></div>
+		</div>
+
+		<div class="jd-snake-side">
+			<div class="jd-snake-controls">
+				<button type="button" class="jd-btn jd-btn--primary jd-btn--sm" data-snake-start>
+					Iniciar
+				</button>
+				<button type="button" class="jd-btn jd-btn--secondary jd-btn--sm" data-snake-restart>
+					Reiniciar
+				</button>
+			</div>
+
+			<div class="jd-snake-pad" role="group" aria-label="Controles táctiles de dirección">
+				<button type="button" class="jd-btn jd-btn--secondary jd-btn--sm" data-snake-dir="up" aria-label="Arriba">▲</button>
+				<button type="button" class="jd-btn jd-btn--secondary jd-btn--sm" data-snake-dir="left" aria-label="Izquierda">◀</button>
+				<button type="button" class="jd-btn jd-btn--secondary jd-btn--sm" data-snake-dir="down" aria-label="Abajo">▼</button>
+				<button type="button" class="jd-btn jd-btn--secondary jd-btn--sm" data-snake-dir="right" aria-label="Derecha">▶</button>
+			</div>
+
+			<p class="jd-small jd-muted" data-snake-help>
+				Teclado: flechas o W A S D para mover. Espacio para pausar o reanudar. R para reiniciar.
+			</p>
+
+			<label class="jd-snake-check jd-small">
+				<input type="checkbox" data-snake-reduced />
+				Reducir efectos visuales
+			</label>
+
+			<div class="jd-snake-scores-box">
+				<div class="jd-panel-head">
+					<h2 class="jd-panel-title">Puntuaciones locales</h2>
+					<span class="jd-chip">Solo este navegador</span>
+				</div>
+				<ol class="jd-snake-scores jd-mono jd-small" data-snake-scores>
+					<li class="jd-muted">Sin partidas guardadas todavía.</li>
+				</ol>
+				<button type="button" class="jd-btn jd-btn--ghost jd-btn--sm" data-snake-clear>
+					Borrar puntuaciones locales
+				</button>
+				<p class="jd-small jd-muted" data-snake-storage-note></p>
+			</div>
+		</div>
+	</div>
+
+	<p class="jd-sr-only" role="status" aria-live="polite" data-snake-status>
+		Pulsa Iniciar para jugar. El tablero tiene 20 por 20 casillas.
+	</p>
+</section>
+
+<style>
+	.jd-snake {
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		font-family: var(--font-mono);
+		overflow: hidden;
+	}
+
+	.jd-snake:focus-visible {
+		outline: var(--focus-ring-width) solid var(--color-focus);
+		outline-offset: 2px;
+	}
+
+	.jd-snake-head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 12px 16px;
+		border-bottom: 1px solid var(--color-border);
+		background: var(--color-surface-raised);
+		font-size: 13px;
+	}
+
+	.jd-snake-prompt {
+		color: var(--color-brand);
+	}
+
+	.jd-snake-score strong {
+		color: var(--color-brand);
+	}
+
+	.jd-snake-body {
+		display: grid;
+		grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+		gap: 20px;
+		padding: 16px;
+		align-items: start;
+	}
+
+	.jd-snake-stage {
+		position: relative;
+		aspect-ratio: 1 / 1;
+		width: 100%;
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		overflow: hidden;
+		background: var(--color-bg);
+	}
+
+	.jd-snake-canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.jd-snake-scan {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: repeating-linear-gradient(
+			to bottom,
+			transparent 0,
+			transparent 3px,
+			rgba(127, 127, 180, 0.08) 3px,
+			rgba(127, 127, 180, 0.08) 4px
+		);
+		animation: jd-scan 8s linear infinite;
+	}
+
+	.jd-snake[data-reduced-motion="true"] .jd-snake-scan {
+		animation: none;
+	}
+
+	@keyframes jd-scan {
+		from {
+			transform: translateY(0);
+		}
+		to {
+			transform: translateY(8px);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.jd-snake-scan {
+			animation: none;
+		}
+	}
+
+	.jd-snake-side {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.jd-snake-controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.jd-snake-pad {
+		display: grid;
+		grid-template-columns: repeat(3, 44px);
+		grid-template-rows: repeat(2, 40px);
+		gap: 6px;
+		justify-content: start;
+	}
+
+	.jd-snake-pad [data-snake-dir="up"] {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	.jd-snake-pad [data-snake-dir="left"] {
+		grid-column: 1;
+		grid-row: 2;
+	}
+	.jd-snake-pad [data-snake-dir="down"] {
+		grid-column: 2;
+		grid-row: 2;
+	}
+	.jd-snake-pad [data-snake-dir="right"] {
+		grid-column: 3;
+		grid-row: 2;
+	}
+
+	.jd-snake-check {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.jd-snake-scores-box {
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+		padding: 12px;
+		background: var(--color-surface-raised);
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.jd-snake-scores {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	@media (max-width: 760px) {
+		.jd-snake-body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>
+
+<script>
+	type Point = { x: number; y: number };
+	type Direction = "up" | "down" | "left" | "right";
+
+	const GRID = 20;
+	const CELL = 20;
+	const SIZE = GRID * CELL;
+	const TICK_MS = 130;
+	const STORAGE_KEY = "jd:snake-scores";
+
+	const VECTORS: Record<Direction, Point> = {
+		up: { x: 0, y: -1 },
+		down: { x: 0, y: 1 },
+		left: { x: -1, y: 0 },
+		right: { x: 1, y: 0 },
+	};
+
+	function readScores(): number[] {
+		try {
+			const raw = window.localStorage.getItem(STORAGE_KEY);
+			if (!raw) return [];
+			const parsed: unknown = JSON.parse(raw);
+			if (!Array.isArray(parsed)) return [];
+			return parsed
+				.filter((n): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0)
+				.map((n) => Math.floor(n))
+				.slice(0, 5);
+		} catch {
+			return [];
+		}
+	}
+
+	function writeScores(scores: number[]): boolean {
+		try {
+			window.localStorage.setItem(STORAGE_KEY, JSON.stringify(scores.slice(0, 5)));
+			return true;
+		} catch {
+			return false;
+		}
+	}
+
+	function initSnake(root: HTMLElement) {
+		const canvasEl = root.querySelector<HTMLCanvasElement>("[data-snake-canvas]");
+		const context = canvasEl?.getContext("2d") ?? null;
+		if (!canvasEl || !context) return;
+		const canvas: HTMLCanvasElement = canvasEl;
+		const ctx: CanvasRenderingContext2D = context;
+
+		const scoreEl = root.querySelector<HTMLElement>("[data-snake-score]");
+		const statusEl = root.querySelector<HTMLElement>("[data-snake-status]");
+		const startBtn = root.querySelector<HTMLButtonElement>("[data-snake-start]");
+		const restartBtn = root.querySelector<HTMLButtonElement>("[data-snake-restart]");
+		const clearBtn = root.querySelector<HTMLButtonElement>("[data-snake-clear]");
+		const reducedToggle = root.querySelector<HTMLInputElement>("[data-snake-reduced]");
+		const scoresEl = root.querySelector<HTMLElement>("[data-snake-scores]");
+		const storageNote = root.querySelector<HTMLElement>("[data-snake-storage-note]");
+
+		let state: "idle" | "running" | "paused" | "over" = "idle";
+		let snake: Point[] = [];
+		let food: Point = { x: 15, y: 10 };
+		let direction: Direction = "right";
+		let queued: Direction[] = [];
+		let score = 0;
+		let lastMove = 0;
+		let rafId = 0;
+		let storageAvailable = true;
+
+		// Canvas cannot parse light-dark()/var() values directly, so resolve them
+		// through a hidden probe element using the current theme.
+		const colorProbe = document.createElement("span");
+		colorProbe.setAttribute("aria-hidden", "true");
+		colorProbe.style.cssText =
+			"position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none";
+		root.appendChild(colorProbe);
+
+		function color(name: string, fallback: string): string {
+			colorProbe.style.color = `var(${name})`;
+			const resolved = getComputedStyle(colorProbe).color;
+			return resolved || fallback;
+		}
+
+		function setupCanvas() {
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			canvas.width = SIZE * dpr;
+			canvas.height = SIZE * dpr;
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		}
+
+		function placeFood() {
+			const free: Point[] = [];
+			for (let y = 0; y < GRID; y++) {
+				for (let x = 0; x < GRID; x++) {
+					if (!snake.some((p) => p.x === x && p.y === y)) free.push({ x, y });
+				}
+			}
+			food = free[Math.floor(Math.random() * free.length)] ?? { x: 0, y: 0 };
+		}
+
+		function reset() {
+			snake = [
+				{ x: 8, y: 10 },
+				{ x: 7, y: 10 },
+				{ x: 6, y: 10 },
+			];
+			direction = "right";
+			queued = [];
+			score = 0;
+			state = "idle";
+			placeFood();
+			updateScore();
+			render();
+			if (startBtn) startBtn.textContent = "Iniciar";
+			announce("Pulsa Iniciar para jugar. El tablero tiene 20 por 20 casillas.");
+		}
+
+		function updateScore() {
+			if (scoreEl) scoreEl.textContent = String(score);
+		}
+
+		function announce(message: string) {
+			if (statusEl) statusEl.textContent = message;
+		}
+
+		function render() {
+			const bg = color("--color-bg", "#0c0b26");
+			const border = color("--color-border", "#38356a");
+			const brand = color("--color-brand", "#b9a6ff");
+			const lilac = color("--color-accent-lilac", "#c4b8f0");
+			const teal = color("--color-accent-teal", "#34dca2");
+			const warning = color("--color-warning", "#ffd166");
+
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, SIZE, SIZE);
+
+			// Terminal grid
+			ctx.strokeStyle = border;
+			ctx.globalAlpha = 0.28;
+			ctx.lineWidth = 1;
+			for (let i = 1; i < GRID; i++) {
+				const pos = i * CELL + 0.5;
+				ctx.beginPath();
+				ctx.moveTo(pos, 0);
+				ctx.lineTo(pos, SIZE);
+				ctx.stroke();
+				ctx.beginPath();
+				ctx.moveTo(0, pos);
+				ctx.lineTo(SIZE, pos);
+				ctx.stroke();
+			}
+			ctx.globalAlpha = 1;
+
+			// Food: legal document glyph
+			const fx = food.x * CELL;
+			const fy = food.y * CELL;
+			ctx.fillStyle = teal;
+			ctx.globalAlpha = 0.16;
+			ctx.beginPath();
+			ctx.arc(fx + CELL / 2, fy + CELL / 2, CELL * 0.55, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.globalAlpha = 1;
+			ctx.strokeStyle = warning;
+			ctx.lineWidth = 1.5;
+			ctx.strokeRect(fx + 5, fy + 3, CELL - 10, CELL - 6);
+			ctx.beginPath();
+			ctx.moveTo(fx + 8, fy + 8);
+			ctx.lineTo(fx + CELL - 8, fy + 8);
+			ctx.moveTo(fx + 8, fy + 11.5);
+			ctx.lineTo(fx + CELL - 8, fy + 11.5);
+			ctx.moveTo(fx + 8, fy + 15);
+			ctx.lineTo(fx + CELL - 11, fy + 15);
+			ctx.stroke();
+
+			// Snake nodes
+			snake.forEach((segment, index) => {
+				const cx = segment.x * CELL + CELL / 2;
+				const cy = segment.y * CELL + CELL / 2;
+				const radius = index === 0 ? CELL * 0.4 : CELL * 0.32;
+				ctx.beginPath();
+				ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+				ctx.fillStyle = index === 0 ? lilac : brand;
+				ctx.fill();
+				if (index === 0) {
+					ctx.strokeStyle = bg;
+					ctx.lineWidth = 2;
+					ctx.stroke();
+				}
+			});
+
+			if (state === "over") {
+				ctx.fillStyle = bg;
+				ctx.globalAlpha = 0.78;
+				ctx.fillRect(0, SIZE / 2 - 52, SIZE, 104);
+				ctx.globalAlpha = 1;
+				ctx.fillStyle = lilac;
+				ctx.font = "600 20px ui-monospace, monospace";
+				ctx.textAlign = "center";
+				ctx.fillText("CONEXIÓN FINALIZADA", SIZE / 2, SIZE / 2 - 10);
+				ctx.fillStyle = warning;
+				ctx.font = "14px ui-monospace, monospace";
+				ctx.fillText(`BITS_COLLECTED: ${score}`, SIZE / 2, SIZE / 2 + 22);
+			}
+		}
+
+		function pushDirection(dir: Direction) {
+			const latest = queued.length > 0 ? queued[queued.length - 1] : direction;
+			const opposite: Record<Direction, Direction> = {
+				up: "down",
+				down: "up",
+				left: "right",
+				right: "left",
+			};
+			if (dir === latest || dir === opposite[latest]) return;
+			if (queued.length < 2) queued.push(dir);
+		}
+
+		function step() {
+			if (queued.length > 0) {
+				direction = queued.shift() ?? direction;
+			}
+			const vector = VECTORS[direction];
+			const head = snake[0];
+			const next = { x: head.x + vector.x, y: head.y + vector.y };
+
+			const hitWall = next.x < 0 || next.y < 0 || next.x >= GRID || next.y >= GRID;
+			const hitSelf = snake.some((p) => p.x === next.x && p.y === next.y);
+			if (hitWall || hitSelf) {
+				gameOver();
+				return;
+			}
+
+			snake.unshift(next);
+			if (next.x === food.x && next.y === food.y) {
+				score += 1;
+				updateScore();
+				placeFood();
+			} else {
+				snake.pop();
+			}
+		}
+
+		function loadScores() {
+			const scores = readScores();
+			if (!scoresEl) return;
+			scoresEl.replaceChildren();
+			if (scores.length === 0) {
+				const li = document.createElement("li");
+				li.className = "jd-muted";
+				li.textContent = "Sin partidas guardadas todavía.";
+				scoresEl.appendChild(li);
+				return;
+			}
+			scores.forEach((value, index) => {
+				const li = document.createElement("li");
+				li.textContent = `#${index + 1} — ${value} bits`;
+				scoresEl.appendChild(li);
+			});
+		}
+
+		function gameOver() {
+			state = "over";
+			stopLoop();
+			if (startBtn) startBtn.textContent = "Iniciar";
+			announce(`Fin del juego. Puntuación: ${score} bits.`);
+			render();
+			if (score > 0) {
+				const scores = [...readScores(), score].sort((a, b) => b - a).slice(0, 5);
+				storageAvailable = writeScores(scores);
+				loadScores();
+				if (storageNote) {
+					storageNote.textContent = storageAvailable
+						? "Las puntuaciones son locales de este navegador; no se envían a ningún servidor."
+						: "El navegador bloqueó el almacenamiento local; la puntuación no se guardó.";
+				}
+			}
+		}
+
+		function stopLoop() {
+			if (rafId) cancelAnimationFrame(rafId);
+			rafId = 0;
+			lastMove = 0;
+		}
+
+		function loop(time: number) {
+			if (state !== "running") return;
+			if (!lastMove) lastMove = time;
+			if (time - lastMove >= TICK_MS) {
+				lastMove = time;
+				step();
+				if (state !== "running") return;
+				render();
+			}
+			rafId = requestAnimationFrame(loop);
+		}
+
+		function startLoop() {
+			stopLoop();
+			rafId = requestAnimationFrame(loop);
+		}
+
+		function start() {
+			if (state === "running") {
+				state = "paused";
+				stopLoop();
+				if (startBtn) startBtn.textContent = "Reanudar";
+				announce("Juego en pausa.");
+				return;
+			}
+			if (state === "over" || state === "idle") {
+				if (state === "over") reset();
+				state = "running";
+				direction = "right";
+				queued = [];
+				announce("Juego en marcha.");
+				if (startBtn) startBtn.textContent = "Pausar";
+				startLoop();
+				root.focus();
+				return;
+			}
+			if (state === "paused") {
+				state = "running";
+				if (startBtn) startBtn.textContent = "Pausar";
+				announce("Juego reanudado.");
+				startLoop();
+			}
+		}
+
+		function restart() {
+			stopLoop();
+			reset();
+			render();
+		}
+
+		startBtn?.addEventListener("click", start);
+		restartBtn?.addEventListener("click", restart);
+
+		clearBtn?.addEventListener("click", () => {
+			try {
+				window.localStorage.removeItem(STORAGE_KEY);
+				storageAvailable = true;
+			} catch {
+				storageAvailable = false;
+			}
+			loadScores();
+			if (storageNote) {
+				storageNote.textContent = storageAvailable
+					? "Puntuaciones locales borradas."
+					: "El navegador bloqueó el almacenamiento local.";
+			}
+		});
+
+		root.querySelectorAll<HTMLButtonElement>("[data-snake-dir]").forEach((button) => {
+			button.addEventListener("pointerdown", (event) => {
+				event.preventDefault();
+				const dir = button.dataset.snakeDir as Direction | undefined;
+				if (dir) pushDirection(dir);
+			});
+		});
+
+		reducedToggle?.addEventListener("change", () => {
+			root.dataset.reducedMotion = String(reducedToggle.checked);
+			try {
+				window.localStorage.setItem("jd:snake-reduced-motion", reducedToggle.checked ? "1" : "0");
+			} catch {
+				// Non-fatal: preference stays for this page view.
+			}
+		});
+
+		function handleKey(event: KeyboardEvent) {
+			const target = event.target as HTMLElement | null;
+			if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+			const key = event.key.toLowerCase();
+			const map: Record<string, Direction> = {
+				arrowup: "up",
+				w: "up",
+				arrowdown: "down",
+				s: "down",
+				arrowleft: "left",
+				a: "left",
+				arrowright: "right",
+				d: "right",
+			};
+			if (key in map) {
+				if (state === "running" || state === "paused") {
+					if (state === "running") event.preventDefault();
+					pushDirection(map[key]);
+				} else {
+					event.preventDefault();
+				}
+				return;
+			}
+			if (key === " " || key === "spacebar") {
+				if (target === startBtn || target === restartBtn || target === clearBtn) return;
+				event.preventDefault();
+				start();
+			} else if (key === "r") {
+				restart();
+			} else if (key === "p") {
+				if (state === "running" || state === "paused") start();
+			}
+		}
+
+		root.addEventListener("keydown", handleKey);
+		document.addEventListener("keydown", (event) => {
+			if (state !== "running") return;
+			const target = event.target as HTMLElement | null;
+			if (!target || target.closest("[data-snake]")) return;
+			if (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
+			handleKey(event);
+		});
+
+		document.addEventListener("visibilitychange", () => {
+			if (document.hidden && state === "running") {
+				state = "paused";
+				stopLoop();
+				if (startBtn) startBtn.textContent = "Reanudar";
+				announce("Juego en pausa al ocultar la pestaña.");
+			}
+		});
+
+		window.addEventListener("resize", () => {
+			setupCanvas();
+			render();
+		});
+
+		// Initialize preferences and board.
+		if (reducedToggle) {
+			let preferred = false;
+			try {
+				const stored = window.localStorage.getItem("jd:snake-reduced-motion");
+				preferred =
+					stored === "1" ||
+					(stored === null &&
+						window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+			} catch {
+				preferred = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			}
+			reducedToggle.checked = preferred;
+			root.dataset.reducedMotion = String(preferred);
+		}
+
+		if (storageNote) {
+			const probe = writeScores(readScores());
+			storageAvailable = probe;
+			storageNote.textContent = probe
+				? "Las puntuaciones son locales de este navegador; no se envían a ningún servidor."
+				: "El navegador bloqueó el almacenamiento local; las puntuaciones no se guardarán.";
+		}
+
+		setupCanvas();
+		loadScores();
+		reset();
+	}
+
+	document.querySelectorAll<HTMLElement>("[data-snake]").forEach(initSnake);
+</script>

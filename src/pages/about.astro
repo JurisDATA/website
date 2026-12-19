@@ -1,0 +1,206 @@
+---
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
+import Button from "../components/ui/Button.astro";
+import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
+
+const fixedSlug = "about";
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
+
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("about site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/about",
+		})
+	: {
+			title: "Acerca de JurisDATA",
+			ogTitle: "Acerca de JurisDATA",
+			description: "Misión y enfoque de JurisDATA (contenido pendiente de publicación).",
+			canonical: new URL("/about", Astro.url.origin).href,
+		};
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	type="website"
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Acerca de" },
+		]}
+	/>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">ACERCA DE // MISIÓN</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Acerca de JurisDATA</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+	</header>
+
+	<section class="jd-panel jd-mb-4" aria-labelledby="mission-directive-title">
+		<div class="jd-panel-head">
+			<span class="jd-panel-title" id="mission-directive-title">DIRECTIVA DE MISIÓN</span>
+			<Chip label="Borrador editorial" tone="lilac" />
+		</div>
+		<div class="jd-mission">
+			<p class="jd-mono jd-small jd-muted">&gt; propósito</p>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido de misión pendiente de publicación"
+					description="La directiva editorial se publicará desde el CMS cuando esté disponible."
+					icon="file-text"
+				/>
+			)}
+			<div class="jd-card-footer jd-mt-4">
+				<Button href="/legaton" variant="primary">Conoce Legaton</Button>
+				<Button href="/skills" variant="secondary">Ver skills de compliance</Button>
+			</div>
+		</div>
+	</section>
+
+	<section class="jd-section" aria-labelledby="infra-title">
+		<div class="jd-panel-head">
+			<h2 class="jd-section-title" id="infra-title">Mapa conceptual del sistema</h2>
+			<Chip label="Diagrama conceptual, sin datos de despliegue" tone="warning" />
+		</div>
+		<figure class="jd-panel jd-infra-figure">
+			<svg
+				viewBox="0 0 920 300"
+				role="img"
+				aria-labelledby="infra-svg-title infra-svg-desc"
+				class="jd-infra-svg"
+			>
+				<title id="infra-svg-title">Mapa conceptual del sistema JurisDATA</title>
+				<desc id="infra-svg-desc">
+					Diagrama conceptual con cinco nodos conectados: Fuentes regulatorias, Monitoreo,
+					Skills y protocolos, API propuesta y Legaton. No representa ubicaciones, servidores
+					reales ni métricas verificadas.
+				</desc>
+				<defs>
+					<marker id="jd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+						<path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+					</marker>
+				</defs>
+				<g fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#jd-arrow)" class="jd-infra-links">
+					<path d="M 150 150 H 230" />
+					<path d="M 390 150 H 430" />
+					<path d="M 590 150 H 630" />
+					<path d="M 790 150 H 850" />
+				</g>
+				<g class="jd-infra-nodes">
+					<g>
+						<rect x="20" y="115" width="130" height="70" rx="10" />
+						<text x="85" y="146" text-anchor="middle">Fuentes</text>
+						<text x="85" y="166" text-anchor="middle">regulatorias</text>
+					</g>
+					<g>
+						<rect x="230" y="115" width="160" height="70" rx="10" />
+						<text x="310" y="146" text-anchor="middle">Monitoreo</text>
+						<text x="310" y="166" text-anchor="middle">y alertas</text>
+					</g>
+					<g>
+						<rect x="430" y="115" width="160" height="70" rx="10" />
+						<text x="510" y="146" text-anchor="middle">Skills y</text>
+						<text x="510" y="166" text-anchor="middle">protocolos</text>
+					</g>
+					<g>
+						<rect x="630" y="115" width="160" height="70" rx="10" />
+						<text x="710" y="146" text-anchor="middle">API</text>
+						<text x="710" y="166" text-anchor="middle">(propuesta)</text>
+					</g>
+					<g>
+						<rect x="620" y="20" width="160" height="58" rx="10" />
+						<text x="700" y="55" text-anchor="middle">Legaton</text>
+					</g>
+					<path d="M 710 115 V 78" fill="none" stroke="currentColor" stroke-width="1.5" class="jd-infra-links" />
+				</g>
+			</svg>
+			<figcaption class="jd-small jd-muted">
+				Diagrama conceptual: muestra relaciones entre componentes, no infraestructura real. No
+				incluye ubicaciones de nodos, cifras de consumo, auditorías ni métricas de sesgo; esos
+				datos solo se publicarán con fuente aprobada. El diseño visual de esta sección está
+				pendiente de aprobación del propietario.
+			</figcaption>
+		</figure>
+	</section>
+
+	<div class="jd-grid jd-grid--2">
+		<Card class="jd-panel">
+			<h2 class="jd-card-title">Legaton</h2>
+			<p class="jd-card-desc">
+				Interfaz conversacional para explorar problemas legales. El chat en vivo y la generación
+				de documentos requieren integración aprobada.
+			</p>
+			<div class="jd-card-footer">
+				<Button href="/legaton" variant="secondary">Explorar Legaton</Button>
+			</div>
+		</Card>
+		<Card class="jd-panel">
+			<h2 class="jd-card-title">Skills de compliance</h2>
+			<p class="jd-card-desc">
+				Catálogo de skills publicadas por dominio, con versión y disponibilidad registradas.
+			</p>
+			<div class="jd-card-footer">
+				<Button href="/skills" variant="secondary">Ver catálogo</Button>
+			</div>
+		</Card>
+	</div>
+</Base>
+
+<style>
+	.jd-mission {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.jd-infra-figure {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.jd-infra-svg {
+		width: 100%;
+		height: auto;
+		color: var(--color-muted);
+	}
+
+	.jd-infra-nodes rect {
+		fill: var(--color-surface-raised);
+		stroke: var(--color-brand);
+		stroke-width: 1.5;
+	}
+
+	.jd-infra-nodes text {
+		fill: var(--color-fg);
+		font-family: var(--font-mono);
+		font-size: 14px;
+	}
+
+	.jd-infra-links {
+		color: var(--color-border);
+	}
+</style>

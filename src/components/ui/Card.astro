@@ -1,0 +1,16 @@
+---
+interface Props {
+	class?: string;
+	as?: "article" | "div" | "li" | "section";
+	flat?: boolean;
+}
+
+const { class: className, as: Tag = "article", flat = false } = Astro.props;
+const classes = ["jd-card", flat ? "jd-card--flat" : "", className]
+	.filter(Boolean)
+	.join(" ");
+---
+
+<Tag class={classes}>
+	<slot />
+</Tag>

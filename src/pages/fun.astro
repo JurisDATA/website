@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
+import SnakeGame from "../components/SnakeGame.astro";
+---
+
+<Base
+	title="Fun"
+	description="SNAKE_PROTOCOL_V1.0: juego Snake de terminal con puntuaciones locales."
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Fun" },
+		]}
+	/>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">TERMINAL // ENTRETENIMIENTO</p>
+		<h1 class="jd-page-title">Fun</h1>
+		<p class="jd-page-desc">
+			Una pausa en la terminal. Sin leaderboard global ni recolección de datos: tu puntuación se
+			guarda solo en este navegador.
+		</p>
+	</header>
+
+	<SnakeGame />
+</Base>
