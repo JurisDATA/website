@@ -14,6 +14,7 @@ import MetaList from "../../components/ui/MetaList.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs, formatPriceEs, complexityLabel } from "../../utils/nav";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { contentImageUrl } from "../../utils/image";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -27,6 +28,7 @@ const seo = getSeoMeta(product, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
 	path: `/products/${slug}`,
+	defaultOgImage: contentImageUrl(product.data.featured_image, Astro.url.origin),
 });
 
 const currency = product.data.currency || "COP";

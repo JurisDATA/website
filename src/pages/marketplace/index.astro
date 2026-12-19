@@ -11,6 +11,7 @@ import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import FilterBar from "../../components/ui/FilterBar.astro";
 import SectionHeader from "../../components/ui/SectionHeader.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import {
 	formatDateEs,
 	formatPriceEs,
@@ -126,6 +127,7 @@ const categoryOptions = [
 							{filtered.map((product) => (
 								<li>
 									<Card>
+										<CardImage image={product.data.featured_image} alt={product.data.title} />
 										<h2 class="jd-card-title">
 											<a href={`/products/${product.id}`}>{product.data.title}</a>
 										</h2>
@@ -156,6 +158,7 @@ const categoryOptions = [
 						{popular.map((product) => (
 							<li>
 								<Card>
+									<CardImage image={product.data.featured_image} alt={product.data.title} />
 									<div class="jd-card-meta">
 										<Chip
 											label={`Popularidad ${product.data.popularity ?? "—"}`}
@@ -191,6 +194,11 @@ const categoryOptions = [
 							return (
 								<li class="jd-alert-item">
 									<a class="jd-alert-row" href={`/products/${product.id}`}>
+										<CardImage
+											image={product.data.featured_image}
+											alt={product.data.title}
+											class="jd-alert-media"
+										/>
 										<span class="jd-alert-mark jd-mono" aria-hidden="true">DOC</span>
 										<span class="jd-alert-copy">
 											<strong>{product.data.title}</strong>

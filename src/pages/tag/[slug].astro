@@ -10,6 +10,7 @@ import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import Card from "../../components/ui/Card.astro";
 import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import { formatDateEs, type TaxonomyTermLike } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
 import { backendFallback } from "../../utils/backend";
@@ -70,6 +71,7 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 					return (
 						<li>
 							<Card>
+								<CardImage image={post.data.featured_image} alt={post.data.title} />
 								<div class="jd-card-meta">
 									{cats.map((cat) => (
 										<Chip label={cat.label} href={`/category/${cat.slug}`} tone="lilac" />

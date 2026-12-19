@@ -11,12 +11,14 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import Card from "../../components/ui/Card.astro";
 import Chip from "../../components/ui/Chip.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import MetaList from "../../components/ui/MetaList.astro";
 import RiskMeter from "../../components/ui/RiskMeter.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs, riskLabel } from "../../utils/nav";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { backendFallback } from "../../utils/backend";
+import { contentImageUrl } from "../../utils/image";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -47,6 +49,7 @@ const seo = getSeoMeta(item, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
 	path: `/monitoring/${slug}`,
+	defaultOgImage: contentImageUrl(item.data.featured_image, Astro.url.origin),
 });
 ---
 
@@ -157,6 +160,7 @@ const seo = getSeoMeta(item, {
 					{relatedItems.map((entry) => (
 						<li>
 							<Card>
+								<CardImage image={entry.data.featured_image} alt={entry.data.title} />
 								<h3 class="jd-card-title">
 									<a href={`/monitoring/${entry.id}`}>{entry.data.title}</a>
 								</h3>

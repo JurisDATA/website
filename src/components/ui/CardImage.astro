@@ -1,0 +1,21 @@
+---
+import type { MediaValue } from "emdash";
+import { Image } from "emdash/ui";
+
+interface Props {
+	image?: MediaValue | string | null;
+	alt: string;
+	class?: string;
+	priority?: boolean;
+}
+
+const { image, alt, class: className, priority = false } = Astro.props;
+---
+
+{
+	image && (
+		<div class:list={["jd-card-media", className]}>
+			<Image image={image} alt={alt} priority={priority} />
+		</div>
+	)
+}

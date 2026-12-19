@@ -7,6 +7,7 @@ import EmptyState from "../../components/ui/EmptyState.astro";
 import FilterBar from "../../components/ui/FilterBar.astro";
 import Terminal from "../../components/ui/Terminal.astro";
 import Icon from "../../components/ui/Icon.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import { formatDateEs, type TaxonomyTermLike } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
 import { backendFallback } from "../../utils/backend";
@@ -149,6 +150,7 @@ const categoryOptions = [
 					return (
 						<li>
 							<Card>
+								<CardImage image={post.data.featured_image} alt={post.data.title} />
 								<div class="jd-card-meta">
 									{cats.map((cat) => (
 										<Chip label={cat.label} href={`/category/${cat.slug}`} tone="lilac" />

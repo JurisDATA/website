@@ -15,6 +15,7 @@ import EmptyState from "../components/ui/EmptyState.astro";
 import Heatmap from "../components/ui/Heatmap.astro";
 import RadarChart from "../components/ui/RadarChart.astro";
 import Icon from "../components/ui/Icon.astro";
+import CardImage from "../components/ui/CardImage.astro";
 import { formatDateEs, statusLabel, complexityLabel } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { backendFallback } from "../utils/backend";
@@ -257,6 +258,7 @@ const complianceFronts: Array<{
 					{posts.slice(0, 3).map((post) => (
 						<li class="jd-col-4">
 							<Card>
+								<CardImage image={post.data.featured_image} alt={post.data.title} />
 								<span class="jd-card-meta jd-mono">{formatDateEs(post.data.publishedAt)}</span>
 								<h3 class="jd-card-title">
 									<a href={`/posts/${post.id}`}>{post.data.title}</a>
@@ -385,6 +387,7 @@ const complianceFronts: Array<{
 					{products.map((product) => (
 						<li class="jd-col-3">
 							<Card>
+								<CardImage image={product.data.featured_image} alt={product.data.title} />
 								<h3 class="jd-card-title">
 									<a href={`/products/${product.id}`}>{product.data.title}</a>
 								</h3>

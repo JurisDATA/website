@@ -11,6 +11,7 @@ import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import FilterBar from "../../components/ui/FilterBar.astro";
 import RiskMeter from "../../components/ui/RiskMeter.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import { formatDateShortEs, type TaxonomyTermLike } from "../../utils/nav";
 import { backendFallback } from "../../utils/backend";
 
@@ -96,6 +97,11 @@ const sectorOptions = [
 					<Chip label={formatDateShortEs(latest.data.publishedAt) || "Sin fecha"} tone="warning" />
 				</div>
 				<div class="jd-latest-news">
+					<CardImage
+						image={latest.data.featured_image}
+						alt={latest.data.title}
+						class="jd-latest-media"
+					/>
 					<div>
 						<h2 class="jd-card-title">
 							<a href={`/monitoring/${latest.id}`}>{latest.data.title}</a>
@@ -155,6 +161,11 @@ const sectorOptions = [
 				{news.map((item) => (
 					<li class="jd-alert-item">
 						<a class="jd-alert-row" href={`/monitoring/${item.id}`}>
+							<CardImage
+								image={item.data.featured_image}
+								alt={item.data.title}
+								class="jd-alert-media"
+							/>
 							<span class="jd-alert-mark" aria-hidden="true">⚠</span>
 							<span class="jd-alert-copy">
 								<strong>{item.data.title}</strong>

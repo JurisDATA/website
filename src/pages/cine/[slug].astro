@@ -11,11 +11,13 @@ import Base from "../../layouts/Base.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import Card from "../../components/ui/Card.astro";
 import Chip from "../../components/ui/Chip.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import MetaList from "../../components/ui/MetaList.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { formatDateEs } from "../../utils/nav";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { backendFallback } from "../../utils/backend";
+import { contentImageUrl } from "../../utils/image";
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite("/404");
@@ -35,6 +37,7 @@ const seo = getSeoMeta(review, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
 	path: `/cine/${slug}`,
+	defaultOgImage: contentImageUrl(review.data.featured_image, Astro.url.origin),
 });
 const hasPrivacy = typeof review.data.privacy_score === "number";
 const hasRights = typeof review.data.ai_rights_index === "number";
@@ -167,6 +170,7 @@ const hasRights = typeof review.data.ai_rights_index === "number";
 					{related.map((entry) => (
 						<li>
 							<Card>
+								<CardImage image={entry.data.featured_image} alt={entry.data.title} />
 								<h3 class="jd-card-title">
 									<a href={`/cine/${entry.id}`}>{entry.data.title}</a>
 								</h3>

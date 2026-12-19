@@ -6,6 +6,7 @@ import Card from "../../components/ui/Card.astro";
 import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import Icon from "../../components/ui/Icon.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import { complexityLabel, statusLabel } from "../../utils/nav";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -53,9 +54,10 @@ const { entries: skills } = await getEmDashCollection("skills", {
 			<ul class="jd-grid jd-grid--2">
 				{skills.map((skill) => (
 					<li>
-						<Card>
-							<div class="jd-card-meta">
-								{skill.data.availability && (
+							<Card>
+								<CardImage image={skill.data.featured_image} alt={skill.data.title} />
+								<div class="jd-card-meta">
+									{skill.data.availability && (
 									<Chip
 										label={statusLabel(skill.data.availability)}
 										tone={skill.data.availability === "available" ? "teal" : "warning"}

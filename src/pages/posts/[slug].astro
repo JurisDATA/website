@@ -15,10 +15,12 @@ import RiskMeter from "../../components/ui/RiskMeter.astro";
 import MetaList from "../../components/ui/MetaList.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
 import Icon from "../../components/ui/Icon.astro";
+import CardImage from "../../components/ui/CardImage.astro";
 import { formatDateEs } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { backendFallback } from "../../utils/backend";
+import { contentImageUrl } from "../../utils/image";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -34,20 +36,7 @@ if (!post) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
-function getImageUrl(img: unknown): string | undefined {
-	if (!img || typeof img !== "object") return undefined;
-	const image = img as Record<string, unknown>;
-	if (typeof image.src === "string" && image.src) {
-		return image.src.startsWith("http") ? image.src : `${Astro.url.origin}${image.src}`;
-	}
-	const meta = image.meta as Record<string, unknown> | undefined;
-	const storageKey =
-		(typeof meta?.storageKey === "string" ? meta.storageKey : undefined) ||
-		(typeof image.id === "string" ? image.id : undefined);
-	return storageKey ? `${Astro.url.origin}/_emdash/api/media/file/${storageKey}` : undefined;
-}
-
-const featuredImageUrl = getImageUrl(post.data.featured_image);
+const featuredImageUrl = contentImageUrl(post.data.featured_image, Astro.url.origin);
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 
 const seo = getSeoMeta(post, {
@@ -213,6 +202,7 @@ const updateDate = formatDateEs(post.data.updatedAt);
 					{related.map((item) => (
 						<li>
 							<Card>
+								<CardImage image={item.data.featured_image} alt={item.data.title} />
 								<h3 class="jd-card-title">
 									<a href={`/posts/${item.id}`}>{item.data.title}</a>
 								</h3>
