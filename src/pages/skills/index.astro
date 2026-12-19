@@ -1,0 +1,68 @@
+---
+import { getTaxonomyTerms } from "emdash";
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/ui/Card.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import Chip from "../../components/ui/Chip.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import Icon from "../../components/ui/Icon.astro";
+
+const terms = await getTaxonomyTerms("skill_category", { includeCounts: true }).catch(() => []);
+const total = terms.reduce((sum, term) => sum + (term.count ?? 0), 0);
+---
+
+<Base
+	title="Skills"
+	description="Catálogo de skills legales de JurisDATA agrupadas por categoría."
+>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">JURISDATA // SKILLS</p>
+		<h1 class="jd-page-title">Skills legales</h1>
+		<p class="jd-page-desc">
+			{total === 1
+				? "1 skill publicada en las categorías del catálogo."
+				: `${total} skills publicadas en las categorías del catálogo.`}
+		</p>
+	</header>
+
+	{
+		terms.length === 0 ? (
+			<EmptyState
+				title="Catálogo de skills vacío"
+				description="Las categorías de skills aparecerán aquí cuando se publiquen."
+				icon="sparkles"
+				linkHref="/guides"
+				linkLabel="Ver guías"
+			/>
+		) : (
+			<section class="jd-section" aria-labelledby="skill-cats-title">
+				<SectionHeader
+					id="skill-cats-title"
+					eyebrow="CATEGORÍAS"
+					title="Explora por área"
+					description="Cada tarjeta muestra las skills publicadas en esa categoría."
+				/>
+				<ul class="jd-grid jd-grid--3">
+					{terms.map((term) => (
+						<li>
+							<Card>
+								<div class="jd-card-meta">
+									<Chip label={term.count === 1 ? "1 skill" : `${term.count ?? 0} skills`} tone="teal" />
+								</div>
+								<h2 class="jd-card-title">
+									<a href={`/skills/${term.slug}`}>{term.label}</a>
+								</h2>
+								{term.description && <p class="jd-card-desc">{term.description}</p>}
+								<div class="jd-card-footer">
+									<a class="jd-link" href={`/skills/${term.slug}`}>
+										Ver categoría <Icon name="arrow-right" size={14} />
+									</a>
+								</div>
+							</Card>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</Base>

@@ -1,0 +1,51 @@
+---
+import { getTaxonomyTerms } from "emdash";
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import Icon from "../../components/ui/Icon.astro";
+
+const terms = await getTaxonomyTerms("category", { includeCounts: true }).catch(() => []);
+---
+
+<Base title="Categorías" description="Categorías de análisis de JurisDATA Intelligence.">
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">INTELLIGENCE // CATEGORÍAS</p>
+		<h1 class="jd-page-title">Categorías</h1>
+		<p class="jd-page-desc">Explora los análisis de Intelligence por área temática.</p>
+	</header>
+
+	{
+		terms.length === 0 ? (
+			<EmptyState
+				title="Sin categorías todavía"
+				description="Las categorías aparecerán aquí cuando se publiquen análisis."
+				icon="layers"
+				linkHref="/posts"
+				linkLabel="Ver Intelligence"
+			/>
+		) : (
+			<ul class="jd-grid jd-grid--3">
+				{terms.map((term) => (
+					<li>
+						<Card>
+							<div class="jd-card-meta">
+								<Chip label={term.count === 1 ? "1 análisis" : `${term.count ?? 0} análisis`} tone="lilac" />
+							</div>
+							<h2 class="jd-card-title">
+								<a href={`/category/${term.slug}`}>{term.label}</a>
+							</h2>
+							{term.description && <p class="jd-card-desc">{term.description}</p>}
+							<div class="jd-card-footer">
+								<a class="jd-link" href={`/category/${term.slug}`}>
+									Explorar <Icon name="arrow-right" size={14} />
+								</a>
+							</div>
+						</Card>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</Base>

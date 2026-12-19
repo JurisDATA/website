@@ -1,0 +1,175 @@
+---
+import {
+	getEmDashEntry,
+	getEmDashCollection,
+	getSeoMeta,
+	getSiteSettings,
+	decodeSlug,
+} from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import MetaList from "../../components/ui/MetaList.astro";
+import RiskMeter from "../../components/ui/RiskMeter.astro";
+import Icon from "../../components/ui/Icon.astro";
+import { formatDateEs, riskLabel } from "../../utils/nav";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: item, cacheHint } = await getEmDashEntry("news", slug);
+if (!item) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const sectors = item.data.terms?.sector ?? [];
+const primarySector = sectors[0];
+
+let related = (await getEmDashCollection("news", {
+	where: primarySector ? { sector: primarySector.slug } : undefined,
+	orderBy: { published_at: "desc" },
+	limit: 4,
+}).catch(() => ({ entries: [] }))).entries;
+if (related.length === 0) {
+	related = (await getEmDashCollection("news", {
+		orderBy: { published_at: "desc" },
+		limit: 4,
+	}).catch(() => ({ entries: [] }))).entries;
+}
+const relatedItems = related.filter((n) => n.id !== item.id).slice(0, 3);
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seo = getSeoMeta(item, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: `/monitoring/${slug}`,
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="article"
+	publishedTime={item.data.publishedAt?.toISOString() ?? null}
+	modifiedTime={item.data.updatedAt.toISOString()}
+	content={{ collection: "news", id: item.data.id, slug }}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Monitoreo", href: "/monitoring" },
+			...(primarySector
+				? [{ label: primarySector.label, href: `/monitoring?sector=${primarySector.slug}` }]
+				: []),
+			{ label: item.data.title },
+		]}
+	/>
+
+	<div class="jd-detail-grid">
+		<article class="jd-article-main">
+			<header class="jd-page-header">
+				<div class="jd-card-meta">
+					<Chip label="Intelligence Report" tone="lilac" />
+					{sectors.map((sector) => (
+						<Chip label={sector.label} href={`/monitoring?sector=${sector.slug}`} />
+					))}
+					<RiskMeter level={item.data.risk_level} />
+				</div>
+				<h1 class="jd-article-title" {...item.edit.title}>{item.data.title}</h1>
+				{item.data.excerpt && <p class="jd-article-excerpt">{item.data.excerpt}</p>}
+				<p class="jd-mono jd-small jd-muted">
+					{formatDateEs(item.data.publishedAt) || "Sin fecha"}
+					{item.data.bylines?.length
+						? ` · ${item.data.bylines.map((b) => b.byline.displayName).join(", ")}`
+						: ""}
+				</p>
+			</header>
+
+			{item.data.featured_image && (
+				<div class="jd-article-hero">
+					<Image image={item.data.featured_image} alt={item.data.title} priority />
+				</div>
+			)}
+
+			<div class="jd-prose">
+				<PortableText value={item.data.content} />
+			</div>
+
+			{item.data.risk_level && (
+				<div class="jd-callout jd-callout--warning jd-mt-4">
+					<p>
+						<strong>Nivel de riesgo editorial:</strong> {riskLabel(item.data.risk_level)}. Esta
+						evaluación proviene del campo de riesgo de la entrada y no sustituye una evaluación
+						jurídica del caso concreto.
+					</p>
+				</div>
+			)}
+		</article>
+
+		<aside class="jd-detail-aside" aria-label="Metadatos de la noticia">
+			<MetaList
+				title="REPORTE"
+				items={[
+					{ label: "Publicado", value: formatDateEs(item.data.publishedAt) || "Sin fecha" },
+					{ label: "Actualizado", value: formatDateEs(item.data.updatedAt) || "Sin fecha" },
+					{
+						label: "Sector",
+						value: sectors.map((s) => s.label).join(", ") || undefined,
+					},
+					{
+						label: "Riesgo",
+						value: item.data.risk_level ? riskLabel(item.data.risk_level) : undefined,
+					},
+					{
+						label: "Etiqueta",
+						value: "Intelligence Report",
+						mono: true,
+					},
+				]}
+			/>
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">RECURSOS</span>
+				</div>
+				<ul class="jd-list">
+					<li class="jd-list-item"><a class="jd-list-link" href="/monitoring"><strong>Volver al monitoreo</strong><span class="jd-small jd-muted">Todas las alertas</span></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/posts"><strong>Intelligence</strong><span class="jd-small jd-muted">Análisis en profundidad</span></a></li>
+				</ul>
+			</Card>
+		</aside>
+	</div>
+
+	{
+		relatedItems.length > 0 && (
+			<section class="jd-section" aria-labelledby="related-news-title">
+				<h2 class="jd-section-title" id="related-news-title">
+					{primarySector ? `Más del sector ${primarySector.label}` : "Más noticias"}
+				</h2>
+				<ul class="jd-grid jd-grid--3">
+					{relatedItems.map((entry) => (
+						<li>
+							<Card>
+								<h3 class="jd-card-title">
+									<a href={`/monitoring/${entry.id}`}>{entry.data.title}</a>
+								</h3>
+								{entry.data.excerpt && <p class="jd-card-desc">{entry.data.excerpt}</p>}
+								<div class="jd-card-footer">
+									<span class="jd-mono jd-small">{formatDateEs(entry.data.publishedAt)}</span>
+									<a class="jd-link" href={`/monitoring/${entry.id}`}>
+										Leer <Icon name="arrow-right" size={14} />
+									</a>
+								</div>
+							</Card>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</Base>

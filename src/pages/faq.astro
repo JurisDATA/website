@@ -1,0 +1,138 @@
+---
+import { getEmDashCollection, search } from "emdash";
+import Base from "../layouts/Base.astro";
+import Accordion from "../components/ui/Accordion.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import FilterBar from "../components/ui/FilterBar.astro";
+import Card from "../components/ui/Card.astro";
+import Icon from "../components/ui/Icon.astro";
+
+const q = (Astro.url.searchParams.get("q") ?? "").trim();
+const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
+
+const CATEGORIES = [
+	{ key: "billing", label: "Facturación", icon: "store" },
+	{ key: "technical", label: "Técnico", icon: "terminal" },
+	{ key: "legal", label: "Legal", icon: "scale" },
+	{ key: "security", label: "Seguridad", icon: "shield" },
+] as const;
+
+const { entries: allFaqs } = await getEmDashCollection("faqs", {
+	orderBy: { updated_at: "desc" },
+	limit: 100,
+}).catch(() => ({ entries: [] }));
+
+let faqs = allFaqs;
+const validCategory = CATEGORIES.find((cat) => cat.key === categoryParam);
+if (categoryParam) {
+	faqs = validCategory ? faqs.filter((f) => f.data.category === validCategory.key) : [];
+}
+if (q) {
+	const { items } = await search(q, { collections: ["faqs"], limit: 60 }).catch(() => ({ items: [] }));
+	const ids = new Set(items.filter((item) => item.collection === "faqs").map((item) => item.id));
+	faqs = faqs.filter((f) => ids.has(f.data.id));
+}
+
+const groups = CATEGORIES.map((cat) => ({
+	...cat,
+	items: faqs.filter((f) => f.data.category === cat.key),
+})).filter((group) => group.items.length > 0);
+
+const hasFilters = Boolean(q || categoryParam);
+---
+
+<Base title="Preguntas frecuentes" description="Respuestas sobre facturación, uso técnico, aspectos legales y seguridad en JurisDATA.">
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">FAQ // AYUDA</p>
+		<h1 class="jd-page-title">Preguntas frecuentes</h1>
+		<p class="jd-page-desc">
+			Respuestas publicadas por categoría. Si tu duda no está aquí, el canal de soporte humano
+			requiere una integración aprobada.
+		</p>
+	</header>
+
+	<FilterBar
+		action="/faq"
+		legend="Buscar y filtrar preguntas frecuentes"
+		fields={[{ name: "q", label: "Buscar", value: q, placeholder: "Buscar pregunta…" }]}
+		selects={[
+			{
+				name: "category",
+				label: "Categoría",
+				value: validCategory?.key ?? "",
+				options: [
+					{ value: "", label: "Todas las categorías" },
+					...CATEGORIES.map((cat) => ({ value: cat.key, label: cat.label })),
+				],
+			},
+		]}
+		resetHref="/faq"
+		submitLabel="Filtrar"
+	/>
+
+	<p class="jd-result-count" role="status">
+		{faqs.length} {faqs.length === 1 ? "pregunta" : "preguntas"}
+		{hasFilters ? " con los filtros aplicados" : " publicadas"}
+	</p>
+
+	{
+		allFaqs.length === 0 ? (
+			<EmptyState
+				title="Sin preguntas publicadas"
+				description="Las preguntas frecuentes aparecerán aquí cuando se publiquen."
+				icon="help"
+				linkHref="/"
+				linkLabel="Volver al inicio"
+			/>
+		) : faqs.length === 0 ? (
+			<EmptyState
+				title="Sin resultados"
+				description="Ninguna pregunta coincide con la búsqueda o la categoría seleccionada."
+				icon="search"
+				linkHref="/faq"
+				linkLabel="Limpiar filtros"
+			/>
+		) : (
+			<div class="jd-faq-groups">
+				{groups.map((group) => (
+					<section class="jd-section" aria-labelledby={`faq-group-${group.key}`}>
+						<h2 class="jd-section-title" id={`faq-group-${group.key}`}>
+							<Icon name={group.icon} size={18} /> {group.label}
+						</h2>
+						<Accordion
+							items={group.items.map((faq) => ({
+								id: `faq-${faq.data.id}`,
+								title: faq.data.question,
+								meta: group.label,
+								content: faq.data.answer,
+							}))}
+						/>
+					</section>
+				))}
+			</div>
+		)
+	}
+
+	<div class="jd-grid jd-grid--2 jd-mt-4">
+		<Card class="jd-panel">
+			<div class="jd-panel-head">
+				<span class="jd-panel-title">SOPORTE HUMANO</span>
+			</div>
+			<p class="jd-small jd-muted">
+				El canal de contacto con abogados y el centro de ayuda requieren destinos oficiales
+				aprobados por el propietario. No se muestra un chat simulado ni formularios sin
+				destino real.
+			</p>
+		</Card>
+		<Card class="jd-panel">
+			<div class="jd-panel-head">
+				<span class="jd-panel-title">RECURSOS RELACIONADOS</span>
+			</div>
+			<ul class="jd-list">
+				<li class="jd-list-item"><a class="jd-list-link" href="/guides"><strong>Guías</strong><span class="jd-small jd-muted">Cómo aplicar las skills</span></a></li>
+				<li class="jd-list-item"><a class="jd-list-link" href="/api-docs"><strong>API Docs</strong><span class="jd-small jd-muted">Referencia propuesta de la API</span></a></li>
+				<li class="jd-list-item"><a class="jd-list-link" href="/terms"><strong>Términos</strong><span class="jd-small jd-muted">Borrador pendiente de aprobación legal</span></a></li>
+			</ul>
+		</Card>
+	</div>
+</Base>

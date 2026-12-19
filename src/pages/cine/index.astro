@@ -1,0 +1,119 @@
+---
+import { getEmDashCollection } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import { formatDateEs } from "../../utils/nav";
+
+const { entries: reviews } = await getEmDashCollection("cinema_reviews", {
+	orderBy: { published_at: "desc" },
+	limit: 60,
+});
+---
+
+<Base
+	title="Cine"
+	description="Reseñas de cine desde la privacidad, los datos y los derechos de IA."
+>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">CINE // PRIVACIDAD Y DERECHOS DE IA</p>
+		<h1 class="jd-page-title">Cine</h1>
+		<p class="jd-page-desc">
+			Lecturas de películas sobre vigilancia, identidad, consentimiento y sistemas de IA.
+		</p>
+	</header>
+
+	{
+		reviews.length === 0 ? (
+			<EmptyState
+				title="Sin reseñas publicadas"
+				description="Las reseñas de cine aparecerán aquí cuando se publiquen."
+				icon="film"
+				linkHref="/"
+				linkLabel="Volver al inicio"
+			/>
+		) : (
+			<ul class="jd-grid jd-grid--2">
+				{reviews.map((review) => (
+					<li>
+						<Card class="jd-cine-card">
+							<div class="jd-cine-poster" aria-hidden={review.data.featured_image ? undefined : "true"}>
+								{review.data.featured_image ? (
+									<Image image={review.data.featured_image} alt={`Imagen de ${review.data.movie_title}`} />
+								) : (
+									<span class="jd-mono">{review.data.movie_title}</span>
+								)}
+							</div>
+							<div class="jd-cine-body">
+								<div class="jd-card-meta">
+									<Chip label={review.data.movie_title} tone="lilac" />
+									{review.data.release_year && (
+										<span class="jd-mono jd-small">{review.data.release_year}</span>
+									)}
+								</div>
+								<h2 class="jd-card-title">
+									<a href={`/cine/${review.id}`}>{review.data.title}</a>
+								</h2>
+								{review.data.excerpt && <p class="jd-card-desc">{review.data.excerpt}</p>}
+								<div class="jd-card-meta">
+									{typeof review.data.privacy_score === "number" && (
+										<Chip label={`Privacidad ${review.data.privacy_score}/100`} tone="teal" />
+									)}
+									{typeof review.data.ai_rights_index === "number" && (
+										<Chip label={`Derechos IA ${review.data.ai_rights_index}/100`} tone="lilac" />
+									)}
+								</div>
+								<div class="jd-card-footer">
+									<span class="jd-mono jd-small">{formatDateEs(review.data.publishedAt)}</span>
+									<a class="jd-link" href={`/cine/${review.id}`}>Leer reseña →</a>
+								</div>
+							</div>
+						</Card>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</Base>
+
+<style>
+	.jd-cine-card {
+		display: grid;
+		grid-template-columns: 110px minmax(0, 1fr);
+		gap: 16px;
+		align-items: start;
+	}
+
+	.jd-cine-poster {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 150px;
+		padding: 8px;
+		text-align: center;
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		overflow: hidden;
+	}
+
+	.jd-cine-poster img {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	.jd-cine-body {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	@media (max-width: 520px) {
+		.jd-cine-card {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

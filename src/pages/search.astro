@@ -1,182 +1,208 @@
 ---
 export const prerender = false;
 
-import { search } from "emdash";
+import { getEmDashCollection, search } from "emdash";
 import Base from "../layouts/Base.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import FilterBar from "../components/ui/FilterBar.astro";
+import Chip from "../components/ui/Chip.astro";
 
 const query = Astro.url.searchParams.get("q")?.trim() || "";
 
-// Use the FTS-backed search() API instead of loading every post and
-// filtering in JS. FTS scales as the post count grows, returns ranked
-// results, and handles tokenization/stemming. Templates that grep all
-// post bodies in JS quickly become unusable past a few hundred posts.
-const { items: results } = query
-	? await search(query, { collections: ["posts"], limit: 30 })
+const SEARCH_COLLECTIONS = [
+	"posts",
+	"pages",
+	"products",
+	"skills",
+	"news",
+	"cinema_reviews",
+	"faqs",
+] as const;
+
+const COLLECTION_LABELS: Record<string, string> = {
+	posts: "Intelligence",
+	pages: "Página",
+	products: "Protocolo",
+	skills: "Skill",
+	news: "Monitoreo",
+	cinema_reviews: "Cine",
+	faqs: "FAQ",
+};
+
+const PAGE_TEMPLATE_ROUTES: Record<string, string> = {
+	home: "/",
+	legaton: "/legaton",
+	terms: "/terms",
+	privacy: "/privacy",
+	transparency: "/transparency",
+	api_docs: "/api-docs",
+	about: "/about",
+};
+
+const { items: rawResults } = query
+	? await search(query, { collections: [...SEARCH_COLLECTIONS], limit: 30 }).catch(() => ({
+			items: [],
+		}))
 	: { items: [] };
+
+// Resolve page entries once so page results point to their canonical routes.
+let pagesById = new Map<string, { slug: string; template?: string }>();
+if (rawResults.some((item) => item.collection === "pages")) {
+	const { entries: pages } = await getEmDashCollection("pages", { limit: 100 }).catch(() => ({
+		entries: [],
+	}));
+	pagesById = new Map(
+		pages.map((page) => [
+			page.data.id,
+			{ slug: page.data.slug ?? page.id, template: page.data.template ?? undefined },
+		]),
+	);
+}
+
+function hrefForResult(collection: string, id: string, slug?: string): string {
+	if (collection === "posts") return `/posts/${id}`;
+	if (collection === "products") return `/products/${id}`;
+	if (collection === "skills") return "/skills";
+	if (collection === "news") return `/monitoring/${id}`;
+	if (collection === "cinema_reviews") return `/cine/${id}`;
+	if (collection === "faqs") return `/faq#faq-${id}`;
+	if (collection === "pages") {
+		const page = pagesById.get(id);
+		const template = page?.template ?? "default";
+		if (template === "guide") {
+			const anchor = `guide-${page?.slug ?? slug ?? id}`.replace(/[^a-zA-Z0-9_-]/g, "-");
+			return `/guides#${anchor}`;
+		}
+		return PAGE_TEMPLATE_ROUTES[template] ?? `/pages/${slug ?? id}`;
+	}
+	return `/posts/${id}`;
+}
+
+const results = rawResults.map((item) => ({
+	...item,
+	href: hrefForResult(item.collection, item.id, item.slug ?? undefined),
+	label: COLLECTION_LABELS[item.collection] ?? "Contenido",
+}));
 ---
 
 <Base
-	title={query ? `Search: ${query}` : "Search"}
-	description="Search blog posts"
+	title={query ? `Buscar: ${query}` : "Buscar"}
+	description="Busca en Intelligence, guías, protocolos, skills, monitoreo, cine y preguntas frecuentes."
 >
-	<section class="search-page">
-		<h1 class="search-title">Search</h1>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">BÚSQUEDA // CONTENIDO</p>
+		<h1 class="jd-page-title">Buscar</h1>
+		<p class="jd-page-desc">
+			Busca en todas las secciones publicadas: Intelligence, páginas, protocolos, skills,
+			monitoreo regulatorio, cine y preguntas frecuentes.
+		</p>
+	</header>
 
-		<form method="get" action="/search" class="search-form">
-			<input
-				type="search"
-				name="q"
-				value={query}
-				placeholder="Search posts..."
-				class="search-input"
-				autofocus
-			/>
-			<button type="submit" class="search-button">Search</button>
-		</form>
+	<FilterBar
+		action="/search"
+		legend="Buscar contenido"
+		fields={[
+			{
+				name: "q",
+				label: "Término de búsqueda",
+				value: query,
+				placeholder: "Ej.: compliance, IA, privacidad…",
+			},
+		]}
+		resetHref="/search"
+		submitLabel="Buscar"
+	/>
 
-		{
-			query && (
-				<p class="search-summary">
+	{
+		query ? (
+			<>
+				<p class="jd-result-count" role="status">
 					{results.length === 0
-						? `No results for "${query}"`
-						: `${results.length} result${results.length === 1 ? "" : "s"} for "${query}"`}
+						? `Sin resultados para “${query}”`
+						: `${results.length} ${results.length === 1 ? "resultado" : "resultados"} para “${query}”`}
 				</p>
-			)
-		}
-
-		{
-			results.length > 0 && (
-				<ol class="search-results">
-					{results.map((result) => (
-						<li class="search-result">
-							<a
-								href={`/posts/${result.slug ?? result.id}`}
-								class="result-link"
-							>
-								<h2 class="result-title">
-									{result.title ?? "Untitled"}
-								</h2>
-								{result.snippet && (
-									<p class="result-snippet" set:html={result.snippet} />
-								)}
-							</a>
-						</li>
-					))}
-				</ol>
-			)
-		}
-
-		{!query && <p class="search-hint">Enter a search term to find posts.</p>}
-	</section>
+				{results.length === 0 ? (
+					<EmptyState
+						title="Sin resultados"
+						description="Prueba con otro término o explora las secciones desde el inicio."
+						icon="search"
+						linkHref="/"
+						linkLabel="Volver al inicio"
+					/>
+				) : (
+					<ol class="jd-search-results">
+						{results.map((result) => (
+							<li class="jd-search-result">
+								<a class="jd-search-result-link" href={result.href}>
+									<div class="jd-card-meta">
+										<Chip label={result.label} tone="lilac" />
+									</div>
+									<h2 class="jd-card-title">{result.title ?? "Sin título"}</h2>
+									{result.snippet && (
+										<p class="jd-search-snippet" set:html={result.snippet} />
+									)}
+								</a>
+							</li>
+						))}
+					</ol>
+				)}
+			</>
+		) : (
+			<EmptyState
+				title="Escribe un término para buscar"
+				description="La búsqueda usa el índice de texto completo sobre el contenido publicado."
+				icon="search"
+			/>
+		)
+	}
 </Base>
 
 <style>
-	.search-page {
-		max-width: var(--max-width);
-		margin: 0 auto;
-		padding: var(--spacing-8) var(--spacing-6) var(--spacing-16);
-	}
-
-	.search-title {
-		font-size: var(--font-size-2xl);
-		margin-bottom: var(--spacing-6);
-	}
-
-	.search-form {
-		display: flex;
-		gap: var(--spacing-2);
-		margin-bottom: var(--spacing-8);
-	}
-
-	.search-input {
-		flex: 1;
-		padding: var(--spacing-2) var(--spacing-4);
-		font-size: var(--font-size-base);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
-		background: var(--color-bg);
-		color: var(--color-text);
-	}
-
-	.search-input:focus {
-		outline: none;
-		border-color: var(--color-brand);
-	}
-
-	.search-button {
-		padding: var(--spacing-2) var(--spacing-6);
-		font-size: var(--font-size-base);
-		background: var(--color-brand);
-		color: var(--color-on-brand);
-		border: none;
-		border-radius: var(--radius);
-		cursor: pointer;
-		font-weight: 500;
-	}
-
-	.search-button:hover {
-		opacity: 0.9;
-	}
-
-	.search-summary {
-		color: var(--color-muted);
-		margin-bottom: var(--spacing-6);
-	}
-
-	.search-hint {
-		color: var(--color-muted);
-	}
-
-	.search-results {
+	.jd-search-results {
 		list-style: none;
-		padding: 0;
 		margin: 0;
+		padding: 0;
 		display: flex;
 		flex-direction: column;
+		gap: 12px;
 	}
 
-	.search-result {
-		padding: var(--spacing-6) 0;
-		border-bottom: 1px solid var(--color-border-subtle);
+	.jd-search-result {
+		margin: 0;
 	}
 
-	.search-result:first-child {
-		padding-top: 0;
-	}
-
-	.search-result:last-child {
-		border-bottom: none;
-	}
-
-	.result-link {
-		display: block;
+	.jd-search-result-link {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 16px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
 		text-decoration: none;
 		color: inherit;
 	}
 
-	.result-title {
-		font-size: var(--font-size-xl);
-		font-weight: var(--font-weight-heading);
-		line-height: var(--leading-snug);
-		margin-bottom: var(--spacing-2);
-		transition: color var(--transition-fast);
-	}
-
-	.result-link:hover .result-title {
+	.jd-search-result-link:hover .jd-card-title,
+	.jd-search-result-link:focus-visible .jd-card-title {
 		color: var(--color-brand);
 	}
 
-	.result-snippet {
-		font-size: var(--font-size-base);
-		line-height: var(--leading-relaxed);
-		color: var(--color-text-secondary);
+	.jd-search-result-link .jd-card-title {
+		margin: 0;
 	}
 
-	/* FTS returns <mark> wrapping the matched terms */
-	.result-snippet :global(mark) {
+	.jd-search-snippet {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	.jd-search-snippet :global(mark) {
 		background: var(--color-brand-ring);
 		color: inherit;
-		padding: 0 0.1em;
+		padding: 0 2px;
 		border-radius: 2px;
 	}
 </style>

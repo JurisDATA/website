@@ -1,0 +1,89 @@
+---
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
+import TocNav from "../components/ui/TocNav.astro";
+import Chip from "../components/ui/Chip.astro";
+import Card from "../components/ui/Card.astro";
+import { formatDateEs } from "../utils/nav";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const fixedSlug = "privacy";
+const { entry: page } = await getEmDashEntry("pages", fixedSlug).catch(() => ({ entry: null }));
+if (!page) return Astro.rewrite("/404");
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings().catch(() => undefined));
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: "/privacy",
+});
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	type="website"
+	content={{ collection: "pages", id: page.data.id, slug: fixedSlug }}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Política de privacidad" },
+		]}
+	/>
+	<header class="jd-page-header">
+		<div class="jd-card-meta">
+			<Chip label="Borrador legal pendiente de aprobación" tone="warning" />
+		</div>
+		<p class="jd-eyebrow">LEGAL // PRIVACIDAD</p>
+		<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		{page.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		<p class="jd-mono jd-small jd-muted">
+			Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
+		</p>
+	</header>
+
+	<Card class="jd-panel jd-mb-4">
+		<div class="jd-panel-head">
+			<span class="jd-panel-title">PANEL DE PRIVACIDAD</span>
+			<Chip label="Sin métricas aprobadas" tone="warning" />
+		</div>
+		<p class="jd-small jd-muted">
+			No se muestran niveles de cumplimiento, certificaciones ni métricas de privacidad en tiempo
+			real porque todavía no existe una fuente de datos aprobada por el propietario. El panel se
+			activará únicamente con datos verificables.
+		</p>
+	</Card>
+
+	<div class="jd-detail-grid">
+		<article class="jd-article-main" data-legal-content>
+			<div class="jd-prose">
+				<PortableText value={page.data.content} />
+			</div>
+			<div class="jd-callout jd-callout--warning jd-mt-4">
+				<p>
+					<strong>Aviso editorial.</strong> Las afirmaciones sobre arquitectura, cifrado,
+					procesamiento localizado o entrenamiento deben ser confirmadas y aprobadas por el
+					propietario antes de considerarse política oficial.
+				</p>
+			</div>
+		</article>
+		<aside class="jd-detail-aside" aria-label="Navegación del documento">
+			<TocNav contentSelector="[data-legal-content]" label="Secciones de privacidad" />
+			<div class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">DOCUMENTOS LEGALES</span>
+				</div>
+				<ul class="jd-list">
+					<li class="jd-list-item"><a class="jd-list-link" href="/terms"><strong>Términos y condiciones</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/privacy"><strong>Política de privacidad</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/transparency"><strong>Transparencia</strong></a></li>
+				</ul>
+			</div>
+		</aside>
+	</div>
+</Base>
