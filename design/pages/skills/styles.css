@@ -1,0 +1,6 @@
+/* styles.css — inline CSS extracted from the Stitch export index.html
+ * Page: Skills (grouped by categories) (skills)
+ * Source: Stitch project 8177823146573612939 — screen "Skill Forge — Categories"
+ */
+
+@layer base { body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } .recessed-surface { box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4), inset -1px -1px 2px rgba(255,255,255,0.05); } } ::-webkit-scrollbar { display: none; }

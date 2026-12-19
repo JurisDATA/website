@@ -1,0 +1,6 @@
+/* styles.css — inline CSS extracted from the Stitch export index.html
+ * Page: Cinema post (post-cine)
+ * Source: Stitch project 8177823146573612939 — screen "Cinema — The Creator: Ethical Analysis"
+ */
+
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;background-color:#121222;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}

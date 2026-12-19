@@ -1,0 +1,36 @@
+/* styles.css — inline CSS extracted from the Stitch export index.html
+ * Page: Monitoreo (news monitoring) (monitoreo)
+ * Source: Stitch project 8177823146573612939 — screen "Monitoring — AI & Compliance Intel (Filtered)"
+ */
+
+@layer base { body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } .recessed-surface { box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4), inset -1px -1px 2px rgba(255,255,255,0.05); } } ::-webkit-scrollbar { display: none; }
+
+@keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .group:hover { animation-play-state: paused; }
+
+/* Custom scrollbar for specific containers */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+        display: block;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(30, 30, 47, 0.5); /* surface-container */
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(152, 141, 159, 0.5); /* outline */
+        border-radius: 4px;
+    }
+    #vuln-terminal::-webkit-scrollbar {
+        width: 8px;
+        display: block;
+    }
+    #vuln-terminal::-webkit-scrollbar-track {
+        background: #020203;
+    }
+    #vuln-terminal::-webkit-scrollbar-thumb {
+        background: rgba(221, 183, 255, 0.2); /* primary */
+        border-radius: 0px;
+    }

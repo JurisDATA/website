@@ -1,0 +1,11 @@
+/* styles.css — inline CSS extracted from the Stitch export index.html
+ * Page: Fun (Snake terminal) (fun)
+ * Source: Stitch project 8177823146573612939 — screen "SNAKE_PROTOCOL — Terminal Fun"
+ */
+
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}input:focus{outline:none;box-shadow:inset 0 -2px 0 0 #4fdbc8;}
+
+@keyframes scanline {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(600px); }
+    }

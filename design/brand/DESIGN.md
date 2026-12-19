@@ -137,7 +137,7 @@ Stitch Silk Dark surface/action roles (M3 naming):
 - Secondary (teal): `secondary #4fdbc8`, `secondary-container #04b4a2`.
 - Tertiary (green): `tertiary #4ae176`, `tertiary-container #00a74b`.
 - Error: `error #ffb4ab`, `error-container #93000a`.
-- Stitch also ships `Silk` (light neomorphic, early screens) and `Lumina Tactile` (unused light variant) — both archived in `design/stitch/design-systems/`.
+- Only `Silk Dark` is kept in this bundle (the chosen design system, used by the final screens). The early `Silk` and unused `Lumina Tactile` systems are not included.
 
 ## 9. Apply to this site (Astro + EmDash)
 
@@ -148,5 +148,5 @@ Stitch Silk Dark surface/action roles (M3 naming):
 ## 10. Source notes / gaps
 
 - Miro page images were read as metadata (resource IDs); original binaries were not downloaded (Miro renders them in canvas). Download from the board if needed.
-- Stitch design system is one `DESIGN.md` per **design system** (`Silk Dark`), not one per screen via API. Per-page docs in `design/pages/` combine the final Miro image + fix comments + mapped Stitch screens/HTML.
+- Stitch design system is one `DESIGN.md` per **design system** (`Silk Dark`), not one per screen via API. The per-page docs in `design/pages/<slug>/DESIGN.md` exist only for the pages chosen in Miro (20 pages) and combine the final Miro image + fix comments + mapped Stitch HTML/CSS.
 - Board fix notes not tied to one page: see [`design/miro/pages.json`](../miro/pages.json) (`general_tasks`).

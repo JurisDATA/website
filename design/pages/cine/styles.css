@@ -1,0 +1,64 @@
+/* styles.css — inline CSS extracted from the Stitch export index.html
+ * Page: Cine (cine)
+ * Source: Stitch project 8177823146573612939 — screen "AI in Cinema"
+ */
+
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}input:focus{outline:none;box-shadow:inset 0 -2px 0 0 #4fdbc8;}
+
+@keyframes glitch-anim {
+        0% { transform: translate(0); }
+        20% { transform: translate(-2px, 2px); }
+        40% { transform: translate(-2px, -2px); }
+        60% { transform: translate(2px, 2px); }
+        80% { transform: translate(2px, -2px); }
+        100% { transform: translate(0); }
+    }
+
+    @keyframes scanline {
+        0% { top: 0; }
+        100% { top: 100%; }
+    }
+
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .vhs-glitch-container:hover img {
+        animation: glitch-anim 0.2s infinite;
+        filter: contrast(1.2) brightness(1.1) saturate(1.5) hue-rotate(15deg);
+    }
+
+    .vhs-glitch-container::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .scanline {
+        animation: scanline 4s linear infinite;
+    }
+
+    .animate-marquee {
+        animation: marquee 30s linear infinite;
+    }
+
+    .typing-cursor {
+        animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+
+    .inset-shadow {
+        box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }

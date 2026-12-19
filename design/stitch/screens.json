@@ -1,479 +1,242 @@
 [
  {
-  "id": "bf77614933b445a991ec9a73beaaf3c3",
-  "title": "Privacy & AI Logo",
-  "generator": "interactive_ui_controller",
-  "design_system": "Silk",
-  "prompt": "Minimalist tech logo for \"Privacy & AI for Lawyers\". Stylized geometric shield combined with a digital circuit node. Deep purple and teal accents. Soft UI style.. Design context: - Primary color: #6366f1\n- Font: plusJakartaSans\n- Mode: light\n- Roundness: rounded-lg\n. The logo should be visually consistent with these brand tokens.",
-  "html_file": null,
-  "stitch_path": null
- },
- {
-  "id": "ae97750097df4695bdcd82af66cd2260",
-  "title": "Professional portrait of a friendly lawyer in their late 30s, approachable and tech-savvy. Soft cinematic lighting with subtle purple and dark blue background hues. High-end professional photography.",
-  "generator": "interactive_ui_controller",
-  "design_system": "Silk",
-  "prompt": "Professional portrait of a friendly lawyer in their late 30s, approachable and tech-savvy. Soft cinematic lighting with subtle purple and dark blue background hues. High-end professional photography.",
-  "html_file": null,
-  "stitch_path": null
- },
- {
-  "id": "26fb2ee1a1254d9882f1b5cc3c655779",
-  "title": "Privacy Insights",
-  "generator": "figaro_agent",
-  "design_system": "Silk",
-  "prompt": "A feed of privacy and AI blog articles. Each article card should look like a terminal window but with the 'Silk' soft-UI aesthetic—rounded corners, subtle shadows, and clean typography. Headlines: \"The Ethics of GPT-4 in Litigation\", \"Data Sovereignty in 2024\". Colors: Deep dark blue background, purple accents, teal text highlights.",
-  "html_file": "Privacy-Insights-26fb2ee1.html",
-  "stitch_path": "projects/8177823146573612939/files/5121113015522976020"
- },
- {
-  "id": "ba149cfdd7354f7ea999762447458505",
-  "title": "Counselor Home",
-  "generator": "figaro_agent",
-  "design_system": "Silk",
-  "prompt": "A high-tech, neomorphic dashboard for a lawyer. Hero section: \"Welcome, Counselor.\" featuring quick stats on privacy news and AI updates. A section for \"Trending in Privacy\" with cards. A \"Your Skills\" progress bar. Dark blue background with soft purple 'extruded' elements. Minimalist icons in teal (verdeazul).",
-  "html_file": "Counselor-Home-ba149cfd.html",
-  "stitch_path": "projects/8177823146573612939/files/18200370861081209095"
- },
- {
-  "id": "33bca83fc5e14e8ea44421c7b60adc8d",
-  "title": "Skill Marketplace",
-  "generator": "figaro_agent",
-  "design_system": "Silk",
-  "prompt": "A marketplace for AI skills. Category filters: \"Machine Learning\", \"Prompt Engineering\", \"Ethics\". Cards for skills like \"Mastering AI Depositions\" or \"Privacy Audit Pro\". Use neomorphic buttons that look like tactile controls. Galactic color palette.",
-  "html_file": "Skill-Marketplace-33bca83f.html",
-  "stitch_path": "projects/8177823146573612939/files/8578617040657429220"
- },
- {
-  "id": "0cd8f5177dc54716a3538a9cbc9b4142",
-  "title": "Skill Details",
-  "generator": "figaro_agent",
-  "design_system": "Silk",
-  "prompt": "Detailed view for a specific skill: \"Advanced AI for Legal Research\". Hero section with a tech-inspired graphic. Includes \"What you'll learn\" list, price ($299), and a large \"Unlock Skill\" neomorphic button. Minimalist, clean, and futuristic. Dark blue/purple/teal.",
-  "html_file": "Skill-Details-0cd8f517.html",
-  "stitch_path": "projects/8177823146573612939/files/13528876629181211396"
- },
- {
-  "id": "88a0434e54804980a90eb0464c692f36",
-  "title": "API Documentation",
-  "generator": "figaro_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create an \"API Documentation\" page. \n- Content: Technical details for developers to integrate these AI skills into their own LLMs via API. Include code snippets in a terminal-like environment.\n- Style: High-tech, minimalist, dark mode.\n- Global Footer: Include General FAQ.",
-  "html_file": null,
-  "stitch_path": "projects/8177823146573612939/screens/88a0434e54804980a90eb0464c692f36/fileEntries/html"
- },
- {
-  "id": "ed483229223f41e882b98621ee5e539b",
-  "title": "Extracted text from https://www.skills.sh/topic",
-  "generator": "extract_text_from_url",
-  "design_system": "Silk Dark",
-  "prompt": null,
-  "html_file": "Extracted-text-from-https-www-skills-sh-topic-ed483229.md",
-  "stitch_path": "projects/8177823146573612939/screens/ed483229223f41e882b98621ee5e539b/fileEntries/html"
- },
- {
-  "id": "3a62e73dc4af492f90fa01d9c3031945",
-  "title": "Minimalist app icon for a legal AI command center called \"Legaton\". A stylized, geometric \"L\" or a digital node symbol integrated with a shield shape. High-tech \"hacker\" aesthetic using deep purple and neon teal accents. The background is a full-bleed deep navy-to-purple gradient. No rounded corners or squircle frames; the icon fills the entire square. Professional, sharp, and technical.",
-  "generator": "interactive_ui_controller",
-  "design_system": null,
-  "prompt": "Minimalist app icon for a legal AI command center called \"Legaton\". A stylized, geometric \"L\" or a digital node symbol integrated with a shield shape. High-tech \"hacker\" aesthetic using deep purple and neon teal accents. The background is a full-bleed deep navy-to-purple gradient. No rounded corners or squircle frames; the icon fills the entire square. Professional, sharp, and technical.",
-  "html_file": null,
-  "stitch_path": null
- },
- {
-  "id": "ca55d7a06bd6454c8401a768d7773784",
-  "title": "Apple touch icon for a legal tech app. A sleek, high-fidelity version of the Legaton logo—a minimalist digital circuit node inside a subtle shield motif. Deep purple and vibrant teal colors. The background is a full-bleed, continuous dark indigo texture that fills the entire square edge-to-edge. No margins or framing shapes. Cinematic lighting, professional tech aesthetic.",
-  "generator": "interactive_ui_controller",
-  "design_system": null,
-  "prompt": "Apple touch icon for a legal tech app. A sleek, high-fidelity version of the Legaton logo—a minimalist digital circuit node inside a subtle shield motif. Deep purple and vibrant teal colors. The background is a full-bleed, continuous dark indigo texture that fills the entire square edge-to-edge. No margins or framing shapes. Cinematic lighting, professional tech aesthetic.",
-  "html_file": null,
-  "stitch_path": null
- },
- {
-  "id": "f655f0816ee44385918954324f31730f",
-  "title": "manifest.json",
-  "generator": "create_datastore_entry",
-  "design_system": null,
-  "prompt": null,
-  "html_file": "manifest-json-f655f081.json",
-  "stitch_path": "projects/8177823146573612939/screens/f655f0816ee44385918954324f31730f/fileEntries/html"
- },
- {
-  "id": "14096294015851384714",
-  "title": "Web Assets.md",
-  "generator": "UserUploadedDesignMd: ",
-  "design_system": null,
-  "prompt": null,
-  "html_file": "Web-Assets-md-14096294.md",
-  "stitch_path": "projects/8177823146573612939/files/14096294015851383081"
- },
- {
-  "id": "14513651406880679833",
-  "title": "JurisDATA_White_hrz.png",
-  "generator": null,
-  "design_system": null,
-  "prompt": null,
-  "html_file": null,
-  "stitch_path": "projects/8177823146573612939/files/14513651406880680560"
- },
- {
-  "id": "14513651406880681287",
-  "title": "JURRISDATA_Hrz.png",
-  "generator": null,
-  "design_system": null,
-  "prompt": null,
-  "html_file": null,
-  "stitch_path": "projects/8177823146573612939/files/14513651406880677918"
- },
- {
-  "id": "14513651406880678645",
-  "title": "JurisDATA_cuadrado.png",
-  "generator": null,
-  "design_system": null,
-  "prompt": null,
-  "html_file": null,
-  "stitch_path": "projects/8177823146573612939/files/14513651406880679372"
- },
- {
-  "id": "14513651406880680099",
-  "title": "LOGO jURISdata 2020 REDONDO.png",
-  "generator": null,
-  "design_system": null,
-  "prompt": null,
-  "html_file": null,
-  "stitch_path": "projects/8177823146573612939/files/14513651406880680826"
- },
- {
-  "id": "7e745827e34f4974832b57cfa58a18e0",
-  "title": "Legaton — AI Agent Command",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "'Legaton' AI Agent Chat interface. A high-tech chat environment where lawyers collaborate with agents. Sidebar for 'Active Sessions' and 'Templates'. Main area is a terminal-style chat interface with a document preview panel on the right where agents draft contracts or compliance reports in real-time. Use monospace fonts for logs and code, clean sans-serif for UI. Glowing teal accents for active agent activity. Mention 'Drafting via Legaton_v2.0-Alpha'.",
-  "html_file": "Legaton-AI-Agent-Command-7e745827.html",
-  "stitch_path": "projects/8177823146573612939/screens/7e745827e34f4974832b57cfa58a18e0/fileEntries/html"
- },
- {
-  "id": "a608924f16444532909bf0ff033b6776",
-  "title": "Skill Forge Marketplace",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "\"Skill Forge\" marketplace. \nLayout: Wide horizontal cards for courses. \nContent: \"Mastering AI Depositions\", \"Privacy Audit Pro\", \"Neural Architecture for Lawyers\". \nVisuals: Neon teal and purple accents. \"Unlock Skill\" buttons should have a high-tech \"Execute\" feel. Use grid backgrounds.",
-  "html_file": "Skill-Forge-Marketplace-a608924f.html",
-  "stitch_path": "projects/8177823146573612939/screens/a608924f16444532909bf0ff033b6776/fileEntries/html"
- },
- {
-  "id": "d798d38648e64ee39606a112ce064dff",
-  "title": "Operator Login — Authenticate",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create a 'Login' page. Centered terminal-style card. Fields: Operator ID (Email), Access Key (Password). Options for 'Biometric Sync' and 'Hardware Token'. A security message at the bottom: 'UNAUTHORIZED ACCESS DETECTED IN SECTOR 7G' (fictional flavor). Link to 'Create Account'.",
-  "html_file": "Operator-Login-Authenticate-d798d386.html",
-  "stitch_path": "projects/8177823146573612939/screens/d798d38648e64ee39606a112ce064dff/fileEntries/html"
- },
- {
-  "id": "79dadf513bea414e963e55fc7553fdaa",
-  "title": "Cinema — The Creator: Ethical Analysis",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "A movie analysis page for the Cinema section of JurisDATA. Title: \"Case Study: The Creator (2023) — Ethical Singularity\". \n- Frame the movie as a \"Simulation Log\".\n- Include a hero section with a cinematic image placeholder and technical overlays (scanning lines, coordinate points).\n- Breakdown sections for: \"Technological Feasibility\", \"Legal Precedents\", and \"AI Rights Index\".\n- A \"Simulation Outcome\" widget showing the survival probability of humanity vs. AI.\n- Sidebar with \"Similar Simulations\" (e.g., Blade Runner, Ex Machina).\n- JurisDATA branding ({{DATA:IMAGE:IMAGE_5}}).\n- High-tech, dark hacker aesthetic.\n## Available Images\nYou MUST include the following images in this design. You must reference them\nby putting their exact placeholder IDs in `src` attributes or CSS\n`background-image` rules. Do NOT use external URLs or generate new\nplaceholders. Preserve these IDs exactly as written. Read each image's\nDescription to understand its subject, intended section, and visual role.\n\n- {{DATA:IMAGE:IMAGE_5}}\n  Description: JURRISDATA_Hrz.png\n  Dimensions: 350x70\n  Aspect Ratio: 5.00\n",
-  "html_file": "Cinema-The-Creator-Ethical-Analysis-79dadf51.html",
-  "stitch_path": "projects/8177823146573612939/screens/79dadf513bea414e963e55fc7553fdaa/fileEntries/html"
- },
- {
-  "id": "409078b31ffb4511899fc8d979e696d7",
-  "title": "Intelligence — JurisDATA Feed",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Update the Intelligence / Blogs page (from {{DATA:SCREEN:SCREEN_35}}):\n1. Grid Layout: Show a total of 6 blog boxes/cards. These boxes should NOT have images. \n2. Lower Section: Below the 6 blog cards, include 3 square terminal-style boxes (similar in design to the 'LIVE_LOG: PRIVACY_WATCH' box in SCREEN_35).\n3. Ensure consistent JurisDATA branding and use the updated shell navigation.",
-  "html_file": "Intelligence-JurisDATA-Feed-409078b3.html",
-  "stitch_path": "projects/8177823146573612939/screens/409078b31ffb4511899fc8d979e696d7/fileEntries/html"
- },
- {
-  "id": "224663d1bdc749918ea88de2140c6a87",
-  "title": "API Documentation",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Generate the API Documentation page for the Neural Command Center. \n\nThe screen should feature:\n- A technical, terminal-inspired layout consistent with the dark \"hacker\" aesthetic.\n- An API Reference section with endpoints for 'Skill Acquisition', 'Compliance Scanning', and 'Neural Feed Integration'.\n- Code snippet blocks showing examples in Python and JSON.\n- Authentication guide (Bearer token/API Keys).\n- Rate limits and error code tables.\n- Monospace typography for technical details.\n- High-contrast colors: deep purple, teal (verdeazul), and dark blue.\n- Minimalist, professional look for lawyers.",
-  "html_file": "API-Documentation-224663d1.html",
-  "stitch_path": "projects/8177823146573612939/screens/224663d1bdc749918ea88de2140c6a87/fileEntries/html"
- },
- {
-  "id": "b1dc531488c44a23b39eb6b0ec25528c",
-  "title": "Skill Forge — Streamlined",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Update the Skill Forge page:\n1. Remove all images from the skill modules.\n2. Keep all skill information, durations, and complexity levels.\n3. Add a \"Skill FAQ\" section to the page for common questions about acquiring and executing skills.\n4. Include the general FAQ in the footer.",
-  "html_file": "Skill-Forge-Streamlined-b1dc5314.html",
-  "stitch_path": "projects/8177823146573612939/screens/b1dc531488c44a23b39eb6b0ec25528c/fileEntries/html"
- },
- {
-  "id": "6efe4611d1ec46c0bd55dc967420eebc",
-  "title": "SNAKE_PROTOCOL — Terminal Fun",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create an interactive 'Snake' game page. The game should be contained within a 'Terminal' window (CRT effect). The snake is made of digital nodes (circles), and the 'food' is a legal document icon. The score is displayed as 'BITS_COLLECTED'. Use a neon teal and purple color scheme. Add a 'High Scores' leaderboard on the side with hacker-style aliases. Title the game 'SNAKE_PROTOCOL_V1.0'.",
-  "html_file": "SNAKE-PROTOCOL-Terminal-Fun-6efe4611.html",
-  "stitch_path": "projects/8177823146573612939/screens/6efe4611d1ec46c0bd55dc967420eebc/fileEntries/html"
- },
- {
-  "id": "fe68efc8ae3c498dad59b4ca6bef7749",
-  "title": "Initialize Access — Sign Up",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create a 'Sign Up' page for JurisDATA. Minimalist, high-tech aesthetic. Fields: Full Name, Bar Association ID (optional), Corporate Email, Password. Include a 'Neural Verification' step (hacker-style captcha). Visual background of flowing digital code or a subtle network grid. Primary button: 'INITIALIZE ACCOUNT'. Link to 'Login'.",
-  "html_file": "Initialize-Access-Sign-Up-fe68efc8.html",
-  "stitch_path": "projects/8177823146573612939/screens/fe68efc8ae3c498dad59b4ca6bef7749/fileEntries/html"
- },
- {
-  "id": "c4643b453fc84d8f87a8290dd78a4b6a",
-  "title": "About — Neural Command Center",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create the \"About\" page. \n- Content: Explain the mission of providing \"hacking-style\" legal tech tools for AI compliance.\n- Style: Clean, minimalist tech look using the established purple/dark blue/teal palette.\n- Global Footer: Include General FAQ.",
-  "html_file": "About-Neural-Command-Center-c4643b45.html",
-  "stitch_path": "projects/8177823146573612939/screens/c4643b453fc84d8f87a8290dd78a4b6a/fileEntries/html"
- },
- {
-  "id": "115ff4e2802c45e9942e20eb080ec64b",
-  "title": "Home — Neural Command Center",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create the \"Home\" page (formerly Dashboard). \n- Content: Focus on \"Skills for AI\". \n- Value Proposition: Include two paths: \"Customizable by User\" (Free) and \"Done-for-you\" (Paid).\n- Messaging: Address pains (e.g., regulatory complexity, AI hallucinations) and solutions (precision neural patterns, automated compliance). \n- Advantages: List benefits like speed, accuracy, and legal safety.\n- Style: Minimalist hacker aesthetic, dark mode, terminal-inspired elements. \n- Global Footer: Include a General FAQ section as requested.",
-  "html_file": "Home-Neural-Command-Center-115ff4e2.html",
-  "stitch_path": "projects/8177823146573612939/screens/115ff4e2802c45e9942e20eb080ec64b/fileEntries/html"
- },
- {
-  "id": "1469874de72b42d88ffa9564e86391d3",
-  "title": "Terms & Conditions — JurisDATA",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create a 'Terms and Conditions' page for JurisDATA. Use a clean, technical layout. Sections include: 1. Neural Interface Usage, 2. Data Sovereignty & Ownership, 3. Liability for AI-Generated Documents, 4. Intellectual Property of Skills, 5. Governing Law (Digital Jurisdiction). Use monospaced fonts for section headers and a structured, document-style feel. include a 'Last Updated' timestamp and a 'Download PDF' button.",
-  "html_file": "Terms-Conditions-JurisDATA-1469874d.html",
-  "stitch_path": "projects/8177823146573612939/screens/1469874de72b42d88ffa9564e86391d3/fileEntries/html"
- },
- {
-  "id": "7299a3037dc74bb7b9995ead6fd188af",
-  "title": "AI in Cinema",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "\"Cinema & AI\" - the geek style blog. \nContent: Reviews of movies like Ex Machina, Her, Blade Runner, and Minority Report from a legal and privacy perspective. \nVisuals: Retro-futuristic/Cyberpunk vibe. Use VHS glitch effects in CSS for image containers. Movie posters should have \"Privacy Violation Score\" labels. Fun, dark, and high-contrast.",
-  "html_file": "AI-in-Cinema-7299a303.html",
-  "stitch_path": "projects/8177823146573612939/screens/7299a3037dc74bb7b9995ead6fd188af/fileEntries/html"
- },
- {
-  "id": "dc58a69557fc4daaaa8be0ec92ca7e96",
-  "title": "Neural Command Center",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "\"Counselor Home\" renamed to \"Neural Command Center\". \nLayout: A large \"Knowledge Matrix\" grid. \nLeft panel: Live terminal feed of \"AI Regulation Updates\" and \"Privacy Breaches\". \nCenter: Compliance health score (92% Matrix Synced) with glowing radial charts. \nRight: Quick-access \"Skillforge\" highlights for lawyers. \nStyle: Recessed dark containers with electric purple glow borders. Monospace font for data points.",
-  "html_file": "Neural-Command-Center-dc58a695.html",
-  "stitch_path": "projects/8177823146573612939/screens/dc58a69557fc4daaaa8be0ec92ca7e96/fileEntries/html"
- },
- {
-  "id": "a7129993286d41709af22d4143f15bbc",
-  "title": "Intelligence — Filtered Feed",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Update the Intelligence page to include a \"Filter by Categories\" section at the top of the feed (e.g., GDPR, Liability, Sovereignty, AI Ethics). Ensure the hacker style and colors are maintained. Include the general FAQ in the footer.",
-  "html_file": "Intelligence-Filtered-Feed-a7129993.html",
-  "stitch_path": "projects/8177823146573612939/screens/a7129993286d41709af22d4143f15bbc/fileEntries/html"
- },
- {
-  "id": "f55564308f9e4f9ca0af30a38c78c11c",
-  "title": "Monitoring — AI & Compliance Intel",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "A 'Monitoring' page for AI, compliance, and cybersecurity news. Feature a scrolling ticker or feed of high-priority security alerts, featured analysis cards for major regulatory shifts (e.g., 'EU AI Act Enforcement Metrics'), and a dedicated section for 'Critical Vulnerabilities' in LLMs. Maintain the hacker/terminal aesthetic with dark blue/purple backgrounds, teal accents, and monospace text for logs. Include a 'Live Feed' component showing real-time news headlines.",
-  "html_file": "Monitoring-AI-Compliance-Intel-f5556430.html",
-  "stitch_path": "projects/8177823146573612939/screens/f55564308f9e4f9ca0af30a38c78c11c/fileEntries/html"
- },
- {
-  "id": "d1775b1f53b1428398b4f56fec6405ab",
-  "title": "Home — Optimized Command Center",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Update the Home Dashboard layout (from {{DATA:SCREEN:SCREEN_15}}):\n1. System Log (left column): Increase height to match the total height of the three cards in the right sidebar (Done-for-you, Enterprise, Launch Chat) to ensure the container is stable and all text is visible.\n2. Central Hero Frame: Move the content (Title: \"Neural_Command_Center\", Subtitle: \"Deploy Precision Intelligence\", and the circular '99.9% accuracy' graphic) upwards towards the top border. Align everything to ensure it's fully visible and creates a balanced, professional proportion without unnecessary scrolling.\n3. Use JurisDATA branding consistent with the updated shell.",
-  "html_file": "Home-Optimized-Command-Center-d1775b1f.html",
-  "stitch_path": "projects/8177823146573612939/screens/d1775b1f53b1428398b4f56fec6405ab/fileEntries/html"
- },
- {
-  "id": "4aa7bd6b8d1b43e89237db2da677bf27",
-  "title": "Protocol Detail — Document Template",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create the product detail page for a specific document template.\n- Title: \"Protocol Detail — [Document Name]\" (e.g., Mutual NDA Protocol v2.1)\n- Content: \n    - A technical overview of the document (What it is, typical use cases).\n    - Metadata sidebar: Complexity level, Word count, Jurisdiction, File formats.\n    - A \"Protocol Preview\" section showing a blurred or redacted code-block of the legal text to maintain the \"hacker\" vibe.\n    - A clear call-to-action button \"ACQUIRE PROTOCOL\" with the price/token cost.\n    - A note stating: \"Non-personalized template. Integration-ready for Legaton AI Agents.\"\n- Aesthetic: Consistent with JurisDATA dark mode. Use clean grids and technical accents like scanlines or circuit motifs.\n- Navigation: Use the 'Store' shell.",
-  "html_file": "Protocol-Detail-Document-Template-4aa7bd6b.html",
-  "stitch_path": "projects/8177823146573612939/screens/4aa7bd6b8d1b43e89237db2da677bf27/fileEntries/html"
- },
- {
-  "id": "c0da4a570f4e480eaa9273c53e6db60c",
-  "title": "Command Overview — Operator Dashboard",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Adapt the 'Home — Refined Command Center' dashboard into a 'User Overview' page for logged-in users. Add a 'Welcome, Operator' greeting. Include a 'Recent Activity' widget showing the last 3 documents viewed or skills forged. Keep the lilac circular accuracy metric and the left navigation. This serves as the post-login landing page.",
-  "html_file": "Command-Overview-Operator-Dashboard-c0da4a57.html",
-  "stitch_path": "projects/8177823146573612939/screens/c0da4a570f4e480eaa9273c53e6db60c/fileEntries/html"
- },
- {
-  "id": "9bac1fe3b62849449345b56c060195fc",
-  "title": "About — Mission & Impact",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Update the About page {{DATA:SCREEN:SCREEN_13}} with the following additions:\n1. \"Our History\" and \"What Inspires Us\" sections, following the hacker/technical directive style.\n2. \"The Team\" section showcasing the architects behind the platform.\n3. \"Social Proof\" section with visual data/graphics showing impact (e.g., millions of lines analyzed, active nodes, compliance score improvements).\n4. A primary Call to Action (CTA) at the bottom to \"Start Document with Legaton\" and a secondary CTA to \"Explore Skills Contributions.\"\nPreserve the existing System Topology and Mission Directive styling. Maintain the dark mode, galactic color scheme (purple, teal, dark blue).",
-  "html_file": "About-Mission-Impact-9bac1fe3.html",
-  "stitch_path": "projects/8177823146573612939/screens/9bac1fe3b62849449345b56c060195fc/fileEntries/html"
- },
- {
-  "id": "1f4b183df67f4b53a2075c382325f066",
-  "title": "Skill Forge — Categories",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Redesign the Skill Forge to use a category-based grid layout inspired by {{DATA:IMAGE:IMAGE_35}}. Instead of individual skills, show category blocks: 'AI Compliance', 'Prompt Engineering', 'Data Sovereignty', 'Algorithmic Audit', etc. Each block should have a consistent size and shape, showing the category title, a brief technical description, and a 'X skills' count. Use the current dark hacker branding with teal/purple neon highlights. Use monospace for secondary data.",
-  "html_file": "Skill-Forge-Categories-1f4b183d.html",
-  "stitch_path": "projects/8177823146573612939/screens/1f4b183df67f4b53a2075c382325f066/fileEntries/html"
- },
- {
-  "id": "9425159738394b898d5afa13b65bcc51",
-  "title": "Document Marketplace — Storefront",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create the main page of the JurisDATA Shop. \n- Title: \"Document Marketplace — Template Registry\"\n- Content: A search box at the top, followed by a filter dropdown for categories (e.g., Corporate, Litigation, IP, Compliance).\n- Sections: \n    1. \"Popular Protocols\" (Popular documents) shown as a grid of 6 cards. \n    2. \"Latest Acquisitions\" (Latest documents).\n    3. \"Domain Categories\" (Categories of documents).\n- Aesthetic: No images. Use terminal-style boxes, mono-spaced typography for IDs, and the established purple/teal \"hacker-legal\" theme. Each document card should look like a data packet with metadata (e.g., Version, Jurisdiction, Token Cost).\n- Navigation: Use the 'Store' shell.",
-  "html_file": "Document-Marketplace-Storefront-94251597.html",
-  "stitch_path": "projects/8177823146573612939/screens/9425159738394b898d5afa13b65bcc51/fileEntries/html"
- },
- {
-  "id": "dbfc60e5f9b64a3893c6023dd41b426e",
-  "title": "News — EU AI Act Intelligence Report",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "A high-fidelity news article page for JurisDATA. Title: \"EU AI Act: The Enforcement Era Begins\". The layout should look like a \"Technical Briefing\" or \"Intelligence Report\". Include:\n- A header with \"CLASSIFIED\" or \"INTERNAL USE ONLY\" tags.\n- A main content area with a mix of text, terminal-style law snippets, and a \"Risk Level: HIGH\" meter.\n- A sidebar with \"Metadata\" (Published date, Author node, Compliance tags) and \"Related Intelligence\".\n- Use the JurisDATA logo ({{DATA:IMAGE:IMAGE_5}}) in the branding.\n- Aesthetic: Monospace headers, subtle grid backgrounds, and vibrant teal/purple highlights on deep indigo.\n## Available Images\nYou MUST include the following images in this design. You must reference them\nby putting their exact placeholder IDs in `src` attributes or CSS\n`background-image` rules. Do NOT use external URLs or generate new\nplaceholders. Preserve these IDs exactly as written. Read each image's\nDescription to understand its subject, intended section, and visual role.\n\n- {{DATA:IMAGE:IMAGE_5}}\n  Description: JURRISDATA_Hrz.png\n  Dimensions: 350x70\n  Aspect Ratio: 5.00\n",
-  "html_file": "News-EU-AI-Act-Intelligence-Report-dbfc60e5.html",
-  "stitch_path": "projects/8177823146573612939/screens/dbfc60e5f9b64a3893c6023dd41b426e/fileEntries/html"
- },
- {
-  "id": "1653421761c145f689db4eff4d78386e",
-  "title": "FAQs — JurisDATA Intelligence Base",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create a dedicated FAQ page. Features: 1. High-fidelity search bar at the top, 2. Categorized accordion questions (Billing, Technical, Legal, Security), 3. A sticky 'Live Terminal Support' chat box on the right where a bot called 'Legaton Alpha' helps users, 4. Primary CTAs: 'Contact Human Counsel' and 'Visit Help Center'. Hacker aesthetic with terminal-green text highlights.",
-  "html_file": "FAQs-JurisDATA-Intelligence-Base-16534217.html",
-  "stitch_path": "projects/8177823146573612939/screens/1653421761c145f689db4eff4d78386e/fileEntries/html"
- },
- {
-  "id": "83e792d79ec04a00bf7f7042a38798af",
-  "title": "Home — Neural Command Center (Dashboard-Style)",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Restructure this Home page to look more like the dashboard layout from {{DATA:SCREEN:SCREEN_19}}. It should feel like a \"Neural Command Center\" pilot interface but keep the home-specific content: the two-tier service model (Customizable/Free vs. Done-For-You/Premium), the Pains & Solutions sections, and the core value proposition for AI skills. Use the central data visualization and terminal-style feed from the dashboard to make it feel more technical and high-integrity.",
-  "html_file": "Home-Neural-Command-Center-Dashboard-Style-83e792d7.html",
-  "stitch_path": "projects/8177823146573612939/screens/83e792d79ec04a00bf7f7042a38798af/fileEntries/html"
- },
- {
-  "id": "b4b1deda89f44dd48a2bbf39130c9c74",
-  "title": "Intelligence — Post Detail",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "A detailed blog post template for a \"Classified Briefing\" on the EU AI Act. Include a hero section with a subtitle 'Regulatory Update', metadata sidebars (Timestamp, Origin Node, Risk Level), a main reading area with terminal-style code snippets for legal extracts, and a 'Related Intelligence' footer. Maintain the immersive dark terminal aesthetic.",
-  "html_file": "Intelligence-Post-Detail-b4b1deda.html",
-  "stitch_path": "projects/8177823146573612939/screens/b4b1deda89f44dd48a2bbf39130c9c74/fileEntries/html"
- },
- {
-  "id": "da52ca7f41f04e649506fe1b0073d7fe",
-  "title": "Home — Refined Command Center",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Refine the Home dashboard:\n1. Keep the left navigation sidebar as it is.\n2. In the central hero section, style the graphic around the \"99.9% accuracy\" percentage to be a bold, lilac-colored circular/pie-chart element.\n3. Remove the entire \"ACTIVE_WORKSPACES\" section from the bottom of the page.\n4. Ensure the layout remains balanced and the central content is well-aligned.",
-  "html_file": "Home-Refined-Command-Center-da52ca7f.html",
-  "stitch_path": "projects/8177823146573612939/screens/da52ca7f41f04e649506fe1b0073d7fe/fileEntries/html"
- },
- {
-  "id": "986f150e342a46cf896fe9ee3bbd824c",
-  "title": "Guides & How-Tos",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create a \"Guides & How-Tos\" page. \n- Content: Detailed documentation on how to use skills in your LLM, integration guides, and legal prompt engineering best practices.\n- Style: Structured, easy to navigate, maintaining the hacker aesthetic.\n- Global Footer: Include General FAQ.",
-  "html_file": "Guides-How-Tos-986f150e.html",
-  "stitch_path": "projects/8177823146573612939/screens/986f150e342a46cf896fe9ee3bbd824c/fileEntries/html"
- },
- {
-  "id": "04fa9ffa0d1f4b81817b4bdbe20d0709",
+  "page": "home",
+  "screen_id": "04fa9ffa0d1f4b81817b4bdbe20d0709",
   "title": "Home — Optimized Command Center",
   "generator": "polish_edit_theme_agent",
   "design_system": "Silk Dark",
   "prompt": "In the dashboard view of the Home page {{DATA:SCREEN:SCREEN_14}}:\n1. Move the Legaton/Chat launch box to be positioned directly below the \"Done-For-You Integration\" card.\n2. Adjust the height of the central hero frame (the one with the title \"Deploy Precision Intelligence\" or similar neural branding) so that its total height matches the vertical span of the three modules/cards on the right side of the layout.\nMaintain the high-fidelity hacker aesthetic and galactic color palette.",
-  "html_file": "Home-Optimized-Command-Center-04fa9ffa.html",
-  "stitch_path": "projects/8177823146573612939/screens/04fa9ffa0d1f4b81817b4bdbe20d0709/fileEntries/html"
+  "html": "design/pages/home/index.html",
+  "css": "design/pages/home/styles.css",
+  "tailwind_config": "design/pages/home/tailwind.config.js",
+  "original_export_name": "Home-Optimized-Command-Center-04fa9ffa.html"
  },
  {
-  "id": "8ea7ef13a4e5486bbaee8384c8721d09",
+  "page": "legaton",
+  "screen_id": "7e745827e34f4974832b57cfa58a18e0",
+  "title": "Legaton — AI Agent Command",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "'Legaton' AI Agent Chat interface. A high-tech chat environment where lawyers collaborate with agents. Sidebar for 'Active Sessions' and 'Templates'. Main area is a terminal-style chat interface with a document preview panel on the right where agents draft contracts or compliance reports in real-time. Use monospace fonts for logs and code, clean sans-serif for UI. Glowing teal accents for active agent activity. Mention 'Drafting via Legaton_v2.0-Alpha'.",
+  "html": "design/pages/legaton/index.html",
+  "css": "design/pages/legaton/styles.css",
+  "tailwind_config": "design/pages/legaton/tailwind.config.js",
+  "original_export_name": "Legaton-AI-Agent-Command-7e745827.html"
+ },
+ {
+  "page": "skills",
+  "screen_id": "1f4b183df67f4b53a2075c382325f066",
+  "title": "Skill Forge — Categories",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Redesign the Skill Forge to use a category-based grid layout inspired by {{DATA:IMAGE:IMAGE_35}}. Instead of individual skills, show category blocks: 'AI Compliance', 'Prompt Engineering', 'Data Sovereignty', 'Algorithmic Audit', etc. Each block should have a consistent size and shape, showing the category title, a brief technical description, and a 'X skills' count. Use the current dark hacker branding with teal/purple neon highlights. Use monospace for secondary data.",
+  "html": "design/pages/skills/index.html",
+  "css": "design/pages/skills/styles.css",
+  "tailwind_config": "design/pages/skills/tailwind.config.js",
+  "original_export_name": "Skill-Forge-Categories-1f4b183d.html"
+ },
+ {
+  "page": "categoria-skill",
+  "screen_id": "8ea7ef13a4e5486bbaee8384c8721d09",
   "title": "Compliance Skill Cluster",
   "generator": "polish_edit_theme_agent",
   "design_system": "Silk Dark",
   "prompt": "A cluster page for 'Compliance' skills. Show a list of specialized skills within this domain: 'GDPR-X Protocol', 'Bias Mitigation 1.0', 'Audit Trail Generation', etc. Layout should be clean and technical, with detail panels for each skill showing complexity level, duration, and status (e.g., 'Awaiting Unlock'). Maintain the command center style. Use the branding from existing screens.",
-  "html_file": "Compliance-Skill-Cluster-8ea7ef13.html",
-  "stitch_path": "projects/8177823146573612939/screens/8ea7ef13a4e5486bbaee8384c8721d09/fileEntries/html"
+  "html": "design/pages/categoria-skill/index.html",
+  "css": "design/pages/categoria-skill/styles.css",
+  "tailwind_config": "design/pages/categoria-skill/tailwind.config.js",
+  "original_export_name": "Compliance-Skill-Cluster-8ea7ef13.html"
  },
  {
-  "id": "2ae1b91567734c37ba5151eceb87abd7",
-  "title": "Privacy Policy — JurisDATA",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Create a 'Privacy Policy' page. Focus on 'Zero-Leakage Architecture'. Detail how JurisDATA handles data: 1. No Training on User Data, 2. Localized Processing Nodes, 3. Encryption Protocols (Quantum-Resistant), 4. User Anonymization. Include a visual 'Privacy Health' dashboard widget at the top showing current platform compliance levels.",
-  "html_file": "Privacy-Policy-JurisDATA-2ae1b915.html",
-  "stitch_path": "projects/8177823146573612939/screens/2ae1b91567734c37ba5151eceb87abd7/fileEntries/html"
- },
- {
-  "id": "d01a1ff21e1242d189f0a223a4eb3577",
-  "title": "Monitoring — AI & Compliance Intel (Filtered)",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Add a search bar and a row of filters (Date, Category) to the top of the monitoring feed. Ensure they match the established \"hacker-legal\" aesthetic with dark borders and neon accents. Place them just above the 'Regulatory Shifts' heading.",
-  "html_file": "Monitoring-AI-Compliance-Intel-Filtered-d01a1ff2.html",
-  "stitch_path": "projects/8177823146573612939/screens/d01a1ff21e1242d189f0a223a4eb3577/fileEntries/html"
- },
- {
-  "id": "86f1a30f748840de9da9cf45a632f0cf",
-  "title": "Intelligence — Categories",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "A 'Topics' or 'Categories' overview page for the blog hub. Display categories like AI Compliance, Prompt Engineering, Data Sovereignty, and Algorithmic Audit as high-fidelity cards with descriptions and 'Explore' links. Use a dense, information-rich layout consistent with the JurisDATA Intelligence aesthetic.",
-  "html_file": "Intelligence-Categories-86f1a30f.html",
-  "stitch_path": "projects/8177823146573612939/screens/86f1a30f748840de9da9cf45a632f0cf/fileEntries/html"
- },
- {
-  "id": "0a7e46d6cfaa423f93cd8214d3708bd5",
-  "title": "About — Neural Command Center (Enhanced)",
-  "generator": "polish_edit_theme_agent",
-  "design_system": "Silk Dark",
-  "prompt": "Remove the FAQ section from the bottom of the About page. To make the page \"more interesting,\" add a dynamic \"System Infrastructure\" or \"Network Map\" visual section that explains the technology stack in a stylized, geeky way. Enhance the mission statement with a more immersive \"Mission Directive\" UI that uses terminal-style scanning animations or decorative technical overlays. Keep the minimalist hacker aesthetic and galactic colors.",
-  "html_file": "About-Neural-Command-Center-Enhanced-0a7e46d6.html",
-  "stitch_path": "projects/8177823146573612939/screens/0a7e46d6cfaa423f93cd8214d3708bd5/fileEntries/html"
- },
- {
-  "id": "a36bc36256ae4145a4dcc65621380c3a",
+  "page": "blogs",
+  "screen_id": "a36bc36256ae4145a4dcc65621380c3a",
   "title": "Intelligence — Filtered Feed",
   "generator": "polish_edit_theme_agent",
   "design_system": "Silk Dark",
   "prompt": "Add a high-tech search input and a category dropdown filter (e.g., 'All Intelligence', 'Regulation', 'AI Ethics', 'Data Privacy') above the blog grid. Maintain the dark hacker aesthetic with monospace fonts and glow effects. Keep the 6-card grid and the 3 terminal monitors at the bottom.",
-  "html_file": "Intelligence-Filtered-Feed-a36bc362.html",
-  "stitch_path": "projects/8177823146573612939/screens/a36bc36256ae4145a4dcc65621380c3a/fileEntries/html"
+  "html": "design/pages/blogs/index.html",
+  "css": "design/pages/blogs/styles.css",
+  "tailwind_config": "design/pages/blogs/tailwind.config.js",
+  "original_export_name": "Intelligence-Filtered-Feed-a36bc362.html"
  },
  {
-  "id": "72c32fdcb7074ba3b2176a041c06a839",
+  "page": "categorias",
+  "screen_id": "86f1a30f748840de9da9cf45a632f0cf",
+  "title": "Intelligence — Categories",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "A 'Topics' or 'Categories' overview page for the blog hub. Display categories like AI Compliance, Prompt Engineering, Data Sovereignty, and Algorithmic Audit as high-fidelity cards with descriptions and 'Explore' links. Use a dense, information-rich layout consistent with the JurisDATA Intelligence aesthetic.",
+  "html": "design/pages/categorias/index.html",
+  "css": "design/pages/categorias/styles.css",
+  "tailwind_config": "design/pages/categorias/tailwind.config.js",
+  "original_export_name": "Intelligence-Categories-86f1a30f.html"
+ },
+ {
+  "page": "blog-post",
+  "screen_id": "b4b1deda89f44dd48a2bbf39130c9c74",
+  "title": "Intelligence — Post Detail",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "A detailed blog post template for a \"Classified Briefing\" on the EU AI Act. Include a hero section with a subtitle 'Regulatory Update', metadata sidebars (Timestamp, Origin Node, Risk Level), a main reading area with terminal-style code snippets for legal extracts, and a 'Related Intelligence' footer. Maintain the immersive dark terminal aesthetic.",
+  "html": "design/pages/blog-post/index.html",
+  "css": "design/pages/blog-post/styles.css",
+  "tailwind_config": "design/pages/blog-post/tailwind.config.js",
+  "original_export_name": "Intelligence-Post-Detail-b4b1deda.html"
+ },
+ {
+  "page": "monitoreo",
+  "screen_id": "d01a1ff21e1242d189f0a223a4eb3577",
+  "title": "Monitoring — AI & Compliance Intel (Filtered)",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Add a search bar and a row of filters (Date, Category) to the top of the monitoring feed. Ensure they match the established \"hacker-legal\" aesthetic with dark borders and neon accents. Place them just above the 'Regulatory Shifts' heading.",
+  "html": "design/pages/monitoreo/index.html",
+  "css": "design/pages/monitoreo/styles.css",
+  "tailwind_config": "design/pages/monitoreo/tailwind.config.js",
+  "original_export_name": "Monitoring-AI-Compliance-Intel-Filtered-d01a1ff2.html"
+ },
+ {
+  "page": "noticia",
+  "screen_id": "dbfc60e5f9b64a3893c6023dd41b426e",
+  "title": "News — EU AI Act Intelligence Report",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "A high-fidelity news article page for JurisDATA. Title: \"EU AI Act: The Enforcement Era Begins\". The layout should look like a \"Technical Briefing\" or \"Intelligence Report\". Include:\n- A header with \"CLASSIFIED\" or \"INTERNAL USE ONLY\" tags.\n- A main content area with a mix of text, terminal-style law snippets, and a \"Risk Level: HIGH\" meter.\n- A sidebar with \"Metadata\" (Published date, Author node, Compliance tags) and \"Related Intelligence\".\n- Use the JurisDATA logo ({{DATA:IMAGE:IMAGE_5}}) in the branding.\n- Aesthetic: Monospace headers, subtle grid backgrounds, and vibrant teal/purple highlights on deep indigo.\n## Available Images\nYou MUST include the following images in this design. You must reference them\nby putting their exact placeholder IDs in `src` attributes or CSS\n`background-image` rules. Do NOT use external URLs or generate new\nplaceholders. Preserve these IDs exactly as written. Read each image's\nDescription to understand its subject, intended section, and visual role.\n\n- {{DATA:IMAGE:IMAGE_5}}\n  Description: JURRISDATA_Hrz.png\n  Dimensions: 350x70\n  Aspect Ratio: 5.00\n",
+  "html": "design/pages/noticia/index.html",
+  "css": "design/pages/noticia/styles.css",
+  "tailwind_config": "design/pages/noticia/tailwind.config.js",
+  "original_export_name": "News-EU-AI-Act-Intelligence-Report-dbfc60e5.html"
+ },
+ {
+  "page": "cine",
+  "screen_id": "7299a3037dc74bb7b9995ead6fd188af",
+  "title": "AI in Cinema",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "\"Cinema & AI\" - the geek style blog. \nContent: Reviews of movies like Ex Machina, Her, Blade Runner, and Minority Report from a legal and privacy perspective. \nVisuals: Retro-futuristic/Cyberpunk vibe. Use VHS glitch effects in CSS for image containers. Movie posters should have \"Privacy Violation Score\" labels. Fun, dark, and high-contrast.",
+  "html": "design/pages/cine/index.html",
+  "css": "design/pages/cine/styles.css",
+  "tailwind_config": "design/pages/cine/tailwind.config.js",
+  "original_export_name": "AI-in-Cinema-7299a303.html"
+ },
+ {
+  "page": "post-cine",
+  "screen_id": "79dadf513bea414e963e55fc7553fdaa",
+  "title": "Cinema — The Creator: Ethical Analysis",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "A movie analysis page for the Cinema section of JurisDATA. Title: \"Case Study: The Creator (2023) — Ethical Singularity\". \n- Frame the movie as a \"Simulation Log\".\n- Include a hero section with a cinematic image placeholder and technical overlays (scanning lines, coordinate points).\n- Breakdown sections for: \"Technological Feasibility\", \"Legal Precedents\", and \"AI Rights Index\".\n- A \"Simulation Outcome\" widget showing the survival probability of humanity vs. AI.\n- Sidebar with \"Similar Simulations\" (e.g., Blade Runner, Ex Machina).\n- JurisDATA branding ({{DATA:IMAGE:IMAGE_5}}).\n- High-tech, dark hacker aesthetic.\n## Available Images\nYou MUST include the following images in this design. You must reference them\nby putting their exact placeholder IDs in `src` attributes or CSS\n`background-image` rules. Do NOT use external URLs or generate new\nplaceholders. Preserve these IDs exactly as written. Read each image's\nDescription to understand its subject, intended section, and visual role.\n\n- {{DATA:IMAGE:IMAGE_5}}\n  Description: JURRISDATA_Hrz.png\n  Dimensions: 350x70\n  Aspect Ratio: 5.00\n",
+  "html": "design/pages/post-cine/index.html",
+  "css": "design/pages/post-cine/styles.css",
+  "tailwind_config": "design/pages/post-cine/tailwind.config.js",
+  "original_export_name": "Cinema-The-Creator-Ethical-Analysis-79dadf51.html"
+ },
+ {
+  "page": "marketplace",
+  "screen_id": "9425159738394b898d5afa13b65bcc51",
+  "title": "Document Marketplace — Storefront",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Create the main page of the JurisDATA Shop. \n- Title: \"Document Marketplace — Template Registry\"\n- Content: A search box at the top, followed by a filter dropdown for categories (e.g., Corporate, Litigation, IP, Compliance).\n- Sections: \n    1. \"Popular Protocols\" (Popular documents) shown as a grid of 6 cards. \n    2. \"Latest Acquisitions\" (Latest documents).\n    3. \"Domain Categories\" (Categories of documents).\n- Aesthetic: No images. Use terminal-style boxes, mono-spaced typography for IDs, and the established purple/teal \"hacker-legal\" theme. Each document card should look like a data packet with metadata (e.g., Version, Jurisdiction, Token Cost).\n- Navigation: Use the 'Store' shell.",
+  "html": "design/pages/marketplace/index.html",
+  "css": "design/pages/marketplace/styles.css",
+  "tailwind_config": "design/pages/marketplace/tailwind.config.js",
+  "original_export_name": "Document-Marketplace-Storefront-94251597.html"
+ },
+ {
+  "page": "producto",
+  "screen_id": "4aa7bd6b8d1b43e89237db2da677bf27",
+  "title": "Protocol Detail — Document Template",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Create the product detail page for a specific document template.\n- Title: \"Protocol Detail — [Document Name]\" (e.g., Mutual NDA Protocol v2.1)\n- Content: \n    - A technical overview of the document (What it is, typical use cases).\n    - Metadata sidebar: Complexity level, Word count, Jurisdiction, File formats.\n    - A \"Protocol Preview\" section showing a blurred or redacted code-block of the legal text to maintain the \"hacker\" vibe.\n    - A clear call-to-action button \"ACQUIRE PROTOCOL\" with the price/token cost.\n    - A note stating: \"Non-personalized template. Integration-ready for Legaton AI Agents.\"\n- Aesthetic: Consistent with JurisDATA dark mode. Use clean grids and technical accents like scanlines or circuit motifs.\n- Navigation: Use the 'Store' shell.",
+  "html": "design/pages/producto/index.html",
+  "css": "design/pages/producto/styles.css",
+  "tailwind_config": "design/pages/producto/tailwind.config.js",
+  "original_export_name": "Protocol-Detail-Document-Template-4aa7bd6b.html"
+ },
+ {
+  "page": "faq",
+  "screen_id": "1653421761c145f689db4eff4d78386e",
+  "title": "FAQs — JurisDATA Intelligence Base",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Create a dedicated FAQ page. Features: 1. High-fidelity search bar at the top, 2. Categorized accordion questions (Billing, Technical, Legal, Security), 3. A sticky 'Live Terminal Support' chat box on the right where a bot called 'Legaton Alpha' helps users, 4. Primary CTAs: 'Contact Human Counsel' and 'Visit Help Center'. Hacker aesthetic with terminal-green text highlights.",
+  "html": "design/pages/faq/index.html",
+  "css": "design/pages/faq/styles.css",
+  "tailwind_config": "design/pages/faq/tailwind.config.js",
+  "original_export_name": "FAQs-JurisDATA-Intelligence-Base-16534217.html"
+ },
+ {
+  "page": "terms",
+  "screen_id": "1469874de72b42d88ffa9564e86391d3",
+  "title": "Terms & Conditions — JurisDATA",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Create a 'Terms and Conditions' page for JurisDATA. Use a clean, technical layout. Sections include: 1. Neural Interface Usage, 2. Data Sovereignty & Ownership, 3. Liability for AI-Generated Documents, 4. Intellectual Property of Skills, 5. Governing Law (Digital Jurisdiction). Use monospaced fonts for section headers and a structured, document-style feel. include a 'Last Updated' timestamp and a 'Download PDF' button.",
+  "html": "design/pages/terms/index.html",
+  "css": "design/pages/terms/styles.css",
+  "tailwind_config": "design/pages/terms/tailwind.config.js",
+  "original_export_name": "Terms-Conditions-JurisDATA-1469874d.html"
+ },
+ {
+  "page": "system-truth",
+  "screen_id": "72c32fdcb7074ba3b2176a041c06a839",
   "title": "Transparency Portal — System Truth",
   "generator": "polish_edit_theme_agent",
   "design_system": "Silk Dark",
   "prompt": "Create a 'Transparency Portal' page. This is the page reached by clicking the 'Transparency' button. It should show 'Behind the Code' metrics: 1. Model Audits (Real-time logs), 2. Energy Consumption, 3. Bias Assessment Matrix (Radar chart), 4. Server Node Locations (World map with neon nodes). It represents the 'truth' behind the AI, moving away from simple mode switches to deep system visibility.",
-  "html_file": "Transparency-Portal-System-Truth-72c32fdc.html",
-  "stitch_path": "projects/8177823146573612939/screens/72c32fdcb7074ba3b2176a041c06a839/fileEntries/html"
+  "html": "design/pages/system-truth/index.html",
+  "css": "design/pages/system-truth/styles.css",
+  "tailwind_config": "design/pages/system-truth/tailwind.config.js",
+  "original_export_name": "Transparency-Portal-System-Truth-72c32fdc.html"
  },
  {
-  "id": "d0a2005e512e48559180806e5e58f0b9",
-  "title": "Compliance Intelligence",
+  "page": "privacy",
+  "screen_id": "2ae1b91567734c37ba5151eceb87abd7",
+  "title": "Privacy Policy — JurisDATA",
   "generator": "polish_edit_theme_agent",
   "design_system": "Silk Dark",
-  "prompt": "\"Intelligence Feed\" for AI, privacy, and legal regulation. \nLayout: 3-column masonry grid of cards that look like code blocks (~/litigation/ethics). \nContent: Articles on GDPR 2.0, LLM liability, and Data Sovereignty. \nVisuals: Use terminal-style headers (dots in top left of cards) and monospace metadata (8 min read, #policy).",
-  "html_file": "Compliance-Intelligence-d0a2005e.html",
-  "stitch_path": "projects/8177823146573612939/screens/d0a2005e512e48559180806e5e58f0b9/fileEntries/html"
+  "prompt": "Create a 'Privacy Policy' page. Focus on 'Zero-Leakage Architecture'. Detail how JurisDATA handles data: 1. No Training on User Data, 2. Localized Processing Nodes, 3. Encryption Protocols (Quantum-Resistant), 4. User Anonymization. Include a visual 'Privacy Health' dashboard widget at the top showing current platform compliance levels.",
+  "html": "design/pages/privacy/index.html",
+  "css": "design/pages/privacy/styles.css",
+  "tailwind_config": "design/pages/privacy/tailwind.config.js",
+  "original_export_name": "Privacy-Policy-JurisDATA-2ae1b915.html"
+ },
+ {
+  "page": "fun",
+  "screen_id": "6efe4611d1ec46c0bd55dc967420eebc",
+  "title": "SNAKE_PROTOCOL — Terminal Fun",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Create an interactive 'Snake' game page. The game should be contained within a 'Terminal' window (CRT effect). The snake is made of digital nodes (circles), and the 'food' is a legal document icon. The score is displayed as 'BITS_COLLECTED'. Use a neon teal and purple color scheme. Add a 'High Scores' leaderboard on the side with hacker-style aliases. Title the game 'SNAKE_PROTOCOL_V1.0'.",
+  "html": "design/pages/fun/index.html",
+  "css": "design/pages/fun/styles.css",
+  "tailwind_config": "design/pages/fun/tailwind.config.js",
+  "original_export_name": "SNAKE-PROTOCOL-Terminal-Fun-6efe4611.html"
+ },
+ {
+  "page": "guias",
+  "screen_id": "986f150e342a46cf896fe9ee3bbd824c",
+  "title": "Guides & How-Tos",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Create a \"Guides & How-Tos\" page. \n- Content: Detailed documentation on how to use skills in your LLM, integration guides, and legal prompt engineering best practices.\n- Style: Structured, easy to navigate, maintaining the hacker aesthetic.\n- Global Footer: Include General FAQ.",
+  "html": "design/pages/guias/index.html",
+  "css": "design/pages/guias/styles.css",
+  "tailwind_config": "design/pages/guias/tailwind.config.js",
+  "original_export_name": "Guides-How-Tos-986f150e.html"
+ },
+ {
+  "page": "api-docs",
+  "screen_id": "224663d1bdc749918ea88de2140c6a87",
+  "title": "API Documentation",
+  "generator": "polish_edit_theme_agent",
+  "design_system": "Silk Dark",
+  "prompt": "Generate the API Documentation page for the Neural Command Center. \n\nThe screen should feature:\n- A technical, terminal-inspired layout consistent with the dark \"hacker\" aesthetic.\n- An API Reference section with endpoints for 'Skill Acquisition', 'Compliance Scanning', and 'Neural Feed Integration'.\n- Code snippet blocks showing examples in Python and JSON.\n- Authentication guide (Bearer token/API Keys).\n- Rate limits and error code tables.\n- Monospace typography for technical details.\n- High-contrast colors: deep purple, teal (verdeazul), and dark blue.\n- Minimalist, professional look for lawyers.",
+  "html": "design/pages/api-docs/index.html",
+  "css": "design/pages/api-docs/styles.css",
+  "tailwind_config": "design/pages/api-docs/tailwind.config.js",
+  "original_export_name": "API-Documentation-224663d1.html"
  }
 ]
