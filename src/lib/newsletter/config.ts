@@ -15,7 +15,7 @@ export const DEFAULT_REVIEWER_EMAILS: readonly string[] = [
 
 export const DEFAULT_LLM_API_URL = "https://api.openai.com/v1";
 export const DEFAULT_LLM_MODEL = "gpt-4o-mini";
-export const DEFAULT_NEXTCLOUD_FOLDER = "JurisDATA/Boletines";
+export const DEFAULT_NEXTCLOUD_FOLDER = "newsletter";
 export const DEFAULT_XLSX_FILENAME = "JurisDATA_boletines.xlsx";
 export const DEFAULT_APPROVED_FILENAME = "JurisDATA_boletines_aprobados.json";
 

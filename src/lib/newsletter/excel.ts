@@ -1,5 +1,6 @@
 import ExcelJS from "exceljs";
 import type { Workbook, Worksheet } from "exceljs";
+import { buildAcumbamailPayload, type AcumbamailPayload } from "./email";
 import type {
 	Highlight,
 	Newsletter,
@@ -195,6 +196,7 @@ export async function buildWorkbookBuffer(store: NewsletterStore): Promise<Buffe
 
 export interface ApprovedNewsletterPayload extends Newsletter {
 	highlights: Highlight[];
+	acumbamail: AcumbamailPayload;
 }
 
 export interface ApprovedNewslettersPayload {
@@ -217,7 +219,7 @@ export function buildApprovedPayload(store: NewsletterStore): ApprovedNewsletter
 			const highlight = highlightById.get(id);
 			if (highlight) highlights.push(highlight);
 		}
-		return { ...newsletter, highlights };
+		return { ...newsletter, highlights, acumbamail: buildAcumbamailPayload(newsletter) };
 	});
 	return {
 		generatedAt: new Date().toISOString(),

@@ -8,6 +8,7 @@ import {
 	getNextcloudConfig,
 	getNextcloudMissingEnv,
 } from "./config";
+import { buildNewsletterEmail, type NewsletterEmail } from "./email";
 import { buildApprovedPayload, buildWorkbookBuffer } from "./excel";
 import { uploadToNextcloud } from "./nextcloud";
 import { readStore, recordExport } from "./store";
@@ -28,6 +29,8 @@ export interface SyncExportsResult {
 
 const XLSX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const JSON_CONTENT_TYPE = "application/json; charset=utf-8";
+const HTML_CONTENT_TYPE = "text/html; charset=utf-8";
+const TEXT_CONTENT_TYPE = "text/plain; charset=utf-8";
 
 interface ExportQueueState {
 	queue: Promise<unknown>;
@@ -66,10 +69,19 @@ async function performSyncExports(): Promise<SyncExportsResult> {
 
 	let xlsxBuffer: Buffer | null = null;
 	let approvedJson: string | null = null;
+	let newsletterEmails: NewsletterEmail[] = [];
 	try {
 		const store = await readStore();
 		xlsxBuffer = await buildWorkbookBuffer(store);
 		approvedJson = `${JSON.stringify(buildApprovedPayload(store), null, 2)}\n`;
+		const published = store.newsletters
+			.filter((item) => item.status === "approved" || item.status === "sent")
+			.sort(
+				(a, b) =>
+					b.newsletterDate.localeCompare(a.newsletterDate) ||
+					b.createdAt.localeCompare(a.createdAt),
+			);
+		newsletterEmails = published.map((newsletter) => buildNewsletterEmail(newsletter));
 	} catch (error) {
 		errors.push(`No se pudieron generar los archivos de exportación: ${errorText(error)}`);
 	}
@@ -80,6 +92,10 @@ async function performSyncExports(): Promise<SyncExportsResult> {
 			await mkdir(exportsDir, { recursive: true });
 			await writeFile(path.join(exportsDir, DEFAULT_XLSX_FILENAME), xlsxBuffer);
 			await writeFile(path.join(exportsDir, DEFAULT_APPROVED_FILENAME), approvedJson, "utf8");
+			for (const email of newsletterEmails) {
+				await writeFile(path.join(exportsDir, email.htmlFilename), email.html, "utf8");
+				await writeFile(path.join(exportsDir, email.textFilename), email.text, "utf8");
+			}
 			localOk = true;
 			localPath = path.posix.join("exports", DEFAULT_XLSX_FILENAME);
 		} catch (error) {
@@ -104,6 +120,10 @@ async function performSyncExports(): Promise<SyncExportsResult> {
 			const upload = await uploadToNextcloud(config, [
 				{ name: config.xlsxFilename, data: xlsxBuffer, contentType: XLSX_CONTENT_TYPE },
 				{ name: config.approvedFilename, data: approvedJson, contentType: JSON_CONTENT_TYPE },
+				...newsletterEmails.flatMap((email) => [
+					{ name: email.htmlFilename, data: email.html, contentType: HTML_CONTENT_TYPE },
+					{ name: email.textFilename, data: email.text, contentType: TEXT_CONTENT_TYPE },
+				]),
 			]);
 			if (upload.ok) {
 				nextcloud = "ok";

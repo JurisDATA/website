@@ -6,8 +6,8 @@ boletín semanal aprobado por revisores humanos, listo para el sistema de envío
 
 Todos los textos visibles y los mensajes de error de la API están en español.
 Este documento cubre el flujo editorial, los roles, las variables de entorno,
-la exportación a Excel en Nextcloud, la API para el sistema de envío, la
-seguridad y las operaciones habituales.
+la exportación a Nextcloud (Excel, JSON y HTML para Acumbamail), la API para el
+sistema de envío, la seguridad y las operaciones habituales.
 
 ## Resumen del flujo
 
@@ -29,8 +29,8 @@ seguridad y las operaciones habituales.
    píldoras con IA (`regenerate`). Solo puede existir **un borrador abierto a
    la vez**; un segundo intento de creación devuelve `409`.
 4. **Aprobar** (humano): uno de los revisores configurados aprueba el boletín.
-   Al aprobar se generan las exportaciones (Excel y JSON) y, si está
-   configurado, se dispara el webhook de envío.
+   Al aprobar se generan las exportaciones (Excel, JSON y HTML/TXT para
+   Acumbamail) y, si está configurado, se dispara el webhook de envío.
 5. **Enviar**: el sistema de envío consulta `GET /api/newsletter/approved` con
    el token Bearer, envía el boletín y luego llama
    `POST /api/newsletter/sent` para marcarlo como enviado.
@@ -98,7 +98,7 @@ Ver también `.env.example` en la raíz del repositorio.
 | `NEXTCLOUD_URL` | No (necesaria para sincronizar) | Vacío | URL base de Nextcloud, sin barra final. |
 | `NEXTCLOUD_USER` | No (necesaria para sincronizar) | Vacío | Usuario de Nextcloud. |
 | `NEXTCLOUD_APP_PASSWORD` | No (necesaria para sincronizar) | Vacío | Contraseña de aplicación de Nextcloud (no la contraseña principal). |
-| `NEXTCLOUD_FOLDER` | No | `JurisDATA/Boletines` | Carpeta destino dentro del usuario de Nextcloud. |
+| `NEXTCLOUD_FOLDER` | No | `newsletter` | Carpeta destino dentro del usuario de Nextcloud. |
 | `NEXTCLOUD_XLSX_FILENAME` | No | `JurisDATA_boletines.xlsx` | Nombre del Excel en Nextcloud. |
 | `NEXTCLOUD_APPROVED_FILENAME` | No | `JurisDATA_boletines_aprobados.json` | Nombre del JSON de boletines aprobados en Nextcloud. |
 | `NEWSLETTER_SEND_WEBHOOK_URL` | No | Vacío | URL del webhook que se llama al aprobar. Vacío: sin webhook. |
@@ -126,20 +126,25 @@ Ver también `.env.example` en la raíz del repositorio.
   (`docker compose up -d emdash`) para que tome el `.env` actualizado. No
   cambies secretos desde el panel ni los escribas en archivos del repositorio.
 
-## Excel en Nextcloud
+## Excel, JSON y boletines para Acumbamail en Nextcloud
 
 Cada vez que se resalta, borra un pendiente, se crea/edita un borrador, se
-aprueba o se marca enviado, el sistema sincroniza dos archivos por WebDAV
-(mejor esfuerzo; un fallo de Nextcloud no bloquea la acción editorial):
+aprueba o se marca enviado, el sistema sincroniza los archivos por WebDAV en la
+carpeta `newsletter` (configurable con `NEXTCLOUD_FOLDER`; mejor esfuerzo, un
+fallo de Nextcloud no bloquea la acción editorial):
 
 - Excel: `<NEXTCLOUD_URL>/remote.php/dav/files/<NEXTCLOUD_USER>/<NEXTCLOUD_FOLDER>/JurisDATA_boletines.xlsx`
 - JSON de aprobados: `<NEXTCLOUD_URL>/remote.php/dav/files/<NEXTCLOUD_USER>/<NEXTCLOUD_FOLDER>/JurisDATA_boletines_aprobados.json`
+- Boletín HTML (Acumbamail `content`): `<NEXTCLOUD_URL>/remote.php/dav/files/<NEXTCLOUD_USER>/<NEXTCLOUD_FOLDER>/boletin_<AAAA-MM-DD>.html`
+- Boletín en texto plano: `<NEXTCLOUD_URL>/remote.php/dav/files/<NEXTCLOUD_USER>/<NEXTCLOUD_FOLDER>/boletin_<AAAA-MM-DD>.txt`
 
-Se autentica con `NEXTCLOUD_USER` + `NEXTCLOUD_APP_PASSWORD` (Basic Auth). Los
-nombres de archivo y la carpeta en Nextcloud son configurables con
-`NEXTCLOUD_FOLDER`, `NEXTCLOUD_XLSX_FILENAME` y `NEXTCLOUD_APPROVED_FILENAME`;
-las copias locales siempre usan `JurisDATA_boletines.xlsx` y
-`JurisDATA_boletines_aprobados.json` dentro de `<NEWSLETTER_STORE_DIR>/exports/`.
+Los archivos `boletin_<AAAA-MM-DD>.html` y `.txt` se generan **solo para
+boletines aprobados o enviados** (nunca para borradores). Se autentica con
+`NEXTCLOUD_USER` + `NEXTCLOUD_APP_PASSWORD` (Basic Auth). Los nombres de archivo
+y la carpeta en Nextcloud son configurables con `NEXTCLOUD_FOLDER`,
+`NEXTCLOUD_XLSX_FILENAME` y `NEXTCLOUD_APPROVED_FILENAME`; las copias locales
+siempre usan `JurisDATA_boletines.xlsx`, `JurisDATA_boletines_aprobados.json` y
+`boletin_<AAAA-MM-DD>.html/.txt` dentro de `<NEWSLETTER_STORE_DIR>/exports/`.
 
 ### Hojas y columnas del Excel
 
@@ -174,6 +179,23 @@ cantidades incluidas. `Generado por` es el modelo que generó las píldoras o
 Incluye solo los boletines que tienen píldoras; `Número` las numera `1..n`
 dentro de cada boletín. `Estado del boletín` usa los mismos valores que la hoja
 `Boletines` (`Borrador`, `Aprobado`, `Enviado`).
+
+### Formato para Acumbamail
+
+Cada boletín aprobado o enviado incluye en el JSON y en la API un objeto
+`acumbamail` con los parámetros que espera `createCampaign` de Acumbamail:
+
+| Campo | Parámetro de Acumbamail | Contenido |
+|---|---|---|
+| `name` | `name` | Nombre interno de la campaña, por ejemplo `JurisDATA · Boletín semanal · 2026-12-20`. |
+| `subject` | `subject` | Asunto del correo, por ejemplo `JurisDATA · Boletín semanal · 20 de diciembre de 2026`. |
+| `content` | `content` | HTML completo del boletín (estilos en línea, diseño de tabla, sin scripts ni recursos externos). Es el mismo contenido de `boletin_<AAAA-MM-DD>.html`. |
+| `text` | — | Versión en texto plano para vista previa o fallback. Es el mismo contenido de `boletin_<AAAA-MM-DD>.txt`. |
+
+El remitente (`from_name`, `from_email`), las listas (`lists`) y el
+`auth_token` de Acumbamail los define el sistema de envío; el boletín no guarda
+credenciales de Acumbamail. El HTML se puede subir como plantilla o enviar
+directamente como `content` en `POST https://acumbamail.com/api/1/createCampaign/`.
 
 ### Copias locales y estado de exportación
 
@@ -238,11 +260,17 @@ Forma de la respuesta:
         "body": "Texto breve de la píldora."
       }
     ],
-    "approvedBy": "mainibet@gmail.com",
-    "approvedAt": "2026-12-18T15:02:11.000Z",
-    "sentAt": null,
-    "briefDates": ["2026-12-18", "2026-12-17", "2026-12-16"],
-    "sources": [
+  "approvedBy": "mainibet@gmail.com",
+  "approvedAt": "2026-12-18T15:02:11.000Z",
+  "sentAt": null,
+  "briefDates": ["2026-12-18", "2026-12-17", "2026-12-16"],
+  "acumbamail": {
+    "name": "JurisDATA · Boletín semanal · 2026-12-18",
+    "subject": "JurisDATA · Boletín semanal · 18 de diciembre de 2026",
+    "content": "<!DOCTYPE html>...",
+    "text": "JURISDATA // BOLETÍN SEMANAL..."
+  },
+  "sources": [
       {
         "briefDate": "2026-12-17",
         "newsTitle": "Titular de la noticia",
@@ -281,7 +309,9 @@ Forma de la respuesta:
 resaltados incluidos (`briefDate`, `newsTitle`, `newsDate`, `source`, `url`,
 `highlightedText`, `sectionLabel`) y `highlights` es el arreglo completo de
 objetos `Highlight` (incluye `id`, `section`, `context`, `createdBy`,
-`createdAt`, `newsletterId`, etc.).
+`createdAt`, `newsletterId`, etc.). `acumbamail` contiene
+`{ "name", "subject", "content", "text" }` con el HTML y el asunto listos para
+`createCampaign` (ver «Formato para Acumbamail»).
 
 ### `POST /api/newsletter/sent`
 
@@ -316,9 +346,18 @@ Authorization: Bearer <NEWSLETTER_WEBHOOK_SECRET>   # solo si el secreto está c
   "newsletter": { "...": "objeto Newsletter aprobado" },
   "approvedBy": "mainibet@gmail.com",
   "approvedAt": "2026-12-18T15:02:11.000Z",
-  "highlights": [ { "...": "resaltados incluidos" } ]
+  "highlights": [ { "...": "resaltados incluidos" } ],
+  "acumbamail": {
+    "name": "JurisDATA · Boletín semanal · 2026-12-18",
+    "subject": "JurisDATA · Boletín semanal · 18 de diciembre de 2026",
+    "content": "<!DOCTYPE html>...",
+    "text": "JURISDATA // BOLETÍN SEMANAL..."
+  }
 }
 ```
+
+El campo `acumbamail` del webhook permite crear la campaña en Acumbamail sin
+tener que volver a consultar la API.
 
 Tu receptor debe verificar el `Authorization` con comparación de tiempo
 constante, procesar el evento y luego marcar enviado con

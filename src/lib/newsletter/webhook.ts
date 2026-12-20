@@ -4,6 +4,7 @@
  */
 
 import { getWebhookConfig } from "./config";
+import { buildAcumbamailPayload } from "./email";
 import type { Highlight, Newsletter } from "./types";
 
 const WEBHOOK_TIMEOUT_MS = 10_000;
@@ -34,6 +35,7 @@ export async function sendApprovedWebhook(
 				approvedBy: newsletter.approvedBy,
 				approvedAt: newsletter.approvedAt,
 				highlights,
+				acumbamail: buildAcumbamailPayload(newsletter),
 			}),
 			signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
 		});

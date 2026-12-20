@@ -6,6 +6,7 @@ import {
 	privateJson,
 } from "../../../lib/newsletter/access";
 import { getNewsletterApiToken } from "../../../lib/newsletter/config";
+import { buildAcumbamailPayload } from "../../../lib/newsletter/email";
 import {
 	getHighlightsByIds,
 	getLatestApprovedOrSent,
@@ -57,6 +58,7 @@ export const GET: APIRoute = async ({ request, url, locals }) => {
 				briefDates: newsletter.briefDates,
 				sources,
 				highlights,
+				acumbamail: buildAcumbamailPayload(newsletter),
 			},
 		});
 	} catch (error) {
