@@ -51,9 +51,9 @@
 	--color-danger: light-dark(#a4262c, #ff9a9a);
 	--color-info: light-dark(#1f5f8b, #8ecdf7);
 
-	/* Typography */
-	--font-heading: "Josefin Sans", var(--font-body), sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+	/* Typography: --font-body, --font-heading and --font-mono come from the
+	   global Astro font settings in astro.config.mjs (Poppins, Josefin Sans,
+	   JetBrains Mono). Do not override the font families here. */
 	--font-weight-heading: 600;
 	--font-weight-display: 700;
 
@@ -2895,8 +2895,27 @@ a.jd-card:hover {
 }
 
 .jd-lw-ticker[data-position="bottom"] {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	z-index: 70;
 	border-bottom: none;
 	border-top: 1px solid var(--color-border);
+	box-shadow: 0 -1px 0 color-mix(in srgb, var(--color-border-subtle) 70%, transparent);
+}
+
+.jd-shell[data-ticker-position="bottom"] {
+	--jd-lw-ticker-height: 46px;
+}
+
+.jd-shell[data-ticker-position="bottom"] .jd-body-col {
+	padding-bottom: var(--jd-lw-ticker-height);
+}
+
+.jd-shell[data-ticker-position="bottom"] .jd-sidebar {
+	padding-bottom: calc(20px + var(--jd-lw-ticker-height));
 }
 
 .jd-lw-ticker-inner {
@@ -2980,6 +2999,8 @@ a.jd-card:hover {
 	color: var(--color-text-secondary);
 	text-decoration: none;
 	padding: 2px 0;
+	font-family: var(--font-mono);
+	font-weight: 500;
 }
 
 .jd-lw-ticker-link:hover,
@@ -3839,11 +3860,10 @@ html.jd-lw-wall-open body {
 @media (max-width: 720px) {
 	.jd-lw-ticker-inner {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-columns: auto auto minmax(0, 1fr);
 		grid-template-areas:
-			"prompt label"
-			"viewport viewport"
-			"controls controls";
+			"prompt label viewport"
+			"controls controls controls";
 		gap: 6px 8px;
 		padding: 8px 12px;
 	}
@@ -3875,6 +3895,10 @@ html.jd-lw-wall-open body {
 
 	.jd-lw-feed-panel {
 		padding: 16px 14px;
+	}
+
+	.jd-shell[data-ticker-position="bottom"] {
+		--jd-lw-ticker-height: 74px;
 	}
 }
 

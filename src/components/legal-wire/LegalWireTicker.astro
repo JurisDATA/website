@@ -29,7 +29,7 @@ const {
 	refreshIntervalMs,
 	freshnessThresholdMs,
 	source = "daily-brief",
-	position = "top",
+	position = "bottom",
 } = Astro.props;
 
 const resolvedSource: LegalWireSourceKind = source === "scanner" ? "scanner" : "daily-brief";

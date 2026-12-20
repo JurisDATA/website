@@ -2,7 +2,7 @@
 
 Legal Wire is a public-only headline feed backed by a server-side source adapter and an in-process cache. It adds:
 
-- a polled `LegalWireTicker` rendered from `src/layouts/Base.astro` in normal document flow;
+- a polled `LegalWireTicker` rendered from `src/layouts/Base.astro` (fixed full-width bottom bar by default; `top` is an explicit normal-flow override);
 - a public SSR `/legal-wire` feed (`src/pages/legal-wire.astro` + `LegalWireFeed.astro`);
 - `GET /api/legal-wire` (`src/pages/api/legal-wire.ts`) serving the cached public snapshot.
 
@@ -18,7 +18,7 @@ Configuration is read on the server from environment variables at request time i
 
 | Env var | Default | Parsing/validation |
 | --- | --- | --- |
-| `LEGAL_WIRE_TICKER_POSITION` | `top` | `top` or `bottom` (trimmed, case-insensitive); anything else falls back to `top`. |
+| `LEGAL_WIRE_TICKER_POSITION` | `bottom` | `top` or `bottom` (trimmed, case-insensitive); anything else falls back to `bottom`. |
 | `LEGAL_WIRE_PREVIEW_COUNT` | `5` | Positive integer; invalid values fall back to `5`. Used for the feed's initial preview and the ticker's latest-headlines slice. |
 | `LEGAL_WIRE_REFRESH_INTERVAL_MS` | `60000` | Positive integer; invalid falls back to `60000`; clamped to a minimum of `15000`. Drives client polling and server cache refresh interval. |
 | `LEGAL_WIRE_FRESHNESS_THRESHOLD_MS` | `180000` | Positive integer; invalid falls back to `180000`. Age after which cached data is stale (`Delayed`). |
@@ -145,8 +145,9 @@ The browser polls only `/api/legal-wire` on the configured interval (shared per 
 
 ## UI behavior
 
-- **Placement:** `Base.astro` renders `LegalWireTicker` in normal document flow based on `LEGAL_WIRE_TICKER_POSITION`: `top` between topbar and `<main>`, `bottom` after `</main>` before footer. Never fixed/sticky; reserves its own space. Private `/daily-brief` routes do not use `Base` and remain unchanged.
-- **Ticker:** terminal-inspired one-line marquee using the existing mono font/prompt/cursor, latest headlines (up to `LEGAL_WIRE_PREVIEW_COUNT`), status badge (`Live`, `Reconnecting`, `Delayed`, `Offline`), pause/play toggle, and “View live feed” link to `/legal-wire`. Every headline in the ticker (SSR and client-polled copies) links to `/legal-wire` — never directly to the external source.
+- **Placement:** `Base.astro` defaults to `LEGAL_WIRE_TICKER_POSITION=bottom`: the ticker is fixed to the bottom of the viewport, spans full width across the whole shell and stacks above the sidebar/menu panel (`z-index: 70`), and reserves matching bottom padding on `.jd-body-col` and `.jd-sidebar` (height measured by `ResizeObserver`; CSS fallback height before hydration). `top` remains available as an explicit env override in normal document flow between topbar and `<main>`. Private `/daily-brief` routes do not use `Base` and remain unchanged.
+- **Ticker typography:** uses the global `--font-mono` token from the Astro font pipeline (`JetBrains Mono` configured in `astro.config.mjs`); `theme.css` no longer overrides the global `--font-body`/`--font-heading`/`--font-mono` variables.
+- **Ticker:** terminal-inspired one-line marquee using the global mono font/prompt/cursor, latest headlines (up to `LEGAL_WIRE_PREVIEW_COUNT`), status badge (`Live`, `Reconnecting`, `Delayed`, `Offline`), pause/play toggle, and “View live feed” link to `/legal-wire`. Every headline in the ticker (SSR and client-polled copies) links to `/legal-wire` — never directly to the external source.
   - Pulsing dot only when `Live`; reduced motion disables marquee, pulsing, and blinking, hides the duplicated copy, and wraps the primary copy into a readable static ticker.
   - Pausing is manual (`aria-pressed`, accessible label/state); hover/focus-within also pause; manual pause stays paused across updates/polls.
   - No `aria-live` on rotating headlines. The duplicated marquee copy is `aria-hidden`, `inert`, and non-focusable (`tabindex="-1"`). A single polite region announces status changes and genuinely new items after initial load.
@@ -175,4 +176,4 @@ If gating is added later, enforce it **server-side** with a real reader/subscrib
 
 - `npm test` runs Node's built-in test runner across `tests/*.test.mjs` and `scripts/daily-brief-source.test.mjs`: Legal Wire normalization, status/freshness precedence, status-aware feed title, relative-time formatting, newsletter wall scroll threshold, ticker feed path, preview/CTA ordering, config validation/clamping/placement, adapter/cache failures (timeout, HTTP error, bad JSON, non-public Daily Brief items, cached fallback, secret/raw-data leakage, coalescing), Daily Brief source/reader mapping, flag store persistence/validation, and private flags API auth/CSRF/content-type/error handling.
 - `npm run build`, `git diff --check`, and `npm run typecheck` (compare against the documented 60-error legacy baseline; do not fix unrelated files).
-- Browser checks in the PR: top/bottom placement without overlap, keyboard-only pause/play/links/focus, reduced motion, 320px mobile + desktop, light/dark contrast, scanner outage/unconfigured + Daily Brief default/Delayed state, checkbox toggle persistence, and regression of existing routes + anonymous `/daily-brief`/`/api/daily-brief/flags` 404s.
+- Browser checks in the PR: bottom fixed full-width placement above the sidebar with content/sidebar bottom padding, keyboard-only pause/play/links/focus, reduced motion, 320px mobile + desktop, light/dark contrast, global JetBrains Mono font loading, scanner outage/unconfigured + Daily Brief default/Delayed state, checkbox toggle persistence, and regression of existing routes + anonymous `/daily-brief`/`/api/daily-brief/flags` 404s.

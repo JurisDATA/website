@@ -149,7 +149,11 @@ const searchCollections = [
 	<body>
 		<EmDashBodyStart page={pageCtx} />
 		<a class="jd-skip-link" href="#main-content">Saltar al contenido principal</a>
-		<div class="jd-shell" id="jd-shell">
+		<div
+			class="jd-shell"
+			id="jd-shell"
+			data-ticker-position={legalWireConfig.tickerPosition}
+		>
 			<div class="jd-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
 			<aside class="jd-sidebar" id="jd-sidebar" aria-label="Navegación principal">
 				<div class="jd-sidebar-head">

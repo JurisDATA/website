@@ -348,12 +348,31 @@ function initTicker(root: HTMLElement): void {
 	applyTickerStatus(root, status);
 	scheduleTickerScrollUpdate(root);
 
+	const shell = root.closest<HTMLElement>(".jd-shell");
+	const updateTickerHeight = (): void => {
+		if (root.dataset.position !== "bottom" || !shell) return;
+		const height = Math.ceil(root.getBoundingClientRect().height);
+		if (height > 0) shell.style.setProperty("--jd-lw-ticker-height", `${height}px`);
+	};
+	updateTickerHeight();
+
 	const viewport = root.querySelector<HTMLElement>(".jd-lw-ticker-viewport");
 	if (viewport && typeof ResizeObserver !== "undefined") {
-		const observer = new ResizeObserver(() => scheduleTickerScrollUpdate(root));
+		const observer = new ResizeObserver(() => {
+			scheduleTickerScrollUpdate(root);
+			updateTickerHeight();
+		});
 		observer.observe(viewport);
+		observer.observe(root);
 	} else {
-		window.addEventListener("resize", () => scheduleTickerScrollUpdate(root), { passive: true });
+		window.addEventListener(
+			"resize",
+			() => {
+				scheduleTickerScrollUpdate(root);
+				updateTickerHeight();
+			},
+			{ passive: true },
+		);
 	}
 
 	subscribeToLegalWire(intervalMs, (result) => {
