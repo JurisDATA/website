@@ -1,0 +1,107 @@
+---
+import { getTerm, getEmDashCollection, decodeSlug } from "emdash";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import Icon from "../../components/ui/Icon.astro";
+import CardImage from "../../components/ui/CardImage.astro";
+import { complexityLabel, statusLabel } from "../../utils/nav";
+
+const slug = decodeSlug(Astro.params.slug);
+const term = slug ? await getTerm("skill_category", slug) : null;
+if (!term) {
+	return Astro.rewrite("/404");
+}
+
+const { entries: skills } = await getEmDashCollection("skills", {
+	where: { skill_category: term.slug },
+	orderBy: { title: "asc" },
+});
+---
+
+<Base
+	title={`Skills · ${term.label}`}
+	description={term.description || `Skills de la categoría ${term.label} en JurisDATA.`}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Skills", href: "/skills" },
+			{ label: term.label },
+		]}
+	/>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">CATEGORÍA // SKILLS</p>
+		<h1 class="jd-page-title">{term.label}</h1>
+		{term.description && <p class="jd-page-desc">{term.description}</p>}
+		<p class="jd-result-count">
+			{skills.length} {skills.length === 1 ? "skill publicada" : "skills publicadas"}
+		</p>
+	</header>
+
+	{
+		skills.length === 0 ? (
+			<EmptyState
+				title="Sin skills en esta categoría"
+				description="Todavía no hay skills publicadas aquí. Revisa otras categorías o consulta las guías."
+				icon="sparkles"
+				linkHref="/skills"
+				linkLabel="Ver todas las categorías"
+			/>
+		) : (
+			<ul class="jd-grid jd-grid--2">
+				{skills.map((skill) => (
+					<li>
+							<Card>
+								<CardImage image={skill.data.featured_image} alt={skill.data.title} />
+								<div class="jd-card-meta">
+									{skill.data.availability && (
+									<Chip
+										label={statusLabel(skill.data.availability)}
+										tone={skill.data.availability === "available" ? "teal" : "warning"}
+									/>
+								)}
+								{skill.data.complexity && (
+									<Chip label={complexityLabel(skill.data.complexity)} tone="lilac" />
+								)}
+							</div>
+							<h2 class="jd-card-title">{skill.data.title}</h2>
+							{skill.data.excerpt && <p class="jd-card-desc">{skill.data.excerpt}</p>}
+							<dl class="jd-meta-list">
+								<div class="jd-meta-item">
+									<dt class="jd-meta-label">Versión</dt>
+									<dd class="jd-meta-value jd-mono">{skill.data.skill_version ?? "No indicada"}</dd>
+								</div>
+								<div class="jd-meta-item">
+									<dt class="jd-meta-label">Duración</dt>
+									<dd class="jd-meta-value jd-mono">
+										{skill.data.duration_minutes ? `${skill.data.duration_minutes} min` : "No indicada"}
+									</dd>
+								</div>
+							</dl>
+						</Card>
+					</li>
+				))}
+			</ul>
+		)
+	}
+
+	<section class="jd-panel jd-mt-4" aria-label="Recursos relacionados">
+		<div class="jd-panel-head">
+			<span class="jd-panel-title">RECURSOS</span>
+		</div>
+		<ul class="jd-list">
+			<li class="jd-list-item">
+				<a class="jd-list-link" href="/api-docs"><strong><Icon name="terminal" size={14} /> API Docs</strong><span class="jd-small jd-muted">Referencia de integración</span></a>
+			</li>
+			<li class="jd-list-item">
+				<a class="jd-list-link" href="/faq"><strong><Icon name="help" size={14} /> Preguntas frecuentes</strong><span class="jd-small jd-muted">Dudas sobre skills y uso</span></a>
+			</li>
+			<li class="jd-list-item">
+				<a class="jd-list-link" href="/guides"><strong><Icon name="book" size={14} /> Guías</strong><span class="jd-small jd-muted">Cómo aplicar cada skill</span></a>
+			</li>
+		</ul>
+	</section>
+</Base>

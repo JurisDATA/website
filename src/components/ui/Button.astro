@@ -1,0 +1,59 @@
+---
+import { sanitizeHref } from "emdash";
+
+interface Props {
+	href?: string;
+	variant?: "primary" | "secondary" | "ghost";
+	size?: "sm" | "md";
+	type?: "button" | "submit" | "reset";
+	class?: string;
+	ariaLabel?: string;
+	rel?: string;
+	target?: string;
+	disabled?: boolean;
+}
+
+const {
+	href,
+	variant = "primary",
+	size = "md",
+	type = "button",
+	class: className,
+	ariaLabel,
+	rel,
+	target,
+	disabled = false,
+} = Astro.props;
+
+const classes = [
+	"jd-btn",
+	`jd-btn--${variant}`,
+	size === "sm" ? "jd-btn--sm" : "",
+	className,
+]
+	.filter(Boolean)
+	.join(" ");
+---
+
+{
+	href ? (
+		<a
+			href={sanitizeHref(href)}
+			class={classes}
+			aria-label={ariaLabel}
+			target={target || undefined}
+			rel={rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)}
+		>
+			<slot />
+		</a>
+	) : (
+		<button
+			type={type}
+			class={classes}
+			aria-label={ariaLabel}
+			disabled={disabled}
+		>
+			<slot />
+		</button>
+	)
+}

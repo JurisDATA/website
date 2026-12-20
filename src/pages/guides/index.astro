@@ -1,0 +1,158 @@
+---
+import { getEmDashCollection, search } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import FilterBar from "../../components/ui/FilterBar.astro";
+import TocNav from "../../components/ui/TocNav.astro";
+import Icon from "../../components/ui/Icon.astro";
+import { guideCategoryLabel } from "../../utils/nav";
+import { backendFallback } from "../../utils/backend";
+
+const q = (Astro.url.searchParams.get("q") ?? "").trim();
+const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
+
+const CATEGORIES = [
+	{ key: "skills", label: "Skills" },
+	{ key: "integrations", label: "Integraciones" },
+	{ key: "prompt-engineering", label: "Prompt engineering" },
+	{ key: "legal", label: "Legal" },
+] as const;
+
+const { entries: allGuides } = await getEmDashCollection("pages", {
+	where: { template: "guide" },
+	limit: 100,
+}).catch(backendFallback("guides collection", { entries: [] }));
+
+let guides = allGuides;
+const validCategory = CATEGORIES.find((cat) => cat.key === categoryParam);
+if (categoryParam) {
+	guides = validCategory ? guides.filter((g) => g.data.guide_category === validCategory.key) : [];
+}
+if (q) {
+	const { items } = await search(q, { collections: ["pages"], limit: 60 }).catch(
+		backendFallback("guides search", { items: [] }),
+	);
+	const ids = new Set(items.filter((item) => item.collection === "pages").map((item) => item.id));
+	guides = guides.filter((g) => ids.has(g.data.id));
+}
+
+const anchorFor = (guide: (typeof guides)[number]) =>
+	`guide-${guide.data.slug ?? guide.id}`.replace(/[^a-zA-Z0-9_-]/g, "-");
+
+const hasFilters = Boolean(q || categoryParam);
+---
+
+<Base title="Guías" description="Guías y how-tos de JurisDATA: skills en tu LLM, integraciones, prompts legales y revisión.">
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">GUÍAS // HOW-TOS</p>
+		<h1 class="jd-page-title">Guías y How-Tos</h1>
+		<p class="jd-page-desc">
+			Documentación práctica para aplicar skills en tu LLM, integrar la API y revisar salidas legales.
+		</p>
+	</header>
+
+	<FilterBar
+		action="/guides"
+		legend="Buscar y filtrar guías"
+		fields={[{ name: "q", label: "Buscar", value: q, placeholder: "Buscar guía…" }]}
+		selects={[
+			{
+				name: "category",
+				label: "Categoría",
+				value: validCategory?.key ?? "",
+				options: [
+					{ value: "", label: "Todas las categorías" },
+					...CATEGORIES.map((cat) => ({ value: cat.key, label: cat.label })),
+				],
+			},
+		]}
+		resetHref="/guides"
+		submitLabel="Filtrar"
+	/>
+
+	<p class="jd-result-count" role="status">
+		{guides.length} {guides.length === 1 ? "guía" : "guías"}
+		{hasFilters ? " con los filtros aplicados" : " publicadas"}
+	</p>
+
+	{
+		allGuides.length === 0 ? (
+			<EmptyState
+				title="Sin guías publicadas"
+				description="Las guías aparecerán aquí cuando se publiquen."
+				icon="book"
+				linkHref="/faq"
+				linkLabel="Ver preguntas frecuentes"
+			/>
+		) : guides.length === 0 ? (
+			<EmptyState
+				title="Sin resultados"
+				description="Ninguna guía coincide con la búsqueda o la categoría seleccionada."
+				icon="search"
+				linkHref="/guides"
+				linkLabel="Limpiar filtros"
+			/>
+		) : (
+			<div class="jd-detail-grid">
+				<div class="jd-article-main" data-guides-content>
+					{guides.map((guide) => (
+						<Card class="jd-panel jd-mb-4" data-guide-section>
+							<div id={anchorFor(guide)} class="jd-guide-anchor" aria-hidden="true"></div>
+							<div class="jd-panel-head">
+								<span class="jd-panel-title">
+									{guide.data.guide_category
+										? guideCategoryLabel(guide.data.guide_category).toUpperCase()
+										: "GUÍA"}
+								</span>
+								{guide.data.guide_category && (
+									<Chip label={guideCategoryLabel(guide.data.guide_category)} tone="lilac" />
+								)}
+							</div>
+							<h2 class="jd-card-title">{guide.data.title}</h2>
+							{guide.data.excerpt && <p class="jd-card-desc">{guide.data.excerpt}</p>}
+							<div class="jd-prose jd-mt-4">
+								<PortableText value={guide.data.content} />
+							</div>
+						</Card>
+					))}
+				</div>
+				<aside class="jd-detail-aside" aria-label="Navegación de guías">
+					<nav class="jd-panel" aria-label="Guías en esta página">
+						<div class="jd-panel-head">
+							<span class="jd-panel-title">GUÍAS EN ESTA PÁGINA</span>
+						</div>
+						<ul class="jd-list">
+							{guides.map((guide) => (
+								<li class="jd-list-item jd-small">
+									<a class="jd-link" href={`#${anchorFor(guide)}`}>{guide.data.title}</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+					<Card class="jd-panel">
+						<div class="jd-panel-head">
+							<span class="jd-panel-title">¿DUDAS?</span>
+						</div>
+						<p class="jd-small jd-muted">
+							Consulta las preguntas frecuentes generales para dudas sobre uso, facturación y
+							aspectos legales.
+						</p>
+						<div class="jd-card-footer">
+							<a class="jd-link" href="/faq"><Icon name="help" size={14} /> Preguntas frecuentes generales →</a>
+						</div>
+					</Card>
+					<TocNav contentSelector="[data-guides-content]" label="Secciones de las guías" title="CONTENIDO" />
+				</aside>
+			</div>
+		)
+	}
+</Base>
+
+<style>
+	.jd-guide-anchor {
+		scroll-margin-top: calc(var(--jd-topbar-height) + 24px);
+	}
+</style>

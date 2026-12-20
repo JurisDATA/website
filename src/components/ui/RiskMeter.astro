@@ -1,0 +1,35 @@
+---
+import { riskLabel, riskSegments } from "../../utils/nav";
+
+interface Props {
+	level?: string | null;
+	label?: string;
+	class?: string;
+}
+
+const { level, label, class: className } = Astro.props;
+const text = label ?? riskLabel(level);
+if (!level || !text) {
+	// nothing to render
+}
+const active = riskSegments(level);
+const segments = [1, 2, 3, 4];
+---
+
+{
+	level && text && (
+		<span
+			class={["jd-risk", className].filter(Boolean).join(" ")}
+			data-level={level}
+			role="img"
+			aria-label={`Nivel de riesgo: ${text}`}
+		>
+			<span>Riesgo: {text}</span>
+			<span class="jd-risk-track" aria-hidden="true">
+				{segments.map((seg) => (
+					<span class="jd-risk-seg" data-on={seg <= active ? "true" : "false"} />
+				))}
+			</span>
+		</span>
+	)
+}

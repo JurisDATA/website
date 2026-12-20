@@ -1,0 +1,191 @@
+---
+import {
+	getEmDashEntry,
+	getEmDashCollection,
+	getSeoMeta,
+	getSiteSettings,
+	decodeSlug,
+} from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import CardImage from "../../components/ui/CardImage.astro";
+import MetaList from "../../components/ui/MetaList.astro";
+import Icon from "../../components/ui/Icon.astro";
+import { formatDateEs } from "../../utils/nav";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { backendFallback } from "../../utils/backend";
+import { contentImageUrl } from "../../utils/image";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+
+const { entry: review, cacheHint } = await getEmDashEntry("cinema_reviews", slug);
+if (!review) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { entries: allReviews } = await getEmDashCollection("cinema_reviews", {
+	orderBy: { published_at: "desc" },
+	limit: 4,
+}).catch(backendFallback("cine detail related reviews", { entries: [] }));
+const related = allReviews.filter((r) => r.id !== review.id).slice(0, 3);
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seo = getSeoMeta(review, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: `/cine/${slug}`,
+	defaultOgImage: contentImageUrl(review.data.featured_image, Astro.url.origin),
+});
+const hasPrivacy = typeof review.data.privacy_score === "number";
+const hasRights = typeof review.data.ai_rights_index === "number";
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	image={seo.ogImage}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	type="article"
+	publishedTime={review.data.publishedAt?.toISOString() ?? null}
+	modifiedTime={review.data.updatedAt.toISOString()}
+	content={{ collection: "cinema_reviews", id: review.data.id, slug }}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Cine", href: "/cine" },
+			{ label: review.data.title },
+		]}
+	/>
+
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">REGISTRO DE SIMULACIÓN // RESEÑA</p>
+		<div class="jd-card-meta">
+			<Chip label={review.data.movie_title} tone="lilac" />
+			{review.data.release_year && <Chip label={String(review.data.release_year)} />}
+		</div>
+		<h1 class="jd-article-title" {...review.edit.title}>{review.data.title}</h1>
+		{review.data.excerpt && <p class="jd-article-excerpt" {...review.edit.excerpt}>{review.data.excerpt}</p>}
+		<p class="jd-mono jd-small jd-muted">
+			{formatDateEs(review.data.publishedAt) || "Sin fecha"}
+			{review.data.bylines?.length
+				? ` · ${review.data.bylines.map((b) => b.byline.displayName).join(", ")}`
+				: ""}
+		</p>
+	</header>
+
+	<div class="jd-detail-grid">
+		<article class="jd-article-main">
+			{review.data.featured_image && (
+				<div class="jd-article-hero">
+					<Image image={review.data.featured_image} alt={`Imagen de ${review.data.movie_title}`} priority />
+				</div>
+			)}
+
+			<div class="jd-prose">
+				<PortableText value={review.data.content} />
+			</div>
+		</article>
+
+		<aside class="jd-detail-aside" aria-label="Ficha de la reseña">
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">PELÍCULA</span>
+				</div>
+				<MetaList
+					items={[
+						{ label: "Título", value: review.data.movie_title },
+						{
+							label: "Año",
+							value: review.data.release_year ?? undefined,
+							mono: true,
+						},
+						{ label: "Publicado", value: formatDateEs(review.data.publishedAt) || "Sin fecha" },
+					]}
+				/>
+			</Card>
+
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">RESULTADO</span>
+				</div>
+				{
+					hasPrivacy || hasRights ? (
+						<dl class="jd-meta-list">
+							{hasPrivacy && (
+								<div class="jd-meta-item">
+									<dt class="jd-meta-label">Índice de privacidad</dt>
+									<dd class="jd-meta-value jd-mono">{review.data.privacy_score}/100</dd>
+								</div>
+							)}
+							{hasRights && (
+								<div class="jd-meta-item">
+									<dt class="jd-meta-label">AI Rights Index</dt>
+									<dd class="jd-meta-value jd-mono">{review.data.ai_rights_index}/100</dd>
+								</div>
+							)}
+						</dl>
+					) : (
+						<p class="jd-small jd-muted">
+							Sin métricas registradas para esta reseña. No se estiman probabilidades ni puntajes no verificados.
+						</p>
+					)
+				}
+			</Card>
+
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">SIMULACIONES SIMILARES</span>
+				</div>
+				{
+					related.length === 0 ? (
+						<p class="jd-small jd-muted">Sin otras reseñas publicadas.</p>
+					) : (
+						<ul class="jd-list">
+							{related.map((entry) => (
+								<li class="jd-list-item">
+									<a class="jd-list-link" href={`/cine/${entry.id}`}>
+										<strong>{entry.data.title}</strong>
+										<span class="jd-mono jd-small">{entry.data.movie_title}</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</Card>
+		</aside>
+	</div>
+
+	{
+		related.length > 0 && (
+			<section class="jd-section" aria-labelledby="cine-related-title">
+				<h2 class="jd-section-title" id="cine-related-title">Seguir explorando</h2>
+				<ul class="jd-grid jd-grid--3">
+					{related.map((entry) => (
+						<li>
+							<Card>
+								<CardImage image={entry.data.featured_image} alt={entry.data.title} />
+								<h3 class="jd-card-title">
+									<a href={`/cine/${entry.id}`}>{entry.data.title}</a>
+								</h3>
+								{entry.data.excerpt && <p class="jd-card-desc">{entry.data.excerpt}</p>}
+								<div class="jd-card-footer">
+									<span class="jd-mono jd-small">{entry.data.movie_title}</span>
+									<a class="jd-link" href={`/cine/${entry.id}`}>
+										Leer <Icon name="arrow-right" size={14} />
+									</a>
+								</div>
+							</Card>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</Base>

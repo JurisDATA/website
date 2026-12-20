@@ -1,0 +1,268 @@
+---
+import {
+	getEmDashCollection,
+	getTaxonomyTerms,
+	getTermsForEntries,
+	search,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/ui/Card.astro";
+import Chip from "../../components/ui/Chip.astro";
+import EmptyState from "../../components/ui/EmptyState.astro";
+import FilterBar from "../../components/ui/FilterBar.astro";
+import SectionHeader from "../../components/ui/SectionHeader.astro";
+import CardImage from "../../components/ui/CardImage.astro";
+import {
+	formatDateEs,
+	formatPriceEs,
+	complexityLabel,
+	type TaxonomyTermLike,
+} from "../../utils/nav";
+import { backendFallback } from "../../utils/backend";
+
+const q = (Astro.url.searchParams.get("q") ?? "").trim();
+const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
+
+const [{ entries: productsRaw }, categoriesRaw] = await Promise.all([
+	getEmDashCollection("products", { orderBy: { published_at: "desc" }, limit: 100 }),
+	getTaxonomyTerms("product_category", { includeCounts: true }).catch(
+		backendFallback("marketplace taxonomy terms", []),
+	),
+]);
+const products = productsRaw.filter((product) => product.data.title?.trim());
+let categories = categoriesRaw as TaxonomyTermLike[];
+let categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
+	"products",
+	products.map((p) => p.data.id),
+	"product_category",
+).catch(backendFallback("marketplace category assignments", new Map()));
+
+if (categories.length === 0) {
+	categories = await getTaxonomyTerms("product_cat", { includeCounts: true }).catch(
+		backendFallback("marketplace legacy taxonomy terms", []),
+	);
+	categoriesByEntry = await getTermsForEntries(
+		"products",
+		products.map((p) => p.data.id),
+		"product_cat",
+	).catch(backendFallback("marketplace legacy category assignments", new Map()));
+}
+
+const categoryTerm = categoryParam
+	? categories.find((term) => term.slug === categoryParam) ?? null
+	: null;
+
+let filtered = products;
+if (categoryParam) {
+	filtered = categoryTerm
+		? filtered.filter((p) =>
+				(categoriesByEntry.get(p.data.id) ?? []).some((t) => t.slug === categoryTerm.slug),
+			)
+		: [];
+}
+if (q) {
+	const { items } = await search(q, { collections: ["products"], limit: 60 }).catch(
+		backendFallback("marketplace search", { items: [] }),
+	);
+	const ids = new Set(items.filter((item) => item.collection === "products").map((item) => item.id));
+	filtered = filtered.filter((p) => ids.has(p.data.id));
+}
+
+const hasFilters = Boolean(q || categoryParam);
+const popular = [...products]
+	.sort((a, b) => (b.data.popularity ?? -1) - (a.data.popularity ?? -1))
+	.slice(0, 4);
+const latest = [...products]
+	.sort((a, b) => (b.data.publishedAt?.getTime() ?? 0) - (a.data.publishedAt?.getTime() ?? 0))
+	.slice(0, 5);
+
+const categoryOptions = [
+	{ value: "", label: "Todas las categorías" },
+	...categories.map((term) => ({ value: term.slug, label: term.label })),
+];
+---
+
+<Base
+	title="Marketplace"
+	description="Protocolos y plantillas documentales de JurisDATA para adaptar y revisar."
+>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">MARKETPLACE // PROTOCOLOS DOCUMENTALES</p>
+		<h1 class="jd-page-title">Marketplace</h1>
+		<p class="jd-page-desc">
+			Plantillas legales listas para adaptar, con metadatos de versión, jurisdicción y complejidad.
+		</p>
+	</header>
+
+	<FilterBar
+		action="/marketplace"
+		legend="Buscar y filtrar protocolos"
+		fields={[{ name: "q", label: "Buscar", value: q, placeholder: "Buscar protocolo…" }]}
+		selects={[
+			{
+				name: "category",
+				label: "Categoría",
+				value: categoryTerm?.slug ?? "",
+				options: categoryOptions,
+			},
+		]}
+		resetHref="/marketplace"
+		submitLabel="Filtrar"
+	/>
+
+	{
+		products.length === 0 ? (
+			<EmptyState
+				title="Marketplace vacío"
+				description="Los protocolos aparecerán aquí cuando se publiquen."
+				icon="store"
+				linkHref="/"
+				linkLabel="Volver al inicio"
+			/>
+		) : hasFilters ? (
+			<>
+				<p class="jd-result-count" role="status">
+					{filtered.length} {filtered.length === 1 ? "protocolo" : "protocolos"} con los filtros aplicados
+				</p>
+				{
+					filtered.length === 0 ? (
+						<EmptyState
+							title="Sin resultados"
+							description="Ningún protocolo coincide con la búsqueda o la categoría seleccionada."
+							icon="search"
+							linkHref="/marketplace"
+							linkLabel="Limpiar filtros"
+						/>
+					) : (
+						<ul class="jd-grid jd-grid--3">
+							{filtered.map((product) => (
+								<li>
+									<Card>
+										<CardImage image={product.data.featured_image} alt={product.data.title} />
+										<h2 class="jd-card-title">
+											<a href={`/products/${product.id}`}>{product.data.title}</a>
+										</h2>
+										{product.data.excerpt && <p class="jd-card-desc">{product.data.excerpt}</p>}
+										<div class="jd-card-footer">
+											<span class="jd-mono jd-small">
+												{formatPriceEs(product.data.sale_price ?? product.data.price, product.data.currency ?? "COP")}
+											</span>
+											<a class="jd-link" href={`/products/${product.id}`}>Ver protocolo →</a>
+										</div>
+									</Card>
+								</li>
+							))}
+						</ul>
+					)
+				}
+			</>
+		) : (
+			<>
+				<section class="jd-section" aria-labelledby="popular-title">
+					<SectionHeader
+						id="popular-title"
+						eyebrow="POPULAR PROTOCOLS"
+						title="Protocolos populares"
+						description="Ordenados por el campo de popularidad registrado en cada protocolo."
+					/>
+					<ul class="jd-grid jd-grid--4">
+						{popular.map((product) => (
+							<li>
+								<Card>
+									<CardImage image={product.data.featured_image} alt={product.data.title} />
+									<div class="jd-card-meta">
+										<Chip
+											label={`Popularidad ${product.data.popularity ?? "—"}`}
+											tone="teal"
+										/>
+									</div>
+									<h3 class="jd-card-title">
+										<a href={`/products/${product.id}`}>{product.data.title}</a>
+									</h3>
+									{product.data.excerpt && <p class="jd-card-desc">{product.data.excerpt}</p>}
+									<div class="jd-card-footer">
+										<span class="jd-mono jd-small">
+											{formatPriceEs(product.data.sale_price ?? product.data.price, product.data.currency ?? "COP")}
+										</span>
+										<a class="jd-link" href={`/products/${product.id}`}>Ver →</a>
+									</div>
+								</Card>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				<section class="jd-section" aria-labelledby="latest-title">
+					<SectionHeader
+						id="latest-title"
+						eyebrow="LATEST ACQUISITIONS"
+						title="Últimas incorporaciones"
+						description="Protocolos ordenados por fecha de publicación."
+					/>
+					<ul class="jd-alert-stack">
+						{latest.map((product) => {
+							const cats = categoriesByEntry.get(product.data.id) ?? [];
+							return (
+								<li class="jd-alert-item">
+									<a class="jd-alert-row" href={`/products/${product.id}`}>
+										<CardImage
+											image={product.data.featured_image}
+											alt={product.data.title}
+											class="jd-alert-media"
+										/>
+										<span class="jd-alert-mark jd-mono" aria-hidden="true">DOC</span>
+										<span class="jd-alert-copy">
+											<strong>{product.data.title}</strong>
+											<span class="jd-alert-meta jd-mono jd-small">
+												{cats.map((c) => c.label).join(" · ") || "General"}
+												{product.data.complexity
+													? ` · ${complexityLabel(product.data.complexity)}`
+													: ""}
+												{product.data.protocol_version ? ` · ${product.data.protocol_version}` : ""}
+												{product.data.publishedAt
+													? ` — ${formatDateEs(product.data.publishedAt)}`
+													: ""}
+											</span>
+										</span>
+										<span class="jd-mono jd-small">
+											{formatPriceEs(product.data.sale_price ?? product.data.price, product.data.currency ?? "COP")}
+										</span>
+									</a>
+								</li>
+							);
+						})}
+					</ul>
+				</section>
+
+				<section class="jd-section" aria-labelledby="market-cats-title">
+					<SectionHeader
+						id="market-cats-title"
+						eyebrow="CATEGORÍAS"
+						title="Dominios de protocolo"
+						description="Filtra el catálogo por área de práctica."
+					/>
+					{
+						categories.length === 0 ? (
+							<Card class="jd-panel"><p class="jd-small jd-muted">Sin categorías de producto configuradas.</p></Card>
+						) : (
+							<ul class="jd-grid jd-grid--4">
+								{categories.map((term) => (
+									<li>
+										<Card flat>
+											<a class="jd-list-link" href={`/marketplace?category=${term.slug}`}>
+												<strong>{term.label}</strong>
+												<span class="jd-mono jd-small">
+													{term.count ?? 0} {term.count === 1 ? "protocolo" : "protocolos"}
+												</span>
+											</a>
+										</Card>
+									</li>
+								))}
+							</ul>
+						)
+					}
+				</section>
+			</>
+		)
+	}
+</Base>

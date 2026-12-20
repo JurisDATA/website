@@ -1,0 +1,221 @@
+---
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
+import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
+import DataTable from "../components/ui/DataTable.astro";
+import Tabs from "../components/ui/Tabs.astro";
+import TocNav from "../components/ui/TocNav.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
+
+const fixedSlug = "api-docs";
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
+
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("api docs site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/api-docs",
+		})
+	: {
+			title: "Documentación de API",
+			ogTitle: "Documentación de API",
+			description: "Propuesta técnica de API de JurisDATA pendiente de confirmación del propietario.",
+			canonical: new URL("/api-docs", Astro.url.origin).href,
+		};
+
+const pythonExample = `import os
+import requests
+
+API_KEY = os.environ.get("JURISDATA_API_KEY", "YOUR_API_KEY")
+
+# Propuesta pendiente de confirmación del propietario.
+response = requests.post(
+    "https://api.example.invalid/v1/compliance/scan",
+    headers={
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": "application/json",
+    },
+    json={"document": "texto del documento", "jurisdiction": "CO"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())`;
+
+const jsonExample = `{
+  "request": {
+    "document": "texto del documento",
+    "jurisdiction": "CO",
+    "options": { "include_findings": true }
+  },
+  "response": {
+    "scan_id": "YOUR_SCAN_ID",
+    "status": "proposed",
+    "findings": []
+  }
+}`;
+
+const endpointColumns = [
+	{ label: "Método" },
+	{ label: "Ruta propuesta" },
+	{ label: "Propósito" },
+	{ label: "Estado" },
+];
+const endpointRows = [
+	["POST", "/v1/skills/acquire", "Adquisición de una skill", "Propuesta"],
+	["POST", "/v1/compliance/scan", "Escaneo de cumplimiento documental", "Propuesta"],
+	["GET", "/v1/feed/items", "Integración del feed regulatorio", "Propuesta"],
+];
+
+const authColumns = [{ label: "Mecanismo" }, { label: "Cabecera" }, { label: "Estado" }];
+const authRows = [
+	["Bearer token", "Authorization: Bearer YOUR_API_KEY", "Propuesta"],
+	["API key", "X-API-Key: YOUR_API_KEY", "Propuesta"],
+];
+
+const limitColumns = [{ label: "Ámbito" }, { label: "Límite" }, { label: "Estado" }];
+const limitRows = [
+	["Solicitudes por minuto", "Definido por el propietario; no publicado aún", "Propuesta"],
+	["Solicitudes por día", "Definido por el propietario; no publicado aún", "Propuesta"],
+];
+
+const errorColumns = [{ label: "Código" }, { label: "Significado" }, { label: "Estado" }];
+const errorRows = [
+	["400", "Solicitud mal formada", "Propuesta"],
+	["401", "Credencial ausente o inválida", "Propuesta"],
+	["403", "Permiso insuficiente para el recurso", "Propuesta"],
+	["404", "Recurso no encontrado", "Propuesta"],
+	["429", "Límite de solicitudes excedido", "Propuesta"],
+	["500", "Error interno del servicio", "Propuesta"],
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	type="website"
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Documentación API" },
+		]}
+	/>
+	<header class="jd-page-header">
+		<div class="jd-card-meta">
+			<Chip label="Propuesta pendiente de confirmación del propietario" tone="warning" />
+		</div>
+		<p class="jd-eyebrow">DOCUMENTACIÓN // API</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Documentación de API</h1>
+		)}
+		{(page?.data.excerpt || !page) && (
+			<p class="jd-page-desc">
+				{page ? page.data.excerpt : "Propuesta técnica pendiente de confirmación del propietario."}
+			</p>
+		)}
+	</header>
+
+	<div class="jd-callout jd-callout--warning jd-mb-4">
+		<p>
+			<strong>Contrato en propuesta.</strong> Los endpoints, cabeceras, límites y códigos de error
+			de esta página describen una propuesta técnica pendiente de confirmación del propietario.
+			Ninguno de estos servicios debe considerarse disponible todavía. Las claves son marcadores
+			(<code>YOUR_API_KEY</code>) y no credenciales reales.
+		</p>
+	</div>
+
+	<div class="jd-detail-grid">
+		<article class="jd-article-main" data-api-content>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido introductorio pendiente"
+					description="La introducción editorial de la API se publicará desde el CMS; el contrato propuesto sigue visible abajo."
+					icon="file-text"
+				/>
+			)}
+
+			<section class="jd-section" aria-labelledby="api-endpoints-title">
+				<h2 class="jd-section-title" id="api-endpoints-title">Endpoints propuestos</h2>
+				<DataTable
+					columns={endpointColumns}
+					rows={endpointRows}
+					caption="Propuesta de endpoints. Sujeto a confirmación del propietario."
+				/>
+				<p class="jd-small jd-muted">
+					El host de ejemplo <code>api.example.invalid</code> es un marcador reservado; no es un
+					servicio en producción.
+				</p>
+			</section>
+
+			<section class="jd-section" aria-labelledby="api-auth-title">
+				<h2 class="jd-section-title" id="api-auth-title">Autenticación</h2>
+				<DataTable
+					columns={authColumns}
+					rows={authRows}
+					caption="Esquemas de autenticación propuestos. Sujeto a confirmación."
+				/>
+			</section>
+
+			<section class="jd-section" aria-labelledby="api-examples-title">
+				<h2 class="jd-section-title" id="api-examples-title">Ejemplos de uso</h2>
+				<Tabs
+					base="api-example"
+					label="Ejemplos de código propuestos en Python y JSON"
+					items={[
+						{ id: "python", label: "Python", code: pythonExample },
+						{ id: "json", label: "JSON", code: jsonExample },
+					]}
+				/>
+			</section>
+
+			<section class="jd-section" aria-labelledby="api-limits-title">
+				<h2 class="jd-section-title" id="api-limits-title">Límites de tasa</h2>
+				<DataTable
+					columns={limitColumns}
+					rows={limitRows}
+					caption="Límites propuestos; las cifras definitivas requieren aprobación."
+				/>
+			</section>
+
+			<section class="jd-section" aria-labelledby="api-errors-title">
+				<h2 class="jd-section-title" id="api-errors-title">Códigos de error</h2>
+				<DataTable
+					columns={errorColumns}
+					rows={errorRows}
+					caption="Mapeo propuesto de códigos HTTP. Sujeto a confirmación."
+				/>
+			</section>
+		</article>
+
+		<aside class="jd-detail-aside" aria-label="Navegación de la documentación">
+			<TocNav contentSelector="[data-api-content]" label="Secciones de la documentación API" />
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">RECURSOS</span>
+				</div>
+				<ul class="jd-list">
+					<li class="jd-list-item"><a class="jd-list-link" href="/guides"><strong>Guías</strong><span class="jd-small jd-muted">Uso de skills en tu LLM</span></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/faq"><strong>Preguntas frecuentes</strong><span class="jd-small jd-muted">Dudas técnicas y legales</span></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/skills"><strong>Skills</strong><span class="jd-small jd-muted">Catálogo publicado</span></a></li>
+				</ul>
+			</Card>
+		</aside>
+	</div>
+</Base>

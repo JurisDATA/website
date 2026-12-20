@@ -1,0 +1,197 @@
+---
+import { getEmDashEntry, getEmDashCollection, getSeoMeta } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import Terminal from "../components/ui/Terminal.astro";
+import Card from "../components/ui/Card.astro";
+import Chip from "../components/ui/Chip.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import Icon from "../components/ui/Icon.astro";
+import { formatDateEs, truncate } from "../utils/nav";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { getSiteSettings } from "emdash";
+import { backendFallback } from "../utils/backend";
+
+const { entry: page } = await getEmDashEntry("pages", "legaton");
+
+const [{ entries: guides }, settings] = await Promise.all([
+	getEmDashCollection("pages", { where: { template: "guide" }, limit: 6 }).catch(
+		backendFallback("legaton guides collection", { entries: [] }),
+	),
+	getSiteSettings().catch(backendFallback("legaton site settings", undefined)),
+]);
+
+const siteTitle = resolveBlogSiteIdentity(settings).siteTitle;
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/legaton",
+		})
+	: {
+			title: "Legaton",
+			ogTitle: "Legaton",
+			description: "Agente legal de JurisDATA: integración de chat y generación pendiente de aprobación.",
+			canonical: new URL("/legaton", Astro.url.origin).href,
+		};
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	type="website"
+	footerMenu={false}
+	content={page ? { collection: "pages", id: page.data.id, slug: "legaton" } : undefined}
+>
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">LEGATON // AGENTE LEGAL</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Legaton</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+	</header>
+
+	<div class="jd-grid jd-grid--dash jd-legaton-grid">
+		<aside class="jd-col-3" aria-label="Sesiones y plantillas">
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">SESIONES</span>
+					<span class="jd-mono jd-small">0</span>
+				</div>
+				<EmptyState
+					title="Sin sesiones activas"
+					description="El historial de sesiones de agente requiere una integración aprobada por el propietario."
+					icon="chat"
+				/>
+			</Card>
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">PLANTILLAS Y GUÍAS</span>
+				</div>
+				{
+					guides.length === 0 ? (
+						<EmptyState title="Sin plantillas publicadas" icon="book" />
+					) : (
+						<ul class="jd-list">
+							{guides.map((guide) => (
+								<li class="jd-list-item">
+									<a class="jd-list-link" href="/guides">
+										<strong>{guide.data.title}</strong>
+										<span class="jd-small jd-muted">
+											{guide.data.excerpt ? truncate(guide.data.excerpt, 80) : formatDateEs(guide.data.updatedAt)}
+										</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					)
+				}
+				<div class="jd-card-footer">
+					<a class="jd-link" href="/guides">Abrir guías →</a>
+				</div>
+			</Card>
+		</aside>
+
+		<section class="jd-col-6" aria-label="Terminal de Legaton">
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">TERMINAL // LEGATON</span>
+					<Chip label="Integración pendiente" tone="warning" />
+				</div>
+				<Terminal
+					title="legaton@jurisdata"
+					status="offline"
+					lines={[
+						"legaton@jurisdata:~$ estado del agente",
+						"[no disponible] El chat en vivo y la generación de documentos requieren una integración aprobada.",
+						"[no disponible] No se muestran respuestas simuladas ni borradores ficticios.",
+						"legaton@jurisdata:~$ _",
+					]}
+					label="Terminal de Legaton en estado pendiente de integración"
+				/>
+				{page ? (
+					page.data.content && (
+						<div class="jd-prose jd-mt-4">
+							<PortableText value={page.data.content} />
+						</div>
+					)
+				) : (
+					<div class="jd-mt-4">
+						<EmptyState
+							title="Contenido editorial pendiente"
+							description="La descripción de Legaton se publicará desde el CMS cuando esté disponible."
+							icon="chat"
+						/>
+					</div>
+				)}
+			</Card>
+		</section>
+
+		<section class="jd-col-3" aria-label="Vista previa de documento">
+			<Card class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">DOCUMENTO</span>
+					<Chip label="Vista previa" tone="lilac" />
+				</div>
+				<div class="jd-doc-preview" aria-label="Marcador de posición de documento">
+					<div class="jd-doc-line jd-doc-line--title" aria-hidden="true"></div>
+					<div class="jd-doc-line" aria-hidden="true"></div>
+					<div class="jd-doc-line" aria-hidden="true"></div>
+					<div class="jd-doc-line jd-doc-line--short" aria-hidden="true"></div>
+					<p class="jd-small jd-muted jd-mt-4">
+						La vista previa del documento generado aparecerá aquí cuando exista una integración real de generación.
+					</p>
+				</div>
+				<div class="jd-card-footer">
+					<a class="jd-link" href="/skills"><Icon name="sparkles" size={14} /> Explorar skills →</a>
+				</div>
+			</Card>
+			<Card class="jd-panel jd-mt-4">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">REQUISITOS DEL FLUJO</span>
+				</div>
+				<ul class="jd-list">
+					<li class="jd-list-item jd-small"><Icon name="check" size={14} /> <span>Skill seleccionada y versionada</span></li>
+					<li class="jd-list-item jd-small"><Icon name="check" size={14} /> <span>Fuentes legales citadas</span></li>
+					<li class="jd-list-item jd-small"><Icon name="check" size={14} /> <span>Revisión humana registrada</span></li>
+				</ul>
+			</Card>
+		</section>
+	</div>
+</Base>
+
+<style>
+	.jd-legaton-grid {
+		align-items: start;
+	}
+
+	.jd-doc-preview {
+		padding: 16px;
+		background: var(--color-bg);
+		border: 1px dashed var(--color-border);
+		border-radius: var(--radius);
+	}
+
+	.jd-doc-line {
+		height: 8px;
+		border-radius: 4px;
+		background: var(--color-border);
+		margin-bottom: 10px;
+		opacity: 0.75;
+	}
+
+	.jd-doc-line--title {
+		height: 12px;
+		width: 65%;
+		background: var(--color-brand);
+		opacity: 0.5;
+	}
+
+	.jd-doc-line--short {
+		width: 45%;
+	}
+</style>

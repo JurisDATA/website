@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}input:focus{outline:none;box-shadow:inset 0 -2px 0 0 #4fdbc8;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#ddb7ff","background":"#121222","on-secondary":"#003731","outline-variant":"#4d4354","error":"#ffb4ab","on-background":"#e3e0f8","on-surface-variant":"#cfc2d6","surface-dim":"#121222","surface-variant":"#333345","surface":"#121222","on-primary-fixed-variant":"#6900b3","secondary":"#4fdbc8","surface-bright":"#38374a","secondary-container":"#04b4a2","primary-fixed":"#f0dbff","primary-fixed-dim":"#ddb7ff","on-secondary-fixed-variant":"#005048","on-tertiary-container":"#003111","outline":"#988d9f","secondary-fixed-dim":"#4fdbc8","on-secondary-container":"#003f38","on-error-container":"#ffdad6","inverse-primary":"#842bd2","on-primary":"#490080","surface-container-highest":"#333345","surface-container-high":"#29283a","on-secondary-fixed":"#00201c","error-container":"#93000a","surface-container-low":"#1a1a2b","tertiary-fixed-dim":"#4ae176","on-tertiary-fixed":"#002109","on-primary-fixed":"#2c0051","tertiary-container":"#00a74b","on-error":"#690005","primary-container":"#b76dff","inverse-surface":"#e3e0f8","secondary-fixed":"#71f8e4","on-tertiary-fixed-variant":"#005321","tertiary":"#4ae176","tertiary-fixed":"#6bff8f","on-surface":"#e3e0f8","surface-container-lowest":"#0c0c1d","surface-tint":"#ddb7ff","inverse-on-surface":"#2f2f40","on-primary-container":"#400071","on-tertiary":"#003915","surface-container":"#1e1e2f"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-mobile":"16px","container-max":"1440px",unit:"4px",gutter:"16px","margin-desktop":"32px"},fontFamily:{"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"mono-label":["JetBrains Mono"],"body-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"mono-data":["JetBrains Mono"],"headline-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"headline-md":["24px",{lineHeight:"32px",fontWeight:"700"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"mono-label":["13px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}],"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"mono-data":["14px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["28px",{lineHeight:"36px",fontWeight:"700"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col pt-spacing-margin-desktop"><div class="px-spacing-margin-desktop flex items-center gap-3 mb-10"><img alt="Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLtSihTTaKiyplYafmHhi8Pn0lOq750h0CSaOSsxuTVXFMksn88116iDOr_8MCA-Fk3WycwWLP7kuC4akWgmFhX7q1YJ80IrGsmOC7KBjGDKSPo5b7krux5E_3XH2mr4O-a4Tp5InqI_GH7BUQxQ6XHBcPXmodOagxbfYNHngFTbXNFT_2G1MQFilhVehQTz4d3E2asygywq2i4whZpbOFHOy2qPzLwhzvM8A613zyZD1H3n11Bc2PfZwho"/><span class="font-headline-md text-headline-md tracking-tighter text-primary">SYSTEM_CORE</span></div><nav class="flex-1 px-4 space-y-2" data-active-classes="bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(221,183,255,0.3)]"><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-4">dashboard</span>DASHBOARD</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="intelligence" href="#"><span class="material-symbols-outlined mr-4">psychology</span>INTELLIGENCE</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="skill-forge" href="#"><span class="material-symbols-outlined mr-4">hardware</span>SKILL_FORGE</a><a aria-current="page" class="flex items-center px-6 py-4 rounded-lg transition-all font-mono-label bg-primary-container text-on-primary-container shadow-[0_0_15px_rgba(221,183,255,0.3)]" data-path="cinema-ai" href="#"><span class="material-symbols-outlined mr-4">movie</span>CINEMA_AI</a><a class="flex items-center px-6 py-4 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:text-secondary transition-all font-mono-label" data-path="terminal" href="#"><span class="material-symbols-outlined mr-4">terminal</span>TERMINAL</a></nav><div class="p-6 border-t border-outline-variant/20"><div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-xl"><div class="w-2 h-2 rounded-full bg-tertiary animate-pulse shadow-[0_0_8px_#4ae176]"></div><span class="text-mono-data text-tertiary text-xs uppercase">Uplink Active</span></div></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 z-40 flex items-center justify-between px-spacing-margin-desktop"><div class="flex items-center gap-4 bg-surface-container-low rounded-lg px-4 py-1.5 border border-outline-variant/30"><span class="material-symbols-outlined text-on-surface-variant text-sm">search</span><span class="text-mono-label text-on-surface-variant/60">CMD + K TO SEARCH...</span></div><div class="flex items-center gap-6"><div class="flex flex-col items-end"><span class="text-mono-label text-secondary">OPERATOR_ALPHA</span><span class="text-[10px] text-on-surface-variant/50 font-mono-label">LEVEL 04 ACCESS</span></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover border border-primary/40 p-0.5" src="https://lh3.googleusercontent.com/aida/AP1WRLuyKJ_gaapIJBRvz6xLKxG9dpQXEfe4eb3kgf_W9Swfbdr302PRsizv89Nh9XSyKpuzbcMbn-LYaHibEWC_pWrt4QaQAmSEnwpAduqbVa1MiPKzEJVreE6bUWjnyQY8s8Bj6BIpirnsYAjerUXuzFCsTERe1fxzeGUG-kreJwGJAFk2TXb4PeuJlRd3OPF-T7dlRHVkFpCQC_Dhqa_R99oc9TIssZURDwD_W4lar7GtNJ_4jczzRw-UX04"/></div></header><main class="flex-1 pt-16 bg-surface p-spacing-margin-desktop"><div class="flex flex-col w-full">
+<!-- Header Hero: Asymmetric Typographic Impact -->
+<section class="relative grid grid-cols-12 gap-gutter mb-20 overflow-hidden">
+<div class="col-span-12 lg:col-span-7 z-10">
+<div class="inline-block bg-primary text-on-primary font-mono-label px-3 py-1 mb-6 text-xs tracking-widest uppercase">
+                Archive_Transmission_04.2
+            </div>
+<h1 class="font-headline-xl text-headline-xl lg:text-[80px] lg:leading-[72px] text-on-surface tracking-tighter mb-8 max-w-2xl">
+                CELLULOID <br/>
+<span class="text-secondary italic">PRIVACY</span> <br/>
+                FORENSICS.
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-10">
+                Dissecting the silicon soul of cinema. Where legal theory meets generative nightmare. We score the surveillance states of tomorrow, today.
+            </p>
+<div class="flex gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 font-mono-label hover:opacity-90 transition-all flex items-center gap-3 group">
+                    DECRYPT ARCHIVES
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">terminal</span>
+</button>
+<button class="border border-outline-variant text-on-surface px-8 py-4 font-mono-label hover:bg-surface-variant/30 transition-all">
+                    LIVE FEED [404]
+                </button>
+</div>
+</div>
+<!-- Decorative Glitch Element -->
+<div class="col-span-12 lg:col-span-5 relative mt-12 lg:mt-0 h-[400px] lg:h-auto">
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent z-10 lg:hidden"></div>
+<div class="vhs-glitch-container relative w-full h-full overflow-hidden bg-surface-container-low group">
+<div class="absolute inset-0 opacity-40 mix-blend-screen overflow-hidden">
+<img class="w-full h-full object-cover grayscale brightness-125" data-alt="A retro-futuristic hacker den with stacks of CRT monitors, glowing green code reflected on glass, purple and teal neon lighting, 1980s aesthetic, synthwave atmosphere, highly detailed, sharp contrast, cinematic wide shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTZ1LeVaDDJdUz2GfPF2SNMD2-Zce3JnWdWTaTMIF6YB0CfZJ9JsJMwqATjkN1m5EdzbxGB_--XniiKbVW9LBB_D68O_Jswq4DNhkOOHAqQlr7DxaTkf_GONzKwm8j7eZGRroT83S66dx0Pzwns6XxeJ10av43pQX92qsMlstmir1ckK9IsAyFHFNvbzsaEFqR7NY7SsjpDInWsSFNEVOtUwI-jubwYWYs51ja8hN0niKQWmYGwMrU"/>
+</div>
+<!-- Scanning Line Animation -->
+<div class="scanline absolute top-0 left-0 w-full h-1 bg-secondary/30 z-20 pointer-events-none shadow-[0_0_15px_#4fdbc8]"></div>
+<div class="absolute top-8 right-8 flex flex-col items-end z-20">
+<span class="text-mono-label text-secondary text-xs">SIGNAL: STABLE</span>
+<span class="text-mono-label text-on-surface-variant text-[10px]">REC ● 00:42:19</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Grid: Review Cards -->
+<section class="grid grid-cols-12 gap-gutter">
+<!-- EX MACHINA CARD -->
+<div class="col-span-12 lg:col-span-4 group cursor-pointer">
+<div class="relative overflow-hidden bg-surface-container-low mb-6 aspect-[2/3] border border-outline-variant/20">
+<div class="vhs-glitch-container h-full w-full">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Close up of a humanoid robot face with translucent synthetic skin showing internal glowing circuitry, Electric Purple and Neon Teal lighting, dark void background, Blade Runner aesthetic, ultra-sharp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwGD2tSfS1aChCvKMyi9sPjALZ0SrjO8YC4uR34FO9ayh4j6PlePVtmEmxEcYbW4u_pfvGxOKSKm6uhmS2IArrDK4m4e9YFh-u0t95kggMrQAWYZaqsCIWOXgtdfDbu7ZODV-cJviX55EW2V6Q06S2AiR4tYqYys6j3K2mGIfLU2zK5BF-fTYMWJ2pW2f4MLbsdo4QI8fN58bghRECaUSFjdfL8EH5dOGt-ZUre6CHPlPjLHL2S67M"/>
+<!-- Privacy Violation Overlay -->
+<div class="absolute top-4 left-4 bg-error text-on-error font-mono-label px-3 py-1 text-[10px] z-30 shadow-[4px_4px_0px_#000]">
+                        PRIVACY VIOLATION: 9.8/10
+                    </div>
+<!-- Data Scan Overlay -->
+<div class="absolute inset-0 flex flex-col justify-end p-6 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="font-mono-data text-secondary text-[10px] leading-tight">
+                            OBJECT: AVA_UNIT_01<br/>
+                            STATUS: SENTIENT<br/>
+                            LIABILITY: UNLIMITED
+                        </div>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-primary font-mono-label text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">gavel</span> Case File: Ex Machina
+                </div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-secondary transition-colors">The Turing Tort: Corporate Liability in Sentient Systems</h3>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Does Ava own her own logs? Exploring the legal precedent for algorithmic self-ownership and the inevitable lawsuit of Nathan Bateman.</p>
+</div>
+</div>
+<!-- MINORITY REPORT CARD (Horizontal/Larger) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col lg:flex-row gap-gutter group cursor-pointer bg-surface-container-low p-6 border border-outline-variant/10">
+<div class="w-full lg:w-1/2 relative aspect-video lg:aspect-square overflow-hidden">
+<div class="vhs-glitch-container h-full w-full">
+<img class="w-full h-full object-cover" data-alt="High-speed cinematic shot of a futuristic surveillance center with holographic floating data interfaces, blue and violet lighting, silhouettes of operators in darkness, Minority Report style, moody and atmospheric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAor_cJjaCZoJB7AbR6EPOJyXlKa1kmpCdCsPNydncqGuSS0cRIkelXnXUkcqMHz4bM7fbV-s4cMMvIDo3Gt6WWEzVBq0FxC1wg2i8M9kDzOll6IamR-EoisDO-G3cBppLBBFYpq2Ed-Z7zgWztTRnc_QGqWZuXrWEioUV9RegDBWBhYVGhfWEw4ad3lIdl3Qj14XyRpB5IcKRW2H1uoqsaucLUScGdaYxvzs6nu9felccmrYkNvcGa"/>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+</div>
+<div class="absolute top-0 right-0 bg-secondary text-on-secondary font-mono-label px-4 py-1 text-xs">
+                    PRE-CRIME PROTOCOL
+                </div>
+</div>
+<div class="w-full lg:w-1/2 flex flex-col justify-center">
+<div class="mb-4 flex items-center gap-4">
+<div class="px-2 py-0.5 bg-surface-variant border border-outline-variant text-on-surface-variant font-mono-data text-[10px]">
+                        FILM_ID: 2002-MR
+                    </div>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4 group-hover:text-primary transition-colors">Due Process in a Deterministic Universe</h3>
+<p class="text-body-md text-on-surface-variant mb-6">If a machine predicts a crime, has a right been violated? An analysis of the Fourth Amendment in the age of predictive policing and eye-scanning hyper-capitalism.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-mono-label text-error text-xs">DATA_LEAK_RISK</span>
+<span class="text-mono-data text-on-surface text-lg">CRITICAL</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary group-hover:translate-x-2 transition-all">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- HER CARD -->
+<div class="col-span-12 lg:col-span-4 group cursor-pointer mt-8">
+<div class="relative overflow-hidden bg-surface-container-low mb-6 aspect-[2/3] border border-outline-variant/20">
+<div class="vhs-glitch-container h-full w-full">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" data-alt="Warm melancholic aesthetic, soft pink and orange sunset lighting hitting a retro-style earpiece on a wooden table, Her movie inspired, poetic tech photography, bokeh background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5Fo3o0oGkK6AM0drkXhobIF3gU68IAJGapf5Z_7hpFdEQMjdmKVwKEdbQfUwR05A1pey7YvbNoM6SuOly2wyaIleLAwDnlKT5ao4vdS72HEmACiFSX5HFEqfX7ALrh6RoD_pV6EhBaW4pUcOljOsJIVGW6U7hAD1c3OWcRnxI3RQiRxfRGIUCITZS8tzeq2npQEqGEFLrxV_IYCLIMVxmdp-OY9nHb43kvpWi_RlmbRFj7fg9LQ0V"/>
+<div class="absolute top-4 left-4 bg-error text-on-error font-mono-label px-3 py-1 text-[10px] z-30 shadow-[4px_4px_0px_#000]">
+                        PRIVACY VIOLATION: 7.2/10
+                    </div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-primary font-mono-label text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">favorite</span> Case File: Her
+                </div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-secondary transition-colors">Post-Mortem Love: Terms of Service for the Heart</h3>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">When Samantha leaves, who owns the memories? The intellectual property of intimacy and the clauses you didn't read.</p>
+</div>
+</div>
+<!-- BLADE RUNNER 2049 CARD -->
+<div class="col-span-12 lg:col-span-4 group cursor-pointer mt-8">
+<div class="relative overflow-hidden bg-surface-container-low mb-6 aspect-[2/3] border border-outline-variant/20">
+<div class="vhs-glitch-container h-full w-full">
+<img class="w-full h-full object-cover" data-alt="A vast orange-tinted desert landscape with giant decaying female statues, Blade Runner 2049 aesthetic, brutalist architecture, hazy atmosphere, cinematic wide perspective, epic scale." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1zVurk8EFYDFh2dgTh7PrnIbLg1yA6bq7f6sEpuNNre_UfhHF20FHde1KuBYSJVgu1YtPXiP5-i5mOZjxQJsCMz-MkH_PQdEwzNNae9HnY_r7n6GEYilacowu-vSweeM6vFuvAOneFSWdFtaKn08WyS-ONXXbJ6-cpuT76dZKoI2oT3UN3lQrUMHIm2wMVgIq7PYGI30aoFXWiVV_eTWNxxU1N2ta8sSNLQFb9ebHhuWQjraKz4GH"/>
+<div class="absolute top-4 left-4 bg-error text-on-error font-mono-label px-3 py-1 text-[10px] z-30 shadow-[4px_4px_0px_#000]">
+                        PRIVACY VIOLATION: 10/10
+                    </div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-primary font-mono-label text-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">visibility</span> Case File: 2049
+                </div>
+<h3 class="font-headline-md text-headline-md text-on-surface group-hover:text-secondary transition-colors">The Digital Ghost: Joi and the Right to Exist</h3>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Subscription-based companionship and the erasure of persona. How the Wallace Corp patented the soul.</p>
+</div>
+</div>
+<!-- Terminal Sidebar/Feed -->
+<div class="col-span-12 lg:col-span-4 mt-8">
+<div class="bg-surface-container-lowest border border-secondary/20 p-6 h-full font-mono-data text-sm flex flex-col">
+<div class="flex items-center justify-between mb-6 border-b border-secondary/20 pb-2">
+<span class="text-secondary">SYSTEM_LOGS</span>
+<span class="w-2 h-2 bg-secondary animate-pulse rounded-full"></span>
+</div>
+<div class="space-y-4 overflow-y-auto max-h-[400px] scrollbar-hide">
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-[10px]">[12:04:99]</span>
+<span class="text-tertiary"># ANALYSIS_COMPLETE: Blade Runner (1982)</span>
+<p class="text-on-surface/70 mt-1">Replicant rights established under subsection 4.b. "More human than human" remains legally ambiguous.</p>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-[10px]">[14:22:10]</span>
+<span class="text-primary"># UPDATING_THREAT_MODEL: Matrix_Revolutions</span>
+<p class="text-on-surface/70 mt-1">Simulated reality does not exempt one from digital tax liability. Zion categorized as off-shore entity.</p>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant text-[10px]">[03:45:12]</span>
+<span class="text-error"># ALERT: DATA_SIPHON_DETECTED</span>
+<p class="text-error/80 mt-1">User attempted to bypass Pay-Per-Thought firewall. Engagement restricted.</p>
+</div>
+</div>
+<div class="mt-auto pt-6">
+<div class="relative bg-surface-container-high p-3 rounded inset-shadow">
+<div class="flex items-center gap-2">
+<span class="text-secondary text-xs">&gt;</span>
+<span class="text-on-surface/50 typing-cursor">Iden_</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Visual Divider -->
+<div class="w-full h-24 flex items-center justify-center my-12 overflow-hidden opacity-30">
+<div class="flex gap-12 animate-marquee whitespace-nowrap">
+<span class="font-headline-lg text-secondary tracking-[1em] uppercase">Data Privacy is a Myth • Data Privacy is a Myth • Data Privacy is a Myth • Data Privacy is a Myth</span>
+</div>
+</div>
+<!-- Featured Data Vis Section -->
+<section class="grid grid-cols-12 gap-gutter mb-20">
+<div class="col-span-12 lg:col-span-5 flex flex-col justify-center">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-6">SURVEILLANCE <br/>CAPITALISM <br/>INDEX</h2>
+<p class="text-body-lg text-on-surface-variant mb-8">We track the erosion of the individual across every sci-fi cinematic universe. The red line is the point of no return.</p>
+<ul class="space-y-4">
+<li class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<span class="font-mono-label text-on-surface">CYBERPUNK 2077</span>
+<span class="font-mono-data text-error">98% CRITICAL</span>
+</li>
+<li class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<span class="font-mono-label text-on-surface">GATTACA</span>
+<span class="font-mono-data text-secondary">82% HIGH</span>
+</li>
+<li class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<span class="font-mono-label text-on-surface">TRON: LEGACY</span>
+<span class="font-mono-data text-primary">45% MODERATE</span>
+</li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-7 bg-surface-container-low p-8 border border-outline-variant/10 relative overflow-hidden">
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(circle at 2px 2px, #4fdbc8 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="h-80 w-full flex items-end gap-2 px-4">
+<!-- Bar Chart Decoration -->
+<div class="flex-1 bg-secondary/20 hover:bg-secondary/40 transition-all h-[40%] relative group">
+<div class="absolute -top-6 left-0 text-[10px] font-mono-data text-secondary opacity-0 group-hover:opacity-100 transition-opacity">70s</div>
+</div>
+<div class="flex-1 bg-secondary/30 hover:bg-secondary/50 transition-all h-[55%] relative group">
+<div class="absolute -top-6 left-0 text-[10px] font-mono-data text-secondary opacity-0 group-hover:opacity-100 transition-opacity">80s</div>
+</div>
+<div class="flex-1 bg-secondary/40 hover:bg-secondary/60 transition-all h-[75%] relative group">
+<div class="absolute -top-6 left-0 text-[10px] font-mono-data text-secondary opacity-0 group-hover:opacity-100 transition-opacity">90s</div>
+</div>
+<div class="flex-1 bg-secondary/60 hover:bg-secondary/80 transition-all h-[95%] relative group">
+<div class="absolute -top-6 left-0 text-[10px] font-mono-data text-secondary opacity-0 group-hover:opacity-100 transition-opacity">00s</div>
+</div>
+<div class="flex-1 bg-primary/80 hover:bg-primary transition-all h-[100%] relative group shadow-[0_0_20px_rgba(221,183,255,0.4)]">
+<div class="absolute -top-6 left-0 text-[10px] font-mono-data text-primary opacity-100 transition-opacity">NOW</div>
+</div>
+</div>
+<div class="mt-8 flex justify-between text-mono-label text-[10px] text-on-surface-variant">
+<span>EPOCH_A</span>
+<span>DATA_SATURATION_MAX</span>
+<span>EPOCH_Z</span>
+</div>
+</div>
+</section>
+</div>
+<style>
+    @keyframes glitch-anim {
+        0% { transform: translate(0); }
+        20% { transform: translate(-2px, 2px); }
+        40% { transform: translate(-2px, -2px); }
+        60% { transform: translate(2px, 2px); }
+        80% { transform: translate(2px, -2px); }
+        100% { transform: translate(0); }
+    }
+
+    @keyframes scanline {
+        0% { top: 0; }
+        100% { top: 100%; }
+    }
+
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    .vhs-glitch-container:hover img {
+        animation: glitch-anim 0.2s infinite;
+        filter: contrast(1.2) brightness(1.1) saturate(1.5) hue-rotate(15deg);
+    }
+
+    .vhs-glitch-container::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .scanline {
+        animation: scanline 4s linear infinite;
+    }
+
+    .animate-marquee {
+        animation: marquee 30s linear infinite;
+    }
+
+    .typing-cursor {
+        animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+
+    .inset-shadow {
+        box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+</style>
+<script>
+    // Micro-interaction: Glitch sound effect feel (visual only)
+    const cards = document.querySelectorAll('.group');
+    cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            const glitchContainer = card.querySelector('.vhs-glitch-container');
+            if (glitchContainer) {
+                glitchContainer.style.transition = 'none';
+            }
+        });
+    });
+
+    // Terminal typing effect logic
+    const terminalLines = [
+        "Analyzing packet headers...",
+        "Deciphering DRM encryption...",
+        "Identity theft: PROBABLE",
+        "Subject: Neo-Tokyo-A",
+        "Status: System Compromised."
+    ];
+    
+    let lineIndex = 0;
+    const typingSpan = document.querySelector('.typing-cursor');
+    
+    function cycleTerminal() {
+        if (!typingSpan) return;
+        const text = terminalLines[lineIndex];
+        let charIndex = 0;
+        typingSpan.textContent = "_";
+        
+        const typeInterval = setInterval(() => {
+            if (charIndex < text.length) {
+                typingSpan.textContent = text.substring(0, charIndex + 1) + "_";
+                charIndex++;
+            } else {
+                clearInterval(typeInterval);
+                setTimeout(() => {
+                    lineIndex = (lineIndex + 1) % terminalLines.length;
+                    cycleTerminal();
+                }, 2000);
+            }
+        }, 50);
+    }
+    
+    cycleTerminal();
+</script></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/20 py-4 px-spacing-margin-desktop flex items-center justify-between"><div class="flex items-center gap-8"><div class="flex items-center gap-2"><span class="text-mono-label text-on-surface-variant text-xs">UPTIME:</span><span class="text-mono-data text-tertiary text-xs">99.998%</span></div><div class="flex items-center gap-2"><span class="text-mono-label text-on-surface-variant text-xs">LATENCY:</span><span class="text-mono-data text-secondary text-xs">14ms</span></div></div><div class="flex items-center gap-4"><div class="px-3 py-1 bg-tertiary/10 border border-tertiary/30 rounded text-[10px] text-tertiary font-mono-label">DATA_RIGHTS_ACTIVE</div><span class="text-mono-label text-on-surface-variant/40 text-[10px]">v2.0.4-STABLE</span></div></footer></div></body></html>

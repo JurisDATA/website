@@ -1,0 +1,15 @@
+---
+interface Props {
+	class?: string;
+	wide?: boolean;
+}
+
+const { class: className, wide = false } = Astro.props;
+---
+
+<div
+	class={["jd-prose", className].filter(Boolean).join(" ")}
+	style={wide ? "max-width:none" : undefined}
+>
+	<slot />
+</div>

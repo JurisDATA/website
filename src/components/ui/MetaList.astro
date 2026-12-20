@@ -1,0 +1,47 @@
+---
+import { sanitizeHref } from "emdash";
+
+interface MetaItem {
+	label: string;
+	value: string | number | null | undefined;
+	href?: string;
+	mono?: boolean;
+}
+
+interface Props {
+	items: MetaItem[];
+	title?: string;
+	class?: string;
+}
+
+const { items, title, class: className } = Astro.props;
+const visible = items.filter(
+	(item) => item.value !== null && item.value !== undefined && item.value !== "",
+);
+---
+
+{
+	visible.length > 0 && (
+		<div class={["jd-panel", className].filter(Boolean).join(" ")}>
+			{title && (
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">{title}</span>
+				</div>
+			)}
+			<dl class="jd-meta-list">
+				{visible.map((item) => (
+					<div class="jd-meta-item">
+						<dt class="jd-meta-label">{item.label}</dt>
+						<dd class={item.mono ? "jd-meta-value jd-mono" : "jd-meta-value"}>
+							{item.href ? (
+								<a href={sanitizeHref(item.href)}>{item.value}</a>
+							) : (
+								item.value
+							)}
+						</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	)
+}

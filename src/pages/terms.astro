@@ -1,0 +1,100 @@
+---
+import { getEmDashEntry, getSeoMeta, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
+import TocNav from "../components/ui/TocNav.astro";
+import Chip from "../components/ui/Chip.astro";
+import EmptyState from "../components/ui/EmptyState.astro";
+import { formatDateEs } from "../utils/nav";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { backendFallback } from "../utils/backend";
+
+const fixedSlug = "terms";
+const { entry: page } = await getEmDashEntry("pages", fixedSlug);
+
+const { siteTitle } = resolveBlogSiteIdentity(
+	await getSiteSettings().catch(backendFallback("terms site settings", undefined)),
+);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: Astro.url.origin,
+			path: "/terms",
+		})
+	: {
+			title: "Términos y condiciones",
+			ogTitle: "Términos y condiciones",
+			description: "Términos y condiciones de JurisDATA (contenido pendiente de publicación).",
+			canonical: new URL("/terms", Astro.url.origin).href,
+		};
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	type="website"
+	content={page ? { collection: "pages", id: page.data.id, slug: fixedSlug } : undefined}
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Términos y condiciones" },
+		]}
+	/>
+	<header class="jd-page-header">
+		<div class="jd-card-meta">
+			<Chip label="Borrador legal pendiente de aprobación" tone="warning" />
+		</div>
+		<p class="jd-eyebrow">LEGAL // TÉRMINOS</p>
+		{page ? (
+			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
+		) : (
+			<h1 class="jd-page-title">Términos y condiciones</h1>
+		)}
+		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
+		{page && (
+			<p class="jd-mono jd-small jd-muted">
+				Última actualización: {formatDateEs(page.data.updatedAt) || "sin fecha"}
+			</p>
+		)}
+	</header>
+
+	<div class="jd-detail-grid">
+		<article class="jd-article-main" data-legal-content>
+			{page ? (
+				<div class="jd-prose">
+					<PortableText value={page.data.content} />
+				</div>
+			) : (
+				<EmptyState
+					title="Contenido pendiente de publicación"
+					description="El texto de esta página se publicará desde el CMS cuando esté disponible y aprobado."
+					icon="file-text"
+				/>
+			)}
+			<div class="jd-callout jd-callout--warning jd-mt-4">
+				<p>
+					<strong>Aviso editorial.</strong> El texto vinculante de estos términos debe ser
+					aprobado por el propietario antes de publicarse. La descarga en PDF se omitirá hasta
+					que exista un archivo real.
+				</p>
+			</div>
+		</article>
+		<aside class="jd-detail-aside" aria-label="Navegación del documento">
+			<TocNav contentSelector="[data-legal-content]" label="Secciones de términos" />
+			<div class="jd-panel">
+				<div class="jd-panel-head">
+					<span class="jd-panel-title">DOCUMENTOS LEGALES</span>
+				</div>
+				<ul class="jd-list">
+					<li class="jd-list-item"><a class="jd-list-link" href="/terms"><strong>Términos y condiciones</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/privacy"><strong>Política de privacidad</strong></a></li>
+					<li class="jd-list-item"><a class="jd-list-link" href="/transparency"><strong>Transparencia</strong></a></li>
+				</ul>
+			</div>
+		</aside>
+	</div>
+</Base>

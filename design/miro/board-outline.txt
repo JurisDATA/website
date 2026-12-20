@@ -1,0 +1,303 @@
+Accessible Board Overview
+Activate the following "Enhance accessibility support" button to enable a read-only outline of the board contents
+To move from a board object to the accessible board overview object, press ⌥ + O
+Enhance accessibility support
+Skip to end of board overview
+LEGATON
+Legaton es una plataforma de inteligencia artificial de ejecución autónoma (Agentic Workspaces) especializada en la creación, auditoría y personalización de documentos legales complejos.
+A diferencia de los chatbots tradicionales que solo generan texto estático, Legaton opera como un "Computer para el sector legal": un orquestador multimodelo que descompone una solicitud jurídica compleja en subtareas, ejecuta código en sandboxes Linux aislados para compilar artefactos reales (PDF/DOCX) y realiza búsquedas de jurisprudencia en tiempo real, todo bajo estrictos estándares de ciberseguridad y cumplimiento normativo (GDPR/LGPD).
+Table view
+📢 3. Pitch de Presentación (3 Versiones)
+🎯 2. Visión de Producto & Goal Final 🚩 El Goal Final (MVP & Corto Plazo) Entregar una interfaz web altamente intuitiva donde abogados, firmas y equipos legales corporativos puedan generar borradores legales con nivel de asociado senior en minutos, capaces de pausar y reanudar flujos complejos ante consumos de tokens y garantizando cero retención de datos para el entrenamiento de modelos. 🔭 La Visión (Largo Plazo / North Star) Convertir a Legaton en el sistema operativo de ejecución autónoma para el sector legal en Latinoamérica y Europa. La visión es que ningún abogado o departamento legal tenga que empezar un documento desde una plantilla en blanco ni invertir horas en tareas mecánicas de adaptación. Legaton evolucionará de la simple creación de documentos hacia la negociación autónoma de contratos, auditorías continuas de riesgos normativos y conexión directa con entidades regulatorias, operando como un equipo de subagentes legales seguros, veloces y altamente especializados.
+image.png
+Legaton
+Home Privacy
+Monitoreo
+Hub the categorias
+Pagina noticia
+Tareas: Revisar home y Noticias
+image.png
+image.png
+Guias (+ How To s)
+image.png
+Mapa del sitio
+Legaton
+Skills
+Cine
+Skills de la categoria
+Pagina blog peli
+About
+Blog
+Pagina de categorias
+Blogs post
+TYCO
+Skills (agrupadas en categorias)
+Pagina de la categoria con las skills que tiene y su detalle
+Privacy
+FAQs
+API Docs
+Guides
+image.png
+Tienda
+Pagina de producto
+fun
+snake (terminal)
+Home Transparency
+Asimetria d el ainformacion
+Existen y nadie los traduce
+Semaforo de oportunidades vs tramite legal
+Reto: Entidades publicas con sistemas viejos
+Ahorrar tiempo en prompting
+Laboratorio de ingenieria legal
+Indice de litigiosidad y sanciones (Portal judicial y entes de control)
+Ahorrar tokens
+image.png
+JURISDATA // LEGAL_ENGINEERING_LAB
+image.png
+image.png
+Documentacion API
+Problema
+A quien?
+Informacion Publica
+Gestion publica
+Los ciudadanos saber si las entidades son rapidas o no - Gestion integrado de gestion (ORACLE/SAP: documentos). Hay portales de datos abierto y transparencia csv y excel
+Conversar con los datos (datos crudos)
+Hacer base de datos util
+Screenshot 2026-08-03 at 5.47.23 PM.png
+Pagina de categorias
+Tipificacion documental, cuales son mas rapidos y cuales crean cuellos de botella
+Que se puede esconder el nav-bar y que al colapsar, quede una franja delgada con solo los íconos (no que desaparezca del todo)
+Entidades que mas sancionan
+Empty
+Partir está columna en dos para agregar las últimas skills y las últimas noticias
+SKILLS
+Que temas?
+1. ID normas vigentes en Colombia + regulacion IA 2. Regulacion internacional 3. Dudas sobre IA y privacidad -> cada dud apotencial de video
+Con que datos entrenan la AI
+Tener mejores respuestas mas rápido (eficiencia)
+Empty
+Sistema de indicadores de cara al ciudadano
+Empty
+Blogs
+headline principal: Laboratorio de Ingeniería Legal
+Empty
+NOTICIAS
+Informacion privada
+Regulacion VLEX LEXBASE
+image.png
+1. Buscar normas 2. Anotar dudas existenciales IA
+Asesorias si necesitamos una plataforma? que IA
+Primera parte del cerebro (graph)
+Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti — bienvenido al lado feliz del derecho
+Empty
+Desarrollo de plataforma
+Asesorias si necesitamos una plataforma? que IA
+FORO
+Blogs + contenido AI
+Como usar AI
+Clusters de contenidos
+image.png
+image.png
+Descripción de la noticia
+Blog post
+[ VER SKILLS DE COMPLIANCE ]
+Empty
+Empty
+[ CONOCE NUESTRA MISIÓN ]
+- Hacer accesible la info pública . - Observatorio de regulación: AI agents (abogados) especialistas por temas - Hacer pública la información disponible pero invisible: medir gestión pública - Hacer accesible la información. Crear contenidos legales para la IA 😎. Ej habrás data , regulación del spam - Hacer accesible la información. - Acceso a BD de normas. Consulta de info para IA y personas (ej. OS)
+Revisar fotomultas cuando esten los clusters a ver si se peuden ajsutar
+Home
+"Mapa de calor de áreas del derecho" (grid, no circular) Un grid tipo tablero de ajedrez donde cada celda es un área del derecho y el brillo/color indica intensidad de cobertura de skills. Estética muy "cyber-terminal", encaja perfecto con tu paleta neón,
+image.png
+Última noticia
+Empty
+Empty
+Sería una columna donde vas apilando líneas cortas cada vez que pasa algo relevante — sin necesidad de escribir un artículo completo por cada una. Por ejemplo: ⚠ Nueva circular de la SIC sobre trazabilidad de IA — hace 2h ⚠ Corte Constitucional admite demanda sobre vigilancia algorítmica — hace 5h ⚠ MinTIC publica borrador de reglamento de datos biométricos — hace 1d Cada línea es casi un "nos enteramos de esto" — no tiene que llevar a ninguna parte AUTOMATIZAR conectarlo a un scraper de la Gaceta Oficial, del sitio de la SIC, o de bases de jurisprudencia, en vez de que tú tengas que escribir cada línea a mano.
+Revisar si hay algun valor para las fotomultas
+"Radar/spider chart de "habilidades cubiertas" Un gráfico de radar con ejes tipo: Contratos, Compliance, Litigio, Propiedad Intelectual, Laboral, Societario — cada eje lleno según cuántas skills tienes en esa área. Comunica "cobertura" de forma visual e inmediata, y es fácil de entender aunque el usuario nunca haya visto un radar chart.
+image.png
+image.png
+Empoderar a las personas con sus derechos frente a la IA
+Reestablecer servicio JurisDATA (Alejo)
+Rediseño: hacer idea de lovable (Alice & Caro)
+Crear primera skill (Alice & Caro)
+Crear primer blog (Alice & Caro)
+Redes sociales
+"pasos que debes tener en cuenta al instalar una skill" como el flujo de onboarding
+image.png
+Entrevista AI: abogados que usan
+Diagrama estructural: muestra qué entra, qué pasa por dentro y qué sale cuando una skill se ejecuta. Cómo leerlo: Documento del usuario y Base legal entran desde afuera — son las dos fuentes que alimentan a la skill. Modelo de IA procesa esa información y genera un borrador de respuesta. Ese borrador pasa por Validación (el chequeo de compliance), no como paso opcional sino como parte obligatoria del proceso interno — esto es clave para tu propuesta de valor, porque le muestra al abogado que no confías ciegamente en lo que genera el modelo. Salida es el resultado final que recibe el usuario.
+image.png
+"Algo pasó que probablemente te afecta a TI directamente y necesitas actuar".
+Empty
+Aprendizajes
+Estamos hackeando el derecho
+Los 4 frentes (y por qué los agrupé así): Prevención y detección (coral) — Debida diligencia/KYC, Prevención LA/FT, Monitoreo transaccional. El trabajo de "vigilar antes de que pase algo". Gobierno y normativa (violeta) — Gobierno corporativo, Códigos de conducta, Gestión regulatoria. Las reglas del juego internas. Datos y tecnología (azul) — Protección de datos, Seguridad de la información, Auditoría de IA. Este último es tu diferenciador más fuerte: casi ninguna legaltech habla de auditar el uso de IA como parte de compliance. Riesgo y respuesta (verde-azulado) — Gestión de riesgo, Canal de denuncias, Respuesta a incidentes. Cuando algo ya pasó, qué haces.
+Preguntarle a los usuariox
+Diseño UX, enfocado en el usuario
+Diseñar y definir la visión de soporte
+Creación de contenidos (blogs y videos)
+Detalle de como funciona skill -> alejo
+Caro -> primer benchmark skills
+image.png
+Filtrar por sector (salud, financiero, construcción, telecomunicación).
+Tareas
+Proxima sesion
+Sobreania de la informacion (decisiones y seguridad)
+Benchmarkt
+1. Tener claro a quien
+Precio segun el tipo de cliente
+Tener claro los competidores
+Planeacion financiera/ de precios/estrategia
+Alguien que "pedalee", no solo plata
+Wishes
+Convencerse de su idea y perseverar
+Acotar publico al que le vamos a escribir y de ahi el buyer persona
+Notebook LLM
+Como automatizar actualizacion normativa knoledge graph
+Definir como abordar las guías de la SIC
+Leer Ley 1581 con mirada de IA
+Caro: Revisar que preguntan los usuarios (google?)
+Revisar como procesar guias SIC (Ver Notebook LLM)
+Revisar que se necesita para empezar la graph -agentes
+Caro: terminar de ID guias
+Buscar referentes para rediseño página web
+Alice: crear tabla de preguntas, ponerle categorias (las de los postit)
+Arreglar campo de fecha en la tabla (alice) -> Caro
+Crear cuenta en GH
+Responder en forma simple la preguntas de caro
+Compratir ideas y preguntas de la Ley 1581
+Socializar ideas rediseño web
+Benchmark
+Agrupar preguntars por clusters
+Norm AI (espa;a 2024)
+Monitoreo (noticias)
+Traer noticias relacionadas que esta pasando
+Dashboard de admin publica --conectarlo con privacidad
+Mapear principales proveedores de IA
+Rebranding + piezas gráficas
+Próxima sesión hablar de eso y generar preguntas
+Alejo:levantar JurisDATA
+Alice: revisar acceso a redes sociales y compartir con Caro
+Alice: terminar de documentar normas internacionales
+Escoger una pregunta y respuesta y hacer el primer blog
+Página web
+Pagina de noticias
+Benchmark skills + software de compliance
+Habilitar el correo de JurisDATA
+Referentes
+Colores
+Oportunidad
+Opciones de inversionistas
+Novedades del mes al principio de la web
+Privacidad estilo techi, hacker, blockchain
+Mantener los mismos colores. Light mode -> info publica (verde azul) Dark mode -> info privada (azul oscura) Morado para resaltar, logo y toques coquetos
+CCC | Home
+Abogados no saben preguntar a la IA
+Abogados que ya usan modelos de IA
+Posibles lectores
+WebZero - Connection is IRL
+omp - a coding agent with the IDE wired in
+Azul oscuro #1c1b40
+Gris claro #f1f2f4
+Morado principal #5a42a3
+Lila ultra claro #e4e4f2
+Lila #baaee9
+Verde azul #34dca2
+Preguntas Ley1581 de 2012
+Agent Skills for Legal | Legal AI Skills Directory
+https://dribbble.com/shots/popular/web-design
+Prompt diseño
+Preguntas
+Tipografía
+https://getdesign.md/design-md
+Que debo tener en cuenta al momento de compartir mis datos con IA
+Como puedo ejercer mis derechos de habeas data con una IA
+Donde se almacenan mis datos cuando usao la IA?
+Como pueden usar mi información si autorizo el tratamiento de datos_ SOlo para entrenar modelos o compratirlo con empresas?
+Empresa
+Personas del comun
+Periodistas
+Investigadores
+Estudiantes
+Títulos: Josefine
+TExto general: Poppins
+Proveedores de software de compliance
+Artículo 2 - La presente ley aplicará al tratamiento de datos personales efectuado en territorio colombiano o cuando al Responsable del Tratamiento o Encargado del Tratamiento no establecido en territorio nacional le sea aplicable la legislación colombiana en virtud de normas y tratados internacionales.
+Que tipo de datos personales no debo compartir con la IA
+El gobierno puede saber los datos personales que recopilan las empresas de IA
+El gobierno puede saber los datos personales que recopilan las empresas de IA
+Hay forma de utilizar la IA sin autorizar el tratamiento de datos personales?
+Cuales son los datos personales que autorizo y puede usar la IA? que vienen siendo los datos personales?
+Si tengo una queja de habeas data por un tema de IA, como puedo ejercer mis derechos antes la SIC si mi derecho no es protegido
+Como se que datos personales efectivamente esta usando la IA? (digamos que lo autorizo)
+Mis datos personales estan protegidos si uso gmail? con mi proveedor correo electronico
+Sector financiero
+Abogados
+Artículo 8 literal c - Ser informado por el Responsable del Tratamiento o el Encargado del Tratamiento, previa solicitud, respecto del uso que le ha dado a sus datos personales;
+¿Bajo qué normas o tratados internacionales se puede considerar que desarrolladores de IA no establecidos en Colombia (como OpenAI o Google) quedan sujetos a la Ley 1581 de 2012 al procesar datos de residentes colombianos?
+Cuando uso la IA donde se almacenan mis datos personales?
+Cual es una forma fácil para migrar mi información personal de mi actual proveedor de fotos o de correo electronico?
+Artículo 8 literal e - Revocar la autorización y/o solicitar la supresión del dato cuando en el Tratamiento no se respeten los principios, derechos y garantías constitucionales y legales. La revocatoria y/o supresión procederá cuando la Superintendencia de Industria y Comercio haya determinado que en el Tratamiento el Responsable o Encargado han incurrido en conductas contrarias a esta ley y a la Constitución;
+Que empresas de IA tienen sede en COlombia?
+Sector salud
+Principales riesgos para las empresas en usar IA
+Artículo 10 - Quien acceda a los datos personales sin que medie autorización previa deberá en todo caso cumplir con las disposiciones contenidas en la presente ley.
+Considerando que el titular tiene derecho a solicitar prueba de la autorización otorgada, ¿Cómo puede el derecho a ser informado sobre el uso (literal c) servir como herramienta para verificar si el Responsable se ha extralimitado en las finalidades inicialmente autorizadas?
+¿Cuál es el trámite legal y el plazo máximo que tiene un Responsable para responder a mi solicitud de información sobre el uso de mis datos, y qué sucede si la entidad no cuenta con la información completa en ese momento?
+En que edades estan las personas que mas consumen inteligencia artificial y porque lo hacen
+En entornos de procesamiento automatizado o IA, donde el uso de los datos puede ser complejo o algorítmico, ¿qué alcance tiene el derecho del titular a conocer el 'uso' de sus datos frente al Principio de Finalidad y el deber de informar al titular?
+Evervault - Flexible Payments Security
+Cualquiera mde
+Que es la IA?
+Ingenieros de compliance
+Como las empresas pueden usar de forma segura y legal IA
+Artículo 10 - Quien acceda a los datos personales sin que medie autorización previa deberá en todo caso cumplir con las disposiciones contenidas en la presente ley.
+Impilo | Remote Patient Monitoring Devices
+Magnific (formerly Freepik) | The AI Creative Platform
+Vytra - Ejecución Tecnológica Estratégica para Empresas
+Que datos personales puede usar la IA
+Artículo 17 y 18 - no entendía bien la diferencia entre encargado y responsable
+¿En qué punto un proveedor de IA deja de ser un Encargado (que sigue instrucciones) para convertirse en Responsable al utilizar los datos de los usuarios para el entrenamiento de sus propios modelos algorítmicos?
+image.png
+Si uso un anonimizador de datos personales puedo usar cualquier proveedor de IA?
+Ante una fuga de datos en un chat de IA, ¿cómo se aplica la responsabilidad solidaria entre la empresa que decidió usar la herramienta y el desarrollador que la provee si no existe un contrato claro de delegación?
+Alexa asi este apagada escuchan lo que uses? el telefono escucha mi informacion? cuando autorice? puede hacerlo?
+comparador de proveedores de IA: Cual proveedor puedo usar en Colombia que cumpla con las normas de habeas data?
+La autorización general de uso de datos personales que doy a la IA es suficiente? o se necesita que sea detallado? como?
+¿Cómo afecta la definición de Responsable a una empresa colombiana que usa una IA extranjera, si esta última es la que realmente decide sobre los 'medios esenciales' (seguridad y almacenamiento) del tratamiento?"
+image.png
+En que herramientas tengo datos personales?
+Como puedo hacer seguimiento del ejercicio de mis derechos de habeas data? si son muchos?
+Se puede contactar a empleados de empresas a sus correos corporativos?
+Como saber si mis datos personales se han filtrado?
+Donde estan expuestos mis datos personales? y esto que implica para mi derecho de habeas data?
+Cine
+Pagina post cine
+Que riesgos tengo al compartir con la IA mis datos personales
+Que medidas basicas puedo implementar para proteger mis datos personales usando IA
+Que puedo hacer si una empresa me avisa que mis datos fueron filtrados?
+Que pasa si mis datos personales se filtran y los tenia el banco?
+Si publico mis datos personales y luego los despublico, vuelven a ser privados? puedo ejercer mis derechos?
+Si uso una app de banco, hay mas riesgos de que se filtren mis datos personales_
+Si me roban el PC o el celular como protejo mis datos personales_
+image.png
+image.png
+Marketplace
+Pagina de producto
+image.png
+FAQ
+image.png
+Terms and conditions
+image.png
+System truth
+image.png
+Privacy
+image.png
+Fun
+image.png
+image.png
+Saliendo de la pagina en blanco:
+image.png
+image.png
+Skip to start of board overview

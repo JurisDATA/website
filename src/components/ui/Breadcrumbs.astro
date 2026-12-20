@@ -1,0 +1,32 @@
+---
+import { sanitizeHref } from "emdash";
+
+interface Crumb {
+	label: string;
+	href?: string;
+}
+
+interface Props {
+	items: Crumb[];
+	label?: string;
+}
+
+const { items, label = "Ruta de navegación" } = Astro.props;
+---
+
+<nav class="jd-breadcrumbs" aria-label={label}>
+	{
+		items.map((item, index) => (
+			<>
+				{index > 0 && <span aria-hidden="true">/</span>}
+				{item.href && index < items.length - 1 ? (
+					<a href={sanitizeHref(item.href)}>{item.label}</a>
+				) : (
+					<span aria-current={index === items.length - 1 ? "page" : undefined}>
+						{item.label}
+					</span>
+				)}
+			</>
+		))
+	}
+</nav>
