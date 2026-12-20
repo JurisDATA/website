@@ -7,9 +7,10 @@ import type { DailyBriefUser } from "./daily-brief-access";
  * `daily-brief-source.server.ts` module supplies build-time documents and the
  * real access guard.
  *
- * Public projections are default-deny: an item must explicitly declare
- * `visibility: "public"`. Public feed items never include the source body,
- * tags, or `where`; only an explicit `publicSummary` is exposed.
+ * Public projections are default-include: every item's headline metadata is
+ * public unless the item explicitly sets `visibility: "private"`. Public feed
+ * items never include the source body, tags, or `where`; only an explicit
+ * `publicSummary` is exposed as a summary.
  */
 
 export const DAILY_BRIEF_SECTIONS = [
@@ -218,7 +219,7 @@ function parseItem(value: unknown, path: string, section: DailyBriefSection): No
 		return fail(`${path}.where`, "model items require `where`");
 	}
 
-	const visibility = record.visibility === undefined ? "private" : record.visibility;
+	const visibility = record.visibility === undefined ? "public" : record.visibility;
 	if (visibility !== "private" && visibility !== "public") {
 		return fail(`${path}.visibility`, "expected `private` or `public`");
 	}
