@@ -1,0 +1,88 @@
+---
+interface Props {
+	/** Unique prefix for the form control ids on the page. */
+	idPrefix: string;
+	autofocus?: boolean;
+}
+
+const { idPrefix, autofocus = false } = Astro.props;
+const emailId = `${idPrefix}-email`;
+const consentId = `${idPrefix}-consent`;
+const honeypotId = `${idPrefix}-website`;
+const statusId = `${idPrefix}-status`;
+---
+
+<form class="jd-newsletter-form" data-newsletter-form novalidate>
+	<div class="jd-newsletter-field">
+		<label class="jd-newsletter-label" for={emailId}>Correo electrónico</label>
+		<div class="jd-newsletter-controls">
+			<input
+				class="jd-newsletter-input"
+				id={emailId}
+				name="email"
+				type="email"
+				inputmode="email"
+				autocomplete="email"
+				placeholder="tu@correo.com"
+				maxlength="254"
+				required
+				autofocus={autofocus}
+				aria-describedby={statusId}
+			/>
+			<button
+				type="submit"
+				class="jd-btn jd-btn--primary jd-newsletter-submit"
+				data-newsletter-submit
+			>
+				Suscribirme
+			</button>
+		</div>
+	</div>
+
+	<div class="jd-newsletter-consent">
+		<input
+			class="jd-newsletter-check"
+			id={consentId}
+			name="consent"
+			type="checkbox"
+			value="yes"
+			required
+		/>
+		<label for={consentId}>
+			Acepto recibir <strong>JurisDATA Newsletter</strong> y he leído la <a
+				href="/privacy"
+				target="_blank"
+				rel="noopener noreferrer">Política de privacidad</a> y los <a
+				href="/terms"
+				target="_blank"
+				rel="noopener noreferrer">Términos</a>.
+		</label>
+	</div>
+
+	<div class="jd-newsletter-hp" aria-hidden="true">
+		<label for={honeypotId}>Sitio web</label>
+		<input
+			id={honeypotId}
+			name="company_website"
+			type="text"
+			tabindex="-1"
+			autocomplete="off"
+		/>
+	</div>
+
+	<p
+		class="jd-newsletter-status"
+		id={statusId}
+		data-newsletter-status
+		role="status"
+		aria-live="polite"
+	></p>
+	<p class="jd-newsletter-note">
+		Recibirás un correo de confirmación; tu suscripción se activa tras confirmarlo.
+	</p>
+</form>
+
+<script>
+	import { initNewsletterForms } from "../../lib/newsletter/client";
+	initNewsletterForms();
+</script>
