@@ -93,7 +93,7 @@ const footerItems = (footerMenuData?.items ?? []).filter(
 		!/^(api docs|gu[ií]as?|fun|transparencia|rss|buscar)$/i.test(item.label.trim()),
 );
 
-const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
+const fullTitle = title.includes(siteTitle) ? title : `${title} · ${siteTitle}`;
 
 // Dark is the default when no preference cookie exists.
 const themeCookie = Astro.cookies.get("theme")?.value;
@@ -165,7 +165,7 @@ const currentPath = Astro.url.pathname;
 			<div class="jd-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
 			<aside class="jd-sidebar" id="jd-sidebar" aria-label="Navegación principal">
 				<div class="jd-sidebar-head">
-					<a href="/" class="jd-brand" aria-label={`${siteTitle} — inicio`}>
+					<a href="/" class="jd-brand" aria-label={`${siteTitle} · inicio`}>
 						{
 							siteLogo ? (
 								<img
@@ -289,7 +289,7 @@ const currentPath = Astro.url.pathname;
 						<footer class="jd-footer">
 							<div class="jd-footer-inner">
 								<div class="jd-footer-top">
-									<a href="/" class="jd-footer-brand" aria-label={`${siteTitle} — inicio`}>
+									<a href="/" class="jd-footer-brand" aria-label={`${siteTitle} · inicio`}>
 										<img
 											src={siteFavicon?.url ?? "/favicon.svg"}
 											alt=""

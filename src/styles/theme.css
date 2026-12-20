@@ -40,7 +40,7 @@
 	--color-brand: light-dark(#096a57, var(--jd-lilac));
 	--color-brand-hover: light-dark(#085a4a, #d4ccf5);
 	--color-on-brand: light-dark(#ffffff, var(--jd-dark-blue));
-	--color-brand-ring: color-mix(in srgb, var(--jd-purple) 45%, transparent);
+	--color-brand-ring: color-mix(in srgb, var(--color-accent-teal) 45%, transparent);
 
 	/* Semantic accents (all AA on their intended surfaces) */
 	--color-accent-teal: light-dark(#096a57, var(--jd-teal));
@@ -69,8 +69,8 @@
 	--jd-gutter-desktop: 32px;
 	--jd-recessed: inset 2px 2px 4px rgba(0, 0, 0, 0.35),
 		inset -1px -1px 2px rgba(255, 255, 255, 0.04);
-	--jd-glow: 0 0 0 1px color-mix(in srgb, var(--jd-purple) 45%, transparent),
-		0 0 18px color-mix(in srgb, var(--jd-purple) 22%, transparent);
+	--jd-glow: 0 0 0 1px color-mix(in srgb, var(--color-accent-teal) 35%, transparent),
+		0 10px 26px -16px color-mix(in srgb, var(--color-accent-teal) 55%, transparent);
 }
 
 /* Pin scheme when a theme switcher sets an explicit class. Unlayered so it
@@ -243,7 +243,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 	font-family: var(--font-mono);
 	font-size: 9.5px;
 	letter-spacing: 0.08em;
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -364,14 +364,14 @@ html[data-sidebar="collapsed"] .jd-shell {
 
 .jd-nav-link:hover {
 	color: var(--color-text);
-	background: var(--color-surface);
+	background: color-mix(in srgb, var(--color-accent-teal) 8%, var(--color-surface));
 }
 
 .jd-nav-link[aria-current="page"] {
-	color: var(--color-text);
-	background: color-mix(in srgb, var(--jd-purple) 20%, transparent);
-	border-color: color-mix(in srgb, var(--jd-purple) 55%, transparent);
-	box-shadow: var(--jd-glow);
+	color: var(--color-accent-teal);
+	background: color-mix(in srgb, var(--color-accent-teal) 13%, transparent);
+	border-color: color-mix(in srgb, var(--color-accent-teal) 55%, transparent);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent-teal) 20%, transparent);
 }
 
 .jd-nav-link svg {
@@ -425,8 +425,8 @@ html[data-sidebar="collapsed"] .jd-shell {
 
 .jd-theme-btn[aria-pressed="true"] {
 	background: var(--color-bg);
-	color: var(--color-text);
-	border-color: var(--color-border);
+	color: var(--color-accent-teal);
+	border-color: color-mix(in srgb, var(--color-accent-teal) 55%, transparent);
 }
 
 .jd-sidebar-footnote {
@@ -504,7 +504,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 }
 
 .jd-footer {
-	border-top: 1px solid var(--color-border);
+	border-top: 2px solid color-mix(in srgb, var(--color-accent-teal) 55%, var(--color-border));
 	background: var(--color-bg-subtle);
 	padding: 28px clamp(16px, 3vw, 32px) 20px;
 }
@@ -565,7 +565,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 	font-family: var(--font-mono);
 	font-size: 9px;
 	letter-spacing: 0.08em;
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 }
 
 .jd-footer-nav {
@@ -824,6 +824,16 @@ h1 {
 	gap: 10px;
 }
 
+.jd-section-title::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 4px;
+	height: 0.95em;
+	border-radius: 999px;
+	background: var(--color-accent-teal);
+	box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent-teal) 45%, transparent);
+}
+
 .jd-section-desc {
 	color: var(--color-muted);
 	font-size: 14.5px;
@@ -836,13 +846,22 @@ h1 {
 	font-size: 11.5px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 	text-decoration: none;
 	white-space: nowrap;
+	padding: 6px 10px;
+	border: 1px solid color-mix(in srgb, var(--color-accent-teal) 45%, transparent);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--color-accent-teal) 8%, transparent);
+	transition:
+		background 120ms ease,
+		border-color 120ms ease;
 }
 
 .jd-section-link:hover {
-	text-decoration: underline;
+	text-decoration: none;
+	border-color: var(--color-accent-teal);
+	background: color-mix(in srgb, var(--color-accent-teal) 16%, transparent);
 }
 
 /* ------------------------------------------------------------------ */
@@ -976,7 +995,7 @@ a.jd-chip:hover {
 }
 
 a.jd-card:hover {
-	border-color: color-mix(in srgb, var(--jd-purple) 60%, transparent);
+	border-color: color-mix(in srgb, var(--color-accent-teal) 60%, transparent);
 	box-shadow: var(--jd-glow);
 }
 
@@ -1031,7 +1050,7 @@ a.jd-card:hover {
 }
 
 .jd-card-title a:hover {
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 }
 
 .jd-card-desc {
@@ -1069,6 +1088,21 @@ a.jd-card:hover {
 .jd-card.jd-brief {
 	padding: 12px 14px;
 	gap: 4px;
+	border-left: 3px solid var(--color-accent-teal);
+	background:
+		linear-gradient(
+			90deg,
+			color-mix(in srgb, var(--color-accent-teal) 7%, transparent),
+			transparent 42%
+		),
+		var(--color-surface);
+	transition:
+		border-color 140ms ease,
+		box-shadow 140ms ease;
+}
+
+.jd-card.jd-brief:hover {
+	box-shadow: 0 10px 26px -18px color-mix(in srgb, var(--color-accent-teal) 65%, transparent);
 }
 
 .jd-card.jd-brief:has(.jd-card-media) {
@@ -1116,12 +1150,14 @@ a.jd-card:hover {
 
 .jd-card.jd-brief .jd-card-meta {
 	gap: 6px;
+	color: var(--color-accent-teal);
 }
 
 .jd-card.jd-brief .jd-card-footer {
 	padding-top: 4px;
 	margin-top: 2px;
 	font-size: 11px;
+	border-top-color: color-mix(in srgb, var(--color-accent-teal) 28%, var(--color-border-subtle));
 }
 
 /* Grids */
@@ -1872,14 +1908,35 @@ ol.jd-grid {
 	margin-bottom: 28px;
 	background:
 		radial-gradient(
-			1100px 320px at 88% -10%,
-			color-mix(in srgb, var(--jd-purple) 26%, transparent),
-			transparent 65%
+			900px 360px at 92% -10%,
+			color-mix(in srgb, var(--color-accent-teal) 26%, transparent),
+			transparent 62%
 		),
-		var(--color-surface);
-	border: 1px solid var(--color-border);
+		linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--color-accent-teal) 8%, var(--color-surface)) 0%,
+			var(--color-surface) 58%
+		);
+	border: 1px solid color-mix(in srgb, var(--color-accent-teal) 32%, var(--color-border));
+	border-top: 3px solid var(--color-accent-teal);
 	border-radius: var(--radius-lg);
+	box-shadow: 0 18px 40px -32px color-mix(in srgb, var(--color-accent-teal) 55%, transparent);
 	overflow: hidden;
+}
+
+.jd-hero .jd-eyebrow {
+	padding: 5px 10px;
+	border: 1px solid color-mix(in srgb, var(--color-accent-teal) 45%, transparent);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--color-accent-teal) 10%, transparent);
+}
+
+.jd-hero .jd-eyebrow::before {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--color-accent-teal);
+	opacity: 1;
 }
 
 .jd-hero::after {
@@ -2370,14 +2427,32 @@ ol.jd-grid {
 	gap: 16px;
 	margin: 28px 0;
 	padding: 22px;
-	background: var(--color-surface);
-	border: 1px solid var(--color-border);
+	background:
+		radial-gradient(
+			620px 220px at 100% 0%,
+			color-mix(in srgb, var(--color-accent-teal) 18%, transparent),
+			transparent 65%
+		),
+		color-mix(in srgb, var(--color-accent-teal) 8%, var(--color-surface));
+	border: 1px solid color-mix(in srgb, var(--color-accent-teal) 38%, var(--color-border));
+	border-left: 4px solid var(--color-accent-teal);
 	border-radius: var(--radius-lg);
+	overflow: hidden;
 }
 
 .jd-cta-title {
 	font-size: clamp(20px, 2.4vw, 26px);
 	margin-bottom: 6px;
+}
+
+.jd-cta-title::after {
+	content: "";
+	display: block;
+	width: 42px;
+	height: 3px;
+	margin-top: 8px;
+	border-radius: 999px;
+	background: var(--color-accent-teal);
 }
 
 .jd-page-blocks {

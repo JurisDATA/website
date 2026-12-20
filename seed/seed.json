@@ -473,7 +473,7 @@
         { "type": "custom", "label": "Términos", "url": "/terms" },
         { "type": "custom", "label": "Privacidad", "url": "/privacy" },
         { "type": "custom", "label": "FAQ", "url": "/faq" },
-        { "type": "custom", "label": "About", "url": "/about" }
+        { "type": "custom", "label": "Nosotros", "url": "/about" }
       ]
     }
   ],
@@ -570,7 +570,7 @@
                     {
                       "_type": "span",
                       "_key": "hb1",
-                      "text": "Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti — bienvenido al lado feliz del derecho."
+                      "text": "Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti. Bienvenido al lado feliz del derecho."
                     }
                   ]
                 }
@@ -594,7 +594,7 @@
                     {
                       "_type": "span",
                       "_key": "hc1",
-                      "text": "Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene — sin ruido."
+                      "text": "Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido."
                     }
                   ]
                 }
@@ -820,7 +820,7 @@
         "slug": "about",
         "status": "published",
         "data": {
-          "title": "About",
+          "title": "Nosotros",
           "excerpt": "Misión de JurisDATA: ingeniería legal, evidencia y automatización responsable.",
           "template": "about",
           "content": [
