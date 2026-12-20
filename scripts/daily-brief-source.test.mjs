@@ -29,13 +29,14 @@ function ok(result) {
 	return result.data;
 }
 
-test("public projection is default-deny and exposes only approved fields", () => {
+test("public projection defaults to including all headline metadata and exposes only public fields", () => {
 	const source = makeSource({
 		"daily-brief/data-2026-12-19.json": {
 			idioma: "es",
 			generado: "2026-12-19T18:30:00+01:00",
 			cyber: [
-				makeItem("https://example.com/private"),
+				makeItem("https://example.com/private", { visibility: "private" }),
+				makeItem("https://example.com/default-public"),
 				makeItem("https://example.com/public", {
 					visibility: "public",
 					publicSummary: "Approved public summary",
@@ -45,24 +46,32 @@ test("public projection is default-deny and exposes only approved fields", () =>
 	});
 
 	const feed = ok(source.getFeed({ audience: "public" }));
-	assert.equal(feed.totalItems, 1);
-	assert.equal(feed.items.length, 1);
-	const item = feed.items[0];
+	assert.equal(feed.totalItems, 2);
+	assert.equal(feed.items.length, 2);
+	const item = feed.items.find((entry) => entry.url === "https://example.com/public");
 	assert.equal(item.projection, "public");
 	assert.equal(item.summary, "Approved public summary");
-	assert.equal(item.url, "https://example.com/public");
-	assert.equal("body" in item, false);
-	assert.equal("tags" in item, false);
-	assert.equal("where" in item, false);
+	const defaultPublic = feed.items.find(
+		(entry) => entry.url === "https://example.com/default-public",
+	);
+	assert.equal("summary" in defaultPublic, false);
+	for (const entry of feed.items) {
+		assert.equal("body" in entry, false);
+		assert.equal("tags" in entry, false);
+		assert.equal("where" in entry, false);
+	}
 
 	const ticker = ok(source.getTicker({ audience: "public" }));
-	assert.deepEqual(ticker.map((entry) => entry.url), ["https://example.com/public"]);
+	assert.deepEqual(ticker.map((entry) => entry.url), [
+		"https://example.com/default-public",
+		"https://example.com/public",
+	]);
 });
 
 test("public projection does not derive a summary from the private body", () => {
 	const source = makeSource({
 		"daily-brief/data-2026-12-19.json": {
-			cyber: [makeItem("https://example.com/public", { visibility: "public" })],
+			cyber: [makeItem("https://example.com/public")],
 		},
 	});
 	const feed = ok(source.getFeed({ audience: "public" }));
@@ -70,10 +79,10 @@ test("public projection does not derive a summary from the private body", () => 
 	assert.equal("body" in feed.items[0], false);
 });
 
-test("dates and explicit lookups do not reveal unapproved public briefs", () => {
+test("dates and explicit lookups do not reveal briefs whose items are all explicitly private", () => {
 	const source = makeSource({
 		"daily-brief/data-2026-12-19.json": {
-			cyber: [makeItem("https://example.com/private")],
+			cyber: [makeItem("https://example.com/private", { visibility: "private" })],
 		},
 	});
 	assert.deepEqual(ok(source.listDates({ audience: "public" })), []);
@@ -99,13 +108,18 @@ test("private projection enforces the injected Daily Brief access guard", () => 
 	assert.deepEqual(ok(source.listDates({ audience: "private", user: { id: "allowed" } })), ["2026-12-19"]);
 });
 
-test("latest public brief skips newer dates without approved items", () => {
+test("latest public brief skips newer dates whose items are all explicitly private", () => {
 	const source = makeSource({
 		"daily-brief/data-2026-12-20.json": {
-			cyber: [makeItem("https://example.com/new-private", { date: "2026-12-20" })],
+			cyber: [
+				makeItem("https://example.com/new-private", {
+					date: "2026-12-20",
+					visibility: "private",
+				}),
+			],
 		},
 		"daily-brief/data-2026-12-19.json": {
-			cyber: [makeItem("https://example.com/old-public", { visibility: "public" })],
+			cyber: [makeItem("https://example.com/old-public")],
 		},
 	});
 	const publicFeed = ok(source.getFeed({ audience: "public" }));

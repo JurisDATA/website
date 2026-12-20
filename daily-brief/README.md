@@ -59,21 +59,24 @@ const privateFeed = dailyBriefSource.getFeed({
 
 ### Public approval
 
-Public projections are default-deny. Add these optional fields to a specific existing item to approve its public projection:
+Public projections are default-include for Legal Wire: every item is available
+using its approved headline metadata (title, dates, section, source name,
+source URL, and language). Optional fields in the JSON let an author opt out or
+add a public summary:
 
 ```json
 {
-  "visibility": "public",
+  "visibility": "private",
   "publicSummary": "Optional summary explicitly approved for public display."
 }
 ```
 
-- `visibility: "public"` approves headline metadata only: title, dates, section, source name, source URL, and language.
-- `publicSummary` separately approves a public summary. The source `body` is never reused as a public summary.
+- Omit `visibility` (or set `visibility: "public"`) to include the item's headline metadata.
+- Set `visibility: "private"` to exclude that item from public projections.
+- `publicSummary` is opt-in; the source `body` is never reused as a public summary.
 - Full `body`, `tags`, and `where` values are never included in public feed items.
-- Existing items have no `visibility` field and remain private. This interface does not mark any current content as public.
-- Public date lookups return `not_found` when a date has no approved items, avoiding private archive-date enumeration.
-- `build.py` ignores these optional metadata fields; the source API consumes them.
+- Public date lookups return `not_found` when all items on a date are explicitly private.
+- `build.py` ignores these optional metadata fields for validation; the source API consumes them.
 
 ### Private projection
 
