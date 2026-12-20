@@ -12,6 +12,13 @@ import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { isActivePath, navIconFor } from "../utils/nav";
 import Icon from "../components/ui/Icon.astro";
+import LegalWireTicker from "../components/legal-wire/LegalWireTicker.astro";
+import { getLegalWireConfig } from "../lib/legal-wire/config";
+import {
+	getLegalWireSnapshot,
+	offlineLegalWireSnapshot,
+	toPublicLegalWireSnapshot,
+} from "../lib/legal-wire/service";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -50,13 +57,21 @@ const {
 	lang = "es",
 } = Astro.props;
 
-const [{ siteTitle, siteTagline, siteLogo }, menu, footerMenuData, socialMenu] =
-	await Promise.all([
-		getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
-		getMenu("primary"),
-		getMenu("footer"),
-		getMenu("social"),
-	]);
+const legalWireConfig = getLegalWireConfig();
+const [
+	{ siteTitle, siteTagline, siteLogo },
+	menu,
+	footerMenuData,
+	socialMenu,
+	legalWireSnapshotRaw,
+] = await Promise.all([
+	getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
+	getMenu("primary"),
+	getMenu("footer"),
+	getMenu("social"),
+	getLegalWireSnapshot().catch(() => offlineLegalWireSnapshot()),
+]);
+const legalWireSnapshot = toPublicLegalWireSnapshot(legalWireSnapshotRaw);
 
 const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
 
@@ -275,9 +290,35 @@ const searchCollections = [
 					</div>
 				</header>
 
+				{
+					legalWireConfig.tickerPosition === "top" && (
+						<LegalWireTicker
+							snapshot={legalWireSnapshot}
+							previewCount={legalWireConfig.previewCount}
+							refreshIntervalMs={legalWireConfig.refreshIntervalMs}
+							freshnessThresholdMs={legalWireConfig.freshnessThresholdMs}
+							scannerConfigured={legalWireConfig.scannerConfigured}
+							position="top"
+						/>
+					)
+				}
+
 				<main class="jd-main" id="main-content" tabindex="-1">
 					<slot />
 				</main>
+
+				{
+					legalWireConfig.tickerPosition === "bottom" && (
+						<LegalWireTicker
+							snapshot={legalWireSnapshot}
+							previewCount={legalWireConfig.previewCount}
+							refreshIntervalMs={legalWireConfig.refreshIntervalMs}
+							freshnessThresholdMs={legalWireConfig.freshnessThresholdMs}
+							scannerConfigured={legalWireConfig.scannerConfigured}
+							position="bottom"
+						/>
+					)
+				}
 
 				{
 					footerMenu && (

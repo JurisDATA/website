@@ -1,0 +1,207 @@
+---
+import { isValidHttpUrl } from "../../lib/legal-wire/config";
+import {
+	buildLegalWireFeedSections,
+	formatLegalWireTimestamp,
+} from "../../lib/legal-wire/feed";
+import {
+	deriveLegalWireStatus,
+	legalWireEmptyCopy,
+	legalWireStatusDescription,
+	legalWireStatusLabel,
+	legalWireStatusNotice,
+} from "../../lib/legal-wire/status";
+import type { LegalWirePublicSnapshot } from "../../lib/legal-wire/types";
+
+interface Props {
+	snapshot: LegalWirePublicSnapshot;
+	previewCount: number;
+	refreshIntervalMs: number;
+	freshnessThresholdMs: number;
+	newsletterUrl?: string | null;
+	scannerConfigured?: boolean;
+}
+
+const {
+	snapshot,
+	previewCount,
+	refreshIntervalMs,
+	freshnessThresholdMs,
+	newsletterUrl = null,
+	scannerConfigured = false,
+} = Astro.props;
+
+const status = deriveLegalWireStatus(snapshot, Date.now(), freshnessThresholdMs);
+const statusLabel = legalWireStatusLabel(status);
+const statusDescription = legalWireStatusDescription(status);
+const emptyCopy = legalWireEmptyCopy(status, scannerConfigured);
+const notice = legalWireStatusNotice(status);
+const signupUrl = isValidHttpUrl(newsletterUrl) ? newsletterUrl : null;
+const safeItems = snapshot.items.filter((item) => isValidHttpUrl(item.url));
+const sections = buildLegalWireFeedSections(safeItems, previewCount);
+const updatedLabel = snapshot.lastSuccessfulAt
+	? `Last successful update: ${formatLegalWireTimestamp(snapshot.lastSuccessfulAt)}`
+	: "No successful update yet.";
+const initialSnapshotJson = JSON.stringify({
+	items: snapshot.items,
+	lastSuccessfulAt: snapshot.lastSuccessfulAt,
+	lastAttemptFailed: snapshot.lastAttemptFailed,
+});
+---
+
+<section
+	class="jd-lw-feed"
+	data-legal-wire-feed
+	data-initial-snapshot={initialSnapshotJson}
+	data-preview-count={String(previewCount)}
+	data-refresh-interval-ms={String(refreshIntervalMs)}
+	data-freshness-threshold-ms={String(freshnessThresholdMs)}
+	data-scanner-configured={scannerConfigured ? "true" : "false"}
+	aria-label="Legal Wire updates"
+>
+	<div class="jd-lw-feed-statusbar">
+		<span
+			class="jd-lw-status"
+			data-lw-feed-status
+			data-status={status}
+			title={statusDescription}
+		>
+			<span class="jd-lw-status-dot" aria-hidden="true"></span>
+			<span class="jd-sr-only">Legal Wire status:</span>{" "}
+			<span data-lw-feed-status-label>{statusLabel}</span>
+		</span>
+		<span class="jd-lw-feed-updated" data-lw-feed-updated>{updatedLabel}</span>
+	</div>
+
+	<p
+		class="jd-lw-feed-notice"
+		data-lw-feed-notice
+		hidden={!notice || safeItems.length === 0}
+	>
+		{notice ?? ""}
+	</p>
+
+	{
+		sections.map((section) => {
+			if (section.kind === "preview") {
+				return (
+					<section class="jd-lw-feed-section" aria-labelledby="legal-wire-latest-title">
+						<h2 class="jd-lw-feed-heading" id="legal-wire-latest-title">
+							Latest updates
+						</h2>
+						<ol
+							class="jd-lw-feed-list"
+							data-lw-feed-preview
+							hidden={section.items.length === 0}
+						>
+							{section.items.map((item) => (
+								<li class="jd-lw-feed-item">
+									<article class="jd-lw-feed-card">
+										<h3 class="jd-lw-feed-title">
+											<a href={item.url} target="_blank" rel="noopener noreferrer">
+												{item.title}
+												<span class="jd-sr-only"> (opens in new tab)</span>
+											</a>
+										</h3>
+										<p class="jd-lw-feed-meta">
+											<span class="jd-lw-feed-source">{item.source}</span>
+											<span aria-hidden="true"> · </span>
+											<time datetime={item.publishedAt}>
+												{formatLegalWireTimestamp(item.publishedAt)}
+											</time>
+										</p>
+										{item.summary && <p class="jd-lw-feed-summary">{item.summary}</p>}
+									</article>
+								</li>
+							))}
+						</ol>
+						<div
+							class="jd-empty jd-lw-feed-empty"
+							data-lw-feed-empty
+							hidden={section.items.length > 0}
+						>
+							<span class="jd-empty-title" data-lw-feed-empty-title>
+								{emptyCopy.title}
+							</span>
+							<p class="jd-empty-desc" data-lw-feed-empty-desc>
+								{emptyCopy.description}
+							</p>
+						</div>
+					</section>
+				);
+			}
+
+			if (section.kind === "cta") {
+				return (
+					<section class="jd-lw-cta" aria-labelledby="legal-wire-cta-title">
+						<div class="jd-lw-cta-copy">
+							<p class="jd-eyebrow">NEWSLETTER // LEGAL ENGINEER</p>
+							<h2 class="jd-lw-cta-title" id="legal-wire-cta-title">
+								Get Legal Engineer in your inbox
+							</h2>
+							<p class="jd-lw-cta-desc">
+								{
+									signupUrl
+										? "Subscribe to receive Legal Engineer by email."
+										: "Newsletter signup is not available yet."
+								}
+							</p>
+						</div>
+						{
+							signupUrl && (
+								<a
+									class="jd-btn jd-btn--primary"
+									href={signupUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									Subscribe
+									<span class="jd-sr-only"> to Legal Engineer (opens in a new tab)</span>
+								</a>
+							)
+						}
+					</section>
+				);
+			}
+
+			return (
+				<section
+					class="jd-lw-feed-section"
+					data-lw-feed-more-wrap
+					aria-labelledby="legal-wire-more-title"
+				>
+					<h2 class="jd-lw-feed-heading" id="legal-wire-more-title">
+						More updates
+					</h2>
+					<ol class="jd-lw-feed-list" data-lw-feed-remaining>
+						{section.items.map((item) => (
+							<li class="jd-lw-feed-item">
+								<article class="jd-lw-feed-card">
+									<h3 class="jd-lw-feed-title">
+										<a href={item.url} target="_blank" rel="noopener noreferrer">
+											{item.title}
+											<span class="jd-sr-only"> (opens in new tab)</span>
+										</a>
+									</h3>
+									<p class="jd-lw-feed-meta">
+										<span class="jd-lw-feed-source">{item.source}</span>
+										<span aria-hidden="true"> · </span>
+										<time datetime={item.publishedAt}>
+											{formatLegalWireTimestamp(item.publishedAt)}
+										</time>
+									</p>
+									{item.summary && <p class="jd-lw-feed-summary">{item.summary}</p>}
+								</article>
+							</li>
+						))}
+					</ol>
+				</section>
+			);
+		})
+	}
+</section>
+
+<script>
+	import { initLegalWireFeeds } from "../../lib/legal-wire/client";
+	initLegalWireFeeds();
+</script>
