@@ -16,7 +16,7 @@ This is the working playbook for changing the JurisDATA site without breaking th
 5. `design/agent/CONTENT-MODEL.md` — additive EmDash schema, seed rules, migration guardrails.
 6. `design/agent/VERIFICATION.md` — required verification and accessibility/contrast checklist.
 7. For the specific page being changed: `design/pages/<slug>/DESIGN.md` and its linked PNG in `design/miro/images/`; use `index.html` / `styles.css` there only as secondary structure references.
-8. `Skills/resumen-diario-noticias/SKILL.md` and `daily-brief/README.md` (on `main` and in production source) before touching the private daily brief.
+8. `Skills/resumen-diario-noticias/SKILL.md` and `daily-brief/README.md` before touching the private daily brief.
 
 **Source-of-truth order:** final Miro PNGs + fix comments → final brand rules (`design/brand/DESIGN.md`) → `IMPLEMENTATION.md` and route/content matrices → Stitch HTML/CSS. Mockup PNGs contain placeholder branding, old copy, fake metrics, and inconsistent nav shells; never copy those. Do not use `seed/wayback-import.json` as live content. `DEPLOYMENT.md` mainly documents the original VPS/WordPress/EmDash baseline (including DNS/certbot steps); it is not a license to touch nginx, DNS, WordPress, MariaDB, or secrets.
 
@@ -39,8 +39,8 @@ This is the working playbook for changing the JurisDATA site without breaking th
 | Content helpers/formatting | `src/utils/nav.ts`, `site-identity.ts`, `image.ts`, `backend.ts`, `reading-time.ts`, `html-to-portable-text.ts` |
 | Schema/seed | `seed/seed.json` (authoritative fresh-DB seed + sample content), `emdash-env.d.ts` (generated — never hand-edit) |
 | Design references | `design/` (Miro, Stitch, page docs, tokens, brand rules; not shipped) |
-| Existing AI skills | `Skills/resumen-diario-noticias/SKILL.md` (private daily brief generation, from `main`) |
-| Daily brief code/assets | `daily-brief/`, `src/lib/daily-brief-access.ts`, `src/lib/daily-brief-artifacts.ts`, `src/pages/daily-brief/` (from `main`; see §8) |
+| Existing AI skills | `Skills/jurisdata-web/SKILL.md` (this playbook), `Skills/resumen-diario-noticias/SKILL.md` (private daily brief generation) |
+| Daily brief code/assets | `daily-brief/`, `src/lib/daily-brief-access.ts`, `src/lib/daily-brief-artifacts.ts`, `src/pages/daily-brief/` (see §8) |
 
 ## 3. Content model and EmDash query patterns
 
@@ -126,8 +126,8 @@ import { PortableText, Blocks } from "emdash/ui";
 **Scope:** production is `root@hetz1` → `/opt/jurisdata`; frontend container `jurisdata-emdash-1` (compose service `emdash`) behind nginx. Do not touch nginx/mariadb/wordpress/DNS/secrets unless the user explicitly asks. Disk `/` is tight (~1.3 GB free; 97% used after deploy; Docker build cache ~4–5 GB reclaimable). Avoid repeated full image builds; clean staging artifacts and untag unused test images when done. Do not delete other projects' images/volumes.
 
 **Current state as of Dec 2026 deployment (verify with commands before relying on counts):**
-- Production source at `/opt/jurisdata/emdash` is a **composite**, not one git branch: `origin/design/handoff` (merge `cb18d3f`) + `fix/live-data-compat` (`84ee081a6f`) + `daily-brief/`, `Skills/`, `src/lib/daily-brief-*.ts`, `src/pages/daily-brief/` overlaid from `origin/main`. Current repo branch `fix/live-data-compat` does **not** contain the daily-brief overlay. Always preserve/merge these files before rebuilding from a branch.
-- Image `jurisdata-emdash:latest` was tested against a production snapshot before rollout; do not rebuild unless source changed. Container `jurisdata-emdash-1` runs the image, data volume mounted at `/app/data`, uploads at `/app/uploads`.
+- **One source of truth:** `main` contains the design implementation (`design/handoff`, PR #8), live-data compatibility (`84ee081a6f`), the private daily brief (`d7eaa59`, `8256baa`), and the repo skills/docs (`13affc9` plus follow-up docs). Merge commit `3d8a7e6` unified these on `main`; production source `/opt/jurisdata/emdash` is synchronized to `main` (preserving `uploads/`). Work on short-lived branches, merge into `main`, then deploy from `main`; do not recreate a separate production overlay.
+- Image `jurisdata-emdash:latest` was tested against a production snapshot before rollout; runtime files in `main` were identical to that tested production source at unification (only docs/design files were added), so no image rebuild was needed then. Rebuild only when runtime source changes. Container `jurisdata-emdash-1` runs the image, data volume mounted at `/app/data`, uploads at `/app/uploads`.
 - Live DB after schema + selective demo import: `ec_posts=243`, `ec_pages=42` (37 existing + 5 demo pages), `ec_products=35`, `ec_skills=8`, `ec_news=5`, `ec_cinema_reviews=4`, `ec_faqs=6`; uploads 354 files. Configured locale `en`; taxonomy defs present `en`: `category`, `tag`, `product_cat`, `product_tag`, `sector`, `skill_category`; `skill_category` 9 terms, `sector` 6 terms, live products use legacy `product_cat` (9 terms); `product_category` has 0 terms (so marketplace/detail fallback to `product_cat` is active). No design media uploaded (seed had no media refs). Settings updated to approved title/tagline/date/timezone (`America/Bogota`), menus primary/footer `en` (8 items each, design labels), 6 widgets across sidebar/footer.
 - Latest pre-design backup: `/opt/jurisdata/backups/pre-design-20261219-190813` (DB snapshot, source+uploads tar, schema seed; old image tag `jurisdata-emdash:pre-design-20261219-190813`). Pre-demo-content backup: `/opt/jurisdata/backups/pre-demo-content-20261219-212434` (DB snapshot, stopped raw data volume, seed). Back up again before new changes.
 
@@ -159,9 +159,13 @@ import { PortableText, Blocks } from "emdash/ui";
      --database /app/data/data.db --no-content --on-conflict=update --skip-media
    ```
    (For content import omit `--no-content`; only omit `--skip-media` if verified media refs/uploads are intentional.) Rehearse on a copy first. inspect seed output counts and DB/upload counts.
-4. **Source sync when code changes:** build a clean final tree first (include daily-brief overlay if needed); preserve uploads/data:
+4. **Source sync when code changes:** always export the merged `main` tree (never an unmerged feature branch or ad-hoc composite), and preserve `uploads/`:
    ```bash
-   rsync -az --delete --exclude 'uploads/' --exclude 'data/' /tmp/final/ root@hetz1:/opt/jurisdata/emdash/
+   rm -rf /tmp/jurisdata-main && mkdir -p /tmp/jurisdata-main
+   git archive main | tar -x -C /tmp/jurisdata-main
+   rsync -rltzc --delete --exclude 'uploads/' --exclude 'data/' --exclude '.git/' \
+     /tmp/jurisdata-main/ root@hetz1:/opt/jurisdata/emdash/
+   ssh root@hetz1 'find /opt/jurisdata/emdash -path /opt/jurisdata/emdash/uploads -prune -o -exec chown 501:50 {} +'
    ```
    Build/test image (`docker compose build emdash` or reuse previously tested image by tagging it `jurisdata-emdash:latest`), then `docker compose up -d --no-build emdash`; wait for internal `http://127.0.0.1:4321/` 200. The public site is `https://jurisdata.me`.
 5. **Verify live:** status 200 for `/`, `/posts`, `/marketplace`, `/monitoring`, `/skills`, `/cine`, `/guides`, `/faq`, `/about`, `/transparency`, `/terms`, `/privacy`, `/legaton`, `/fun`, `/api-docs`; valid product detail 200 and blank-title product 404; valid post/hero image URL via optimizer 200 (`/_image?...`, webp) and direct media 200; `/skills/compliance` etc; `/daily-brief` and `/daily-brief/YYYY-MM-DD` anonymous 404; `/_emdash/admin` 302; container logs free of new errors/locale warnings; DB integrity `ok` and content/upload counts unchanged (unless intentional import).
@@ -173,7 +177,7 @@ import { PortableText, Blocks } from "emdash/ui";
 - **Legacy product categories:** live products are classified with `product_cat` (legacy, 9 terms); design taxonomy `product_category` has zero terms. `/marketplace` and `/products/[slug]` fall back to `product_cat` when `product_category` terms/assignments are empty. **Do not seed `product_category` terms on live without also migrating product assignments**, or fallback will disable and categories/filters go empty. (If you later implement better fallback logic, preserve legacy category chips and filters.)
 - **Locale mismatch:** configured locale is `en`; raw seed is `defaultLocale: "es"`. New content/taxonomies/menus must use locale `en` (or intentionally reconfigure i18n). Watch EmDash warning `Taxonomy rows use locales outside the configured locales (en)`.
 - **Existing content is authoritative:** initial deploy was additive schema only; later demo content was selectively imported after explicit owner request. Do not overwrite 243 real posts or 35 live products with demo seed entries; don't delete current content. `pages` count includes 5 demo pages (`home` + 4 `guia-*`); 37 original pages preserved.
-- **Daily brief privacy:** `/daily-brief` routes live in main overlay; anonymous/unauthorized returns plain 9-byte `Not Found` (404) with `private, no-store`, noindex and strict CSP; allowlist is in `src/lib/daily-brief-access.ts` (3 developer accounts). Never expose it in nav/search/sitemap; test anonymous 404 and logged-in allowlisted 200 where possible. New daily brief artifacts require rebuild/redeploy because `daily-brief/archive/*.html` are bundled by `import.meta.glob` at build time.
+- **Daily brief privacy:** `/daily-brief` routes are part of `main`; anonymous/unauthorized returns plain 9-byte `Not Found` (404) with `private, no-store`, noindex and strict CSP; allowlist is in `src/lib/daily-brief-access.ts` (3 developer accounts). Never expose it in nav/search/sitemap; test anonymous 404 and logged-in allowlisted 200 where possible. New daily brief artifacts require rebuild/redeploy because `daily-brief/archive/*.html` are bundled by `import.meta.glob` at build time.
 - **Typecheck baseline:** `npm run build` passes; `npm run typecheck` is **not green** — expected baseline at last patch: **60 errors, 0 warnings, 5 hints** (`scripts/wp-to-emdash.js` 41, `src/utils/html-to-portable-text.ts` 19). Do not claim green typecheck; compare errors in touched files and don't rewrite unrelated migration tooling. Design docs quote an older 64-error baseline; use the current measured baseline.
 - **Verification environment:** public curl + DOM checks are reliable. Headless Chromium page screenshots sometimes stall with `renderer stopped drawing`; if that happens, verify rendered HTML with curl, EmDash queries, and browser DOM (`scrollWidth === innerWidth` at 320px, image `naturalWidth`, accordion/filter interactions) rather than claiming visual screenshots you did not get. Lazy-loaded images below the fold may show `naturalWidth=0` until scrolled; verify the actual image URL HTTP 200/webp instead.
 - **Operations traps:** never run `docker compose down` (would touch other services); only `stop emdash`/`up -d emdash`. Preserve `/opt/jurisdata/emdash/uploads` when rsyncing source. `docker compose config --images` lists other service images; default app image is `jurisdata-emdash:latest`. Clean `/srv/...` staging directories and temp browser/tunnel artifacts after rehearsal; existing backups under `/opt/jurisdata/backups/` are intentional.
@@ -190,10 +194,10 @@ import { PortableText, Blocks } from "emdash/ui";
 
 ## 8. Daily brief quick reference
 
-- Files live on `main`/production: `daily-brief/` (`template.html`, `build.py`, `data-YYYY-MM-DD.json`, `archive/`), `Skills/resumen-diario-noticias/SKILL.md`, `daily-brief/README.md`, `src/lib/daily-brief-access.ts`, `src/lib/daily-brief-artifacts.ts`, `src/pages/daily-brief/index.ts` and `[date].ts`.
+- Files live in `main`/production: `daily-brief/` (`template.html`, `build.py`, `data-YYYY-MM-DD.json`, `archive/`), `Skills/resumen-diario-noticias/SKILL.md`, `daily-brief/README.md`, `src/lib/daily-brief-access.ts`, `src/lib/daily-brief-artifacts.ts`, `src/pages/daily-brief/index.ts` and `[date].ts`.
 - Build: `python3 daily-brief/build.py daily-brief/data-HOY.json HOY daily-brief/archive --idioma es` (validates schema/rules; writes self-contained HTML/MD).
 - Page is private, no public nav/search links; returns same plain 404 for anonymous/unknown-date/non-allowlisted authenticated users. To view: log in at `https://jurisdata.me/_emdash/admin/` as allowlisted developer, then open `/daily-brief`. Rebuild/redeploy after changing archive HTML.
-- When working on `fix/live-data-compat` or other design branches, do not drop the `main` daily-brief overlay; merge `origin/main` or overlay those paths before building production.
+- Always deploy from updated `main`; the daily brief and website code now live together there. Never deploy from an older feature/design branch that predates the daily brief.
 
 ## 9. Session history / decisions worth remembering
 
@@ -201,4 +205,5 @@ import { PortableText, Blocks } from "emdash/ui";
 - Initial live schema migration was additive only using a filtered seed (no content/byline/menu/widget/settings/taxonomy terms): created `skills`, `news`, `cinema_reviews`, `faqs` collections, new fields/taxonomies, 6 block types; old live content stayed untouched.
 - Live-data compatibility patch (`fix/live-data-compat`, commit `84ee081a6f`) filtered blank products, added `product_cat` legacy fallback, and 404ed blank product details. Production image tested against a snapshot of the migrated production DB before cutover; live deploy without content loss verified by counts and routes.
 - A follow-up request asked why approved hero copy was missing live: production had schema only, no `pages.home`/new collection content; imported selective demo content (skills/news/cinema/faqs/home/guides + menus/widgets/settings) while keeping real posts/products, then fixed locale mismatch and removed empty `es` taxonomy definitions. Live counts/state above are the result.
-- New repo skill docs (`Skills/jurisdata-web/SKILL.md`, `AGENTS.md`) are documentation only; no runtime or production change was made while writing them.
+- Dec 20, 2026: merged `fix/live-data-compat` (design/handoff + live-data fix + new skill docs) with `origin/main` (daily brief) into `main` — conflict-free merge commit `3d8a7e6`; this eliminated the old composite source. Production source `/opt/jurisdata/emdash` was synchronized to `main` while preserving `uploads/`; runtime files matched the tested image, so no rebuild, restart, or DB/content change was needed.
+- New repo skill docs (`Skills/jurisdata-web/SKILL.md`, `AGENTS.md`) are documentation only; no runtime or DB change was made while writing them.
