@@ -224,7 +224,7 @@ test("Daily Brief freshness uses generatedAt, not refresh time, so old data neve
 	assert.equal(deriveLegalWireStatus(stale, now, config.freshnessThresholdMs), "delayed");
 });
 
-test("Daily Brief freshness falls back to briefDate when generatedAt is absent", () => {
+test("Daily Brief freshness falls back to briefDate when generatedAt is absent", async () => {
 	assert.equal(
 		dailyBriefFreshnessMs({ briefDate: "2026-12-19" }),
 		Date.parse("2026-12-19T00:00:00.000Z"),
@@ -245,10 +245,9 @@ test("Daily Brief freshness falls back to briefDate when generatedAt is absent",
 			],
 		},
 	});
-	return createDailyBriefLegalWireReader(source)().then((result) => {
-		assert.equal(result.ok, true);
-		assert.equal(result.freshnessAtMs, Date.parse("2026-12-19T00:00:00.000Z"));
-	});
+	const result = await createDailyBriefLegalWireReader(source)();
+	assert.equal(result.ok, true);
+	assert.equal(result.freshnessAtMs, Date.parse("2026-12-19T00:00:00.000Z"));
 });
 
 test("mapping filters out non-public projection objects defensively", () => {
