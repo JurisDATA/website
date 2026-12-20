@@ -2,6 +2,8 @@
 
 For any work on this website, read `Skills/jurisdata-web/SKILL.md` first. It contains the architecture, design-system rules, page/component/schema workflows, live-data landmines, safe production deployment procedure, verification baseline, and current production state.
 
+For editorial content (blogs, articles, guides, tutorials), read `Skills/redaccion-editorial-jurisdata/SKILL.md` before drafting or editing. It contains the JurisDATA voice, tone, style, structure, lexicon, FAQ rules, source/legal-rigor rules and CTA rules.
+
 Also read the relevant design contract files before UI changes:
 - `design/IMPLEMENTATION.md`
 - `design/agent/ROUTE-MATRIX.md`
