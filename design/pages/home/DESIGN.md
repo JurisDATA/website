@@ -12,7 +12,7 @@
   - resource `3458764518147055897` (widget `3458764681245320931`, canvas 7195,1424, 374×363)
 - **Mockup files (in this repo):** [`home-1.png`](../../miro/images/home-1.png), [`home-2.png`](../../miro/images/home-2.png), [`home-3.png`](../../miro/images/home-3.png), [`home-4.png`](../../miro/images/home-4.png), [`home-5.png`](../../miro/images/home-5.png), [`home-6.png`](../../miro/images/home-6.png)
 
-## Implemented state (owner-approved, PR #11 — current)
+## Implemented state (owner-approved Dec 2026: cleanup PR #11 + design PR #17 — current)
 
 - **Order:** hero → Blogs section (`FORO` eyebrow, `Blogs` title, description `Análisis legal y técnico publicado en el sitio.`, `Ver Blogs →` link, latest 3 posts) → final newsletter CTA. See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
 - **Removed from Home:** `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE`, and `MARKETPLACE` sections. Their routes/collections are not deleted; they are hidden from primary navigation until enabled again.

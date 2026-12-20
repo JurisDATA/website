@@ -6,7 +6,7 @@
 - **Miro final image:** resource `3458764518122848574` (widget `3458764680197739778`, canvas 8967,-1134, 1503×1600)
 - **Mockup file (in this repo):** [`blogs.png`](../../miro/images/blogs.png)
 
-## Implemented state (owner-approved, PR #11 — current)
+## Implemented state (owner-approved Dec 2026: cleanup PR #11 + design PR #17 — current)
 
 - **Label:** user-facing name is **Blogs** everywhere (primary nav, home section `FORO`/`Blogs`, listing title `Blogs`/`BLOGS // ANÁLISIS`, breadcrumbs, category/tag, search, 404, monitoring). "Intelligence" remains only in historical Stitch screen names/source notes; internal menu compatibility maps `/posts` and `Intelligence` to `Blogs`.
 - **Routes:** canonical URLs stay `/posts`, `/posts/[slug]`, `/category`, `/category/[slug]`, `/tag/[slug]`.

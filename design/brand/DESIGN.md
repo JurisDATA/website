@@ -3,7 +3,7 @@ name: JurisDATA — Galactic Design System
 brand: JurisDATA
 style: Galactic / Cyber-Legal
 mode: dark-first (dark blue base) with light mode for public information
-status: implemented (owner-approved PR #11, Dec 2026)
+status: implemented (owner-approved Dec 2026: cleanup PR #11 + design PR #17)
 colors:
   dark_blue: '#1c1b40'
   purple: '#5a42a3'
@@ -41,7 +41,7 @@ Single brand: **JurisDATA**. One project, two working sources:
 
 Style: **Galactic / Cyber-Legal**. Dark mode based on **dark blue** (`#1c1b40`), hacker/tech privacy aesthetic, purple for highlights/logo, teal-green for public information.
 
-> **Current site state (owner-approved PR #11, Dec 2026):** §11 records the implemented website decisions (home cleanup, navigation, footer, naming, compact blog cards, newsletter CTA, brand guardrails and responsive rules). Where older Miro/Stitch notes below conflict with §11 or with the semantic tokens in §1, §11 and the implemented tokens win.
+> **Current site state (owner-approved Dec 2026: cleanup PR #11 + design PR #17):** §11 records the implemented website decisions (home cleanup, navigation, footer, naming, compact blog cards, newsletter CTA, brand guardrails and responsive rules). Information cleanup ships in PR #11; visual/branding iteration and compact cards/responsiveness ship in stacked PR #17. Where older Miro/Stitch notes below conflict with §11 or with the semantic tokens in §1, §11 and the implemented tokens win.
 
 ## 1. Brand palette (final — Miro)
 
@@ -199,9 +199,9 @@ Stitch Silk Dark surface/action roles (M3 naming):
 - Stitch design system is one `DESIGN.md` per **design system** (`Silk Dark`), not one per screen via API. The per-page docs in `design/pages/<slug>/DESIGN.md` exist only for the chosen pages (21: 20 from Miro + About from the last Stitch draft) and combine the final Miro image + fix comments + mapped Stitch HTML/CSS.
 - Board fix notes not tied to one page: see [`design/miro/pages.json`](../miro/pages.json) (`general_tasks`).
 
-## 11. Implemented website decisions (owner-approved PR #11 — home cleanup, Dec 2026)
+## 11. Implemented website decisions (owner-approved Dec 2026: cleanup PR #11 + design PR #17)
 
-Baseline backup branch: `home_backup` preserves the pre-change `design/handoff` state (`cb18d3f`). The implementation lives on `home-cleanup` (PR #11, retargeted to `main`).
+Baseline backup branch: `home_backup` preserves the pre-change `design/handoff` state (`cb18d3f`). The information cleanup (navigation, removed home sections, footer link/content filtering, copy corrections, seed) lives on `home-cleanup` (PR #11, targeting `main`). The design/style/branding iteration (brand colors/guardrails, no gradients or green surfaces/shadows, compact blog cards, minimalist footer with logo + favicon, iPhone responsiveness, and these docs) lives on `design/style-branding` (PR #17, stacked on PR #11).
 
 ### 11.1 Navigation and shell
 

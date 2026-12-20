@@ -14,7 +14,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 | [`agent/CONTENT-MODEL.md`](agent/CONTENT-MODEL.md) | Additive EmDash schema plan, fresh-seed fixtures, menus, generated types, and deployed-schema guardrails |
 | [`agent/VERIFICATION.md`](agent/VERIFICATION.md) | Baseline comparison, fresh/existing-database tests, route checklist, accessibility/contrast findings, and delivery evidence |
 | [`SITE-STRUCTURE.md`](SITE-STRUCTURE.md) | Website structure as planned in Miro: sitemap graph, page mapping, nav/footer/theme rules; **§3.1 is the current implemented shell/nav/footer/responsive state** |
-| [`brand/DESIGN.md`](brand/DESIGN.md) | Master brand + design system: palette, mode rule, semantic tokens, typography, spacing, elevation, shapes, components, copy; **§11 records owner-approved PR #11 website decisions** |
+| [`brand/DESIGN.md`](brand/DESIGN.md) | Master brand + design system: palette, mode rule, semantic tokens, typography, spacing, elevation, shapes, components, copy; **§11 records owner-approved cleanup PR #11 + design PR #17 website decisions** |
 | [`brand/tokens.json`](brand/tokens.json) | Machine-readable tokens synced to implemented semantics (brand palette, light/dark semantic values, Silk Dark tokens, type scale, spacing, current copy) |
 | [`brand/theme.css`](brand/theme.css) | Reference token snapshot synced with `src/styles/theme.css`; the runtime source of truth remains `src/styles/theme.css` |
 | [`pages/`](pages/) | **21 chosen pages.** Each folder: `DESIGN.md`, `index.html`, `styles.css`, `tailwind.config.js` (About uses the last Stitch draft; no Miro mockup) |
@@ -29,7 +29,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 
 ## How to use
 
-1. Read `IMPLEMENTATION.md` first, then the three files in `agent/`. They resolve route, content-model, safety, and acceptance ambiguities in the raw handoff. **For current site behavior, read `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1 first; they record owner-approved PR #11 changes that supersede older handoff notes.**
+1. Read `IMPLEMENTATION.md` first, then the three files in `agent/`. They resolve route, content-model, safety, and acceptance ambiguities in the raw handoff. **For current site behavior, read `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1 first; they record owner-approved cleanup PR #11 + design PR #17 changes that supersede older handoff notes.**
 2. Read `SITE-STRUCTURE.md` and `brand/DESIGN.md` for the planned information architecture and final brand rules (current implemented state is in `SITE-STRUCTURE.md` §3.1 and `brand/DESIGN.md` §11).
 3. Use `brand/theme.css` as the starting point for `src/styles/theme.css`, apply the contrast corrections in `agent/VERIFICATION.md`, and load `Josefin Sans`, `Poppins`, and `JetBrains Mono` through `astro.config.mjs` plus the font components in `Base.astro`.
 4. For each route in `agent/ROUTE-MATRIX.md`, open `pages/<slug>/DESIGN.md` and its linked final PNG in `miro/images/`; use `index.html` + `styles.css` + `tailwind.config.js` as older implementation references and the PNG + Miro fix comments as the final visual direction. About uses its Stitch draft because it has no Miro PNG.

@@ -2,7 +2,7 @@
 
 This matrix is binding unless the owner changes the implementation issue. It maps all **21 design templates** to canonical routes, actual repo files, content sources, and route-specific acceptance targets.
 
-> **Current labels/shell (owner-approved PR #11, Dec 2026):** `/posts` is the **Blogs** feed (the handoff called it Intelligence; user-facing label is now Blogs), `/about` is labeled **Nosotros**, and the primary navigation hides Legaton, Skills, Monitoring, Cine, Marketplace for now (routes remain reachable). Home was cleaned up (hero → Blogs section → newsletter CTA) and the footer/topbar were simplified. See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+> **Current labels/shell (owner-approved Dec 2026: cleanup PR #11 + design PR #17):** `/posts` is the **Blogs** feed (the handoff called it Intelligence; user-facing label is now Blogs), `/about` is labeled **Nosotros**, and the primary navigation hides Legaton, Skills, Monitoring, Cine, Marketplace for now (routes remain reachable). Home was cleaned up (hero → Blogs section → newsletter CTA) and the footer/topbar were simplified. See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
 
 ## Global rules for every row
 

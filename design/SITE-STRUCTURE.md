@@ -4,7 +4,7 @@ Source: Miro board [Transformacion del derecho](https://miro.com/app/board/uXjVH
 
 > Miro node **TYCO = T&C (Terms & Conditions)**, confirmed. **About** is in the Miro sitemap but has no final Miro mockup; its design comes from the last Stitch About draft (`About — Neural Command Center (Enhanced)`).
 >
-> **Status:** this page records the original Miro handoff plan. Current owner-approved site decisions (PR #11, Dec 2026) are in §3.1 and `brand/DESIGN.md` §11; where the older handoff notes conflict with §3.1, the current state wins.
+> **Status:** this page records the original Miro handoff plan. Current owner-approved site decisions (cleanup PR #11 + design PR #17, Dec 2026) are in §3.1 and `brand/DESIGN.md` §11; where the older handoff notes conflict with §3.1, the current state wins.
 
 ## 1. Sitemap graph (Miro connectors)
 
@@ -89,7 +89,7 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 
 ## 3. Global layout and navigation rules
 
-### 3.1 Current implemented state (owner-approved, PR #11)
+### 3.1 Current implemented state (owner-approved Dec 2026: cleanup PR #11 + design PR #17)
 
 - **Primary navigation** shows only **Home** (`/`), **Blogs** (`/posts`), and **Guías** (`/guides`). The left navigation is still the main navigation: it can collapse to a thin icon rail on desktop and becomes a drawer on narrow screens; the topbar on phones shows only the menu button + `JURISDATA` brand.
 - **Hidden for now** even when a CMS menu still lists them (`HIDDEN_NAV_PATHS` in `Base.astro`): **Legaton** (`/legaton`), **Skills** (`/skills`), **Monitoreo** (`/monitoring`), **Cine** (`/cine`), **Marketplace** (`/marketplace`). Their route files remain available; only navigation visibility changes.
