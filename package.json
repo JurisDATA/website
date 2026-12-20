@@ -19,8 +19,9 @@
     "@astrojs/react": "7.1.10",
     "@emdash-cms/plugin-audit-log": "0.2.6",
     "astro": "7.5.2",
-    "mysql2": "^3.12.0",
     "emdash": "1.8.0",
+    "exceljs": "^4.4.0",
+    "mysql2": "^3.12.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

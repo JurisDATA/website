@@ -34,7 +34,14 @@ LABELS = {
         "date_label": "Fecha",
         "private_badge": "Acceso restringido · equipo de desarrollo",
         "count_label": "Elementos",
-        "archive_label": "Archivo del resumen",
+        "archive_label": "Últimos 3 días",
+        "day_today": "Hoy",
+        "day_yesterday": "Ayer",
+        "day_before": "Anteayer",
+        "no_brief_label": "Sin resumen",
+        "weekly_label": "Boletín semanal",
+        "prev_day_label": "Día anterior",
+        "next_day_label": "Día siguiente",
         "prev_label": "Carrusel anterior",
         "next_label": "Carrusel siguiente",
         "slide_label": "Ir al elemento",
@@ -64,7 +71,14 @@ LABELS = {
         "date_label": "Date",
         "private_badge": "Restricted access · development team",
         "count_label": "Items",
-        "archive_label": "Briefing archive",
+        "archive_label": "Last 3 days",
+        "day_today": "Today",
+        "day_yesterday": "Yesterday",
+        "day_before": "2 days ago",
+        "no_brief_label": "No brief",
+        "weekly_label": "Weekly newsletter",
+        "prev_day_label": "Previous day",
+        "next_day_label": "Next day",
         "prev_label": "Previous carousel",
         "next_label": "Next carousel",
         "slide_label": "Go to item",
@@ -220,22 +234,95 @@ def render_section(key: str, items: list, labels: dict, idx: int) -> str:
 \t</section>"""
 
 
+BRIEF_WINDOW_DAYS = 3
+
+
+def rolling_window(hoy: dt.date) -> list[dt.date]:
+    """Rolling daily-brief window: hoy, ayer and anteayer (newest first)."""
+    return [hoy - dt.timedelta(days=offset) for offset in range(BRIEF_WINDOW_DAYS)]
+
+
 def archive_dates(out_dir: Path, hoy: dt.date) -> list[str]:
+    window = {day.isoformat() for day in rolling_window(hoy)}
     dates = {hoy.isoformat()}
     if out_dir.is_dir():
         for path in out_dir.glob("*.html"):
             m = re.match(r"^(\d{4}-\d{2}-\d{2}) ", path.name)
-            if m:
+            if m and m.group(1) in window:
                 dates.add(m.group(1))
     return sorted(dates, reverse=True)
 
 
-def render_archive_links(dates: list[str], hoy: dt.date) -> str:
-    links = []
-    for d in dates:
-        current = ' aria-current="page"' if d == hoy.isoformat() else ""
-        links.append(f'<a href="/daily-brief/{d}"{current}>{d}</a>')
-    return "\n\t\t\t\t".join(links)
+def short_date(day: dt.date, idioma: str) -> str:
+    months = ES_MONTHS if idioma == "es" else EN_MONTHS
+    return f"{day.day} {months[day.month - 1][:3]} {day.year}"
+
+
+def relative_day_label(day: dt.date, hoy: dt.date, labels: dict) -> str:
+    delta = (hoy - day).days
+    if delta == 0:
+        return labels["day_today"]
+    if delta == 1:
+        return labels["day_yesterday"]
+    if delta == 2:
+        return labels["day_before"]
+    return day.isoformat()
+
+
+def render_archive_links(dates: list[str], hoy: dt.date, idioma: str, labels: dict) -> str:
+    available = set(dates)
+    window = rolling_window(hoy)
+    window_isos = {day.isoformat() for day in window}
+    previous_day = (hoy - dt.timedelta(days=1)).isoformat()
+    next_day = (hoy + dt.timedelta(days=1)).isoformat()
+    parts = []
+    if previous_day in available and previous_day in window_isos:
+        parts.append(
+            f'<a class="jd-nav-arrow" href="/daily-brief/{previous_day}" '
+            f'aria-label="{esc(labels["prev_day_label"])}" title="{esc(labels["prev_day_label"])}">&#8249;</a>'
+        )
+    for day in window:
+        iso = day.isoformat()
+        content = (
+            f'<span class="jd-nav-rel">{esc(relative_day_label(day, hoy, labels))}</span>'
+            f' <span class="jd-nav-short">{esc(short_date(day, idioma))}</span>'
+        )
+        if iso in available:
+            current = ' aria-current="page"' if iso == hoy.isoformat() else ""
+            parts.append(f'<a class="jd-nav-day" href="/daily-brief/{iso}"{current}>{content}</a>')
+        else:
+            parts.append(
+                f'<span class="jd-nav-day is-missing" aria-disabled="true">{content} '
+                f'<span class="jd-nav-missing">{esc(labels["no_brief_label"])}</span></span>'
+            )
+    if next_day in available and next_day in window_isos:
+        parts.append(
+            f'<a class="jd-nav-arrow" href="/daily-brief/{next_day}" '
+            f'aria-label="{esc(labels["next_day_label"])}" title="{esc(labels["next_day_label"])}">&#8250;</a>'
+        )
+    return "\n\t\t\t\t".join(parts)
+
+
+def prune_archive(out_dir: Path, hoy: dt.date) -> list[Path]:
+    """Remove generated archive files older than hoy - 2 days (keep data JSON)."""
+    if not out_dir.is_dir():
+        return []
+    cutoff = hoy - dt.timedelta(days=BRIEF_WINDOW_DAYS - 1)
+    removed: list[Path] = []
+    for path in sorted(out_dir.iterdir()):
+        if not path.is_file() or path.suffix.lower() not in {".html", ".md"}:
+            continue
+        match = re.match(r"^(\d{4}-\d{2}-\d{2}) ", path.name)
+        if not match:
+            continue
+        try:
+            file_date = dt.date.fromisoformat(match.group(1))
+        except ValueError:
+            continue
+        if file_date < cutoff:
+            path.unlink()
+            removed.append(path)
+    return removed
 
 
 def build_html(data: dict, hoy: dt.date, idioma: str, out_dir: Path) -> str:
@@ -258,8 +345,10 @@ def build_html(data: dict, hoy: dt.date, idioma: str, out_dir: Path) -> str:
         "{{PRIVATE_BADGE}}": esc(labels["private_badge"]),
         "{{COUNT_LABEL}}": esc(labels["count_label"]),
         "{{TOTAL_ITEMS}}": str(total),
+        "{{BRIEF_DATE}}": esc(hoy.isoformat()),
         "{{ARCHIVE_LABEL}}": esc(labels["archive_label"]),
-        "{{ARCHIVE_LINKS}}": render_archive_links(archive_dates(out_dir, hoy), hoy),
+        "{{ARCHIVE_LINKS}}": render_archive_links(archive_dates(out_dir, hoy), hoy, idioma, labels),
+        "{{WEEKLY_LABEL}}": esc(labels["weekly_label"]),
         "{{SECTIONS}}": "\n".join(sections),
         "{{FOOTER_NOTE}}": esc(labels["footer_note"]),
         "{{PREV_LABEL}}": esc(labels["prev_label"]),
@@ -337,6 +426,9 @@ def main(argv: list[str] | None = None) -> int:
     stem = f"{args.hoy} {labels['out_name']}"
     html_text = build_html(data, hoy, args.idioma, out_dir)
     md_text = build_markdown(data, hoy, args.idioma)
+    removed = prune_archive(out_dir, hoy)
+    for path in removed:
+        print(f"removed {path} (older than {BRIEF_WINDOW_DAYS}-day window)")
     html_path = out_dir / f"{stem}.html"
     md_path = out_dir / f"{stem}.md"
     html_path.write_text(html_text, encoding="utf-8")

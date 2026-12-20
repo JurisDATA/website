@@ -98,6 +98,18 @@
 		}
 		.archive a:hover { border-color: var(--lilac); color: #fff; }
 		.archive a[aria-current="page"] { border-color: var(--teal); color: var(--teal); background: rgba(52, 220, 162, 0.1); }
+		.archive .jd-nav-day { display: inline-flex; align-items: center; gap: 6px; }
+		.archive .jd-nav-day.is-missing {
+			padding: 3px 8px;
+			border: 1px dashed var(--border-soft);
+			border-radius: 6px;
+			color: var(--muted);
+		}
+		.archive .jd-nav-rel { font-weight: 600; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+		.archive .jd-nav-short { opacity: 0.9; }
+		.archive .jd-nav-missing { font-size: 10.5px; color: var(--muted); }
+		.archive .jd-nav-arrow { padding: 3px 9px; font-size: 15px; line-height: 1; }
+		.archive .jd-nav-newsletter { margin-left: auto; border-color: rgba(52, 220, 162, 0.45); color: var(--teal); }
 		main { display: grid; gap: 30px; padding-top: 34px; padding-bottom: 40px; }
 		.section {
 			min-width: 0;
@@ -223,7 +235,9 @@
 		.foot p { margin: 0; }
 		@media (max-width: 640px) {
 			.top { padding-top: 28px; }
+			.meta .badge { white-space: normal; }
 			.section { padding: 14px 12px 10px; }
+			.section-head { flex-wrap: wrap; }
 			.controls button { width: 34px; height: 34px; }
 			.card { padding: 15px; }
 			.card h3 { font-size: 21px; }
@@ -237,7 +251,7 @@
 		}
 	</style>
 </head>
-<body data-slide-label="{{SLIDE_LABEL}}">
+<body data-slide-label="{{SLIDE_LABEL}}" data-brief-date="{{BRIEF_DATE}}">
 	<header class="top">
 		<div class="wrap">
 			<p class="kicker">{{KICKER}}</p>
@@ -251,6 +265,7 @@
 			<nav class="archive" aria-label="{{ARCHIVE_LABEL}}">
 				<span class="archive-label">{{ARCHIVE_LABEL}}</span>
 				{{ARCHIVE_LINKS}}
+				<a class="jd-nav-newsletter" href="/daily-brief/newsletter">{{WEEKLY_LABEL}}</a>
 			</nav>
 		</div>
 	</header>

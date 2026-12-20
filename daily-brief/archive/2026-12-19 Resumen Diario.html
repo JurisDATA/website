@@ -98,6 +98,18 @@
 		}
 		.archive a:hover { border-color: var(--lilac); color: #fff; }
 		.archive a[aria-current="page"] { border-color: var(--teal); color: var(--teal); background: rgba(52, 220, 162, 0.1); }
+		.archive .jd-nav-day { display: inline-flex; align-items: center; gap: 6px; }
+		.archive .jd-nav-day.is-missing {
+			padding: 3px 8px;
+			border: 1px dashed var(--border-soft);
+			border-radius: 6px;
+			color: var(--muted);
+		}
+		.archive .jd-nav-rel { font-weight: 600; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+		.archive .jd-nav-short { opacity: 0.9; }
+		.archive .jd-nav-missing { font-size: 10.5px; color: var(--muted); }
+		.archive .jd-nav-arrow { padding: 3px 9px; font-size: 15px; line-height: 1; }
+		.archive .jd-nav-newsletter { margin-left: auto; border-color: rgba(52, 220, 162, 0.45); color: var(--teal); }
 		main { display: grid; gap: 30px; padding-top: 34px; padding-bottom: 40px; }
 		.section {
 			min-width: 0;
@@ -223,7 +235,9 @@
 		.foot p { margin: 0; }
 		@media (max-width: 640px) {
 			.top { padding-top: 28px; }
+			.meta .badge { white-space: normal; }
 			.section { padding: 14px 12px 10px; }
+			.section-head { flex-wrap: wrap; }
 			.controls button { width: 34px; height: 34px; }
 			.card { padding: 15px; }
 			.card h3 { font-size: 21px; }
@@ -237,7 +251,7 @@
 		}
 	</style>
 </head>
-<body data-slide-label="Ir al elemento">
+<body data-slide-label="Ir al elemento" data-brief-date="2026-12-19">
 	<header class="top">
 		<div class="wrap">
 			<p class="kicker">JURISDATA // DAILY BRIEF</p>
@@ -248,9 +262,12 @@
 				<span class="badge badge--lock">Acceso restringido · equipo de desarrollo</span>
 				<span class="badge">Elementos · 29</span>
 			</div>
-			<nav class="archive" aria-label="Archivo del resumen">
-				<span class="archive-label">Archivo del resumen</span>
-				<a href="/daily-brief/2026-12-19" aria-current="page">2026-12-19</a>
+			<nav class="archive" aria-label="Últimos 3 días">
+				<span class="archive-label">Últimos 3 días</span>
+				<a class="jd-nav-day" href="/daily-brief/2026-12-19" aria-current="page"><span class="jd-nav-rel">Hoy</span> <span class="jd-nav-short">19 dic 2026</span></a>
+				<span class="jd-nav-day is-missing" aria-disabled="true"><span class="jd-nav-rel">Ayer</span> <span class="jd-nav-short">18 dic 2026</span> <span class="jd-nav-missing">Sin resumen</span></span>
+				<span class="jd-nav-day is-missing" aria-disabled="true"><span class="jd-nav-rel">Anteayer</span> <span class="jd-nav-short">17 dic 2026</span> <span class="jd-nav-missing">Sin resumen</span></span>
+				<a class="jd-nav-newsletter" href="/daily-brief/newsletter">Boletín semanal</a>
 			</nav>
 		</div>
 	</header>

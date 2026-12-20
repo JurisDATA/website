@@ -1,0 +1,1918 @@
+---
+export const prerender = false;
+
+import {
+	getOpenDraft,
+	getHighlightsByIds,
+	getPendingHighlights,
+	listNewsletters,
+	readStore,
+} from "../../lib/newsletter/store";
+import {
+	getReviewerDisplayList,
+	isDailyBriefViewer,
+	isNewsletterReviewer,
+} from "../../lib/newsletter/access";
+import {
+	getLlmConfig,
+	getNextcloudConfig,
+	getNextcloudMissingEnv,
+} from "../../lib/newsletter/config";
+import {
+	formatDateLongEs,
+	formatDateShortEs,
+	todayInBerlin,
+} from "../../lib/newsletter/dates";
+import type { ExportRecord, Highlight, Newsletter } from "../../lib/newsletter/types";
+
+const PRIVATE_HEADERS: Record<string, string> = {
+	"Cache-Control": "private, no-store, max-age=0",
+	"X-Robots-Tag": "noindex, nofollow, noarchive",
+	"X-Content-Type-Options": "nosniff",
+	"Referrer-Policy": "no-referrer",
+};
+
+const user = Astro.locals.user;
+
+if (!isDailyBriefViewer(user)) {
+	return new Response("Not Found", {
+		status: 404,
+		headers: {
+			...PRIVATE_HEADERS,
+			"Content-Type": "text/plain; charset=utf-8",
+		},
+	});
+}
+
+for (const [name, value] of Object.entries(PRIVATE_HEADERS)) {
+	Astro.response.headers.set(name, value);
+}
+
+const currentEmail = user?.email ?? "";
+const currentId = user?.id ?? "";
+const canReview = isNewsletterReviewer(user);
+const reviewers = getReviewerDisplayList();
+
+const store = await readStore();
+const openDraft = await getOpenDraft();
+const draftHighlights = openDraft ? await getHighlightsByIds(openDraft.highlightIds) : [];
+const pendingHighlights = await getPendingHighlights();
+const newsletters: Newsletter[] = [...(await listNewsletters())].sort(
+	(a, b) => b.newsletterDate.localeCompare(a.newsletterDate) || b.createdAt.localeCompare(a.createdAt),
+);
+const lastExport: ExportRecord | null = store.exports.at(-1) ?? null;
+
+const llmConfig = getLlmConfig();
+const llmConfigured = Boolean(llmConfig.apiKey);
+const nextcloudConfig = getNextcloudConfig();
+const nextcloudConfigured = Boolean(nextcloudConfig);
+const nextcloudMissingEnv = getNextcloudMissingEnv();
+
+const today = todayInBerlin();
+
+const STATUS_LABELS: Record<string, string> = {
+	draft: "Borrador",
+	approved: "Aprobado",
+	sent: "Enviado",
+};
+
+function statusLabel(status: string): string {
+	return STATUS_LABELS[status] ?? status;
+}
+
+function nextcloudStatusLabel(status: string): string {
+	if (status === "ok") return "Sincronizado";
+	if (status === "not_configured") return "No configurado";
+	if (status === "error") return "Error";
+	return status;
+}
+
+const timestampFormatter = new Intl.DateTimeFormat("es", {
+	dateStyle: "medium",
+	timeStyle: "short",
+	timeZone: "Europe/Berlin",
+});
+
+function formatDateTime(iso: string | null | undefined): string {
+	if (!iso) return "—";
+	const date = new Date(iso);
+	if (Number.isNaN(date.getTime())) return iso;
+	return timestampFormatter.format(date);
+}
+
+function safeHref(url: string): string {
+	const trimmed = (url ?? "").trim();
+	return /^https?:\/\//i.test(trimmed) ? trimmed : "#";
+}
+
+interface PendingItemGroup {
+	key: string;
+	newsTitle: string;
+	newsDate: string;
+	source: string;
+	url: string;
+	sectionLabel: string;
+	highlights: Highlight[];
+}
+
+interface PendingBriefGroup {
+	briefDate: string;
+	items: PendingItemGroup[];
+}
+
+const pendingByBrief = new Map<string, Map<string, PendingItemGroup>>();
+for (const highlight of pendingHighlights) {
+	let items = pendingByBrief.get(highlight.briefDate);
+	if (!items) {
+		items = new Map<string, PendingItemGroup>();
+		pendingByBrief.set(highlight.briefDate, items);
+	}
+	const itemKey = `${highlight.url}::${highlight.newsTitle}`;
+	let group = items.get(itemKey);
+	if (!group) {
+		group = {
+			key: itemKey,
+			newsTitle: highlight.newsTitle,
+			newsDate: highlight.newsDate,
+			source: highlight.source,
+			url: highlight.url,
+			sectionLabel: highlight.sectionLabel,
+			highlights: [],
+		};
+		items.set(itemKey, group);
+	}
+	group.highlights.push(highlight);
+}
+const pendingGroups: PendingBriefGroup[] = Array.from(pendingByBrief.entries()).map(
+	([briefDate, items]) => ({
+		briefDate,
+		items: Array.from(items.values()),
+	}),
+);
+
+const initialState = {
+	currentUser: { id: currentId, email: currentEmail },
+	canReview,
+	reviewers,
+	today,
+	llmConfigured,
+	llmModel: llmConfig.model,
+	nextcloudConfigured,
+	nextcloudMissingEnv,
+	pendingHighlights,
+	openDraft,
+	draftHighlights,
+	newsletters,
+	lastExport,
+};
+
+const stateJson = JSON.stringify(initialState)
+	.replace(/</g, "\\u003c")
+	.replace(/&/g, "\\u0026")
+	.replace(/\u2028/g, "\\u2028")
+	.replace(/\u2029/g, "\\u2029");
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="referrer" content="no-referrer" />
+		<title>Boletín semanal · JurisDATA</title>
+		<style>
+			:root {
+				--bg: #0c0b1c;
+				--bg-2: #1c1b40;
+				--surface: #121126;
+				--surface-2: #191735;
+				--border: #35325f;
+				--border-soft: #2a2850;
+				--text: #f1f2f4;
+				--muted: #b9b5d8;
+				--lilac: #baaee9;
+				--purple: #5a42a3;
+				--teal: #34dca2;
+				--danger: #ff8a9a;
+				--danger-border: rgba(255, 110, 130, 0.55);
+				--warn: #f5c26b;
+				--font-head: "Josefin Sans", "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+				--font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+				--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+				--radius: 14px;
+				color-scheme: dark;
+			}
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				margin: 0;
+				min-height: 100vh;
+				color: var(--text);
+				font-family: var(--font-body);
+				font-size: 15px;
+				line-height: 1.55;
+				background:
+					radial-gradient(1100px 520px at 12% -8%, rgba(90, 66, 163, 0.38), transparent 60%),
+					radial-gradient(900px 480px at 92% 4%, rgba(52, 220, 162, 0.1), transparent 58%),
+					linear-gradient(180deg, #12112a 0%, var(--bg) 55%);
+				background-attachment: fixed;
+			}
+			a {
+				color: var(--teal);
+				text-underline-offset: 2px;
+			}
+			a:hover {
+				color: #fff;
+			}
+			:focus-visible {
+				outline: 2px solid var(--teal);
+				outline-offset: 2px;
+				border-radius: 4px;
+			}
+			[hidden] {
+				display: none !important;
+			}
+			.sr-only {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				padding: 0;
+				margin: -1px;
+				overflow: hidden;
+				clip: rect(0, 0, 0, 0);
+				white-space: nowrap;
+				border: 0;
+			}
+			.wrap {
+				width: 100%;
+				max-width: 1180px;
+				margin: 0 auto;
+				padding: 0 clamp(12px, 3vw, 32px);
+			}
+			.top {
+				padding: 30px 0 24px;
+				border-bottom: 1px solid var(--border-soft);
+			}
+			.back {
+				margin: 0 0 18px;
+				font-family: var(--font-mono);
+				font-size: 12px;
+			}
+			.back a {
+				color: var(--lilac);
+				text-decoration: none;
+			}
+			.back a:hover {
+				color: var(--teal);
+			}
+			.kicker {
+				margin: 0 0 10px;
+				font-family: var(--font-mono);
+				font-size: 12px;
+				letter-spacing: 0.16em;
+				color: var(--teal);
+				text-transform: uppercase;
+			}
+			h1 {
+				margin: 0;
+				font-family: var(--font-head);
+				font-weight: 700;
+				font-size: clamp(32px, 5vw, 52px);
+				line-height: 1.04;
+				letter-spacing: 0.005em;
+				color: #fff;
+			}
+			.subtitle {
+				margin: 12px 0 16px;
+				max-width: 72ch;
+				color: var(--muted);
+				font-size: 15px;
+			}
+			.meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+			}
+			.meta--small {
+				margin: 0 0 8px;
+				gap: 6px;
+			}
+			.badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				padding: 5px 11px;
+				border: 1px solid var(--border);
+				border-radius: 999px;
+				background: rgba(25, 23, 53, 0.85);
+				font-family: var(--font-mono);
+				font-size: 12px;
+				color: var(--lilac);
+				white-space: normal;
+				max-width: 100%;
+				overflow-wrap: anywhere;
+			}
+			.badge--lock {
+				border-color: rgba(52, 220, 162, 0.45);
+				color: var(--teal);
+			}
+			.meta--small .badge {
+				font-size: 11px;
+				padding: 3px 9px;
+				white-space: normal;
+			}
+			main {
+				display: grid;
+				gap: 24px;
+				padding-top: 26px;
+				padding-bottom: 36px;
+			}
+			.section {
+				min-width: 0;
+				padding: 18px 18px 16px;
+				border: 1px solid var(--border);
+				border-radius: var(--radius);
+				background: linear-gradient(180deg, rgba(35, 33, 79, 0.82), rgba(16, 15, 36, 0.92));
+				box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+			}
+			.section-head {
+				display: flex;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 12px;
+				flex-wrap: wrap;
+				margin-bottom: 12px;
+			}
+			.section-title {
+				display: flex;
+				align-items: baseline;
+				gap: 12px;
+				flex-wrap: wrap;
+				min-width: 0;
+			}
+			.sec-num {
+				font-family: var(--font-mono);
+				font-size: 12px;
+				color: var(--teal);
+				letter-spacing: 0.12em;
+			}
+			.section h2 {
+				margin: 0;
+				font-family: var(--font-head);
+				font-weight: 700;
+				font-size: clamp(22px, 2.2vw, 30px);
+				line-height: 1.1;
+				color: #fff;
+				letter-spacing: 0.008em;
+			}
+			.section h3 {
+				margin: 16px 0 8px;
+				font-family: var(--font-head);
+				font-weight: 700;
+				font-size: 19px;
+				line-height: 1.15;
+				color: #fff;
+			}
+			.sec-count {
+				font-family: var(--font-mono);
+				font-size: 12px;
+				color: var(--muted);
+			}
+			.status {
+				margin: 0;
+				padding: 10px 14px;
+				border: 1px solid transparent;
+				border-radius: 10px;
+				font-size: 14px;
+				overflow-wrap: anywhere;
+			}
+			.status:empty {
+				display: none;
+			}
+			.status--ok {
+				border-color: rgba(52, 220, 162, 0.5);
+				background: rgba(52, 220, 162, 0.1);
+				color: #d9f7ec;
+			}
+			.status--error {
+				border-color: var(--danger-border);
+				background: rgba(255, 110, 130, 0.1);
+				color: #ffd9df;
+			}
+			.status--warn {
+				border-color: rgba(245, 194, 107, 0.5);
+				background: rgba(245, 194, 107, 0.1);
+				color: #ffe8c2;
+			}
+			.notice {
+				padding: 14px 16px;
+				border: 1px solid rgba(186, 174, 233, 0.45);
+				border-radius: 12px;
+				background: rgba(90, 66, 163, 0.18);
+			}
+			.notice p {
+				margin: 0;
+			}
+			.notice-sub {
+				margin-top: 6px;
+				font-family: var(--font-mono);
+				font-size: 12px;
+				color: var(--lilac);
+				overflow-wrap: anywhere;
+			}
+			.empty {
+				margin: 0;
+				padding: 16px;
+				border: 1px dashed var(--border);
+				border-radius: 10px;
+				color: var(--muted);
+				font-size: 14px;
+			}
+			.hint {
+				margin: 10px 0 0;
+				color: var(--muted);
+				font-size: 13px;
+			}
+			.note {
+				margin: 10px 0 0;
+				padding: 10px 12px;
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				background: rgba(18, 17, 38, 0.7);
+				color: var(--muted);
+				font-size: 13px;
+			}
+			.note--warn {
+				border-color: rgba(245, 194, 107, 0.45);
+				background: rgba(245, 194, 107, 0.08);
+				color: #ffe8c2;
+			}
+			.pill {
+				display: inline-flex;
+				align-items: center;
+				padding: 4px 10px;
+				border: 1px solid var(--border);
+				border-radius: 999px;
+				font-family: var(--font-mono);
+				font-size: 11.5px;
+				white-space: nowrap;
+			}
+			.pill--draft {
+				border-color: rgba(186, 174, 233, 0.55);
+				background: rgba(90, 66, 163, 0.2);
+				color: var(--lilac);
+			}
+			.pill--approved {
+				border-color: rgba(52, 220, 162, 0.55);
+				background: rgba(52, 220, 162, 0.1);
+				color: var(--teal);
+			}
+			.pill--sent {
+				border-color: rgba(52, 220, 162, 0.8);
+				background: var(--teal);
+				color: #062819;
+			}
+			.pill--ok {
+				border-color: rgba(52, 220, 162, 0.55);
+				background: rgba(52, 220, 162, 0.1);
+				color: var(--teal);
+			}
+			.pill--error {
+				border-color: var(--danger-border);
+				background: rgba(255, 110, 130, 0.08);
+				color: var(--danger);
+			}
+			.pending-groups {
+				display: grid;
+				gap: 18px;
+			}
+			.brief-group {
+				min-width: 0;
+			}
+			.brief-date {
+				margin: 0 0 8px;
+				font-family: var(--font-head);
+				font-size: 19px;
+				color: #fff;
+			}
+			.brief-iso {
+				font-family: var(--font-mono);
+				font-size: 11px;
+				font-weight: 400;
+				color: var(--muted);
+			}
+			.news-item {
+				min-width: 0;
+				margin: 0 0 10px;
+				padding: 14px;
+				border: 1px solid var(--border-soft);
+				border-radius: 12px;
+				background: linear-gradient(180deg, #16152f, #100f24);
+			}
+			.news-head h4 {
+				margin: 0 0 8px;
+				font-family: var(--font-head);
+				font-size: 20px;
+				font-weight: 700;
+				line-height: 1.18;
+				color: #fff;
+				overflow-wrap: anywhere;
+			}
+			.source-line {
+				margin: 0 0 10px;
+				font-size: 13px;
+				color: var(--muted);
+				overflow-wrap: anywhere;
+			}
+			.source-line a {
+				word-break: break-word;
+			}
+			.hl-card {
+				margin: 8px 0 0;
+				padding: 10px 12px;
+				border: 1px solid rgba(52, 220, 162, 0.22);
+				border-radius: 10px;
+				background: rgba(52, 220, 162, 0.05);
+			}
+			.hl-card blockquote {
+				margin: 0;
+				padding: 2px 0 2px 12px;
+				border-left: 2px solid var(--teal);
+				color: #d9f7ec;
+				font-size: 14px;
+				overflow-wrap: anywhere;
+			}
+			.hl-foot {
+				margin-top: 8px;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 8px;
+			}
+			.hl-by {
+				font-family: var(--font-mono);
+				font-size: 11.5px;
+				color: var(--muted);
+				overflow-wrap: anywhere;
+			}
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				min-height: 42px;
+				padding: 9px 16px;
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				background: rgba(18, 17, 38, 0.85);
+				color: var(--text);
+				font-family: var(--font-body);
+				font-size: 14px;
+				font-weight: 500;
+				line-height: 1.2;
+				text-align: center;
+				text-decoration: none;
+				cursor: pointer;
+				transition:
+					border-color 0.15s,
+					background-color 0.15s,
+					color 0.15s;
+			}
+			.btn:hover:not(:disabled) {
+				border-color: var(--teal);
+				color: #fff;
+			}
+			.btn:disabled {
+				opacity: 0.45;
+				cursor: not-allowed;
+			}
+			.btn--primary {
+				background: var(--teal);
+				border-color: var(--teal);
+				color: #062819;
+				font-weight: 600;
+			}
+			.btn--primary:hover:not(:disabled) {
+				background: #5ae8b9;
+				border-color: #5ae8b9;
+				color: #041d12;
+			}
+			.btn--secondary {
+				border-color: rgba(186, 174, 233, 0.5);
+				color: var(--lilac);
+			}
+			.btn--secondary:hover:not(:disabled) {
+				border-color: var(--teal);
+				color: var(--teal);
+			}
+			.btn--ghost {
+				border-color: var(--border-soft);
+				background: transparent;
+				color: var(--lilac);
+			}
+			.btn--danger {
+				border-color: var(--danger-border);
+				background: rgba(255, 110, 130, 0.08);
+				color: var(--danger);
+			}
+			.btn--danger:hover:not(:disabled) {
+				border-color: var(--danger);
+				color: #ffd0d8;
+			}
+			.btn--sm {
+				min-height: 34px;
+				padding: 6px 11px;
+				border-radius: 8px;
+				font-size: 12.5px;
+			}
+			.facts {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+				gap: 10px 16px;
+				margin: 12px 0 0;
+			}
+			.fact {
+				min-width: 0;
+				padding: 10px 12px;
+				border: 1px solid var(--border-soft);
+				border-radius: 10px;
+				background: rgba(12, 11, 28, 0.45);
+			}
+			.fact dt {
+				margin: 0 0 3px;
+				font-family: var(--font-mono);
+				font-size: 10.5px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+			.fact dd {
+				margin: 0;
+				font-size: 14px;
+				color: #e8e6f7;
+				overflow-wrap: anywhere;
+			}
+			.fact code {
+				font-family: var(--font-mono);
+				font-size: 12px;
+				color: var(--lilac);
+				overflow-wrap: anywhere;
+			}
+			.muted {
+				color: var(--muted);
+				font-size: 12px;
+			}
+			.error-text {
+				color: #ffc1cb;
+			}
+			.included {
+				margin: 12px 0 0;
+				padding: 10px 12px;
+				border: 1px solid var(--border-soft);
+				border-radius: 10px;
+				background: rgba(12, 11, 28, 0.35);
+			}
+			.included summary {
+				cursor: pointer;
+				font-family: var(--font-mono);
+				font-size: 12px;
+				color: var(--lilac);
+			}
+			.included-list {
+				list-style: none;
+				margin: 10px 0 0;
+				padding: 0;
+				display: grid;
+				gap: 10px;
+			}
+			.included-list li {
+				min-width: 0;
+				padding: 10px;
+				border: 1px solid var(--border-soft);
+				border-radius: 8px;
+				background: rgba(18, 17, 38, 0.6);
+			}
+			.inc-title {
+				display: block;
+				font-weight: 600;
+				color: #fff;
+				font-size: 14px;
+				overflow-wrap: anywhere;
+			}
+			.inc-date {
+				display: block;
+				margin: 2px 0 6px;
+				font-family: var(--font-mono);
+				font-size: 11px;
+				color: var(--muted);
+			}
+			.included-list blockquote {
+				margin: 0;
+				padding-left: 10px;
+				border-left: 2px solid var(--teal);
+				font-size: 13px;
+				color: #d9f7ec;
+				overflow-wrap: anywhere;
+			}
+			.draft-form {
+				margin-top: 16px;
+			}
+			.field {
+				margin: 0 0 12px;
+			}
+			.field-label {
+				display: block;
+				margin: 0 0 5px;
+				font-family: var(--font-mono);
+				font-size: 11.5px;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+			input[type="text"],
+			input[type="date"],
+			textarea {
+				width: 100%;
+				min-height: 42px;
+				padding: 10px 12px;
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				background: #0e0d22;
+				color: var(--text);
+				font-family: var(--font-body);
+				font-size: 14px;
+				line-height: 1.5;
+			}
+			textarea {
+				resize: vertical;
+				min-height: 96px;
+			}
+			input::placeholder,
+			textarea::placeholder {
+				color: #8b87b3;
+			}
+			input[type="date"] {
+				max-width: 220px;
+			}
+			.pildoras-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin: 16px 0 8px;
+			}
+			.pildoras-head h3 {
+				margin: 0;
+			}
+			.pildoras-list {
+				display: grid;
+				gap: 12px;
+			}
+			.pildora-card {
+				min-width: 0;
+				padding: 14px;
+				border: 1px solid var(--border-soft);
+				border-radius: 12px;
+				background: linear-gradient(180deg, #16152f, #100f24);
+			}
+			.pildora-card-head {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin-bottom: 6px;
+			}
+			.pildora-index {
+				font-family: var(--font-mono);
+				font-size: 11.5px;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--teal);
+			}
+			.pildora-card .field-label {
+				margin-top: 10px;
+			}
+			.pildoras-readonly {
+				margin-top: 16px;
+			}
+			.pildora-list {
+				list-style: none;
+				margin: 8px 0 0;
+				padding: 0;
+				display: grid;
+				gap: 10px;
+			}
+			.pildora-item {
+				min-width: 0;
+				padding: 14px;
+				border: 1px solid var(--border-soft);
+				border-radius: 12px;
+				background: linear-gradient(180deg, #16152f, #100f24);
+			}
+			.pildora-item h4 {
+				margin: 0 0 6px;
+				font-family: var(--font-head);
+				font-size: 18px;
+				font-weight: 700;
+				color: #fff;
+				overflow-wrap: anywhere;
+			}
+			.pildora-item p {
+				margin: 0;
+				color: #dddaf0;
+				font-size: 14px;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 14px;
+			}
+			.approval-box {
+				margin-top: 20px;
+				padding: 14px;
+				border: 1px solid rgba(52, 220, 162, 0.35);
+				border-radius: 12px;
+				background: rgba(52, 220, 162, 0.05);
+			}
+			.approval-box h3 {
+				margin: 0 0 4px;
+			}
+			.approval-box .field {
+				margin-top: 12px;
+			}
+			.table-wrap {
+				max-width: 100%;
+				overflow-x: auto;
+				border: 1px solid var(--border-soft);
+				border-radius: 10px;
+			}
+			.history-table {
+				width: 100%;
+				min-width: 780px;
+				border-collapse: collapse;
+				font-size: 13.5px;
+			}
+			.history-table th,
+			.history-table td {
+				padding: 10px 12px;
+				text-align: left;
+				vertical-align: top;
+				border-bottom: 1px solid var(--border-soft);
+				overflow-wrap: anywhere;
+			}
+			.history-table thead th {
+				font-family: var(--font-mono);
+				font-size: 11px;
+				font-weight: 500;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--muted);
+				background: rgba(18, 17, 38, 0.8);
+				white-space: nowrap;
+			}
+			.history-table tbody tr:last-child th,
+			.history-table tbody tr:last-child td {
+				border-bottom: 0;
+			}
+			.history-table tbody th {
+				font-weight: 500;
+				color: #fff;
+			}
+			.history-table .cell-note {
+				display: block;
+				margin-top: 4px;
+				font-size: 12px;
+				color: var(--muted);
+			}
+			.foot {
+				padding: 20px 0 40px;
+				border-top: 1px solid var(--border-soft);
+				color: var(--muted);
+				font-family: var(--font-mono);
+				font-size: 11.5px;
+			}
+			.foot p {
+				margin: 0;
+			}
+			@media (max-width: 640px) {
+				.top {
+					padding-top: 22px;
+				}
+				.section {
+					padding: 14px 12px;
+				}
+				.news-item,
+				.pildora-card,
+				.pildora-item {
+					padding: 12px;
+				}
+				.facts {
+					grid-template-columns: 1fr;
+				}
+			}
+			@media (max-width: 420px) {
+				.actions .btn {
+					width: 100%;
+				}
+				input[type="date"] {
+					max-width: 100%;
+				}
+				.pildora-card-head {
+					align-items: flex-start;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+				*,
+				*::before,
+				*::after {
+					transition-duration: 0.01ms !important;
+					animation-duration: 0.01ms !important;
+					animation-iteration-count: 1 !important;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header class="top">
+			<div class="wrap">
+				<nav class="back" aria-label="Volver">
+					<a href="/daily-brief">← Volver al resumen diario</a>
+				</nav>
+				<p class="kicker">JURISDATA // BOLETÍN SEMANAL</p>
+				<h1>Boletín semanal</h1>
+				<p class="subtitle">
+					Flujo editorial: resaltados del daily brief → píldoras con IA → revisión humana → aprobación → envío.
+				</p>
+				<div class="meta">
+					<span class="badge badge--lock">Privado</span>
+					<span class="badge">{currentEmail || currentId || "Usuario"} · {canReview ? "Revisor" : "Solo lectura"}</span>
+					<span class="badge">Hoy: {formatDateShortEs(today)}</span>
+				</div>
+			</div>
+		</header>
+
+		<main class="wrap" id="main">
+			<div id="nl-status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+
+			{
+				!canReview && (
+					<section class="notice" aria-label="Aviso de permisos">
+						<p>
+							<strong>Solo los revisores autorizados pueden editar y aprobar el boletín.</strong>
+						</p>
+						<p class="notice-sub">
+							Revisores autorizados: {reviewers.length > 0 ? reviewers.join(", ") : "No hay revisores configurados."}
+						</p>
+					</section>
+				)
+			}
+
+			<section class="section" aria-labelledby="pending-title">
+				<div class="section-head">
+					<div class="section-title">
+						<span class="sec-num">01</span>
+						<h2 id="pending-title">Resaltados pendientes</h2>
+					</div>
+					<span class="sec-count">
+						{pendingHighlights.length} {pendingHighlights.length === 1 ? "resaltado" : "resaltados"}
+					</span>
+				</div>
+
+				{
+					pendingHighlights.length === 0 ? (
+						<p class="empty">No hay resaltados pendientes.</p>
+					) : (
+						<div class="pending-groups">
+							{pendingGroups.map((group) => (
+								<section class="brief-group" aria-label={`Resaltados del brief ${group.briefDate}`}>
+									<h3 class="brief-date">
+										Brief del {formatDateLongEs(group.briefDate)}{" "}
+										<span class="brief-iso">({group.briefDate})</span>
+									</h3>
+									{group.items.map((item) => (
+										<article class="news-item">
+											<header class="news-head">
+												<h4>{item.newsTitle}</h4>
+												<div class="meta meta--small">
+													<span class="badge">{item.sectionLabel}</span>
+													<span class="badge">Noticia: {formatDateShortEs(item.newsDate)}</span>
+													<span class="badge">Brief: {formatDateShortEs(group.briefDate)}</span>
+												</div>
+											</header>
+											<p class="source-line">
+												Fuente:{" "}
+												<a href={safeHref(item.url)} target="_blank" rel="noopener noreferrer">
+													{item.source || item.url}
+												</a>
+											</p>
+											{item.highlights.map((h) => (
+												<div class="hl-card">
+													<blockquote>{h.highlightedText}</blockquote>
+													<div class="hl-foot">
+														<span class="hl-by">
+															Resaltado por {h.createdBy}
+															{h.createdAt ? ` · ${formatDateTime(h.createdAt)}` : ""} · Brief:{" "}
+															{formatDateShortEs(h.briefDate)}
+														</span>
+														<button
+															type="button"
+															class="btn btn--danger btn--sm"
+															data-action="delete-highlight"
+															data-id={h.id}
+															aria-label={`Eliminar resaltado de ${h.newsTitle}`}
+														>
+															Eliminar
+														</button>
+													</div>
+												</div>
+											))}
+										</article>
+									))}
+								</section>
+							))}
+						</div>
+					)
+				}
+			</section>
+
+			<section class="section" aria-labelledby="draft-title">
+				<div class="section-head">
+					<div class="section-title">
+						<span class="sec-num">02</span>
+						<h2 id="draft-title">Borrador actual</h2>
+					</div>
+					{openDraft && <span class={`pill pill--${openDraft.status}`}>{statusLabel(openDraft.status)}</span>}
+				</div>
+
+				{
+					!openDraft ? (
+						<div class="draft-empty">
+							<p class="empty">No hay un borrador abierto.</p>
+							{pendingHighlights.length === 0 ? (
+								<p class="hint">
+									Aún no hay resaltados pendientes. Resalta fragmentos en el{" "}
+									<a href="/daily-brief">resumen diario</a> para poder generar un boletín.
+								</p>
+							) : canReview ? (
+								<>
+									<p class="hint">
+										Hay {pendingHighlights.length}{" "}
+										{pendingHighlights.length === 1 ? "resaltado pendiente" : "resaltados pendientes"} listos
+										para convertirse en un borrador.
+									</p>
+									{!llmConfigured && (
+										<p class="note note--warn">
+											La generación con IA no está configurada (falta NEWSLETTER_LLM_API_KEY). Puedes crear un
+											borrador manual y redactar las píldoras a mano.
+										</p>
+									)}
+									<div class="actions">
+										<button
+											type="button"
+											class="btn btn--primary"
+											data-action="generate-create"
+											disabled={!llmConfigured || pendingHighlights.length === 0}
+										>
+											Generar píldoras con IA
+										</button>
+										<button
+											type="button"
+											class="btn btn--secondary"
+											data-action="generate-manual"
+											disabled={pendingHighlights.length === 0}
+										>
+											Crear borrador manual
+										</button>
+									</div>
+								</>
+							) : (
+								<p class="hint">
+									Los revisores crearán el borrador a partir de los resaltados pendientes cuando estén listos.
+								</p>
+							)}
+						</div>
+					) : (
+						<>
+							<dl class="facts">
+								<div class="fact">
+									<dt>Estado</dt>
+									<dd>{statusLabel(openDraft.status)}</dd>
+								</div>
+								<div class="fact">
+									<dt>Fecha del boletín</dt>
+									<dd>
+										{formatDateLongEs(openDraft.newsletterDate)}{" "}
+										<span class="muted">({openDraft.newsletterDate})</span>
+									</dd>
+								</div>
+								<div class="fact">
+									<dt>Semana</dt>
+									<dd>{openDraft.week}</dd>
+								</div>
+								<div class="fact">
+									<dt>Fechas de briefs</dt>
+									<dd>
+										{openDraft.briefDates.length > 0
+											? openDraft.briefDates.map((date) => formatDateShortEs(date)).join(", ")
+											: "—"}
+									</dd>
+								</div>
+								<div class="fact">
+									<dt>Generado</dt>
+									<dd>{formatDateTime(openDraft.generatedAt)}</dd>
+								</div>
+								<div class="fact">
+									<dt>Generado por</dt>
+									<dd>{openDraft.generatedBy}</dd>
+								</div>
+								<div class="fact">
+									<dt>Modelo</dt>
+									<dd>{openDraft.model ?? "Sin IA (manual)"}</dd>
+								</div>
+								<div class="fact">
+									<dt>Creado</dt>
+									<dd>{formatDateTime(openDraft.createdAt)}</dd>
+								</div>
+								<div class="fact">
+									<dt>Última actualización</dt>
+									<dd>{formatDateTime(openDraft.updatedAt)}</dd>
+								</div>
+								<div class="fact">
+									<dt>Editado por</dt>
+									<dd>
+										{openDraft.editedBy
+											? `${openDraft.editedBy}${openDraft.editedAt ? ` · ${formatDateTime(openDraft.editedAt)}` : ""}`
+											: "Sin ediciones"}
+									</dd>
+								</div>
+								{openDraft.approvedBy && (
+									<div class="fact">
+										<dt>Aprobado por</dt>
+										<dd>
+											{openDraft.approvedBy}
+											{openDraft.approvedAt ? ` el ${formatDateTime(openDraft.approvedAt)}` : ""}
+										</dd>
+									</div>
+								)}
+								{openDraft.approvedNote && (
+									<div class="fact">
+										<dt>Nota de aprobación</dt>
+										<dd>{openDraft.approvedNote}</dd>
+									</div>
+								)}
+								{openDraft.sentAt && (
+									<div class="fact">
+										<dt>Enviado</dt>
+										<dd>{formatDateTime(openDraft.sentAt)}</dd>
+									</div>
+								)}
+							</dl>
+
+							{draftHighlights.length > 0 && (
+								<details class="included">
+									<summary>Resaltados incluidos ({draftHighlights.length})</summary>
+									<ul class="included-list">
+										{draftHighlights.map((h) => (
+											<li>
+												<span class="inc-title">{h.newsTitle}</span>
+												<span class="inc-date">
+													Noticia: {formatDateShortEs(h.newsDate)} · Brief: {formatDateShortEs(h.briefDate)}
+												</span>
+												<blockquote>{h.highlightedText}</blockquote>
+											</li>
+										))}
+									</ul>
+								</details>
+							)}
+
+							{canReview && openDraft.status === "draft" ? (
+								<form id="draft-form" class="draft-form" data-draft-id={openDraft.id} novalidate>
+									<div class="field">
+										<label class="field-label" for="newsletter-date">Fecha del boletín</label>
+										<input
+											type="date"
+											id="newsletter-date"
+											name="newsletterDate"
+											value={openDraft.newsletterDate}
+											required
+										/>
+									</div>
+
+									<div class="pildoras-head">
+										<h3>Píldoras</h3>
+										<button type="button" class="btn btn--ghost btn--sm" data-action="add-pildora">
+											Añadir píldora
+										</button>
+									</div>
+
+									<div id="pildoras-list" class="pildoras-list">
+										{openDraft.pildoras.map((p, index) => (
+											<div class="pildora-card" data-pildora-card data-pildora-id={p.id}>
+												<div class="pildora-card-head">
+													<span class="pildora-index" data-pildora-index>
+														Píldora {index + 1}
+													</span>
+													<button
+														type="button"
+														class="btn btn--danger btn--sm"
+														data-action="remove-pildora"
+														aria-label={`Eliminar píldora ${index + 1}`}
+													>
+														Eliminar píldora
+													</button>
+												</div>
+												<label class="field-label" for={`pildora-title-${index}`}>
+													Título
+												</label>
+												<input
+													type="text"
+													id={`pildora-title-${index}`}
+													data-field="title"
+													value={p.title}
+													maxlength="300"
+													autocomplete="off"
+												/>
+												<label class="field-label" for={`pildora-body-${index}`}>
+													Contenido
+												</label>
+												<textarea id={`pildora-body-${index}`} data-field="body" rows="6">{p.body}</textarea>
+											</div>
+										))}
+									</div>
+
+									{openDraft.pildoras.length === 0 && (
+										<p class="hint">
+											Este borrador no tiene píldoras. Usa «Añadir píldora» o «Regenerar con IA» para crear
+											contenido.
+										</p>
+									)}
+
+									<div class="actions">
+										<button type="submit" class="btn btn--primary">Guardar cambios</button>
+										<button
+											type="button"
+											class="btn btn--secondary"
+											data-action="regenerate"
+											data-draft-id={openDraft.id}
+											disabled={!llmConfigured}
+										>
+											Regenerar con IA
+										</button>
+									</div>
+
+									{!llmConfigured ? (
+										<p class="note note--warn">
+											La IA no está configurada (falta NEWSLETTER_LLM_API_KEY). «Regenerar con IA» está
+											deshabilitado.
+										</p>
+									) : (
+										<p class="hint">
+											«Regenerar con IA» reemplaza las píldoras actuales y descarta los cambios sin guardar.
+										</p>
+									)}
+								</form>
+							) : (
+								<div class="pildoras-readonly">
+									<h3>Píldoras</h3>
+									{openDraft.pildoras.length === 0 ? (
+										<p class="empty">El borrador aún no tiene píldoras.</p>
+									) : (
+										<ol class="pildora-list">
+											{openDraft.pildoras.map((p) => (
+												<li class="pildora-item">
+													<h4>{p.title}</h4>
+													<p>{p.body}</p>
+												</li>
+											))}
+										</ol>
+									)}
+								</div>
+							)}
+
+							{canReview && openDraft.status === "draft" && (
+								<section class="approval-box" aria-labelledby="approval-title">
+									<h3 id="approval-title">Aprobar boletín</h3>
+									<p class="hint">
+										Al aprobar, el boletín quedará listo para el sistema de envío. Guarda los cambios antes de
+										aprobar.
+									</p>
+									<div class="field">
+										<label class="field-label" for="approval-note">Nota de aprobación (opcional)</label>
+										<textarea
+											id="approval-note"
+											rows="2"
+											maxlength="500"
+											placeholder="Comentario para el historial del boletín"
+										></textarea>
+									</div>
+									<div class="actions">
+										<button
+											type="button"
+											class="btn btn--primary"
+											data-action="approve"
+											data-draft-id={openDraft.id}
+											disabled={openDraft.pildoras.length === 0}
+										>
+											Aprobar boletín
+										</button>
+									</div>
+									{openDraft.pildoras.length === 0 && (
+										<p class="hint">
+											Agrega al menos una píldora con título y texto, guarda los cambios y luego aprueba.
+										</p>
+									)}
+									<p class="note note--warn" id="unsaved-hint" hidden>
+										Tienes cambios sin guardar en el borrador. Guarda los cambios antes de aprobar.
+									</p>
+								</section>
+							)}
+						</>
+					)
+				}
+			</section>
+
+			<section class="section" aria-labelledby="export-title">
+				<div class="section-head">
+					<div class="section-title">
+						<span class="sec-num">03</span>
+						<h2 id="export-title">Estado de exportación</h2>
+					</div>
+					{
+						lastExport && (
+							<span class={`pill ${lastExport.ok ? "pill--ok" : "pill--error"}`}>
+								{lastExport.ok ? "Correcta" : "Con errores"}
+							</span>
+						)
+					}
+				</div>
+
+				{
+					!nextcloudConfigured && (
+						<p class="note note--warn">
+							Configura NEXTCLOUD_URL, NEXTCLOUD_USER, NEXTCLOUD_APP_PASSWORD para activar la sincronización
+							con Nextcloud.
+							{nextcloudMissingEnv.length > 0 ? ` Faltan: ${nextcloudMissingEnv.join(", ")}.` : ""}
+						</p>
+					)
+				}
+
+				{
+					lastExport ? (
+						<dl class="facts">
+							<div class="fact">
+								<dt>Última exportación</dt>
+								<dd>{formatDateTime(lastExport.at)}</dd>
+							</div>
+							<div class="fact">
+								<dt>Resultado</dt>
+								<dd>{lastExport.ok ? "Correcta" : "Con errores"}</dd>
+							</div>
+							<div class="fact">
+								<dt>Nextcloud</dt>
+								<dd>{nextcloudStatusLabel(lastExport.nextcloud)}</dd>
+							</div>
+							{lastExport.nextcloudPath && (
+								<div class="fact">
+									<dt>Ruta en Nextcloud</dt>
+									<dd>
+										<code>{lastExport.nextcloudPath}</code>
+									</dd>
+								</div>
+							)}
+							{lastExport.localPath && (
+								<div class="fact">
+									<dt>Archivo local</dt>
+									<dd>
+										<code>{lastExport.localPath}</code>
+									</dd>
+								</div>
+							)}
+							{lastExport.error && (
+								<div class="fact">
+									<dt>Error</dt>
+									<dd class="error-text">{lastExport.error}</dd>
+								</div>
+							)}
+						</dl>
+					) : (
+						<p class="empty">Aún no se ha registrado ninguna exportación.</p>
+					)
+				}
+
+				{
+					canReview && (
+						<div class="actions">
+							<button type="button" class="btn btn--secondary" data-action="retry-export">
+								Reintentar exportación
+							</button>
+						</div>
+					)
+				}
+			</section>
+
+			<section class="section" aria-labelledby="history-title">
+				<div class="section-head">
+					<div class="section-title">
+						<span class="sec-num">04</span>
+						<h2 id="history-title">Historial de boletines</h2>
+					</div>
+					<span class="sec-count">
+						{newsletters.length} {newsletters.length === 1 ? "boletín" : "boletines"}
+					</span>
+				</div>
+
+				{
+					newsletters.length === 0 ? (
+						<p class="empty">Aún no hay boletines registrados.</p>
+					) : (
+						<div class="table-wrap" role="region" aria-label="Historial de boletines" tabindex="0">
+							<table class="history-table">
+								<caption class="sr-only">Historial de boletines semanales</caption>
+								<thead>
+									<tr>
+										<th scope="col">Fecha</th>
+										<th scope="col">Semana</th>
+										<th scope="col">Estado</th>
+										<th scope="col">Píldoras</th>
+										<th scope="col">Aprobación</th>
+										<th scope="col">Envío</th>
+										<th scope="col">JSON</th>
+									</tr>
+								</thead>
+								<tbody>
+									{newsletters.map((newsletter) => (
+										<tr>
+											<th scope="row">
+												{formatDateShortEs(newsletter.newsletterDate)}{" "}
+												<span class="muted">({newsletter.newsletterDate})</span>
+											</th>
+											<td>{newsletter.week}</td>
+											<td>
+												<span class={`pill pill--${newsletter.status}`}>
+													{statusLabel(newsletter.status)}
+												</span>
+											</td>
+											<td>{newsletter.pildoras.length}</td>
+											<td>
+												{newsletter.approvedBy ? (
+													<span>
+														Aprobado por {newsletter.approvedBy}
+														{newsletter.approvedAt
+															? ` el ${formatDateTime(newsletter.approvedAt)}`
+															: ""}
+													</span>
+												) : (
+													<span class="muted">—</span>
+												)}
+												{newsletter.approvedNote && (
+													<span class="cell-note">Nota: {newsletter.approvedNote}</span>
+												)}
+											</td>
+											<td>{newsletter.sentAt ? formatDateTime(newsletter.sentAt) : <span class="muted">—</span>}</td>
+											<td>
+												{canReview && newsletter.status !== "draft" ? (
+													<a
+														href={`/api/newsletter/approved?id=${encodeURIComponent(newsletter.id)}`}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														Ver JSON
+													</a>
+												) : (
+													<span class="muted">—</span>
+												)}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+						</div>
+					)
+				}
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="wrap">
+				<p>JurisDATA · Boletín semanal privado · Zona horaria Europe/Berlin</p>
+			</div>
+		</footer>
+
+		<template id="pildora-template">
+			<div class="pildora-card" data-pildora-card data-pildora-id="">
+				<div class="pildora-card-head">
+					<span class="pildora-index" data-pildora-index>Píldora</span>
+					<button
+						type="button"
+						class="btn btn--danger btn--sm"
+						data-action="remove-pildora"
+						aria-label="Eliminar píldora"
+					>
+						Eliminar píldora
+					</button>
+				</div>
+				<label class="field-label" data-label="title">Título</label>
+				<input type="text" data-field="title" maxlength="300" autocomplete="off" />
+				<label class="field-label" data-label="body">Contenido</label>
+				<textarea data-field="body" rows="6"></textarea>
+			</div>
+		</template>
+
+		<script is:inline type="application/json" id="nl-state" set:html={stateJson}></script>
+
+		<script is:inline>
+			(function () {
+				"use strict";
+
+				var FLASH_KEY = "jurisdata-newsletter-flash";
+				var newPildoraCounter = 0;
+
+				function readState() {
+					var el = document.getElementById("nl-state");
+					if (!el) return {};
+					try {
+						return JSON.parse(el.textContent || "{}");
+					} catch (error) {
+						return {};
+					}
+				}
+
+				var state = readState();
+
+				function statusRegion() {
+					return document.getElementById("nl-status");
+				}
+
+				function setStatus(message, kind) {
+					var el = statusRegion();
+					if (!el) return;
+					el.textContent = message;
+					el.className = "status" + (kind ? " status--" + kind : "");
+				}
+
+				function flashAndReload(message, kind) {
+					try {
+						sessionStorage.setItem(
+							FLASH_KEY,
+							JSON.stringify({ message: message, kind: kind || "ok" }),
+						);
+					} catch (error) {
+						/* sessionStorage may be unavailable */
+					}
+					window.location.reload();
+				}
+
+				function showPendingFlash() {
+					try {
+						var raw = sessionStorage.getItem(FLASH_KEY);
+						if (!raw) return;
+						sessionStorage.removeItem(FLASH_KEY);
+						var data = JSON.parse(raw);
+						if (data && typeof data.message === "string") {
+							setStatus(data.message, data.kind);
+						}
+					} catch (error) {
+						/* ignore corrupted flash data */
+					}
+				}
+
+				async function fetchJson(url, options) {
+					var opts = options || {};
+					var method = opts.method || "GET";
+					var headers = { Accept: "application/json" };
+					var body = opts.body;
+					if (body !== undefined && body !== null) {
+						headers["Content-Type"] = "application/json";
+						if (typeof body !== "string") body = JSON.stringify(body);
+					}
+					var response;
+					try {
+						response = await fetch(url, {
+							method: method,
+							headers: headers,
+							body: body,
+							credentials: "same-origin",
+						});
+					} catch (networkError) {
+						throw new Error("No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.");
+					}
+					var text = await response.text();
+					var data = null;
+					if (text) {
+						try {
+							data = JSON.parse(text);
+						} catch (parseError) {
+							data = null;
+						}
+					}
+					if (!response.ok) {
+						var message =
+							data && typeof data.error === "string" && data.error
+								? data.error
+								: "Error del servidor (" + response.status + ").";
+						var error = new Error(message);
+						error.status = response.status;
+						error.data = data;
+						throw error;
+					}
+					if (!data || typeof data !== "object") {
+						throw new Error("La respuesta del servidor no es JSON válido.");
+					}
+					return data;
+				}
+
+				async function withBusy(button, task) {
+					if (button) {
+						button.disabled = true;
+						button.setAttribute("aria-busy", "true");
+					}
+					try {
+						await task();
+					} catch (error) {
+						setStatus(
+							error && error.message ? error.message : "No se pudo completar la acción.",
+							"error",
+						);
+					} finally {
+						if (button) {
+							button.disabled = false;
+							button.removeAttribute("aria-busy");
+						}
+					}
+				}
+
+				function nextPildoraId() {
+					newPildoraCounter += 1;
+					var random = "";
+					try {
+						if (window.crypto && typeof window.crypto.randomUUID === "function") {
+							random = window.crypto.randomUUID();
+						}
+					} catch (error) {
+						random = "";
+					}
+					if (!random) random = String(Date.now()) + "-" + String(newPildoraCounter);
+					return "p_" + random;
+				}
+
+				function renumberPildoras() {
+					var cards = document.querySelectorAll("#pildoras-list [data-pildora-card]");
+					Array.prototype.forEach.call(cards, function (card, index) {
+						var number = index + 1;
+						var indexLabel = card.querySelector("[data-pildora-index]");
+						if (indexLabel) indexLabel.textContent = "Píldora " + String(number);
+						var removeButton = card.querySelector('[data-action="remove-pildora"]');
+						if (removeButton) removeButton.setAttribute("aria-label", "Eliminar píldora " + String(number));
+					});
+				}
+
+				function markDraftDirty() {
+					var form = document.getElementById("draft-form");
+					if (!form) return;
+					var approveButton = document.querySelector('[data-action="approve"]');
+					if (approveButton) approveButton.disabled = true;
+					var hint = document.getElementById("unsaved-hint");
+					if (hint) hint.hidden = false;
+				}
+
+				function addPildora() {
+					var template = document.getElementById("pildora-template");
+					var list = document.getElementById("pildoras-list");
+					if (!template || !list) return;
+					var fragment = template.content.cloneNode(true);
+					var card = fragment.querySelector("[data-pildora-card]");
+					if (!card) return;
+					var id = nextPildoraId();
+					var uid = id.replace(/[^a-zA-Z0-9_-]/g, "");
+					card.setAttribute("data-pildora-id", id);
+					var titleInput = card.querySelector('[data-field="title"]');
+					var bodyInput = card.querySelector('[data-field="body"]');
+					var titleLabel = card.querySelector('[data-label="title"]');
+					var bodyLabel = card.querySelector('[data-label="body"]');
+					if (titleInput) titleInput.id = "pildora-title-" + uid;
+					if (titleLabel) titleLabel.setAttribute("for", "pildora-title-" + uid);
+					if (bodyInput) bodyInput.id = "pildora-body-" + uid;
+					if (bodyLabel) bodyLabel.setAttribute("for", "pildora-body-" + uid);
+					list.appendChild(fragment);
+					renumberPildoras();
+					markDraftDirty();
+					if (titleInput) titleInput.focus();
+				}
+
+				function removePildora(button) {
+					var card = button.closest("[data-pildora-card]");
+					if (!card) return;
+					card.parentNode.removeChild(card);
+					renumberPildoras();
+					markDraftDirty();
+					var addButton = document.querySelector('[data-action="add-pildora"]');
+					if (addButton) addButton.focus();
+				}
+
+				function collectPildoras() {
+					var cards = document.querySelectorAll("#pildoras-list [data-pildora-card]");
+					var result = [];
+					Array.prototype.forEach.call(cards, function (card) {
+						var titleInput = card.querySelector('[data-field="title"]');
+						var bodyInput = card.querySelector('[data-field="body"]');
+						result.push({
+							id: card.getAttribute("data-pildora-id") || nextPildoraId(),
+							title: titleInput ? titleInput.value : "",
+							body: bodyInput ? bodyInput.value : "",
+						});
+					});
+					return result;
+				}
+
+				function handleDeleteHighlight(button) {
+					var id = button.getAttribute("data-id") || "";
+					if (!id) return;
+					if (!window.confirm("¿Eliminar este resaltado pendiente?")) return;
+					withBusy(button, async function () {
+						await fetchJson("/api/newsletter/highlights?id=" + encodeURIComponent(id), {
+							method: "DELETE",
+						});
+						flashAndReload("Resaltado eliminado.", "ok");
+					});
+				}
+
+				function handleGenerateCreate(button) {
+					withBusy(button, async function () {
+						await fetchJson("/api/newsletter/generate", {
+							method: "POST",
+							body: { mode: "create" },
+						});
+						flashAndReload("Píldoras generadas con IA. Revisa y edita el borrador antes de aprobar.", "ok");
+					});
+				}
+
+				function handleGenerateManual(button) {
+					withBusy(button, async function () {
+						await fetchJson("/api/newsletter/generate", {
+							method: "POST",
+							body: { mode: "manual" },
+						});
+						flashAndReload("Borrador manual creado. Agrega las píldoras y guarda los cambios.", "ok");
+					});
+				}
+
+				function handleRegenerate(button) {
+					var draftId = button.getAttribute("data-draft-id") || (state.openDraft && state.openDraft.id) || "";
+					if (!draftId) return;
+					var confirmed = window.confirm(
+						"¿Regenerar las píldoras con IA? Se sobrescribirán los cambios manuales del borrador.",
+					);
+					if (!confirmed) return;
+					withBusy(button, async function () {
+						await fetchJson("/api/newsletter/generate", {
+							method: "POST",
+							body: { mode: "regenerate", newsletterId: draftId },
+						});
+						flashAndReload("Píldoras regeneradas con IA. Revisa el resultado antes de aprobar.", "ok");
+					});
+				}
+
+				function handleApprove(button) {
+					var draftId = button.getAttribute("data-draft-id") || (state.openDraft && state.openDraft.id) || "";
+					if (!draftId) return;
+					var confirmed = window.confirm("¿Aprobar el boletín? Quedará listo para el sistema de envío.");
+					if (!confirmed) return;
+					var noteInput = document.getElementById("approval-note");
+					var note = noteInput && typeof noteInput.value === "string" ? noteInput.value.trim() : "";
+					withBusy(button, async function () {
+						var body = { id: draftId };
+						if (note) body.note = note;
+						var data = await fetchJson("/api/newsletter/approve", {
+							method: "POST",
+							body: body,
+						});
+						var webhook = data && data.webhook ? data.webhook : null;
+						var message = "Boletín aprobado.";
+						var kind = "ok";
+						if (webhook && webhook.configured) {
+							if (webhook.ok) {
+								message = "Boletín aprobado. El webhook de envío se notificó correctamente.";
+							} else {
+								message =
+									"Boletín aprobado, pero el webhook de envío falló" +
+									(webhook.error ? ": " + webhook.error : ".");
+								kind = "warn";
+							}
+						} else {
+							message = "Boletín aprobado. El webhook de envío no está configurado.";
+						}
+						flashAndReload(message, kind);
+					});
+				}
+
+				function handleRetryExport(button) {
+					withBusy(button, async function () {
+						var data = await fetchJson("/api/newsletter/export", { method: "POST" });
+						var result = data && data.export ? data.export : null;
+						if (result && result.ok) {
+							flashAndReload("Exportación completada.", "ok");
+						} else {
+							var detail = result && result.error ? ": " + result.error : ".";
+							flashAndReload("La exportación terminó con errores" + detail, "warn");
+						}
+					});
+				}
+
+				document.addEventListener("click", function (event) {
+					var target = event.target instanceof Element ? event.target.closest("[data-action]") : null;
+					if (!target || target.disabled) return;
+					var action = target.getAttribute("data-action");
+					if (!action) return;
+					if (action === "add-pildora") {
+						event.preventDefault();
+						addPildora();
+					} else if (action === "remove-pildora") {
+						event.preventDefault();
+						removePildora(target);
+					} else if (action === "delete-highlight") {
+						event.preventDefault();
+						handleDeleteHighlight(target);
+					} else if (action === "generate-create") {
+						event.preventDefault();
+						handleGenerateCreate(target);
+					} else if (action === "generate-manual") {
+						event.preventDefault();
+						handleGenerateManual(target);
+					} else if (action === "regenerate") {
+						event.preventDefault();
+						handleRegenerate(target);
+					} else if (action === "approve") {
+						event.preventDefault();
+						handleApprove(target);
+					} else if (action === "retry-export") {
+						event.preventDefault();
+						handleRetryExport(target);
+					}
+				});
+
+				var draftForm = document.getElementById("draft-form");
+				if (draftForm) {
+					draftForm.addEventListener("input", markDraftDirty);
+					draftForm.addEventListener("submit", function (event) {
+						event.preventDefault();
+						var submitButton = draftForm.querySelector('button[type="submit"]');
+						var draftId = draftForm.getAttribute("data-draft-id") || "";
+						if (!draftId) {
+							setStatus("No se encontró el identificador del borrador.", "error");
+							return;
+						}
+						var dateInput = document.getElementById("newsletter-date");
+						var dateValue = dateInput ? String(dateInput.value || "").trim() : "";
+						if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+							setStatus("Selecciona una fecha válida para el boletín (AAAA-MM-DD).", "error");
+							if (dateInput) dateInput.focus();
+							return;
+						}
+						var pildoras = collectPildoras();
+						for (var i = 0; i < pildoras.length; i += 1) {
+							var isTitleEmpty = !pildoras[i].title.trim();
+							if (isTitleEmpty || !pildoras[i].body.trim()) {
+								setStatus(
+									"Cada píldora debe tener título y texto. Revisa la píldora " + String(i + 1) + ".",
+									"error",
+								);
+								var cards = draftForm.querySelectorAll("[data-pildora-card]");
+								var card = cards[i];
+								var field = card
+									? card.querySelector(isTitleEmpty ? '[data-field="title"]' : '[data-field="body"]')
+									: null;
+								if (field) field.focus();
+								return;
+							}
+						}
+						withBusy(submitButton, async function () {
+							await fetchJson("/api/newsletter/draft", {
+								method: "PATCH",
+								body: { id: draftId, newsletterDate: dateValue, pildoras: pildoras },
+							});
+							flashAndReload("Cambios guardados.", "ok");
+						});
+					});
+				}
+
+				showPendingFlash();
+			})();
+		</script>
+	</body>
+</html>

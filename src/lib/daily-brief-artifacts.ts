@@ -5,7 +5,13 @@
  * `YYYY-MM-DD <title>.html`. They are bundled as raw strings at build time so
  * the private Astro route can serve them without touching the filesystem at
  * runtime (the production Docker runtime image only ships `dist/`).
+ *
+ * Only the rolling 3-day window (today + previous two days, Europe/Berlin)
+ * is servable. Older archive files are pruned by the builder, while the
+ * `data-YYYY-MM-DD.json` files are kept for the weekly newsletter.
  */
+import { rollingBriefWindow } from "./newsletter/dates";
+
 type RawArtifact = string;
 
 const rawArtifacts = import.meta.glob("/daily-brief/archive/*.html", {
@@ -29,13 +35,27 @@ const artifactsByDate: Map<string, RawArtifact> = (() => {
 
 export const DAILY_BRIEF_DATES: string[] = [...artifactsByDate.keys()].sort();
 
-export function getDailyBriefArtifact(date?: string): { date: string; html: string } | undefined {
+/**
+ * Artifact for an exact date, or — when `date` is omitted — the newest
+ * available artifact inside the rolling window (today preferred, then
+ * yesterday, then the day before; Europe/Berlin). Use `now` in tests.
+ */
+export function getDailyBriefArtifact(
+	date?: string,
+	now: Date = new Date(),
+): { date: string; html: string } | undefined {
 	if (date) {
 		const html = artifactsByDate.get(date);
 		return html ? { date, html } : undefined;
 	}
-	const latest = DAILY_BRIEF_DATES.at(-1);
-	if (!latest) return undefined;
-	const html = artifactsByDate.get(latest);
-	return html ? { date: latest, html } : undefined;
+	for (const candidate of rollingBriefWindow(now)) {
+		const html = artifactsByDate.get(candidate);
+		if (html) return { date: candidate, html };
+	}
+	return undefined;
+}
+
+/** Newest available artifact inside the rolling window (Europe/Berlin). */
+export function getLatestDailyBriefArtifact(now: Date = new Date()): { date: string; html: string } | undefined {
+	return getDailyBriefArtifact(undefined, now);
 }
