@@ -14,11 +14,8 @@ import { isActivePath, navIconFor } from "../utils/nav";
 import Icon from "../components/ui/Icon.astro";
 import LegalWireTicker from "../components/legal-wire/LegalWireTicker.astro";
 import { getLegalWireConfig } from "../lib/legal-wire/config";
-import {
-	getLegalWireSnapshot,
-	offlineLegalWireSnapshot,
-	toPublicLegalWireSnapshot,
-} from "../lib/legal-wire/service";
+import { offlineLegalWireSnapshot, toPublicLegalWireSnapshot } from "../lib/legal-wire/service";
+import { getLegalWireSnapshot } from "../lib/legal-wire/runtime.server";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -297,7 +294,7 @@ const searchCollections = [
 							previewCount={legalWireConfig.previewCount}
 							refreshIntervalMs={legalWireConfig.refreshIntervalMs}
 							freshnessThresholdMs={legalWireConfig.freshnessThresholdMs}
-							scannerConfigured={legalWireConfig.scannerConfigured}
+							source={legalWireConfig.source}
 							position="top"
 						/>
 					)
@@ -314,7 +311,7 @@ const searchCollections = [
 							previewCount={legalWireConfig.previewCount}
 							refreshIntervalMs={legalWireConfig.refreshIntervalMs}
 							freshnessThresholdMs={legalWireConfig.freshnessThresholdMs}
-							scannerConfigured={legalWireConfig.scannerConfigured}
+							source={legalWireConfig.source}
 							position="bottom"
 						/>
 					)

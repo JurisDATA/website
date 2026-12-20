@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
+import { getLegalWireSnapshot } from "../../lib/legal-wire/runtime.server";
 import {
-	getLegalWireSnapshot,
 	offlineLegalWireSnapshot,
 	toPublicLegalWireSnapshot,
 } from "../../lib/legal-wire/service";

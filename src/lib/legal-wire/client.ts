@@ -13,7 +13,12 @@ import {
 	legalWireStatusNotice,
 	legalWireTickerEmptyMessage,
 } from "./status.ts";
-import type { LegalWireItem, LegalWirePublicSnapshot, LegalWireStatus } from "./types.ts";
+import type {
+	LegalWireItem,
+	LegalWirePublicSnapshot,
+	LegalWireSourceKind,
+	LegalWireStatus,
+} from "./types.ts";
 
 const API_ENDPOINT = "/api/legal-wire";
 const CLIENT_FETCH_TIMEOUT_MS = 10000;
@@ -96,6 +101,10 @@ function parseSnapshotAttribute(value: string | undefined): LegalWirePublicSnaps
 	} catch {
 		return offlineSnapshot();
 	}
+}
+
+function readSource(value: string | undefined): LegalWireSourceKind {
+	return value === "scanner" ? "scanner" : "daily-brief";
 }
 
 function readPositiveInt(value: string | undefined, fallback: number): number {
@@ -197,7 +206,11 @@ function createTickerLink(item: LegalWireItem, nonFocusable: boolean): HTMLAncho
 	return link;
 }
 
-function buildTickerCopy(items: LegalWireItem[], duplicate: boolean): DocumentFragment {
+function buildTickerCopy(
+	items: LegalWireItem[],
+	duplicate: boolean,
+	source: LegalWireSourceKind,
+): DocumentFragment {
 	const fragment = document.createDocumentFragment();
 	let rendered = 0;
 	for (const item of items) {
@@ -214,7 +227,7 @@ function buildTickerCopy(items: LegalWireItem[], duplicate: boolean): DocumentFr
 	if (rendered === 0 && !duplicate) {
 		const empty = document.createElement("span");
 		empty.className = "jd-lw-ticker-empty";
-		empty.textContent = legalWireTickerEmptyMessage("offline", true);
+		empty.textContent = legalWireTickerEmptyMessage("offline", source);
 		fragment.append(empty);
 	}
 	return fragment;
@@ -224,7 +237,7 @@ function renderTickerItems(
 	root: HTMLElement,
 	items: LegalWireItem[],
 	status: LegalWireStatus,
-	scannerConfigured: boolean,
+	source: LegalWireSourceKind,
 	previewCount: number,
 ): void {
 	const primary = root.querySelector<HTMLElement>("[data-lw-copy-primary]");
@@ -235,14 +248,14 @@ function renderTickerItems(
 		primary.replaceChildren();
 		const empty = document.createElement("span");
 		empty.className = "jd-lw-ticker-empty";
-		empty.textContent = legalWireTickerEmptyMessage(status, scannerConfigured);
+		empty.textContent = legalWireTickerEmptyMessage(status, source);
 		primary.append(empty);
 		duplicate.replaceChildren();
 		scheduleTickerScrollUpdate(root);
 		return;
 	}
-	const primaryFragment = buildTickerCopy(visibleItems, false);
-	const duplicateFragment = buildTickerCopy(visibleItems, true);
+	const primaryFragment = buildTickerCopy(visibleItems, false, source);
+	const duplicateFragment = buildTickerCopy(visibleItems, true, source);
 	primary.replaceChildren(primaryFragment);
 	duplicate.replaceChildren(duplicateFragment);
 	scheduleTickerScrollUpdate(root);
@@ -309,7 +322,7 @@ function initTicker(root: HTMLElement): void {
 	const intervalMs = readInterval(root.dataset.refreshIntervalMs);
 	const freshnessMs = readFreshness(root.dataset.freshnessThresholdMs);
 	const previewCount = readPreviewCount(root.dataset.previewCount);
-	const scannerConfigured = root.dataset.scannerConfigured === "true";
+	const source = readSource(root.dataset.source);
 
 	let state: LegalWirePublicSnapshot = initial;
 	let status = deriveLegalWireStatus(state, Date.now(), freshnessMs);
@@ -358,7 +371,7 @@ function initTicker(root: HTMLElement): void {
 		itemsSignature = nextSignature;
 
 		if (itemsChanged || (nextState.items.length === 0 && statusChanged)) {
-			renderTickerItems(root, nextState.items, nextStatus, scannerConfigured, previewCount);
+			renderTickerItems(root, nextState.items, nextStatus, source, previewCount);
 		}
 		applyTickerStatus(root, nextStatus);
 		if (announcer && (statusChanged || addedItems.length > 0)) {
@@ -420,7 +433,7 @@ function renderFeedLists(
 	items: LegalWireItem[],
 	status: LegalWireStatus,
 	previewCount: number,
-	scannerConfigured: boolean,
+	source: LegalWireSourceKind,
 ): void {
 	const previewList = root.querySelector<HTMLElement>("[data-lw-feed-preview]");
 	const remainingWrap = root.querySelector<HTMLElement>("[data-lw-feed-more-wrap]");
@@ -433,7 +446,7 @@ function renderFeedLists(
 		previewList.replaceChildren();
 		remainingWrap.hidden = true;
 		remainingList.replaceChildren();
-		const copy = legalWireEmptyCopy(status, scannerConfigured);
+		const copy = legalWireEmptyCopy(status, source);
 		const title = empty.querySelector<HTMLElement>("[data-lw-feed-empty-title]");
 		const description = empty.querySelector<HTMLElement>("[data-lw-feed-empty-desc]");
 		if (title) title.textContent = copy.title;
@@ -456,6 +469,7 @@ function applyFeedStatus(
 	root: HTMLElement,
 	state: LegalWirePublicSnapshot,
 	status: LegalWireStatus,
+	source: LegalWireSourceKind,
 ): void {
 	const badge = root.querySelector<HTMLElement>("[data-lw-feed-status]");
 	if (badge) {
@@ -466,7 +480,7 @@ function applyFeedStatus(
 	}
 	const notice = root.querySelector<HTMLElement>("[data-lw-feed-notice]");
 	if (notice) {
-		const text = legalWireStatusNotice(status);
+		const text = legalWireStatusNotice(status, source);
 		notice.textContent = text ?? "";
 		notice.hidden = !text || state.items.length === 0;
 	}
@@ -478,7 +492,7 @@ function applyFeedStatus(
 	}
 	const empty = root.querySelector<HTMLElement>("[data-lw-feed-empty]");
 	if (empty && state.items.length === 0) {
-		const copy = legalWireEmptyCopy(status, root.dataset.scannerConfigured === "true");
+		const copy = legalWireEmptyCopy(status, source);
 		const title = empty.querySelector<HTMLElement>("[data-lw-feed-empty-title]");
 		const description = empty.querySelector<HTMLElement>("[data-lw-feed-empty-desc]");
 		if (title) title.textContent = copy.title;
@@ -491,13 +505,13 @@ function initFeed(root: HTMLElement): void {
 	const intervalMs = readInterval(root.dataset.refreshIntervalMs);
 	const freshnessMs = readFreshness(root.dataset.freshnessThresholdMs);
 	const previewCount = readPreviewCount(root.dataset.previewCount);
-	const scannerConfigured = root.dataset.scannerConfigured === "true";
+	const source = readSource(root.dataset.source);
 
 	let state: LegalWirePublicSnapshot = initial;
 	let status = deriveLegalWireStatus(state, Date.now(), freshnessMs);
 	let itemsSignature = JSON.stringify(state.items);
 
-	applyFeedStatus(root, state, status);
+	applyFeedStatus(root, state, status, source);
 
 	subscribeToLegalWire(intervalMs, (result) => {
 		const nextState: LegalWirePublicSnapshot = result.ok
@@ -513,9 +527,9 @@ function initFeed(root: HTMLElement): void {
 		itemsSignature = nextSignature;
 
 		if (itemsChanged || (nextState.items.length === 0 && statusChanged)) {
-			renderFeedLists(root, nextState.items, nextStatus, previewCount, scannerConfigured);
+			renderFeedLists(root, nextState.items, nextStatus, previewCount, source);
 		}
-		applyFeedStatus(root, nextState, nextStatus);
+		applyFeedStatus(root, nextState, nextStatus, source);
 	});
 }
 

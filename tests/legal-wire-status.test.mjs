@@ -113,12 +113,21 @@ test("status labels match the required badge text", () => {
 	}
 });
 
-test("honest empty/notice copy for offline, reconnecting, delayed, live", () => {
-	assert.match(legalWireTickerEmptyMessage("offline", false), /not configured/i);
-	assert.match(legalWireTickerEmptyMessage("offline", true), /no snapshot/i);
-	assert.equal(legalWireTickerEmptyMessage("live", true), "No headlines yet.");
-	assert.match(legalWireEmptyCopy("offline", false).description, /configured/i);
-	assert.equal(legalWireStatusNotice("live"), null);
-	assert.match(legalWireStatusNotice("reconnecting"), /failed/i);
-	assert.match(legalWireStatusNotice("delayed"), /delayed/i);
+test("honest empty/notice copy for scanner source", () => {
+	assert.match(legalWireTickerEmptyMessage("offline", "scanner"), /scanner unavailable/i);
+	assert.equal(legalWireTickerEmptyMessage("live", "scanner"), "No headlines yet.");
+	assert.match(legalWireEmptyCopy("offline", "scanner").description, /scanner/i);
+	assert.equal(legalWireStatusNotice("live", "scanner"), null);
+	assert.match(legalWireStatusNotice("reconnecting", "scanner"), /failed/i);
+	assert.match(legalWireStatusNotice("delayed", "scanner"), /delayed/i);
+});
+
+test("Daily Brief copy is default-deny and never presents stale data as real-time", () => {
+	assert.match(legalWireTickerEmptyMessage("offline", "daily-brief"), /approved public Daily Brief/i);
+	assert.match(legalWireTickerEmptyMessage("delayed", "daily-brief"), /approved public Daily Brief/i);
+	assert.match(legalWireEmptyCopy("offline", "daily-brief").description, /approved as public/i);
+	assert.match(legalWireEmptyCopy("reconnecting", "daily-brief").description, /failed/i);
+	assert.equal(legalWireStatusNotice("live", "daily-brief"), null);
+	assert.match(legalWireStatusNotice("reconnecting", "daily-brief"), /failed/i);
+	assert.match(legalWireStatusNotice("delayed", "daily-brief"), /not real-time/i);
 });

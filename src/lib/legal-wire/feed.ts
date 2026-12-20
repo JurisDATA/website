@@ -73,5 +73,11 @@ export function formatLegalWireTimestamp(iso: string | null | undefined): string
 	if (!iso) return "";
 	const date = new Date(iso);
 	if (Number.isNaN(date.getTime())) return "";
-	return `${DAY_NAMES[date.getUTCDay()]}, ${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()} · ${pad2(date.getUTCHours())}:${pad2(date.getUTCMinutes())} UTC`;
+	const hours = date.getUTCHours();
+	const minutes = date.getUTCMinutes();
+	const seconds = date.getUTCSeconds();
+	const datePart = `${DAY_NAMES[date.getUTCDay()]}, ${MONTH_NAMES[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
+	// Date-only sources (for example approved Daily Brief items) land at UTC midnight.
+	if (hours === 0 && minutes === 0 && seconds === 0) return datePart;
+	return `${datePart} · ${pad2(hours)}:${pad2(minutes)} UTC`;
 }

@@ -76,7 +76,30 @@ add a public summary:
 - `publicSummary` is opt-in; the source `body` is never reused as a public summary.
 - Full `body`, `tags`, and `where` values are never included in public feed items.
 - Public date lookups return `not_found` when all items on a date are explicitly private.
-- `build.py` ignores these optional metadata fields for validation; the source API consumes them.
+- `build.py` validates these optional metadata fields and renders the Legal Wire checkbox; the source API consumes them.
+
+### Legal Wire selection checkboxes
+
+The generated private `/daily-brief` page renders one checkbox per item
+(“Usar en la barra Legal Wire” / “Use in the Legal Wire bar”):
+
+- All items are checked by default. Unchecking saves an override and removes
+  the item from the Legal Wire ticker/feed on its next refresh; re-checking
+  restores it.
+- Explicit `visibility: "private"` items render unchecked and disabled as a
+  hard opt-out.
+- The checkbox UI is rendered by `build.py` from `template.html`; rebuild the
+  archive artifact with:
+  `python3 daily-brief/build.py daily-brief/data-YYYY-MM-DD.json YYYY-MM-DD daily-brief/archive --idioma es`
+- Toggles use the private allowlisted endpoint `/api/daily-brief/flags`
+  (`GET ?date=YYYY-MM-DD`, `POST { date, itemId, enabled }`). Anonymous and
+  non-allowlisted requests get the same plain 404 as `/daily-brief`.
+- Overrides are stored in `<cwd>/data/legal-wire-flags.json` (production:
+  `/app/data/legal-wire-flags.json` on the persistent data volume); no
+  database or CMS schema change is required. Missing/corrupt files fall back to
+  default-all.
+- The Daily Brief HTML CSP includes `connect-src 'self'` for this private
+  checkbox flow.
 
 ### Private projection
 

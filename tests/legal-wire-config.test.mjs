@@ -17,6 +17,7 @@ test("defaults apply when env vars are unset", () => {
 	assert.equal(config.scannerUrl, null);
 	assert.equal(config.scannerToken, null);
 	assert.equal(config.newsletterUrl, null);
+	assert.equal(config.source, "daily-brief");
 	assert.equal(config.scannerConfigured, false);
 	assert.equal(config.newsletterConfigured, false);
 });
@@ -38,6 +39,7 @@ test("valid env values parse and expose configuration flags", () => {
 	assert.equal(config.scannerUrl, "https://scanner.example.test/feed");
 	assert.equal(config.scannerToken, "server-only-token");
 	assert.equal(config.newsletterUrl, "https://example.org/newsletter");
+	assert.equal(config.source, "scanner");
 	assert.equal(config.scannerConfigured, true);
 	assert.equal(config.newsletterConfigured, true);
 });
@@ -118,14 +120,18 @@ test("scanner URL must be http(s); token stays server-only", () => {
 	]) {
 		const config = parseLegalWireConfig({ LEGAL_WIRE_SCANNER_URL: invalid });
 		assert.equal(config.scannerUrl, null);
+		assert.equal(config.source, "daily-brief");
 		assert.equal(config.scannerConfigured, false);
 	}
 	const config = parseLegalWireConfig({
 		LEGAL_WIRE_SCANNER_URL: "https://user:pass@scanner.example.test/feed?key=secret",
 		LEGAL_WIRE_SCANNER_TOKEN: "token-secret",
 	});
+	assert.equal(config.source, "scanner");
 	assert.equal(config.scannerConfigured, true);
 	const publicConfig = toPublicLegalWireConfig(config);
+	assert.equal(publicConfig.source, "scanner");
+	assert.equal(publicConfig.scannerConfigured, true);
 	const serialized = JSON.stringify(publicConfig);
 	assert.equal("scannerUrl" in publicConfig, false);
 	assert.equal("scannerToken" in publicConfig, false);

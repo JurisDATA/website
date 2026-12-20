@@ -1,54 +1,71 @@
 # Legal Wire MVP
 
-Legal Wire is a public-only headline feed backed by a server-side scanner adapter and an in-process cache. It adds:
+Legal Wire is a public-only headline feed backed by a server-side source adapter and an in-process cache. It adds:
 
 - a polled `LegalWireTicker` rendered from `src/layouts/Base.astro` in normal document flow;
 - a public SSR `/legal-wire` feed (`src/pages/legal-wire.astro` + `LegalWireFeed.astro`);
 - `GET /api/legal-wire` (`src/pages/api/legal-wire.ts`) serving the cached public snapshot.
 
-It does **not** add an EmDash plugin, CMS collection/field/taxonomy/seed/menu change, newsletter backend, subscriber authentication, subscription gating, or new dependencies/frameworks. There are no WebSockets or SSE and the browser never calls the scanner directly.
+**Default source:** approved public projections from the Daily Brief source API (`src/lib/daily-brief-source.server.ts` / `src/lib/daily-brief-source.ts`). Every Daily Brief item is included in Legal Wire **by default** using approved headline metadata (title, dates, section, source name, source URL, language); full `body`, `tags`, and `where` never reach Legal Wire. A valid server-only `LEGAL_WIRE_SCANNER_URL` switches to the optional external scanner adapter instead.
+
+Daily Brief editors can uncheck a per-item checkbox on the private `/daily-brief` page to remove that item from the Legal Wire bar/feed; checkboxes are checked by default. See [Selection checkboxes](#daily-brief-selection-checkboxes) below.
+
+It does **not** add an EmDash plugin, CMS collection/field/taxonomy/seed/menu change, newsletter backend, subscriber authentication, subscription gating, or new dependencies/frameworks. There are no WebSockets or SSE and the browser never calls the Daily Brief files or an external scanner directly.
 
 ## Configuration
 
-Configuration is read on the server from environment variables at request time in `src/lib/legal-wire/config.ts`. Only the public projection (`src/lib/legal-wire/config.ts#toPublicLegalWireConfig`) may reach components/HTML. Values are validated with safe defaults:
+Configuration is read on the server from environment variables at request time in `src/lib/legal-wire/config.ts`. Only the public projection (`toPublicLegalWireConfig()`) may reach components/HTML. Values are validated with safe defaults:
 
 | Env var | Default | Parsing/validation |
 | --- | --- | --- |
 | `LEGAL_WIRE_TICKER_POSITION` | `top` | `top` or `bottom` (trimmed, case-insensitive); anything else falls back to `top`. |
 | `LEGAL_WIRE_PREVIEW_COUNT` | `5` | Positive integer; invalid values fall back to `5`. Used for the feed's initial preview and the ticker's latest-headlines slice. |
-| `LEGAL_WIRE_REFRESH_INTERVAL_MS` | `60000` | Positive integer; invalid falls back to `60000`; clamped to a minimum of `15000`. Drives client polling and server cache refresh retry interval. |
+| `LEGAL_WIRE_REFRESH_INTERVAL_MS` | `60000` | Positive integer; invalid falls back to `60000`; clamped to a minimum of `15000`. Drives client polling and server cache refresh interval. |
 | `LEGAL_WIRE_FRESHNESS_THRESHOLD_MS` | `180000` | Positive integer; invalid falls back to `180000`. Age after which cached data is stale (`Delayed`). |
-| `LEGAL_WIRE_SCANNER_URL` | unset | **Server-only.** Must be a valid `http(s)` URL; otherwise Legal Wire is unconfigured/Offline. Never emitted to HTML/JSON/logs/client bundles. |
-| `LEGAL_WIRE_SCANNER_TOKEN` | unset | **Server-only and optional.** Sent only to the scanner as `Authorization: Bearer <token>` by the adapter; never emitted to HTML/JSON/logs/client bundles. |
+| `LEGAL_WIRE_SCANNER_URL` | unset | **Server-only optional override.** When unset (or not a valid `http(s)` URL), Legal Wire uses the Daily Brief public source. When set, it is a valid `http(s)` URL and switches the source to the external scanner. Never emitted to HTML/JSON/logs/client bundles. |
+| `LEGAL_WIRE_SCANNER_TOKEN` | unset | **Server-only optional scanner token.** Sent only to the scanner as `Authorization: Bearer <token>` when scanner mode is active; never emitted to HTML/JSON/logs/client bundles. |
 | `LEGAL_WIRE_NEWSLETTER_URL` | unset | Public signup URL. Only a credential-free `http(s)` URL renders the CTA link. `NEWSLETTER_SIGNUP_URL` is accepted as an alias; `LEGAL_WIRE_NEWSLETTER_URL` wins if both are set. |
 
 `LEGAL_WIRE_SCANNER_URL` and `LEGAL_WIRE_SCANNER_TOKEN` are never put in `PUBLIC_*` variables, data attributes, rendered HTML, `/api/legal-wire` JSON, or client-side modules. `toPublicLegalWireConfig()` strips them explicitly. Do not prefix server secrets with `PUBLIC_`.
 
-## Server adapter and normalized contract
+## Data sources
 
-Files under `src/lib/legal-wire/`:
+### Daily Brief source (default)
 
-| File | Role |
-| --- | --- |
-| `types.ts` | Public item/snapshot/config types. |
-| `config.ts` | Env parsing/defaults/clamping and public projection. |
-| `adapter.ts` | Server-only scanner request + isolated raw-payload mapping. |
-| `normalize.ts` | Pure validation/normalization/dedupe/sort/whitelist. |
-| `service.ts` | Process-memory cache, refresh coalescing, failure fallback. |
-| `status.ts` | Pure status/freshness precedence and honest copy helpers. |
-| `feed.ts` | Pure preview splitting, CTA section ordering, timestamp formatting. |
-| `client.ts` | Browser polling of `/api/legal-wire` and DOM updates for ticker/feed. |
+`src/lib/legal-wire/runtime.server.ts` calls `createDailyBriefLegalWireReader(dailyBriefSource, ...)`, which reads the server-only Daily Brief source API:
 
-### Unresolved scanner contract (current placeholder boundary)
+- `dailyBriefSource.getFeed({ audience: "public", limit: 100 })` returns the latest brief's public headline metadata. Daily Brief is default-include: items are public headline metadata unless explicitly `visibility: "private"`; `publicSummary` is only included when explicitly approved. Full `body`, `tags`, and `where` are never projected into Legal Wire.
+- Daily Brief item `date` (`YYYY-MM-DD`) maps to `publishedAt` at UTC midnight (`YYYY-MM-DDT00:00:00.000Z`); `publicSummary` (when present) maps to `summary`; `id` is the Daily Brief stable key; `section`, `language`, and non-public fields are not exposed in the Legal Wire item whitelist.
+- Items are validated/normalized/sorted newest-first by the shared Legal Wire normalizer; malformed entries are dropped and duplicate ids are removed.
 
-The repository has no external scanner implementation or API schema. The owner must supply:
+**Freshness:** Daily Brief is not real-time. For Daily Brief snapshots, the API's `lastSuccessfulAt` is the source freshness timestamp — `generatedAt` when present, otherwise the brief date at UTC midnight — **not** the refresh wall-clock time. `LegalWire` status therefore becomes `Delayed` once that source timestamp is older than `LEGAL_WIRE_FRESHNESS_THRESHOLD_MS`; it is never labeled `Live` merely because cached data exists. If every public item is excluded/unchecked, the snapshot has `items: []`, `lastSuccessfulAt: null`, `lastAttemptFailed: false`, and the UI shows honest empty/Offline copy.
 
-1. endpoint URL/path/method;
-2. authentication header/secret name and token format;
-3. sample response or JSON schema;
-4. rate limits.
+Daily Brief JSON files are bundled at build time (`import.meta.glob`) just like the Daily Brief archive. New/changed `daily-brief/data-*.json` files require a rebuild/redeploy; the production runtime does not read the repository filesystem.
 
-Until then, `src/lib/legal-wire/adapter.ts` implements against this documented normalized contract and test fixtures:
+### Daily Brief selection checkboxes
+
+The generated private `/daily-brief` page now renders one checkbox per card:
+
+- label: “Usar en la barra Legal Wire” / “Use in the Legal Wire bar”;
+- checked by default (all Daily Brief news is eligible for the bar/feed);
+- explicit `visibility: "private"` items are unchecked and locked/disabled (hard opt-out in the JSON);
+- keyboard focusable, with a polite per-card status message (`Guardando…` / `Guardado` / `No se pudo guardar` and English equivalents);
+- the checkbox list is embedded in the generated `daily-brief/archive/*.html` artifact by `daily-brief/build.py` (template in `daily-brief/template.html`).
+
+Toggling a checkbox sends a same-origin request to the private allowlisted endpoint:
+
+- `GET /api/daily-brief/flags?date=YYYY-MM-DD` returns `{ date, flags }` for the current overrides;
+- `POST /api/daily-brief/flags` with JSON `{ date, itemId, enabled }` saves one override.
+
+Both endpoints require the existing Daily Brief allowlist (`canViewDailyBrief(Astro.locals.user)`) and return the same plain `404 Not Found` as `/daily-brief` for anonymous or non-allowlisted users, with `Cache-Control: private, no-store` and `X-Robots-Tag: noindex, nofollow, noarchive`. POST also requires `Content-Type: application/json`, a same-origin `Origin` when present, and validates `date`/`itemId`/`enabled`.
+
+Overrides are stored in **`<cwd>/data/legal-wire-flags.json`** (production: `/app/data/legal-wire-flags.json`, on the persistent data volume) as `{ "YYYY-MM-DD": { "<itemId>": true|false } }`. No database or CMS schema change is introduced. A missing/corrupt file falls back to defaults (all included); writes use an atomic temp-file rename and serialize in-process. The Legal Wire runtime reader applies stored `false` overrides to filter the Daily Brief feed before mapping; `true` re-enables an unchecked default item. The Daily Brief HTML CSP allows only `connect-src 'self'` for this private checkbox flow.
+
+The generated archive artifact `daily-brief/archive/2026-12-19 Resumen Diario.html` was rebuilt with the checkboxes; all 29 existing Daily Brief items are checked by default. Run `python3 daily-brief/build.py daily-brief/data-YYYY-MM-DD.json YYYY-MM-DD daily-brief/archive --idioma es` after editing data/template and commit the regenerated artifact.
+
+### External scanner adapter (optional override)
+
+The unresolved external scanner contract lives in `src/lib/legal-wire/adapter.ts` + `normalize.ts`; it is only active when `LEGAL_WIRE_SCANNER_URL` is set. The adapter expects:
 
 ```http
 GET <LEGAL_WIRE_SCANNER_URL>
@@ -56,7 +73,7 @@ Accept: application/json
 Authorization: Bearer <LEGAL_WIRE_SCANNER_TOKEN>   # only when token is configured
 ```
 
-The response body is either a JSON array of item objects or `{ "items": [ ... ] }`. Each raw item is expected to use the normalized field names:
+Response body: a JSON array of items or `{ "items": [...] }`, each with normalized field names:
 
 ```json
 {
@@ -73,26 +90,26 @@ The response body is either a JSON array of item objects or `{ "items": [ ... ] 
 }
 ```
 
-This is an implementation boundary, **not** a claim about the real production scanner schema. All raw envelope/field mapping is isolated in `extractRawScannerItems()`, `mapRawScannerItem()`, and `buildScannerRequestHeaders()` in `adapter.ts`; when the owner provides the real contract, change only `adapter.ts` plus fixtures/tests.
+This is an implementation boundary, **not** a claim about a real scanner schema. When the owner supplies scanner details, change only `adapter.ts` plus fixtures/tests. Fetch timeout is 5 seconds (`DEFAULT_SCANNER_TIMEOUT_MS`). Raw scanner errors, headers, credentials, and tokens are never emitted or logged.
 
 ### Normalization rules (`normalize.ts`)
 
-- Each item is mapped to the exact public whitelist: `id`, `title`, `url`, `publishedAt`, `source`, and optional `summary`. All other fields/raw payloads are dropped before caching/API output.
-- Required: non-empty `id`, `title`, `source`; `url` must be a credential-free `http(s)` URL; `publishedAt` must parse as a valid date (output normalized to ISO-8601 UTC). Malformed entries are dropped.
-- `summary` is optional plain text: markup/scripts/styles are stripped and whitespace is collapsed; it is capped at 1000 characters and omitted when empty. Components render text via normal escaping/`textContent`, never scanner HTML.
-- Duplicate ids are removed after sorting newest-first, keeping the newest occurrence; ties keep input order.
+- Exact public item whitelist: `id`, `title`, `url`, `publishedAt`, `source`, optional `summary`. All other source fields/raw payloads are dropped before caching/API output.
+- Required: non-empty `id`, `title`, `source`; credential-free `http(s)` `url`; valid parseable `publishedAt` (output normalized to ISO-8601 UTC). Malformed entries are dropped.
+- `summary` is optional plain text: scripts/styles/markup are stripped, whitespace collapsed, capped at 1000 characters, and omitted when empty. Components render text via normal escaping/`textContent`, never source HTML.
+- Duplicate ids: newest occurrence wins after reverse-chronological sort; equal timestamps preserve input order.
 - Results are capped at 100 items (`MAX_LEGAL_WIRE_ITEMS`).
 
-### Cache and API
+## Cache and API
 
-`createLegalWireService()` keeps the normalized snapshot in process memory (no DB/external cache):
+`createLegalWireService()` keeps the normalized snapshot in process memory (no DB/external cache for Legal Wire):
 
-- Cache TTL is `LEGAL_WIRE_REFRESH_INTERVAL_MS` measured from the last scanner attempt. Within the TTL, requests reuse the cached snapshot without fetching the scanner.
-- Concurrent requests coalesce onto one in-flight scanner fetch.
-- A successful fetch replaces the cached items and sets `lastSuccessfulAt` to the completion time and `lastAttemptFailed: false`.
-- A failed fetch (timeout, HTTP error, bad JSON, network error, abort) keeps the last good items and `lastSuccessfulAt`, sets `lastAttemptFailed: true`, and waits for the next refresh interval before retrying. Failures before any success leave `items: []` and `lastSuccessfulAt: null`.
-- Scanner fetch timeout is 5 seconds (`DEFAULT_SCANNER_TIMEOUT_MS`). Failures never include raw scanner errors, headers, response bodies, URLs with credentials, or tokens, and nothing sensitive is logged.
-- Cache resets on process restart (acceptable for the MVP).
+- Cache TTL is `LEGAL_WIRE_REFRESH_INTERVAL_MS` measured from the last source read attempt. Within the TTL, requests reuse the cached snapshot without re-reading the source.
+- Concurrent requests coalesce onto one in-flight read.
+- Success updates cached items, `lastSuccessfulAt` (source freshness timestamp for Daily Brief; completion time for scanner), and `lastAttemptFailed: false`.
+- Failure (timeout, HTTP error, bad JSON, source exception) keeps the last good items and freshness timestamp, sets `lastAttemptFailed: true`, and waits for the next refresh interval before retrying. Failures before any success leave `items: []`, `lastSuccessfulAt: null`.
+- Daily Brief public data absent (`not_found`/all excluded) is a successful read with no public snapshot: `items: []`, `lastSuccessfulAt: null`, `lastAttemptFailed: false`.
+- Cache resets on process restart (acceptable for the MVP). Daily Brief flag file overrides are read on each refresh (so changes appear after the next cache refresh/poll).
 
 `GET /api/legal-wire` has `prerender = false`, always returns HTTP `200` with `Cache-Control: no-store`, and returns only:
 
@@ -100,68 +117,60 @@ This is an implementation boundary, **not** a claim about the real production sc
 {
   "items": [
     {
-      "id": "wire-001",
+      "id": "2026-12-19:reg:https://example.org/headline",
       "title": "Headline",
       "url": "https://example.org/headline",
-      "publishedAt": "2026-12-20T14:00:00.000Z",
+      "publishedAt": "2026-12-19T00:00:00.000Z",
       "source": "Example Legal Gazette",
       "summary": "Optional plain-text summary"
     }
   ],
-  "lastSuccessfulAt": "2026-12-20T14:01:00.000Z",
+  "lastSuccessfulAt": "2026-12-19T17:30:00.000Z",
   "lastAttemptFailed": false
 }
 ```
 
-When the scanner is unconfigured or failing with no cache, the endpoint still returns `200` with `items: []`, `lastSuccessfulAt: null`, and `lastAttemptFailed: true`. The API route catches unexpected errors and falls back to that offline snapshot.
+Scanner outages/unconfigured or Daily Brief no-public states still return `200`; the API route catches unexpected errors and falls back to an offline snapshot. No raw source errors, headers, credentials, URLs with credentials, or tokens are returned.
 
 ## Status semantics
 
 `deriveLegalWireStatus()` applies this precedence (stale data is never `Live`):
 
-1. **Offline** (`offline`): no successful snapshot cached (`lastSuccessfulAt` null/invalid) — includes unconfigured scanner or failure before first success.
-2. **Delayed** (`delayed`): cached data exists but `now - lastSuccessfulAt > freshnessThresholdMs`.
-3. **Reconnecting** (`reconnecting`): cached data is fresh but the latest refresh/poll failed.
+1. **Offline** (`offline`): no successful snapshot/freshness timestamp cached.
+2. **Delayed** (`delayed`): cached data exists but `now - lastSuccessfulAt > freshnessThresholdMs`. For Daily Brief this uses `generatedAt`/`briefDate`, so old briefs are `Delayed` even when the cache refresh just succeeded.
+3. **Reconnecting** (`reconnecting`): cached data is fresh but the latest refresh/browser poll failed.
 4. **Live** (`live`): cached data is fresh and the latest refresh succeeded.
 
-The browser polls only `/api/legal-wire` on the configured interval (shared per page so ticker + feed do not double-poll). A failed browser poll is treated as `lastAttemptFailed: true` while retaining the last items/timestamp. Empty/outage states show honest copy inside the reserved ticker strip and feed; no headlines/status are fabricated.
+The browser polls only `/api/legal-wire` on the configured interval (shared per page so ticker + feed do not double-poll). A failed browser poll is treated as `lastAttemptFailed: true` while retaining the last items/freshness timestamp. Empty/outage states show honest copy inside the reserved ticker strip and feed; no headlines/status are fabricated.
 
 ## UI behavior
 
-- **Placement:** `Base.astro` renders `LegalWireTicker` in normal document flow based on `LEGAL_WIRE_TICKER_POSITION`:
-  - `top`: between the topbar and `<main>` (above `<main>`);
-  - `bottom`: after `</main>` and before the footer.
-  It is never fixed/sticky and reserves its own space. Private `/daily-brief` routes do not use `Base` and remain unchanged.
-- **Ticker:** terminal-inspired one-line marquee using the existing mono font/prompt/cursor, latest headlines as links, status badge (`Live`, `Reconnecting`, `Delayed`, `Offline`), pause/play toggle, and “View live feed” link to `/legal-wire`.
-  - A pulsing dot appears only when `Live`.
-  - Pausing is manual (`aria-pressed`, accessible label/state); hover/focus-within also pauses; manual pause stays paused across updates.
-  - `prefers-reduced-motion` disables marquee, pulsing, blinking, hides the duplicated copy, and wraps the primary copy into a readable static ticker.
-  - No `aria-live` on rotating headlines. The duplicated marquee copy is `aria-hidden`, `inert`, and its links have `tabindex="-1"`. A single polite region announces status changes and genuinely new items after initial load.
-- **`/legal-wire` feed:** SSR page using `Base` and `LegalWireFeed`. It renders an initial server snapshot (newest first), shows the latest `N = LEGAL_WIRE_PREVIEW_COUNT` updates, then immediately renders the inline newsletter CTA in normal document flow, then the remaining public updates. Empty/offline/loading states keep the CTA and page usable. Because the server awaits the initial snapshot before rendering, there is no client-only loading skeleton; when no successful snapshot exists yet the reserved strip/feed shows honest Offline or empty copy and keeps polling.
-- **Newsletter CTA:** heading is exactly **“Get Legal Engineer in your inbox”**. When `LEGAL_WIRE_NEWSLETTER_URL` (or alias `NEWSLETTER_SIGNUP_URL`) is a valid credential-free `http(s)` URL, the CTA renders a link to it. When unset, the CTA section/heading still renders without a fake or `#` link and shows honest unavailable copy; set the real signup URL to enable the link.
-- **No `SubscriberAvatarStack` in this MVP:** no verified subscriber images, counts, or usage permissions exist. Do not render stock/fake avatars or subscriber counts. It may only be added later if the owner supplies verified subscriber images, counts, and explicit usage permissions.
-- **Accessibility/responsiveness:** keyboard-operable links and pause/play with visible focus states; existing light/dark semantic tokens for contrast; usable at 320px with no horizontal page overflow; one `<main>` and one `<h1>` on the feed page.
+- **Placement:** `Base.astro` renders `LegalWireTicker` in normal document flow based on `LEGAL_WIRE_TICKER_POSITION`: `top` between topbar and `<main>`, `bottom` after `</main>` before footer. Never fixed/sticky; reserves its own space. Private `/daily-brief` routes do not use `Base` and remain unchanged.
+- **Ticker:** terminal-inspired one-line marquee using the existing mono font/prompt/cursor, latest headlines as links (up to `LEGAL_WIRE_PREVIEW_COUNT`), status badge (`Live`, `Reconnecting`, `Delayed`, `Offline`), pause/play toggle, and “View live feed” link to `/legal-wire`.
+  - Pulsing dot only when `Live`; reduced motion disables marquee, pulsing, and blinking, hides the duplicated copy, and wraps the primary copy into a readable static ticker.
+  - Pausing is manual (`aria-pressed`, accessible label/state); hover/focus-within also pause; manual pause stays paused across updates/polls.
+  - No `aria-live` on rotating headlines. The duplicated marquee copy is `aria-hidden`, `inert`, and non-focusable (`tabindex="-1"`). A single polite region announces status changes and genuinely new items after initial load.
+- **`/legal-wire` feed:** SSR page using `Base` and `LegalWireFeed`. Renders an initial server snapshot (newest first), shows latest `N = LEGAL_WIRE_PREVIEW_COUNT` updates, then immediately the inline newsletter CTA in normal document flow, then remaining public updates. Daily Brief items show date-only timestamps and approved `publicSummary` only when present. Empty/offline states keep the CTA and page usable.
+- **Newsletter CTA:** heading exactly **“Get Legal Engineer in your inbox”**. Renders a link only when `LEGAL_WIRE_NEWSLETTER_URL` (or alias `NEWSLETTER_SIGNUP_URL`) is a valid credential-free `http(s)` URL. When unset, CTA section/heading renders without a fake/`#` link and notes signup is unavailable.
+- **No `SubscriberAvatarStack`** in this MVP: no verified subscriber images/counts/usage permissions exist. Do not render stock/fake avatars or counts; it may only be added later if verified assets/counts/permissions are supplied.
+- **Accessibility/responsiveness:** keyboard-operable links/pause; visible focus; existing light/dark semantic tokens; 320px mobile and desktop without horizontal page overflow; one `<main>` and one `<h1>` on the feed.
 
 ## Access gating seam (future)
 
-Legal Wire is **public-only** in this MVP: no subscriber authentication/subscription system exists, and no gating is implemented. EmDash admin login and the three-account `/daily-brief` allowlist are not reader/subscriber authentication and must not be reused for Legal Wire.
+Legal Wire is **public-only** in this MVP: no subscriber authentication/subscription system exists, and no gating is implemented. The private `/daily-brief` allowlist and `/api/daily-brief/flags` endpoint only protect the Daily Brief editing checkbox flow; they are not subscriber authentication and must not be reused for Legal Wire gating.
 
-If gating is added later, enforce it **server-side** with a real reader/subscriber authentication system:
-
-- gate before data is returned from the server route/API (separate public vs. gated snapshots if needed);
-- do not rely on CSS/theme (`light`/`dark`), client-side checks, or hiding links;
-- keep `/api/legal-wire` and `/legal-wire` consistent with the chosen policy (e.g., public preview items vs. server-only gated items);
-- keep the gating seam server-side rather than adding auth logic to client polling.
+If gating is added later, enforce it **server-side** with a real reader/subscriber authentication system before returning gated items from server routes/API; do not rely on CSS/theme, client checks, or hiding links. Keep `/api/legal-wire` and `/legal-wire` consistent with the chosen policy.
 
 ## Missing inputs to request from owner
 
-1. **Scanner API details** for `LEGAL_WIRE_SCANNER_URL` / `LEGAL_WIRE_SCANNER_TOKEN`: endpoint URL/path/method, auth header/secret name, sample response or JSON schema, rate limits. Until supplied, the adapter boundary + fixtures are used and production stays unconfigured/Offline.
-2. **Real newsletter signup URL** for `LEGAL_WIRE_NEWSLETTER_URL` (alias `NEWSLETTER_SIGNUP_URL`); until supplied, the CTA heading has no link.
+1. **Scanner API details** (`LEGAL_WIRE_SCANNER_URL`/`LEGAL_WIRE_SCANNER_TOKEN`): now **not required** for the default Daily Brief-powered Legal Wire, but still needed only if the optional external scanner override is desired: endpoint URL/path/method, auth header/secret name, response schema/sample, rate limits.
+2. **Real newsletter signup URL** for `LEGAL_WIRE_NEWSLETTER_URL` (alias `NEWSLETTER_SIGNUP_URL`); CTA has no link until supplied.
 3. **Verified social proof data** (subscriber images, counts, usage permissions) — unavailable, so `SubscriberAvatarStack` is omitted.
-4. **Reader authentication/subscription system** — unavailable, so all items stay public and gating is documented as a future server-side integration.
+4. **Reader authentication/subscription system** — unavailable, so all Legal Wire items remain public and gating is documented as a future server-side integration.
+5. **Daily Brief public selection:** now default-all via the private checkboxes and `visibility` default public. No existing Daily Brief content was deleted or rewritten; the regenerated HTML artifact includes the checkboxes. If any current headline should not be public, uncheck it in `/daily-brief` (or set `visibility: "private"` in the JSON).
 
 ## Tests and verification
 
-- `npm test` runs Node's built-in test runner (`tests/*.test.mjs`) against pure helpers/fixtures: normalization, status/freshness precedence, preview/CTA ordering, config validation/clamping/placement, and adapter/cache failure paths (timeout, HTTP error, bad JSON, unconfigured URL, cached stale fallback, secret/raw-data leakage, coalescing).
+- `npm test` runs Node's built-in test runner across `tests/*.test.mjs` and `scripts/daily-brief-source.test.mjs`: Legal Wire normalization, status/freshness precedence, preview/CTA ordering, config validation/clamping/placement, adapter/cache failures (timeout, HTTP error, bad JSON, non-public Daily Brief items, cached fallback, secret/raw-data leakage, coalescing), Daily Brief source/reader mapping, flag store persistence/validation, and private flags API auth/CSRF/content-type/error handling.
 - `npm run build`, `git diff --check`, and `npm run typecheck` (compare against the documented 60-error legacy baseline; do not fix unrelated files).
-- Browser checks documented in the PR: top/bottom placement without overlap, keyboard-only pause/play/links/focus, reduced motion, 320px mobile + desktop, light/dark contrast, scanner outage/unconfigured state, and regression of existing pages + anonymous `/daily-brief` 404.
+- Browser checks in the PR: top/bottom placement without overlap, keyboard-only pause/play/links/focus, reduced motion, 320px mobile + desktop, light/dark contrast, scanner outage/unconfigured + Daily Brief default/Delayed state, checkbox toggle persistence, and regression of existing routes + anonymous `/daily-brief`/`/api/daily-brief/flags` 404s.

@@ -1,5 +1,5 @@
 /**
- * Process-memory cache and adapter orchestration for Legal Wire.
+ * Process-memory cache and source orchestration for Legal Wire.
  * Server-only. No database, CMS writes, or external cache.
  */
 import {
@@ -7,12 +7,19 @@ import {
 	fetchScannerPayload,
 	type ScannerFetch,
 } from "./adapter.ts";
-import { getLegalWireConfig } from "./config.ts";
 import { normalizeLegalWirePayload, toPublicLegalWireItem } from "./normalize.ts";
-import type { LegalWireConfig, LegalWireItem, LegalWirePublicSnapshot } from "./types.ts";
+import type {
+	LegalWireConfig,
+	LegalWireItem,
+	LegalWirePublicSnapshot,
+	LegalWireSourceReadResult,
+	LegalWireSourceReader,
+} from "./types.ts";
 
 export interface LegalWireServiceOptions {
 	config: LegalWireConfig;
+	/** Source reader (e.g. Daily Brief public projection). Falls back to scanner config. */
+	source?: LegalWireSourceReader;
 	fetchImpl?: ScannerFetch;
 	now?: () => number;
 	requestTimeoutMs?: number;
@@ -45,6 +52,30 @@ export function createLegalWireService(options: LegalWireServiceOptions): LegalW
 	const fetchImpl: ScannerFetch =
 		options.fetchImpl ?? (globalThis.fetch.bind(globalThis) as ScannerFetch);
 
+	async function readScannerSource(): Promise<LegalWireSourceReadResult> {
+		const scannerUrl = config.scannerUrl;
+		if (!scannerUrl) return { ok: false };
+		try {
+			const payload = await fetchScannerPayload(
+				scannerUrl,
+				config.scannerToken,
+				fetchImpl,
+				requestTimeoutMs,
+			);
+			return {
+				ok: true,
+				items: normalizeLegalWirePayload(payload),
+				freshnessAtMs: now(),
+			};
+		} catch {
+			return { ok: false };
+		}
+	}
+
+	const readSource: LegalWireSourceReader =
+		options.source ?? (config.scannerUrl ? readScannerSource : async () => ({ ok: false }));
+	const hasConfiguredSource = Boolean(options.source || config.scannerUrl);
+
 	let cachedItems: LegalWireItem[] | null = null;
 	let lastSuccessfulAtMs: number | null = null;
 	let lastAttemptFailed = false;
@@ -61,33 +92,21 @@ export function createLegalWireService(options: LegalWireServiceOptions): LegalW
 	}
 
 	async function refresh(): Promise<LegalWirePublicSnapshot> {
-		const scannerUrl = config.scannerUrl;
-		if (!scannerUrl) {
-			return { items: [], lastSuccessfulAt: null, lastAttemptFailed: true };
-		}
-		try {
-			const payload = await fetchScannerPayload(
-				scannerUrl,
-				config.scannerToken,
-				fetchImpl,
-				requestTimeoutMs,
-			);
-			const items = normalizeLegalWirePayload(payload);
-			const completedAt = now();
-			cachedItems = items;
-			lastSuccessfulAtMs = completedAt;
+		const result = await readSource();
+		if (result.ok) {
+			cachedItems = result.items;
+			lastSuccessfulAtMs = result.freshnessAtMs;
 			lastAttemptFailed = false;
-			lastAttemptAtMs = completedAt;
-		} catch {
+		} else {
 			// Keep the last good items/timestamp; only flip failure metadata.
 			lastAttemptFailed = true;
-			lastAttemptAtMs = now();
 		}
+		lastAttemptAtMs = now();
 		return getCurrentSnapshot();
 	}
 
 	async function getSnapshot(): Promise<LegalWirePublicSnapshot> {
-		if (!config.scannerUrl) {
+		if (!hasConfiguredSource) {
 			return { items: [], lastSuccessfulAt: null, lastAttemptFailed: true };
 		}
 		const currentNow = now();
@@ -104,14 +123,4 @@ export function createLegalWireService(options: LegalWireServiceOptions): LegalW
 	}
 
 	return { getSnapshot };
-}
-
-let defaultService: LegalWireService | null = null;
-
-/** Shared process-memory service backed by server env config. */
-export function getLegalWireSnapshot(): Promise<LegalWirePublicSnapshot> {
-	if (!defaultService) {
-		defaultService = createLegalWireService({ config: getLegalWireConfig() });
-	}
-	return defaultService.getSnapshot();
 }

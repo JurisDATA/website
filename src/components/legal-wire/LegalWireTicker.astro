@@ -9,6 +9,7 @@ import {
 } from "../../lib/legal-wire/status";
 import type {
 	LegalWirePublicSnapshot,
+	LegalWireSourceKind,
 	LegalWireTickerPosition,
 } from "../../lib/legal-wire/types";
 
@@ -17,7 +18,7 @@ interface Props {
 	previewCount?: number;
 	refreshIntervalMs: number;
 	freshnessThresholdMs: number;
-	scannerConfigured?: boolean;
+	source?: LegalWireSourceKind;
 	position?: LegalWireTickerPosition;
 }
 
@@ -26,14 +27,15 @@ const {
 	previewCount = 5,
 	refreshIntervalMs,
 	freshnessThresholdMs,
-	scannerConfigured = false,
+	source = "daily-brief",
 	position = "top",
 } = Astro.props;
 
+const resolvedSource: LegalWireSourceKind = source === "scanner" ? "scanner" : "daily-brief";
 const status = deriveLegalWireStatus(snapshot, Date.now(), freshnessThresholdMs);
 const statusLabel = legalWireStatusLabel(status);
 const statusDescription = legalWireStatusDescription(status);
-const emptyMessage = legalWireTickerEmptyMessage(status, scannerConfigured);
+const emptyMessage = legalWireTickerEmptyMessage(status, resolvedSource);
 const displayItems = snapshot.items
 	.filter((item) => isValidHttpUrl(item.url))
 	.slice(0, previewCount > 0 ? previewCount : 5);
@@ -52,7 +54,7 @@ const initialSnapshotJson = JSON.stringify({
 	data-preview-count={String(previewCount)}
 	data-refresh-interval-ms={String(refreshIntervalMs)}
 	data-freshness-threshold-ms={String(freshnessThresholdMs)}
-	data-scanner-configured={scannerConfigured ? "true" : "false"}
+	data-source={resolvedSource}
 	aria-label="Legal Wire"
 >
 	<div class="jd-lw-ticker-inner">

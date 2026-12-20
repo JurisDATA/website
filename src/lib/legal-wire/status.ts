@@ -2,7 +2,7 @@
  * Pure Legal Wire status/freshness derivation.
  * Precedence: Offline > Delayed > Reconnecting > Live. Stale data is never Live.
  */
-import type { LegalWirePublicSnapshot, LegalWireStatus } from "./types.ts";
+import type { LegalWirePublicSnapshot, LegalWireSourceKind, LegalWireStatus } from "./types.ts";
 
 export const LEGAL_WIRE_STATUS_LABELS: Record<LegalWireStatus, string> = {
 	live: "Live",
@@ -12,10 +12,10 @@ export const LEGAL_WIRE_STATUS_LABELS: Record<LegalWireStatus, string> = {
 };
 
 export const LEGAL_WIRE_STATUS_DESCRIPTIONS: Record<LegalWireStatus, string> = {
-	live: "Receiving fresh scanner updates.",
+	live: "Receiving fresh updates.",
 	reconnecting: "Showing cached headlines; the latest refresh failed.",
 	delayed: "Showing cached headlines that are older than the freshness threshold.",
-	offline: "No successful scanner snapshot is cached yet.",
+	offline: "No successful snapshot is cached yet.",
 };
 
 export function legalWireStatusLabel(status: LegalWireStatus): string {
@@ -41,17 +41,36 @@ export function deriveLegalWireStatus(
 	return "live";
 }
 
-/** Small safe helper for UI copy when no items are available. */
+/** Empty-state copy for the feed. Daily Brief is default-deny until items are approved public. */
 export function legalWireEmptyCopy(
 	status: LegalWireStatus,
-	scannerConfigured: boolean,
+	source: LegalWireSourceKind,
 ): { title: string; description: string } {
+	if (source === "daily-brief") {
+		if (status === "reconnecting") {
+			return {
+				title: "Reconnecting to Legal Wire",
+				description: "The latest Daily Brief refresh failed and no public items are cached.",
+			};
+		}
+		if (status === "delayed") {
+			return {
+				title: "No public Legal Wire updates yet",
+				description: "The latest Daily Brief snapshot has no items approved for public display.",
+			};
+		}
+		return {
+			title: "No public Legal Wire updates yet",
+			description:
+				"Daily Brief items appear here only after they are explicitly approved as public.",
+		};
+	}
+
 	if (status === "offline") {
 		return {
 			title: "Legal Wire is offline",
-			description: scannerConfigured
-				? "No scanner snapshot is cached yet. The scanner is unreachable or has not responded."
-				: "No scanner connection is configured for this site yet.",
+			description:
+				"No scanner snapshot is cached yet. The scanner is unreachable or has not responded.",
 		};
 	}
 	if (status === "delayed") {
@@ -75,28 +94,34 @@ export function legalWireEmptyCopy(
 /** Short, honest copy for the single-line ticker strip. */
 export function legalWireTickerEmptyMessage(
 	status: LegalWireStatus,
-	scannerConfigured: boolean,
+	source: LegalWireSourceKind,
 ): string {
-	if (status === "offline") {
-		return scannerConfigured
-			? "Offline — scanner unavailable and no snapshot is cached yet."
-			: "Offline — scanner connection is not configured.";
+	if (source === "daily-brief") {
+		if (status === "reconnecting") return "Reconnecting — no cached public Daily Brief items.";
+		if (status === "delayed") return "Delayed — no approved public Daily Brief items yet.";
+		return "No approved public Daily Brief items yet.";
 	}
+	if (status === "offline") return "Offline — scanner unavailable and no snapshot is cached yet.";
 	if (status === "delayed") return "Delayed — no cached headlines are available.";
 	if (status === "reconnecting") return "Reconnecting — no cached headlines are available.";
 	return "No headlines yet.";
 }
 
 /** Honest notice shown on the feed when cached items are displayed. */
-export function legalWireStatusNotice(status: LegalWireStatus): string | null {
+export function legalWireStatusNotice(
+	status: LegalWireStatus,
+	source: LegalWireSourceKind = "scanner",
+): string | null {
 	if (status === "reconnecting") {
 		return "Latest refresh failed — showing cached updates.";
 	}
 	if (status === "delayed") {
-		return "Updates are delayed — showing the latest cached snapshot.";
+		return source === "daily-brief"
+			? "Daily Brief is not real-time — showing the latest approved public snapshot."
+			: "Updates are delayed — showing the latest cached snapshot.";
 	}
 	if (status === "offline") {
-		return "Offline — no successful scanner refresh is cached.";
+		return "Offline — no successful refresh is cached.";
 	}
 	return null;
 }

@@ -69,7 +69,8 @@ export function parseLegalWireConfig(env: LegalWireEnv = {}): LegalWireConfig {
 	const parsedFreshness = parsePositiveInteger(env.LEGAL_WIRE_FRESHNESS_THRESHOLD_MS);
 	const freshnessThresholdMs = parsedFreshness ?? LEGAL_WIRE_DEFAULTS.freshnessThresholdMs;
 
-	// Scanner URLs are server-only; tolerate embedded credentials but never emit or log them.
+	// Scanner URLs are optional server-only overrides; when unset, the server
+	// reads approved public Daily Brief items instead. Never emit or log them.
 	const scannerUrl = parseHttpUrl(env.LEGAL_WIRE_SCANNER_URL, { allowCredentials: true });
 	const scannerToken = parseOptionalToken(env.LEGAL_WIRE_SCANNER_TOKEN);
 
@@ -86,6 +87,7 @@ export function parseLegalWireConfig(env: LegalWireEnv = {}): LegalWireConfig {
 		scannerUrl,
 		scannerToken,
 		newsletterUrl,
+		source: scannerUrl ? "scanner" : "daily-brief",
 		scannerConfigured: Boolean(scannerUrl),
 		newsletterConfigured: Boolean(newsletterUrl),
 	};
@@ -106,6 +108,7 @@ export function toPublicLegalWireConfig(config: LegalWireConfig) {
 		freshnessThresholdMs: config.freshnessThresholdMs,
 		newsletterUrl: config.newsletterUrl,
 		newsletterConfigured: config.newsletterConfigured,
+		source: config.source,
 		scannerConfigured: config.scannerConfigured,
 	};
 }

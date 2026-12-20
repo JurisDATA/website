@@ -105,6 +105,10 @@ test("timestamps format deterministically in UTC", () => {
 		formatLegalWireTimestamp("2026-12-20T17:45:00.000Z"),
 		"Sun, Dec 20, 2026 · 17:45 UTC",
 	);
+	assert.equal(
+		formatLegalWireTimestamp("2026-12-19T00:00:00.000Z"),
+		"Sat, Dec 19, 2026",
+	);
 	assert.equal(formatLegalWireTimestamp(null), "");
 	assert.equal(formatLegalWireTimestamp("bad"), "");
 });

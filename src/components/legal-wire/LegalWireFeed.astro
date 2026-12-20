@@ -11,7 +11,7 @@ import {
 	legalWireStatusLabel,
 	legalWireStatusNotice,
 } from "../../lib/legal-wire/status";
-import type { LegalWirePublicSnapshot } from "../../lib/legal-wire/types";
+import type { LegalWirePublicSnapshot, LegalWireSourceKind } from "../../lib/legal-wire/types";
 
 interface Props {
 	snapshot: LegalWirePublicSnapshot;
@@ -19,7 +19,7 @@ interface Props {
 	refreshIntervalMs: number;
 	freshnessThresholdMs: number;
 	newsletterUrl?: string | null;
-	scannerConfigured?: boolean;
+	source?: LegalWireSourceKind;
 }
 
 const {
@@ -28,14 +28,15 @@ const {
 	refreshIntervalMs,
 	freshnessThresholdMs,
 	newsletterUrl = null,
-	scannerConfigured = false,
+	source = "daily-brief",
 } = Astro.props;
 
+const resolvedSource: LegalWireSourceKind = source === "scanner" ? "scanner" : "daily-brief";
 const status = deriveLegalWireStatus(snapshot, Date.now(), freshnessThresholdMs);
 const statusLabel = legalWireStatusLabel(status);
 const statusDescription = legalWireStatusDescription(status);
-const emptyCopy = legalWireEmptyCopy(status, scannerConfigured);
-const notice = legalWireStatusNotice(status);
+const emptyCopy = legalWireEmptyCopy(status, resolvedSource);
+const notice = legalWireStatusNotice(status, resolvedSource);
 const signupUrl = isValidHttpUrl(newsletterUrl) ? newsletterUrl : null;
 const safeItems = snapshot.items.filter((item) => isValidHttpUrl(item.url));
 const sections = buildLegalWireFeedSections(safeItems, previewCount);
@@ -56,7 +57,7 @@ const initialSnapshotJson = JSON.stringify({
 	data-preview-count={String(previewCount)}
 	data-refresh-interval-ms={String(refreshIntervalMs)}
 	data-freshness-threshold-ms={String(freshnessThresholdMs)}
-	data-scanner-configured={scannerConfigured ? "true" : "false"}
+	data-source={resolvedSource}
 	aria-label="Legal Wire updates"
 >
 	<div class="jd-lw-feed-statusbar">
