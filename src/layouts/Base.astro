@@ -1,13 +1,11 @@
 ---
 import { getMenu, getSiteSettings, sanitizeHref } from "emdash";
 import {
-	WidgetArea,
 	EmDashHead,
 	EmDashBodyStart,
 	EmDashBodyEnd,
 } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
-import LiveSearch from "emdash/ui/search";
 import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { isActivePath, navIconFor } from "../utils/nav";
@@ -59,18 +57,54 @@ const [
 	{ siteTitle, siteTagline, siteLogo },
 	menu,
 	footerMenuData,
-	socialMenu,
 	legalWireSnapshotRaw,
 ] = await Promise.all([
 	getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
 	getMenu("primary"),
 	getMenu("footer"),
-	getMenu("social"),
 	getLegalWireSnapshot().catch(() => offlineLegalWireSnapshot()),
 ]);
 const legalWireSnapshot = toPublicLegalWireSnapshot(legalWireSnapshotRaw);
 
-const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
+const normalizeMenuPath = (url: string) => {
+	const path = (url || "").split(/[?#]/)[0] || "/";
+	return path.length > 1 ? path.replace(/\/+$/, "") : path;
+};
+
+// Hidden from navigation for now even when the CMS menu still lists them.
+const HIDDEN_NAV_PATHS = new Set([
+	"/legaton",
+	"/skills",
+	"/monitoring",
+	"/cine",
+	"/marketplace",
+]);
+const HIDDEN_FOOTER_PATHS = new Set([
+	"/api-docs",
+	"/guides",
+	"/fun",
+	"/transparency",
+	"/rss.xml",
+	"/search",
+]);
+
+const primaryMenuItems = (menu?.items ?? [])
+	.filter((item) => !HIDDEN_NAV_PATHS.has(normalizeMenuPath(item.url)))
+	.map((item) => {
+		const path = normalizeMenuPath(item.url);
+		if (path === "/posts" || item.label.trim().toLowerCase() === "intelligence") {
+			return { ...item, label: "Blogs" };
+		}
+		return item;
+	});
+
+const footerItems = (footerMenuData?.items ?? []).filter(
+	(item) =>
+		!HIDDEN_FOOTER_PATHS.has(normalizeMenuPath(item.url)) &&
+		!/^(api docs|gu[ií]as?|fun|transparencia|rss|buscar)$/i.test(item.label.trim()),
+);
+
+const fullTitle = title.includes(siteTitle) ? title : `${title} · ${siteTitle}`;
 
 // Dark is the default when no preference cookie exists.
 const themeCookie = Astro.cookies.get("theme")?.value;
@@ -95,19 +129,7 @@ const pageCtx = createPublicPageContext({
 	siteName: siteTitle,
 });
 
-const isLoggedIn = !!Astro.locals.user;
 const currentPath = Astro.url.pathname;
-const year = new Date().getFullYear();
-
-const searchCollections = [
-	"posts",
-	"pages",
-	"products",
-	"skills",
-	"news",
-	"cinema_reviews",
-	"faqs",
-];
 ---
 
 <!doctype html>
@@ -153,7 +175,7 @@ const searchCollections = [
 			<div class="jd-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
 			<aside class="jd-sidebar" id="jd-sidebar" aria-label="Navegación principal">
 				<div class="jd-sidebar-head">
-					<a href="/" class="jd-brand" aria-label={`${siteTitle} — inicio`}>
+					<a href="/" class="jd-brand" aria-label={`${siteTitle} · inicio`}>
 						{
 							siteLogo ? (
 								<img
@@ -195,7 +217,7 @@ const searchCollections = [
 				<nav class="jd-nav" aria-label="Principal">
 					<span class="jd-sidebar-section-label">Navegación</span>
 					{
-						menu?.items.map((item) => {
+						primaryMenuItems.map((item) => {
 							const href = sanitizeHref(item.url);
 							const active = isActivePath(currentPath, item.url);
 							return (
@@ -266,25 +288,6 @@ const searchCollections = [
 						<Icon name="menu" size={20} />
 					</button>
 					<a href="/" class="jd-mobile-brand">JURISDATA</a>
-					<div class="jd-topbar-search">
-						<span class="jd-search-icon"><Icon name="search" size={16} /></span>
-						<LiveSearch
-							placeholder="Buscar en JurisDATA…"
-							collections={searchCollections}
-							inputClass="jd-topbar-search-input"
-							resultsClass="jd-topbar-search-results"
-							resultClass="jd-topbar-search-result"
-						/>
-					</div>
-					<div class="jd-topbar-actions">
-						{
-							isLoggedIn && (
-								<a href="/_emdash/admin" class="jd-admin-link">
-									<Icon name="lock" size={14} /> Admin
-								</a>
-							)
-						}
-					</div>
 				</header>
 
 				{
@@ -329,7 +332,7 @@ const searchCollections = [
 									<div>
 										<h2 class="jd-footer-heading">Explorar</h2>
 										<ul class="jd-footer-links">
-											{(footerMenuData?.items ?? []).map((item) => (
+											{footerItems.map((item) => (
 												<li>
 													<a
 														href={sanitizeHref(item.url)}
@@ -344,39 +347,12 @@ const searchCollections = [
 													</a>
 												</li>
 											))}
-										</ul>
-									</div>
-									<div>
-										<h2 class="jd-footer-heading">
-											{(socialMenu?.items?.length ?? 0) > 0 ? "Conecta" : "Feeds"}
-										</h2>
-										<ul class="jd-footer-links">
-											{(socialMenu?.items ?? []).map((item) => (
-												<li>
-													<a
-														href={sanitizeHref(item.url)}
-														target={item.target || undefined}
-														rel={
-															item.target === "_blank"
-																? "noopener noreferrer"
-																: undefined
-														}
-													>
-														{item.label}
-													</a>
-												</li>
-											))}
-											<li><a href="/rss.xml">RSS</a></li>
-											<li><a href="/search">Buscar</a></li>
 										</ul>
 									</div>
 								</div>
 								<div class="jd-footer-bottom">
-									<span>© {year} {siteTitle} · JurisDATA</span>
+									<span>©</span>
 									<span>Información legal técnica · No es asesoría jurídica</span>
-								</div>
-								<div class="jd-footer-widgets">
-									<WidgetArea name="footer" />
 								</div>
 							</div>
 						</footer>

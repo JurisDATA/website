@@ -2,128 +2,61 @@
 import {
 	getEmDashCollection,
 	getEmDashEntry,
-	getTaxonomyTerms,
-	getTermsForEntries,
 	getSiteSettings,
 } from "emdash";
 import Base from "../layouts/Base.astro";
 import PageBlocks from "../components/blocks/PageBlocks.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
 import Card from "../components/ui/Card.astro";
-import Chip from "../components/ui/Chip.astro";
 import EmptyState from "../components/ui/EmptyState.astro";
-import Heatmap from "../components/ui/Heatmap.astro";
-import RadarChart from "../components/ui/RadarChart.astro";
-import Icon from "../components/ui/Icon.astro";
 import CardImage from "../components/ui/CardImage.astro";
-import { formatDateEs, statusLabel, complexityLabel } from "../utils/nav";
+import { formatDateEs } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { backendFallback } from "../utils/backend";
 
 const { entry: home } = await getEmDashEntry("pages", "home");
 const homeTitle = home?.data.title ?? "Laboratorio de Ingeniería Legal";
 
-const [
-	{ entries: skills },
-	{ entries: news },
-	{ entries: posts },
-	{ entries: productsRaw },
-	skillTerms,
-	guideCount,
-	settings,
-] = await Promise.all([
-	getEmDashCollection("skills", { orderBy: { published_at: "desc" }, limit: 6 }),
-	getEmDashCollection("news", { orderBy: { published_at: "desc" }, limit: 6 }),
+const [{ entries: posts }, settings] = await Promise.all([
 	getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 6 }),
-	getEmDashCollection("products", { orderBy: { published_at: "desc" }, limit: 100 }),
-	getTaxonomyTerms("skill_category", { includeCounts: true }).catch(
-		backendFallback("home taxonomy terms", []),
-	),
-	getEmDashCollection("pages", { where: { template: "guide" }, limit: 100 }).catch(
-		backendFallback("home guides collection", { entries: [] }),
-	),
 	getSiteSettings().catch(backendFallback("home site settings", undefined)),
 ]);
-
-const products = productsRaw
-	.filter((product) => product.data.title?.trim())
-	.sort((a, b) => (b.data.popularity ?? -1) - (a.data.popularity ?? -1));
-const featuredProducts = products.slice(0, 4);
 
 const siteIdentity = resolveBlogSiteIdentity(settings);
 const blocks = home && Array.isArray(home.data.layout) ? home.data.layout : [];
 const heroBlocks = blocks.filter((block) => block._type === "hero");
-const tailBlocks = blocks.filter((block) => block._type !== "hero");
 
-const skillIds = skills.map((entry) => entry.data.id);
-const skillCats = await getTermsForEntries("skills", skillIds, "skill_category").catch(
-	backendFallback("home skill category assignments", new Map()),
-);
-const skillsWithLinks = skills.map((entry) => {
-	const cat = (skillCats.get(entry.data.id) ?? [])[0];
-	return {
-		entry,
-		href: cat ? `/skills/${cat.slug}` : "/skills",
-		category: cat?.label ?? "Skill",
-	};
-});
+// The final CTA on home is the newsletter invitation. Override the CMS/DB copy
+// so deployed sites with older block content still show the current newsletter CTA.
+const newsletterCta = {
+	heading: "Recibe el brief legal para legal engineers",
+	body: [
+		{
+			_type: "block",
+			style: "normal",
+			children: [
+				{
+					_type: "span",
+					text: "Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido.",
+				},
+			],
+			_key: "home-cta-body",
+		},
+	],
+	link_label: "Suscribirme al boletín",
+	link_url: "mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn",
+};
 
-const heatItems = skillTerms.map((term) => ({
-	label: term.label,
-	value: term.count ?? 0,
-	href: `/skills/${term.slug}`,
-}));
-
-const moduleCoverage = [
-	{ label: "Skills", value: skills.length },
-	{ label: "Noticias", value: news.length },
-	{ label: "Intelligence", value: posts.length },
-	{ label: "Marketplace", value: products.length },
-	{ label: "Guías", value: guideCount.entries.length },
-];
-
-const onboardingSteps = [
-	{ title: "Explorar el Forge", text: "Identifica la categoría de skill que corresponde a tu problema legal." },
-	{ title: "Revisar requisitos", text: "Comprueba jurisdicción, complejidad y duración antes de instalar." },
-	{ title: "Instalar y configurar", text: "Carga la skill en tu entorno de IA con los datos del asunto." },
-	{ title: "Probar con caso real", text: "Valida la salida contra un documento y una fuente verificable." },
-	{ title: "Activar en tu flujo", text: "Documenta el control humano y registra la versión usada." },
-];
-
-const executionSteps = [
-	{ title: "Documento + Base legal", text: "Entrada del asunto y normativa aplicable" },
-	{ title: "Modelo de IA", text: "Descompone y analiza con la skill" },
-	{ title: "Borrador", text: "Salida estructurada y revisable" },
-	{ title: "Validación", text: "Revisión humana y contraste de fuentes" },
-	{ title: "Salida", text: "Documento final trazable" },
-];
-
-const complianceFronts: Array<{
-	title: string;
-	tone: "teal" | "lilac" | "warning" | "danger";
-	items: string[];
-}> = [
-	{
-		title: "Prevención y detección",
-		tone: "danger",
-		items: ["Debida diligencia", "Prevención LA/FT", "Monitoreo transaccional"],
-	},
-	{
-		title: "Gobierno y normativa",
-		tone: "lilac",
-		items: ["Gobierno corporativo", "Códigos de conducta", "Gestión regulatoria"],
-	},
-	{
-		title: "Datos y tecnología",
-		tone: "teal",
-		items: ["Protección de datos", "Seguridad de la información", "Auditoría de IA"],
-	},
-	{
-		title: "Riesgo y respuesta",
-		tone: "warning",
-		items: ["Gestión de riesgo", "Canal de denuncias", "Respuesta a incidentes"],
-	},
-];
+const tailBlocks = blocks
+	.filter((block) => block._type !== "hero")
+	.map((block) =>
+		block._type === "cta"
+			? {
+					...block,
+					...newsletterCta,
+				}
+			: block,
+	);
 ---
 
 <Base
@@ -143,120 +76,23 @@ const complianceFronts: Array<{
 		</header>
 	)}
 
-	<section class="jd-section" aria-labelledby="home-dashboard-title">
+	<section class="jd-section" aria-labelledby="home-blogs-title">
 		<SectionHeader
-			id="home-dashboard-title"
-			eyebrow="JURISDATA // PANEL"
-			title="Últimas piezas del laboratorio"
-			description="Contenido publicado en este sitio: skills, noticias regulatorias, análisis y protocolos."
-			linkHref="/skills"
-			linkLabel="Ver todas las skills"
-		/>
-		<div class="jd-grid jd-grid--dash">
-			<div class="jd-col-8">
-				<div class="jd-grid jd-grid--2">
-					<Card class="jd-panel">
-						<div class="jd-panel-head">
-							<span class="jd-panel-title">SKILLS</span>
-							<span class="jd-mono">{skills.length}</span>
-						</div>
-						{
-							skillsWithLinks.length === 0 ? (
-								<EmptyState
-									title="Sin skills publicadas"
-									description="Las skills aparecerán aquí cuando estén publicadas."
-									icon="sparkles"
-									linkHref="/skills"
-									linkLabel="Ver categorías"
-								/>
-							) : (
-								<ul class="jd-list">
-									{skillsWithLinks.map(({ entry, href, category }) => (
-										<li class="jd-list-item">
-											<a href={href} class="jd-list-link">
-												<strong>{entry.data.title}</strong>
-												<span class="jd-mono jd-small">
-													{category}
-													{entry.data.complexity
-														? ` · ${complexityLabel(entry.data.complexity)}`
-														: ""}
-													{entry.data.availability
-														? ` · ${statusLabel(entry.data.availability)}`
-														: ""}
-												</span>
-											</a>
-										</li>
-									))}
-								</ul>
-							)
-						}
-					</Card>
-
-					<Card class="jd-panel">
-						<div class="jd-panel-head">
-							<span class="jd-panel-title">NOTICIAS</span>
-							<span class="jd-mono">{news.length}</span>
-						</div>
-						{
-							news.length === 0 ? (
-								<EmptyState
-									title="Sin noticias publicadas"
-									description="El monitoreo regulatorio aparecerá aquí."
-									icon="activity"
-									linkHref="/monitoring"
-									linkLabel="Ir a monitoreo"
-								/>
-							) : (
-								<ul class="jd-list">
-									{news.map((item) => (
-										<li class="jd-list-item">
-											<a href={`/monitoring/${item.id}`} class="jd-list-link">
-												<strong>{item.data.title}</strong>
-												<span class="jd-mono jd-small">
-													{formatDateEs(item.data.publishedAt)}
-												</span>
-											</a>
-										</li>
-									))}
-								</ul>
-							)
-						}
-					</Card>
-				</div>
-			</div>
-			<div class="jd-col-4">
-				<Card class="jd-panel">
-					<div class="jd-panel-head">
-						<span class="jd-panel-title">RUTAS RÁPIDAS</span>
-					</div>
-					<ul class="jd-list">
-						<li class="jd-list-item"><a class="jd-list-link" href="/skills"><strong>Skills</strong><span class="jd-mono jd-small">catálogo por categoría</span></a></li>
-						<li class="jd-list-item"><a class="jd-list-link" href="/monitoring"><strong>Monitoreo</strong><span class="jd-mono jd-small">alertas regulatorias</span></a></li>
-						<li class="jd-list-item"><a class="jd-list-link" href="/marketplace"><strong>Marketplace</strong><span class="jd-mono jd-small">protocolos documentales</span></a></li>
-						<li class="jd-list-item"><a class="jd-list-link" href="/guides"><strong>Guías</strong><span class="jd-mono jd-small">cómo aplicar cada skill</span></a></li>
-					</ul>
-				</Card>
-			</div>
-		</div>
-	</section>
-
-	<section class="jd-section" aria-labelledby="home-intelligence-title">
-		<SectionHeader
-			id="home-intelligence-title"
+			id="home-blogs-title"
 			eyebrow="FORO"
-			title="Intelligence"
+			title="Blogs"
 			description="Análisis legal y técnico publicado en el sitio."
 			linkHref="/posts"
-			linkLabel="Ver Intelligence"
+			linkLabel="Ver Blogs"
 		/>
 		{
 			posts.length === 0 ? (
 				<EmptyState
 					title="Sin análisis publicados"
-					description="Los análisis de Intelligence aparecerán aquí."
+					description="Los artículos de Blogs aparecerán aquí."
 					icon="newspaper"
 					linkHref="/posts"
-					linkLabel="Ir a Intelligence"
+					linkLabel="Ir a Blogs"
 				/>
 			) : (
 				<ul class="jd-grid jd-grid--dash">
@@ -271,134 +107,6 @@ const complianceFronts: Array<{
 								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
 								<div class="jd-card-footer">
 									<a class="jd-link" href={`/posts/${post.id}`}>Leer análisis →</a>
-								</div>
-							</Card>
-						</li>
-					))}
-				</ul>
-			)
-		}
-	</section>
-
-	<section class="jd-section" aria-labelledby="home-charts-title">
-		<SectionHeader
-			id="home-charts-title"
-			eyebrow="DATOS DEL SITIO"
-			title="Cobertura actual"
-			description="Recuentos reales calculados a partir del contenido publicado."
-		/>
-		<div class="jd-grid jd-grid--2">
-			<Card class="jd-panel">
-				<Heatmap
-					items={heatItems}
-					title="Mapa de calor · categorías de skills"
-					unit="skills"
-					description={heatItems.length === 0 ? "Sin categorías de skills con contenido todavía." : undefined}
-				/>
-			</Card>
-			<Card class="jd-panel">
-				<RadarChart
-					axes={moduleCoverage}
-					title="Radar · módulos con contenido publicado"
-					description="Cada eje muestra cuántas entradas publicadas hay en ese módulo."
-				/>
-			</Card>
-		</div>
-	</section>
-
-	<section class="jd-section" aria-labelledby="home-flow-title">
-		<SectionHeader
-			id="home-flow-title"
-			eyebrow="MÉTODO"
-			title="De la duda al documento revisado"
-			description="Cinco pasos para adoptar una skill y el flujo de ejecución que debe quedar documentado."
-		/>
-		<div class="jd-grid jd-grid--2">
-			<Card class="jd-panel">
-				<h3 class="jd-panel-title">Instalar una skill · 5 pasos</h3>
-				<ol class="jd-steps">
-					{onboardingSteps.map((step, index) => (
-						<li class="jd-step">
-							<span class="jd-step-num jd-mono">0{index + 1}</span>
-							<div>
-								<strong>{step.title}</strong>
-								<p class="jd-small jd-muted">{step.text}</p>
-							</div>
-						</li>
-					))}
-				</ol>
-			</Card>
-			<Card class="jd-panel">
-				<h3 class="jd-panel-title">Flujo de ejecución</h3>
-				<ol class="jd-flow">
-					{executionSteps.map((step, index) => (
-						<li class="jd-flow-node">
-							<span class="jd-flow-index jd-mono">{index + 1}</span>
-							<div>
-								<strong>{step.title}</strong>
-								<p class="jd-small jd-muted">{step.text}</p>
-							</div>
-						</li>
-					))}
-				</ol>
-				<p class="jd-small jd-muted">La validación humana es obligatoria antes de usar cualquier salida.</p>
-			</Card>
-		</div>
-	</section>
-
-	<section class="jd-section" aria-labelledby="home-fronts-title">
-		<SectionHeader
-			id="home-fronts-title"
-			eyebrow="COMPLIANCE"
-			title="Cuatro frentes de cumplimiento"
-			description="Áreas de trabajo que agrupan las skills y los protocolos del laboratorio."
-		/>
-		<div class="jd-grid jd-grid--4">
-			{complianceFronts.map((front) => (
-				<Card>
-					<Chip label={front.title} tone={front.tone} />
-					<ul class="jd-list jd-mt-4">
-						{front.items.map((item) => (
-							<li class="jd-list-item jd-small">
-								<Icon name="check" size={14} /> <span>{item}</span>
-							</li>
-						))}
-					</ul>
-				</Card>
-			))}
-		</div>
-	</section>
-
-	<section class="jd-section" aria-labelledby="home-market-title">
-		<SectionHeader
-			id="home-market-title"
-			eyebrow="MARKETPLACE"
-			title="Protocolos documentales"
-			description="Plantillas listas para adaptar y revisar."
-			linkHref="/marketplace"
-			linkLabel="Ver Marketplace"
-		/>
-		{
-			featuredProducts.length === 0 ? (
-				<EmptyState
-					title="Sin protocolos publicados"
-					description="Los productos del Marketplace aparecerán aquí."
-					icon="store"
-					linkHref="/marketplace"
-					linkLabel="Ir al Marketplace"
-				/>
-			) : (
-				<ul class="jd-grid jd-grid--dash">
-					{featuredProducts.map((product) => (
-						<li class="jd-col-3">
-							<Card>
-								<CardImage image={product.data.featured_image} alt={product.data.title} />
-								<h3 class="jd-card-title">
-									<a href={`/products/${product.id}`}>{product.data.title}</a>
-								</h3>
-								{product.data.excerpt && <p class="jd-card-desc">{product.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<a class="jd-link" href={`/products/${product.id}`}>Ver protocolo →</a>
 								</div>
 							</Card>
 						</li>

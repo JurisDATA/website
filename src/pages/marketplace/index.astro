@@ -172,7 +172,7 @@ const categoryOptions = [
 									<CardImage image={product.data.featured_image} alt={product.data.title} />
 									<div class="jd-card-meta">
 										<Chip
-											label={`Popularidad ${product.data.popularity ?? "—"}`}
+											label={`Popularidad ${product.data.popularity ?? "sin datos"}`}
 											tone="teal"
 										/>
 									</div>
@@ -220,7 +220,7 @@ const categoryOptions = [
 													: ""}
 												{product.data.protocol_version ? ` · ${product.data.protocol_version}` : ""}
 												{product.data.publishedAt
-													? ` — ${formatDateEs(product.data.publishedAt)}`
+													? ` · ${formatDateEs(product.data.publishedAt)}`
 													: ""}
 											</span>
 										</span>
