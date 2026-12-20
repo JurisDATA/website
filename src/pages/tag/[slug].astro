@@ -38,17 +38,17 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 
 <Base
 	title={`Etiqueta · ${term.label}`}
-	description={`Análisis etiquetados con ${term.label} en JurisDATA Intelligence.`}
+	description={`Análisis etiquetados con ${term.label} en JurisDATA Blogs.`}
 >
 	<Breadcrumbs
 		items={[
 			{ label: "Inicio", href: "/" },
-			{ label: "Intelligence", href: "/posts" },
+			{ label: "Blogs", href: "/posts" },
 			{ label: `#${term.label}` },
 		]}
 	/>
 	<header class="jd-page-header">
-		<p class="jd-eyebrow">ETIQUETA // INTELLIGENCE</p>
+		<p class="jd-eyebrow">ETIQUETA // BLOGS</p>
 		<h1 class="jd-page-title">#{term.label}</h1>
 		<p class="jd-result-count">
 			{posts.length} {posts.length === 1 ? "publicación" : "publicaciones"}
@@ -62,7 +62,7 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 				description="Todavía no hay análisis con esta etiqueta."
 				icon="tag"
 				linkHref="/posts"
-				linkLabel="Ver Intelligence"
+				linkLabel="Ver Blogs"
 			/>
 		) : (
 			<ul class="jd-grid jd-grid--3">
@@ -72,19 +72,21 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 						<li>
 							<Card class="jd-brief">
 								<CardImage image={post.data.featured_image} alt={post.data.title} />
-								<div class="jd-card-meta">
-									{cats.map((cat) => (
-										<Chip label={cat.label} href={`/category/${cat.slug}`} tone="lilac" />
-									))}
-								</div>
-								<h2 class="jd-card-title">
-									<a href={`/posts/${post.id}`}>{post.data.title}</a>
-								</h2>
-								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<span class="jd-mono jd-small">
-										{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
-									</span>
+								<div class="jd-brief-body">
+									<div class="jd-card-meta">
+										{cats.map((cat) => (
+											<Chip label={cat.label} href={`/category/${cat.slug}`} tone="lilac" />
+										))}
+									</div>
+									<h2 class="jd-card-title">
+										<a href={`/posts/${post.id}`}>{post.data.title}</a>
+									</h2>
+									{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
+									<div class="jd-card-footer">
+										<span class="jd-mono jd-small">
+											{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
+										</span>
+									</div>
 								</div>
 							</Card>
 						</li>

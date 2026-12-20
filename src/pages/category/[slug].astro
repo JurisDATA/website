@@ -38,18 +38,18 @@ const tagsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 
 <Base
 	title={`Categoría · ${term.label}`}
-	description={term.description || `Análisis de ${term.label} en JurisDATA Intelligence.`}
+	description={term.description || `Análisis de ${term.label} en JurisDATA Blogs.`}
 >
 	<Breadcrumbs
 		items={[
 			{ label: "Inicio", href: "/" },
-			{ label: "Intelligence", href: "/posts" },
+			{ label: "Blogs", href: "/posts" },
 			{ label: "Categorías", href: "/category" },
 			{ label: term.label },
 		]}
 	/>
 	<header class="jd-page-header">
-		<p class="jd-eyebrow">CATEGORÍA // INTELLIGENCE</p>
+		<p class="jd-eyebrow">CATEGORÍA // BLOGS</p>
 		<h1 class="jd-page-title">{term.label}</h1>
 		{term.description && <p class="jd-page-desc">{term.description}</p>}
 		<p class="jd-result-count">
@@ -64,7 +64,7 @@ const tagsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 				description="Todavía no hay análisis publicados en esta categoría."
 				icon="newspaper"
 				linkHref="/posts"
-				linkLabel="Ver Intelligence"
+				linkLabel="Ver Blogs"
 			/>
 		) : (
 			<ul class="jd-grid jd-grid--3">
@@ -74,22 +74,24 @@ const tagsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 						<li>
 							<Card class="jd-brief">
 								<CardImage image={post.data.featured_image} alt={post.data.title} />
-								<div class="jd-card-meta">
-									<Chip label={term.label} tone="lilac" />
-								</div>
-								<h2 class="jd-card-title">
-									<a href={`/posts/${post.id}`}>{post.data.title}</a>
-								</h2>
-								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<span class="jd-mono jd-small">
-										{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
-									</span>
-									<span class="jd-tags-inline">
-										{tags.slice(0, 2).map((tag) => (
-											<a class="jd-link jd-small" href={`/tag/${tag.slug}`}>#{tag.label}</a>
-										))}
-									</span>
+								<div class="jd-brief-body">
+									<div class="jd-card-meta">
+										<Chip label={term.label} tone="lilac" />
+									</div>
+									<h2 class="jd-card-title">
+										<a href={`/posts/${post.id}`}>{post.data.title}</a>
+									</h2>
+									{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
+									<div class="jd-card-footer">
+										<span class="jd-mono jd-small">
+											{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
+										</span>
+										<span class="jd-tags-inline">
+											{tags.slice(0, 2).map((tag) => (
+												<a class="jd-link jd-small" href={`/tag/${tag.slug}`}>#{tag.label}</a>
+											))}
+										</span>
+									</div>
 								</div>
 							</Card>
 						</li>

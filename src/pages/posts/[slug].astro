@@ -84,7 +84,7 @@ const updateDate = formatDateEs(post.data.updatedAt);
 	<Breadcrumbs
 		items={[
 			{ label: "Inicio", href: "/" },
-			{ label: "Intelligence", href: "/posts" },
+			{ label: "Blogs", href: "/posts" },
 			...(category ? [{ label: category.label, href: `/category/${category.slug}` }] : []),
 			{ label: post.data.title },
 		]}
@@ -204,15 +204,17 @@ const updateDate = formatDateEs(post.data.updatedAt);
 						<li>
 							<Card class="jd-brief">
 								<CardImage image={item.data.featured_image} alt={item.data.title} />
-								<h3 class="jd-card-title">
-									<a href={`/posts/${item.id}`}>{item.data.title}</a>
-								</h3>
-								{item.data.excerpt && <p class="jd-card-desc">{item.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<span class="jd-mono jd-small">{formatDateEs(item.data.publishedAt)}</span>
-									<a class="jd-link" href={`/posts/${item.id}`}>
-										Leer <Icon name="arrow-right" size={14} />
-									</a>
+								<div class="jd-brief-body">
+									<h3 class="jd-card-title">
+										<a href={`/posts/${item.id}`}>{item.data.title}</a>
+									</h3>
+									{item.data.excerpt && <p class="jd-card-desc">{item.data.excerpt}</p>}
+									<div class="jd-card-footer">
+										<span class="jd-mono jd-small">{formatDateEs(item.data.publishedAt)}</span>
+										<a class="jd-link" href={`/posts/${item.id}`}>
+											Leer <Icon name="arrow-right" size={14} />
+										</a>
+									</div>
 								</div>
 							</Card>
 						</li>

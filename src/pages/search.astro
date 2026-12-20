@@ -21,7 +21,7 @@ const SEARCH_COLLECTIONS = [
 ] as const;
 
 const COLLECTION_LABELS: Record<string, string> = {
-	posts: "Intelligence",
+	posts: "Blogs",
 	pages: "Página",
 	products: "Protocolo",
 	skills: "Skill",
@@ -89,13 +89,13 @@ const results = rawResults.map((item) => ({
 
 <Base
 	title={query ? `Buscar: ${query}` : "Buscar"}
-	description="Busca en Intelligence, guías, protocolos, skills, monitoreo, cine y preguntas frecuentes."
+	description="Busca en Blogs, guías, protocolos, skills, monitoreo, cine y preguntas frecuentes."
 >
 	<header class="jd-page-header">
 		<p class="jd-eyebrow">BÚSQUEDA // CONTENIDO</p>
 		<h1 class="jd-page-title">Buscar</h1>
 		<p class="jd-page-desc">
-			Busca en todas las secciones publicadas: Intelligence, páginas, protocolos, skills,
+			Busca en todas las secciones publicadas: Blogs, páginas, protocolos, skills,
 			monitoreo regulatorio, cine y preguntas frecuentes.
 		</p>
 	</header>
