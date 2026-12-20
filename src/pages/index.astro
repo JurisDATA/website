@@ -98,15 +98,17 @@ const tailBlocks = blocks
 				<ul class="jd-grid jd-grid--dash">
 					{posts.slice(0, 3).map((post) => (
 						<li class="jd-col-4">
-							<Card>
+							<Card class="jd-brief">
 								<CardImage image={post.data.featured_image} alt={post.data.title} />
-								<span class="jd-card-meta jd-mono">{formatDateEs(post.data.publishedAt)}</span>
-								<h3 class="jd-card-title">
-									<a href={`/posts/${post.id}`}>{post.data.title}</a>
-								</h3>
-								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<a class="jd-link" href={`/posts/${post.id}`}>Leer análisis →</a>
+								<div class="jd-brief-body">
+									<span class="jd-card-meta jd-mono">{formatDateEs(post.data.publishedAt)}</span>
+									<h3 class="jd-card-title">
+										<a href={`/posts/${post.id}`}>{post.data.title}</a>
+									</h3>
+									{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
+									<div class="jd-card-footer">
+										<a class="jd-link" href={`/posts/${post.id}`}>Leer análisis →</a>
+									</div>
 								</div>
 							</Card>
 						</li>

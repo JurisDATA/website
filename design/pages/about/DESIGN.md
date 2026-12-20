@@ -1,8 +1,9 @@
-# About — DESIGN.md
+# Nosotros (About) — DESIGN.md
 
 - **Brand:** JurisDATA — Galactic / Cyber-Legal, dark mode based on dark blue (`../../brand/DESIGN.md`)
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md) — node `About` in the Miro sitemap
 - **Miro reference:** planned in the Miro sitemap ("Mapa del sitio" → `About`). No final Miro page mockup exists; this page uses the last Stitch About draft as the design source.
+- **Current visible label (owner-approved, PR #11):** **Nosotros** — used in the footer link, page title (`Nosotros`), breadcrumb, and eyebrow (`NOSOTROS // MISIÓN`). Route remains `/about`; seed page title updated to `Nosotros`. "About" appears only as the historical Miro sitemap node and Stitch screen name.
 
 ## Mockup
 

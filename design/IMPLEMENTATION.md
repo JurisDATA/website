@@ -4,6 +4,8 @@ This is the **authoritative execution brief** for the design agent implementing 
 
 The design sources remain in this branch. The branch now also contains current `main`, including **EmDash 1.8.0**, so implementation must target the 1.8 APIs and the existing Node/SQLite deployment.
 
+> **Post-handoff owner-approved changes (Dec 2026, PR #11):** The Miro/Stitch handoff below is the original design source. Current owner-approved site decisions supersede conflicting design notes: home cleanup, hidden primary-nav sections, user-facing Intelligence → Blogs, About → Nosotros, minimalist footer, removed topbar search/admin, newsletter CTA, compact blog cards, brand color guardrails, and iPhone responsiveness. See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+
 ## 1. Mission
 
 Turn the **21 chosen design templates** into production Astro/EmDash routes and reusable components. Do not ship the Stitch HTML files as the site.

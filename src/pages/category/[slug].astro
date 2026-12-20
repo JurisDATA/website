@@ -72,24 +72,26 @@ const tagsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 					const tags = tagsByEntry.get(post.data.id) ?? [];
 					return (
 						<li>
-							<Card>
+							<Card class="jd-brief">
 								<CardImage image={post.data.featured_image} alt={post.data.title} />
-								<div class="jd-card-meta">
-									<Chip label={term.label} tone="lilac" />
-								</div>
-								<h2 class="jd-card-title">
-									<a href={`/posts/${post.id}`}>{post.data.title}</a>
-								</h2>
-								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<span class="jd-mono jd-small">
-										{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
-									</span>
-									<span class="jd-tags-inline">
-										{tags.slice(0, 2).map((tag) => (
-											<a class="jd-link jd-small" href={`/tag/${tag.slug}`}>#{tag.label}</a>
-										))}
-									</span>
+								<div class="jd-brief-body">
+									<div class="jd-card-meta">
+										<Chip label={term.label} tone="lilac" />
+									</div>
+									<h2 class="jd-card-title">
+										<a href={`/posts/${post.id}`}>{post.data.title}</a>
+									</h2>
+									{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
+									<div class="jd-card-footer">
+										<span class="jd-mono jd-small">
+											{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
+										</span>
+										<span class="jd-tags-inline">
+											{tags.slice(0, 2).map((tag) => (
+												<a class="jd-link jd-small" href={`/tag/${tag.slug}`}>#{tag.label}</a>
+											))}
+										</span>
+									</div>
 								</div>
 							</Card>
 						</li>

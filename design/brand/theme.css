@@ -1,14 +1,20 @@
 :root {
 	/*
-	  JurisDATA — Galactic / Cyber-Legal theme overrides
+	  JurisDATA — Galactic / Cyber-Legal theme reference
 	  Source: Miro board uXjVHByuwX8= (final palette + typography rules)
 	          Stitch project 8177823146573612939 (Silk Dark system)
+
+	  Synced with the implemented tokens. Runtime source of truth is
+	  src/styles/theme.css (canonical); this file + tokens.json document it.
 
 	  Rule: dark mode = private info (dark blue base),
 	        light mode = public info (teal-green accent),
 	        purple = highlights, logo, small accents.
 
-	  Drop-in replacement for src/styles/theme.css. Adjust contrast as needed.
+	  Brand guardrails: teal-green is a solid accent only (links, buttons,
+	  borders, labels, small highlights). Never use green as a surface
+	  background, shadow, glow or gradient. No gradient fills. Outer glow
+	  is purple --jd-glow only. Light mode has no non-brand red.
 	*/
 
 	/* Brand palette */
@@ -21,21 +27,32 @@
 
 	/* Core surfaces and text */
 	--color-bg: light-dark(var(--jd-light-gray), var(--jd-dark-blue));
-	--color-bg-subtle: light-dark(#ffffff, #23214f);
+	--color-bg-subtle: light-dark(#ffffff, #16153a);
 	--color-text: light-dark(var(--jd-dark-blue), var(--jd-light-gray));
 	--color-text-secondary: light-dark(#46436b, var(--jd-lilac));
-	--color-muted: light-dark(#6d6a8f, #9a95c0);
-	--color-border: light-dark(#d8d6ea, #38356a);
-	--color-border-subtle: light-dark(var(--jd-ultra-light-lilac), #2b2957);
+	--color-muted: light-dark(#5a5778, #a7a2c8);
+	--color-border: light-dark(#c9c6e0, #38356a);
+	--color-border-subtle: light-dark(#dedcee, #2b2957);
 	--color-surface: light-dark(var(--jd-ultra-light-lilac), #24224f);
+	--color-surface-raised: light-dark(#ffffff, #2b2957);
 
 	/* Brand / links / buttons.
-	   Light = public info -> teal; dark = private -> lilac readable on dark blue;
-	   purple stays for highlights and the logo. */
-	--color-brand: light-dark(#0e8f74, var(--jd-lilac));
-	--color-brand-hover: light-dark(#0b7761, #d4ccf5);
+	   Light = public info -> dark teal for AA; dark = private -> lilac readable
+	   on dark blue; purple stays for highlights and the logo. */
+	--color-brand: light-dark(#096a57, var(--jd-lilac));
+	--color-brand-hover: light-dark(#085a4a, #d4ccf5);
 	--color-on-brand: light-dark(#ffffff, var(--jd-dark-blue));
-	--color-brand-ring: color-mix(in srgb, var(--jd-purple) 35%, transparent);
+	--color-brand-ring: color-mix(in srgb, var(--color-accent-teal) 45%, transparent);
+
+	/* Semantic accents (WCAG AA on their intended surfaces) */
+	--color-accent-teal: light-dark(#096a57, var(--jd-teal));
+	--color-accent-lilac: light-dark(#4a3585, var(--jd-lilac));
+	--color-accent-purple: light-dark(#4a3585, #c4b8f0);
+	--color-success: light-dark(#096a57, var(--jd-teal));
+	--color-warning: light-dark(#8a5300, #ffd166);
+	/* Light mode avoids non-brand red: danger uses brand purple (AA on light). */
+	--color-danger: light-dark(#4a3585, #ff9a9a);
+	--color-info: light-dark(#1f5f8b, #8ecdf7);
 
 	/* Typography — load these families in astro.config.mjs (fonts array) */
 	--font-heading: "Josefin Sans", var(--font-body);
@@ -44,6 +61,8 @@
 
 	/* Accent used for highlights and "toques coquetos" */
 	--jd-accent: var(--jd-purple);
+	--jd-glow: 0 0 0 1px color-mix(in srgb, var(--jd-purple) 45%, transparent),
+		0 0 18px color-mix(in srgb, var(--jd-purple) 22%, transparent);
 
 	/* Shape / density from Silk Dark */
 	--radius: 4px;

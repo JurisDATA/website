@@ -54,7 +54,7 @@ const {
 
 const legalWireConfig = getLegalWireConfig();
 const [
-	{ siteTitle, siteTagline, siteLogo },
+	{ siteTitle, siteLogo, siteFavicon },
 	menu,
 	footerMenuData,
 	legalWireSnapshotRaw,
@@ -136,13 +136,14 @@ const currentPath = Astro.url.pathname;
 <html lang={htmlLang} class={htmlClass}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<meta name="color-scheme" content="dark light" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-heading" />
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		{!siteFavicon?.url && <link rel="icon" type="image/svg+xml" href="/favicon.svg" />}
 		<script is:inline>
 			// Apply theme + sidebar state before first paint.
 			(function () {
@@ -324,13 +325,29 @@ const currentPath = Astro.url.pathname;
 					footerMenu && (
 						<footer class="jd-footer">
 							<div class="jd-footer-inner">
-								<div class="jd-footer-grid">
-									<div>
-										<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
-										<p class="jd-footer-tagline">{siteTagline}</p>
-									</div>
-									<div>
-										<h2 class="jd-footer-heading">Explorar</h2>
+								<div class="jd-footer-top">
+									<a href="/" class="jd-footer-brand" aria-label={`${siteTitle} · inicio`}>
+										<img
+											src={siteFavicon?.url ?? "/favicon.svg"}
+											alt=""
+											class="jd-footer-favicon"
+											width="32"
+											height="32"
+										/>
+										{siteLogo ? (
+											<img
+												src={siteLogo.url}
+												alt={siteLogo.alt || siteTitle}
+												class="jd-footer-logo-img"
+											/>
+										) : (
+											<span class="jd-footer-brand-text">
+												<span class="jd-footer-brand-name">JURISDATA</span>
+												<span class="jd-footer-brand-sub">// LEGAL_ENGINEERING_LAB</span>
+											</span>
+										)}
+									</a>
+									<nav class="jd-footer-nav" aria-label="Enlaces del pie">
 										<ul class="jd-footer-links">
 											{footerItems.map((item) => (
 												<li>
@@ -348,7 +365,7 @@ const currentPath = Astro.url.pathname;
 												</li>
 											))}
 										</ul>
-									</div>
+									</nav>
 								</div>
 								<div class="jd-footer-bottom">
 									<span>©</span>
@@ -484,6 +501,7 @@ const currentPath = Astro.url.pathname;
 					"aria-label",
 					open && isMobile ? "Cerrar navegación" : "Abrir navegación",
 				);
+				document.documentElement.classList.toggle("jd-drawer-open", open && isMobile);
 				syncDrawerInert();
 				if (open && isMobile) {
 					const target =
@@ -545,6 +563,7 @@ const currentPath = Astro.url.pathname;
 					drawerBtn?.setAttribute("aria-expanded", "false");
 					drawerBtn?.setAttribute("aria-label", "Abrir navegación");
 					drawerReturnFocus = null;
+					document.documentElement.classList.remove("jd-drawer-open");
 				} else if (!isDrawerOpen() && sidebar?.contains(document.activeElement)) {
 					// If the sidebar becomes an inert drawer while focused, move focus out.
 					drawerBtn?.focus();
@@ -553,17 +572,6 @@ const currentPath = Astro.url.pathname;
 			};
 			mobileDrawerQuery.addEventListener("change", onDrawerViewportChange);
 			syncDrawerInert();
-
-			// ⌘K / Ctrl+K focuses search
-			document.addEventListener("keydown", (e) => {
-				if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-					e.preventDefault();
-					const input = document.querySelector(
-						".jd-topbar-search input",
-					) as HTMLInputElement | null;
-					input?.focus();
-				}
-			});
 		</script>
 		<EmDashBodyEnd page={pageCtx} />
 	</body>

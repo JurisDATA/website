@@ -2,6 +2,8 @@
 
 This matrix is binding unless the owner changes the implementation issue. It maps all **21 design templates** to canonical routes, actual repo files, content sources, and route-specific acceptance targets.
 
+> **Current labels/shell (owner-approved PR #11, Dec 2026):** `/posts` is the **Blogs** feed (the handoff called it Intelligence; user-facing label is now Blogs), `/about` is labeled **Nosotros**, and the primary navigation hides Legaton, Skills, Monitoring, Cine, Marketplace for now (routes remain reachable). Home was cleaned up (hero → Blogs section → newsletter CTA) and the footer/topbar were simplified. See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+
 ## Global rules for every row
 
 - Open the linked `design/pages/<slug>/DESIGN.md` and its final PNG in `design/miro/images/` as the primary visual reference; use the Stitch HTML/CSS as secondary structure reference and apply every unambiguous Miro fix comment. About has no Miro PNG.
@@ -16,7 +18,7 @@ This matrix is binding unless the owner changes the implementation issue. It map
 ## Route decisions
 
 - Existing public routes stay stable: `/posts`, `/posts/[slug]`, `/category/[slug]`, `/tag/[slug]`, `/products/[slug]`, `/pages/[slug]`, `/search`, `/404`, and `/rss.xml`.
-- `/posts` is the Intelligence feed. `/intelligence` is **not** introduced in this pass.
+- `/posts` is the Blogs feed (historically called Intelligence in the handoff). `/intelligence` is **not** introduced in this pass.
 - `/category` is added as the category overview; `/category/[slug]` remains the existing category archive.
 - Clean routes for fixed CMS pages query a known `pages` entry slug. The generic `/pages/[slug]` route remains available for other pages.
 - Route renames and redirect migrations are separate owner-approved work.
@@ -29,7 +31,7 @@ This matrix is binding unless the owner changes the implementation issue. It map
 | 2 | [`legaton`](../pages/legaton/DESIGN.md) | `/legaton` — add `src/pages/legaton.astro` | Fixed `pages` entry `legaton`; any real agent/session/document data requires a separately approved integration | Use the custom shell with **no footer menu** and the approved light/dark variant. Style active sessions, templates, terminal chat, and document preview. Do not fake AI responses or document generation; unavailable chat/backend behavior is owner-blocked. |
 | 3 | [`skills`](../pages/skills/DESIGN.md) | `/skills` — add `src/pages/skills/index.astro` | `skills` collection and `skill_category` taxonomy terms with counts | Render consistent category cards with title, description, and real skill count. Link each card to `/skills/<term-slug>`. Empty categories and zero skills are handled explicitly. |
 | 4 | [`categoria-skill`](../pages/categoria-skill/DESIGN.md) | `/skills/[slug]` — add `src/pages/skills/[slug].astro` | `getTerm("skill_category", slug)` plus published `skills` filtered by that term | Show category description, skills, complexity, duration, version, and status. Detail panels stay on this route; no unselected skill-detail route. Unknown terms return 404. Link to real `/api-docs`, `/faq`, and `/guides` destinations. |
-| 5 | [`blogs`](../pages/blogs/DESIGN.md) | `/posts` — update `src/pages/posts/index.astro` | Existing `posts` collection and `category` taxonomy | Present the feed as **Intelligence** while preserving `/posts`. Add GET search and category filter with shareable URLs, a responsive card grid, and empty/no-result states. The three terminal monitors may show real latest entries or approved static editorial content, never fabricated live activity. |
+| 5 | [`blogs`](../pages/blogs/DESIGN.md) | `/posts` — update `src/pages/posts/index.astro` | Existing `posts` collection and `category` taxonomy | Present the feed as **Blogs** (historically Intelligence in the handoff) while preserving `/posts`. Add GET search and category filter with shareable URLs, a responsive card grid, and empty/no-result states. The three terminal monitors may show real latest entries or approved static editorial content, never fabricated live activity. |
 | 6 | [`categorias`](../pages/categorias/DESIGN.md) | `/category` — add `src/pages/category/index.astro` | `getTaxonomyTerms("category")` with counts where displayed | Render category cards with real descriptions/counts and Explore links to the existing `/category/[slug]` archive. Style that existing archive consistently as a supporting route. |
 | 7 | [`blog-post`](../pages/blog-post/DESIGN.md) | `/posts/[slug]` — update `src/pages/posts/[slug].astro` | Existing `posts` entry, bylines, terms, `publishedAt`, optional `risk_level`; related posts from the same category | Preserve EmDash SEO, preview/edit annotations, PortableText, media, and existing comments unless the owner explicitly removes them. Add the briefing hero, metadata sidebar, legal/code extracts, risk display when supplied, and related intelligence. Do not invent an origin node or risk rating. |
 | 8 | [`monitoreo`](../pages/monitoreo/DESIGN.md) | `/monitoring` — add `src/pages/monitoring/index.astro` | New `news` collection; `sector` taxonomy; `publishedAt` | Apply all four Miro fix notes, including “Última noticia” and the approved alert line. Implement GET search plus sector/date filters and real result counts. Use responsive stacked-line/card layouts and no-result states. |
