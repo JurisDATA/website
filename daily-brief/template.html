@@ -218,6 +218,27 @@
 		}
 		.card-foot a { color: var(--teal); text-decoration: none; border-bottom: 1px dotted rgba(52, 220, 162, 0.5); }
 		.card-foot a:hover { color: #fff; border-bottom-color: #fff; }
+		.wire-flag {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			margin: 0;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			color: var(--lilac);
+			cursor: pointer;
+		}
+		.wire-flag input {
+			width: 16px;
+			height: 16px;
+			margin: 0;
+			accent-color: var(--teal);
+			cursor: pointer;
+		}
+		.wire-flag input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+		.wire-flag input:disabled { opacity: 0.5; cursor: not-allowed; }
+		.wire-flag-status { color: var(--teal); font-size: 10.5px; letter-spacing: 0.02em; }
 		.empty { margin: 0; padding: 18px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); font-size: 14px; }
 		.foot { padding: 24px 0 44px; border-top: 1px solid var(--border-soft); color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
 		.foot p { margin: 0; }
@@ -230,14 +251,14 @@
 		}
 		@media print {
 			body { background: #fff; color: #111; }
-			.controls, .dots { display: none; }
+			.controls, .dots, .wire-flag { display: none; }
 			.track { display: block; overflow: visible; padding: 0; }
 			.card { break-inside: avoid; margin-bottom: 12px; border-color: #ccc; background: #fff; }
 			.badge, .archive a { border-color: #999; color: #111; }
 		}
 	</style>
 </head>
-<body data-slide-label="{{SLIDE_LABEL}}">
+<body data-slide-label="{{SLIDE_LABEL}}" data-brief-date="{{DATE_ISO}}" data-flag-saving="{{FLAG_SAVING}}" data-flag-saved="{{FLAG_SAVED}}" data-flag-error="{{FLAG_ERROR}}">
 	<header class="top">
 		<div class="wrap">
 			<p class="kicker">{{KICKER}}</p>
@@ -304,6 +325,75 @@
 				track.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
 				window.addEventListener("resize", update);
 				update();
+			});
+		})();
+
+		// Daily Brief -> Legal Wire bar item flags (private allowlisted editors only).
+		(function () {
+			var body = document.body;
+			var date = body.getAttribute("data-brief-date");
+			if (!date) return;
+			var endpoint = "/api/daily-brief/flags";
+			var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-wire-flag]"));
+			if (!boxes.length) return;
+			function statusEl(box) {
+				var label = box.closest(".wire-flag");
+				return label ? label.querySelector("[data-wire-flag-status]") : null;
+			}
+			function setStatus(box, text, clearAfter) {
+				var el = statusEl(box);
+				if (!el) return;
+				el.textContent = text;
+				if (clearAfter) {
+					window.setTimeout(function () {
+						if (el.textContent === text) el.textContent = "";
+					}, 2500);
+				}
+			}
+			fetch(endpoint + "?date=" + encodeURIComponent(date), {
+				credentials: "same-origin",
+				headers: { Accept: "application/json" }
+			})
+				.then(function (res) { return res.ok ? res.json() : null; })
+				.then(function (data) {
+					if (!data || !data.flags) return;
+					boxes.forEach(function (box) {
+						if (box.hasAttribute("data-wire-flag-locked")) return;
+						var id = box.getAttribute("data-item-id");
+						if (id && Object.prototype.hasOwnProperty.call(data.flags, id)) {
+							box.checked = Boolean(data.flags[id]);
+						}
+					});
+				})
+				.catch(function () {});
+			boxes.forEach(function (box) {
+				if (box.hasAttribute("data-wire-flag-locked")) return;
+				box.addEventListener("change", function () {
+					var enabled = box.checked;
+					var id = box.getAttribute("data-item-id");
+					if (!id) return;
+					box.disabled = true;
+					setStatus(box, body.getAttribute("data-flag-saving") || "", false);
+					fetch(endpoint, {
+						method: "POST",
+						credentials: "same-origin",
+						headers: { "Content-Type": "application/json", Accept: "application/json" },
+						body: JSON.stringify({ date: date, itemId: id, enabled: enabled })
+					})
+						.then(function (res) {
+							if (!res.ok) throw new Error("flag save failed");
+							return res.json();
+						})
+						.then(function () {
+							box.disabled = false;
+							setStatus(box, body.getAttribute("data-flag-saved") || "", true);
+						})
+						.catch(function () {
+							box.checked = !enabled;
+							box.disabled = false;
+							setStatus(box, body.getAttribute("data-flag-error") || "", false);
+						});
+				});
 			});
 		})();
 	</script>

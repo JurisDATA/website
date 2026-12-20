@@ -1,0 +1,156 @@
+---
+import Icon from "../ui/Icon.astro";
+import { isValidHttpUrl } from "../../lib/legal-wire/config";
+import {
+	deriveLegalWireStatus,
+	legalWireStatusDescription,
+	legalWireStatusLabel,
+	legalWireTickerEmptyMessage,
+} from "../../lib/legal-wire/status";
+import type {
+	LegalWirePublicSnapshot,
+	LegalWireSourceKind,
+	LegalWireTickerPosition,
+} from "../../lib/legal-wire/types";
+
+interface Props {
+	snapshot: LegalWirePublicSnapshot;
+	previewCount?: number;
+	refreshIntervalMs: number;
+	freshnessThresholdMs: number;
+	source?: LegalWireSourceKind;
+	position?: LegalWireTickerPosition;
+}
+
+const {
+	snapshot,
+	previewCount = 5,
+	refreshIntervalMs,
+	freshnessThresholdMs,
+	source = "daily-brief",
+	position = "top",
+} = Astro.props;
+
+const resolvedSource: LegalWireSourceKind = source === "scanner" ? "scanner" : "daily-brief";
+const status = deriveLegalWireStatus(snapshot, Date.now(), freshnessThresholdMs);
+const statusLabel = legalWireStatusLabel(status);
+const statusDescription = legalWireStatusDescription(status);
+const emptyMessage = legalWireTickerEmptyMessage(status, resolvedSource);
+const displayItems = snapshot.items
+	.filter((item) => isValidHttpUrl(item.url))
+	.slice(0, previewCount > 0 ? previewCount : 5);
+const initialSnapshotJson = JSON.stringify({
+	items: snapshot.items,
+	lastSuccessfulAt: snapshot.lastSuccessfulAt,
+	lastAttemptFailed: snapshot.lastAttemptFailed,
+});
+---
+
+<section
+	class="jd-lw-ticker"
+	data-legal-wire-ticker
+	data-position={position}
+	data-initial-snapshot={initialSnapshotJson}
+	data-preview-count={String(previewCount)}
+	data-refresh-interval-ms={String(refreshIntervalMs)}
+	data-freshness-threshold-ms={String(freshnessThresholdMs)}
+	data-source={resolvedSource}
+	aria-label="Legal Wire"
+>
+	<div class="jd-lw-ticker-inner">
+		<span class="jd-lw-ticker-prompt" aria-hidden="true">❯</span>
+		<span class="jd-lw-ticker-label">LEGAL WIRE</span>
+
+		<div class="jd-lw-ticker-viewport">
+			<div class="jd-lw-ticker-track" data-lw-track>
+				<div class="jd-lw-ticker-copy jd-lw-ticker-copy--primary" data-lw-copy-primary>
+					{
+						displayItems.length > 0 ? (
+							displayItems.map((item) => (
+								<>
+									<a
+										class="jd-lw-ticker-link"
+										href={item.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										title={`${item.title} — ${item.source}`}
+									>
+										{item.title}
+									</a>
+									<span class="jd-lw-ticker-sep" aria-hidden="true">///</span>
+								</>
+							))
+						) : (
+							<span class="jd-lw-ticker-empty">{emptyMessage}</span>
+						)
+					}
+				</div>
+				<div
+					class="jd-lw-ticker-copy jd-lw-ticker-copy--dup"
+					aria-hidden="true"
+					inert
+					data-lw-copy-dup
+				>
+					{
+						displayItems.length > 0 && displayItems.map((item) => (
+							<>
+								<a
+									class="jd-lw-ticker-link"
+									href={item.url}
+									target="_blank"
+									rel="noopener noreferrer"
+									tabindex="-1"
+								>
+									{item.title}
+								</a>
+								<span class="jd-lw-ticker-sep" aria-hidden="true">///</span>
+							</>
+						))
+					}
+				</div>
+			</div>
+		</div>
+
+		<span class="jd-lw-ticker-cursor" aria-hidden="true">█</span>
+
+		<div class="jd-lw-ticker-controls">
+			<span
+				class="jd-lw-status"
+				data-lw-status
+				data-status={status}
+				title={statusDescription}
+			>
+				<span class="jd-lw-status-dot" aria-hidden="true"></span>
+				<span class="jd-sr-only">Legal Wire status:</span>{" "}
+				<span data-lw-status-label>{statusLabel}</span>
+			</span>
+
+			<button
+				type="button"
+				class="jd-lw-pause"
+				data-lw-pause
+				aria-pressed="false"
+				aria-label="Pause ticker"
+				title="Pause ticker"
+			>
+				<span class="jd-lw-pause-icon jd-lw-pause-icon--pause"><Icon name="pause" size={14} /></span>
+				<span class="jd-lw-pause-icon jd-lw-pause-icon--play"><Icon name="play" size={14} /></span>
+			</button>
+
+			<a class="jd-lw-feed-link" href="/legal-wire">View live feed</a>
+		</div>
+	</div>
+
+	<p
+		class="jd-sr-only"
+		role="status"
+		aria-live="polite"
+		aria-atomic="true"
+		data-lw-announcer
+	></p>
+</section>
+
+<script>
+	import { initLegalWireTickers } from "../../lib/legal-wire/client";
+	initLegalWireTickers();
+</script>

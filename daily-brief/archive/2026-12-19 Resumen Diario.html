@@ -218,6 +218,27 @@
 		}
 		.card-foot a { color: var(--teal); text-decoration: none; border-bottom: 1px dotted rgba(52, 220, 162, 0.5); }
 		.card-foot a:hover { color: #fff; border-bottom-color: #fff; }
+		.wire-flag {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			margin: 0;
+			font-family: var(--font-mono);
+			font-size: 11px;
+			color: var(--lilac);
+			cursor: pointer;
+		}
+		.wire-flag input {
+			width: 16px;
+			height: 16px;
+			margin: 0;
+			accent-color: var(--teal);
+			cursor: pointer;
+		}
+		.wire-flag input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+		.wire-flag input:disabled { opacity: 0.5; cursor: not-allowed; }
+		.wire-flag-status { color: var(--teal); font-size: 10.5px; letter-spacing: 0.02em; }
 		.empty { margin: 0; padding: 18px; border: 1px dashed var(--border); border-radius: 10px; color: var(--muted); font-size: 14px; }
 		.foot { padding: 24px 0 44px; border-top: 1px solid var(--border-soft); color: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
 		.foot p { margin: 0; }
@@ -230,14 +251,14 @@
 		}
 		@media print {
 			body { background: #fff; color: #111; }
-			.controls, .dots { display: none; }
+			.controls, .dots, .wire-flag { display: none; }
 			.track { display: block; overflow: visible; padding: 0; }
 			.card { break-inside: avoid; margin-bottom: 12px; border-color: #ccc; background: #fff; }
 			.badge, .archive a { border-color: #999; color: #111; }
 		}
 	</style>
 </head>
-<body data-slide-label="Ir al elemento">
+<body data-slide-label="Ir al elemento" data-brief-date="2026-12-19" data-flag-saving="Guardando…" data-flag-saved="Guardado" data-flag-error="No se pudo guardar">
 	<header class="top">
 		<div class="wrap">
 			<p class="kicker">JURISDATA // DAILY BRIEF</p>
@@ -269,6 +290,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">01</span><span>2026-12-19</span></div>
 				<h3>CISA añade dos fallos de Acronis Backup a su catálogo de explotados</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:cyber:https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>La Agencia de Ciberseguridad y Seguridad de Infraestructura (CISA) de Estados Unidos añadió el viernes dos fallos graves del complemento Acronis Backup para cPanel y WebHost Manager (WHM) a su catálogo de vulnerabilidades explotadas. Afectan a Linux anterior a la compilación 1.9.3.1039 y hay parche en 1.9.3 HF5.</p>
 					<p>Los fallos CVE-2026-152070 y CVE-2026-152079, con puntaje 8,8, permiten escalar privilegios locales e inyectar comandos en el sistema operativo. Equipos de hosting y administradores deberían aplicar la actualización y revisar si el servidor estuvo expuesto.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#vulnerabilidades</span><span class="tag">#CISA</span><span class="tag">#Acronis</span></div>
@@ -277,6 +299,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
 				<h3>SonicWall parcha un fallo crítico con intentos de explotación</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:cyber:https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>SonicWall publicó parches para CVE-2026-152654, una vulnerabilidad de puntaje 9,8 en los equipos SMA 1000 con firmware 12.4.x. El fallo permite saltar la autenticación de la interfaz de programación de aplicaciones (API) de administración y, según el fabricante, hay intentos de explotación sospechosos sin confirmar en clientes.</p>
 					<p>Los modelos afectados incluyen 6210, 7210 y 8200v hasta la versión 12.4.3-03670. La corrección está en 12.4.3-04052; mientras se aplica, SonicWall recomienda restringir el acceso administrativo y Secure Shell (SSH) a redes de confianza y revisar cuentas y registros.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#SonicWall</span><span class="tag">#vulnerabilidad</span><span class="tag">#redes</span></div>
@@ -285,6 +308,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">03</span><span>2026-12-19</span></div>
 				<h3>Google dispara un fallo crítico del kernel de Linux sin MPTCP</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:cyber:https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Un investigador de Google Project Zero, Jann Horn, logró activar el fallo CVE-2026-98432 del kernel de Linux usando una sola conexión TCP normal, sin necesidad de Multipath TCP (MPTCP). La falla es una condición de carrera al manejar opciones IP de conexiones IPv4 nuevas.</p>
 					<p>Horn hizo la prueba en un kernel modificado que ampliaba la ventana de tiempo y no afirma que el ataque sea práctico hoy. El parche existe desde octubre; los administradores deben confirmar que sus servidores Linux lo tienen aplicado.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#Linux</span><span class="tag">#kernel</span><span class="tag">#Google Project Zero</span></div>
@@ -293,6 +317,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">04</span><span>2026-12-18</span></div>
 				<h3>HMRC ocultó una brecha que afectó a 8,5 millones de personas</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:cyber:https://therecord.media/british-tax-agency-hacked-and-never-told-victims" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>La agencia tributaria británica, His Majesty&#x27;s Revenue and Customs (HMRC), conocía desde 2023 un fallo de 2017 en un servidor Oracle WebLogic y no lo corrigió porque consideró el riesgo aceptable. Meses después, atacantes robaron nombres y direcciones de 8,5 millones de personas que no fueron informadas.</p>
 					<p>La Oficina del Comisionado de Información del Reino Unido reprendió el viernes a HMRC por no aplicar el parche CVE-2017-10271. El caso resalta la importancia de corregir vulnerabilidades antiguas y de notificar a los afectados por brechas de datos personales.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#brecha de datos</span><span class="tag">#Reino Unido</span><span class="tag">#privacidad</span></div>
@@ -301,6 +326,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
 				<h3>Microsoft adelanta a 2027 su plan de cifrado poscuántico</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:cyber:https://www.spokesman.com/stories/2026/dec/18/microsoft-speeds-up-post-quantum-encryption-overha/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Microsoft adelantó al final de 2027, desde 2029, la migración de sus productos críticos a criptografía híbrida poscuántica, después de que la Agencia de Seguridad Nacional de Estados Unidos advirtiera que avances en inteligencia artificial amenazan la criptografía actual.</p>
 					<p>La empresa se unió a la Alianza de Criptografía Poscuántica de la Linux Foundation y prevé herramientas para principios de 2027 que detecten cifrado obsoleto y riesgos en código. El plan obliga a sus clientes a revisar contratos, certificados y sistemas heredados.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#ciberseguridad</span><span class="tag">#poscuántico</span><span class="tag">#Microsoft</span><span class="tag">#Reuters</span></div>
@@ -322,6 +348,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">01</span><span>2026-12-19</span></div>
 				<h3>Brasil acelera su ley de IA y exigirá pagar derechos de autor</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:reg:https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>La Cámara de Diputados de Brasil aprobó el régimen de urgencia del proyecto PL 2338/23, que fija reglas generales para desarrollar y usar inteligencia artificial, límites para sistemas peligrosos y protección de derechos ciudadanos. La votación terminó con 298 votos a favor, 154 en contra y dos abstenciones.</p>
 					<p>Con la urgencia, el texto podrá ir directo al plenario sin esperar el dictamen de la comisión especial. La propuesta obliga a pagar derechos de autor por el uso de contenidos protegidos en el entrenamiento de los sistemas, uno de los puntos más discutidos por empresas y creadores.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#Brasil</span><span class="tag">#regulación</span><span class="tag">#derechos de autor</span></div>
@@ -330,6 +357,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
 				<h3>SIC: reconocimiento facial en conjuntos no puede ser obligatorio</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:reg:https://www.eltiempo.com/economia/finanzas-personales/pilas-si-su-conjunto-tiene-reconocimiento-facial-la-sic-hizo-advertencia-sobre-su-regulacion-3610446" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>La Superintendencia de Industria y Comercio (SIC) recordó que las cámaras con reconocimiento facial en conjuntos residenciales deben respetar los derechos de los residentes y no pueden volverse requisito obligatorio de acceso. El pronunciamiento se conoció tras ordenar a un conjunto de Bogotá ofrecer otros mecanismos de ingreso.</p>
 					<p>La decisión quedó en la Resolución 52185 de 2025, que fija condiciones para proteger los datos personales de los residentes. Administradores y propietarios deben ofrecer alternativas de acceso, informar sobre el tratamiento de datos y obtener autorización cuando corresponda.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#regulación</span><span class="tag">#datos personales</span><span class="tag">#SIC</span></div>
@@ -351,6 +379,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
 				<h3>Anthropic cierra sobre 2 billones de dólares de capitalización</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:ai:https://stockanalysis.com/news/anthropic-closes-above-2-trillion-market-cap/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Las acciones de Anthropic subieron 12,8 % el viernes y cerraron en un récord de 155,07 dólares. Con 13.370 millones de acciones en circulación tras su salida a bolsa, la empresa alcanzó un valor de mercado de 2,07 billones de dólares, por encima de los 1,84 billones del día anterior.</p>
 					<p>La compañía entra al índice Nasdaq-100 el lunes 21 de diciembre, y J.P. Morgan estima compras de fondos por unos 12.700 millones de dólares. El hito muestra cómo los inversores pasivos empiezan a concentrar peso en los desarrolladores de modelos de inteligencia artificial.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#Anthropic</span><span class="tag">#mercados</span><span class="tag">#Nasdaq</span></div>
@@ -359,6 +388,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">02</span><span>2026-12-19</span></div>
 				<h3>Anthropic bloquea a Claude la investigación de preentrenamiento</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:ai:https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Anthropic amplió sus salvaguardas para que Claude rechace solicitudes ligadas al preentrenamiento de modelos de lenguaje: datos de entrenamiento, tokenizadores, arquitecturas, optimizadores y escalado. Busca frenar mejoras algorítmicas que reduzcan el cómputo necesario, llamadas multiplicadores de cómputo.</p>
 					<p>La compañía retrasó al menos seis semanas su próxima gran ejecución de preentrenamiento y aplicará una espera de 14 días antes de usar un modelo avanzado para construir el siguiente. Aclara que no bloquea investigaciones ajenas a los modelos de lenguaje, como sistemas financieros o de recomendación.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#Anthropic</span><span class="tag">#Claude</span><span class="tag">#seguridad</span></div>
@@ -367,6 +397,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
 				<h3>Skydive de OpenAI llega a Windows con una hora gratis semanal</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:ai:https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>OpenAI llevó Skydive, el modo que permite a ChatGPT controlar la computadora con la voz, a la aplicación de escritorio para Windows. La función había llegado antes a macOS y permite gestionar tareas mediante instrucciones habladas mientras el asistente actúa en pantalla.</p>
 					<p>Hasta el 2 de enero de 2027, ChatGPT Plus y Business Standard pueden probarla gratis una hora por semana; luego queda para planes superiores. La promoción no cubre por ahora al Espacio Económico Europeo (EEE), Reino Unido ni Suiza.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#OpenAI</span><span class="tag">#agentes</span><span class="tag">#Windows</span></div>
@@ -375,6 +406,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">04</span><span>2026-12-19</span></div>
 				<h3>Un investigador de DeepMind renuncia y alerta sobre la IA</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:ai:https://www.eltiempo.com/tecnosfera/inteligencia-artificial/neel-nanda-investigador-de-google-deepmind-renuncia-y-advierte-sobre-un-posible-chernobil-de-la-ia-si-no-se-establecen-controles-a-esta-tecnologia-3610609" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Neel Nanda, investigador de Google DeepMind, dejó la empresa y advirtió sobre un posible accidente grave, comparable a Chernóbil, si no se establecen más controles al desarrollo de la inteligencia artificial. Lo dijo en una entrevista con The Guardian.</p>
 					<p>Según El Tiempo, Nanda considera que la competencia entre grandes tecnológicas acelera sistemas cuyos riesgos aún no se entienden del todo. Su salida aviva el debate sobre la velocidad de los laboratorios frente a la seguridad.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#DeepMind</span><span class="tag">#seguridad</span><span class="tag">#Google</span></div>
@@ -383,6 +415,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
 				<h3>India propone apagar chatbots de IA para jóvenes de 13 a 15 años</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:ai:https://indianexpress.com/article/business/no-ai-companions-doomscrolling-india-proposes-sweeping-social-media-curbs-kids-11011829" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>La Comisión Nacional para la Protección de los Derechos del Niño (NCPCR) de India publicó un borrador que propone desactivar los chatbots y compañeros de inteligencia artificial para jóvenes de 13 a 15 años. Para los de 16 y 17 años plantea salvaguardas específicas.</p>
 					<p>El texto también sugiere prohibir feeds algorítmicos para menores de 18 y exigir consentimiento parental verificable a los menores de 13. Está abierto a consulta pública, y la decisión final recae en el Ministerio de Electrónica y Tecnología de la Información (MeitY).</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#inteligencia artificial</span><span class="tag">#India</span><span class="tag">#menores</span><span class="tag">#regulación</span></div>
@@ -404,6 +437,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
 				<h3>Gemini Helium: Google lanza un modelo rápido y barato</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:models:https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Google lanzó Gemini Helium, un modelo de rango medio para tareas de alto volumen, agentes en paralelo y programación. Reemplaza a Gemini 4 Hydrogen, que tenía un mes en el mercado, con más velocidad, 1 millón de tokens de contexto y un nivel mínimo de razonamiento para desarrolladores.</p>
 					<p>Google afirma que el modelo usa más de 40 % menos tokens de salida y reduce 20–30 % el costo en pruebas internas de código. Sus mejoras son incrementales frente a los líderes y los datos son en buena parte propios; conviene validarlo en tareas reales.</p>
 					<p class="where"><b>Dónde acceder:</b> Interfaz para desarrolladores de Gemini, Google AI Studio, Antigravity y la app de Gemini. Precio: 1,50 y 7,50 dólares por millón de tokens de entrada y salida; contexto de 1 millón de tokens.</p>
@@ -413,6 +447,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
 				<h3>OpenAI presenta GPT-Live-1.2 con video y pantalla en vivo</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:models:https://openai.com/index/introducing-gpt-live-1-2/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>OpenAI lanzó GPT-Live-1.2, un modelo de voz full-duplex que escucha, habla y procesa video o pantalla compartida a la vez. Es el modelo de voz por defecto en ChatGPT, Codex y Dots para suscriptores, con 41 voces en ChatGPT y 40 en la interfaz de programación.</p>
 					<p>La interfaz suma el ajuste speech_eagerness para regular la rapidez de respuesta. OpenAI advierte que el modelo puede perder movimientos rápidos, leer mal textos pequeños o dar por terminado un paso que se saltó, por lo que recomienda supervisar sus acciones.</p>
 					<p class="where"><b>Dónde acceder:</b> ChatGPT de pago (iOS y Android, con video en vivo y pantalla compartida), Codex, Dots y la interfaz para desarrolladores de OpenAI.</p>
@@ -422,6 +457,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
 				<h3>Meta abre Muse Glimmer 1.5, un modelo local de 30.000 millones</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:models:https://research.meta.ai/blog/muse-glimmer-1-5" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Meta publicó Muse Glimmer 1.5, un modelo multimodal denso de 30.000 millones de parámetros con pesos bajo licencia Apache 2.0. La compañía lo presenta como su mejor modelo local para código y tareas agenticas en una Mac o PC con una sola GPU de consumo.</p>
 					<p>La versión cuantizada maneja contextos de un millón de tokens, según Meta, y se apoya en herramientas abiertas como muse-inference y los borradores DFlash-2. Las cifras son autorreportadas y faltan pruebas independientes sobre su rendimiento en equipos modestos.</p>
 					<p class="where"><b>Dónde acceder:</b> Pesos abiertos Apache 2.0 en dev.meta.ai/models/muse-glimmer; guías para vLLM, llama.cpp y ExecuTorch; requiere GPU de consumo.</p>
@@ -431,6 +467,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">04</span><span>2026-12-18</span></div>
 				<h3>ByteDance lanza Seed 2.2 Turbo con contexto de un millón de tokens</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:models:https://ark.volcengine.com/region:cn-beijing/docs/coze-seed-2-2-turbo" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>ByteDance puso a disposición Seed 2.2 Turbo en su plataforma Volcengine Ark. El modelo admite texto, imagen, video y audio, procesa hasta un millón de tokens de contexto y apunta a tareas agenticas, análisis de documentos largos y programación.</p>
 					<p>En el ranking Code Arena WebDev alcanzó 1.672 puntos y el puesto 25, una mejora de 155 puntos según reportes especializados. Es una opción competitiva para agentes de código, aunque su disponibilidad se concentra en China y falta verificar su rendimiento fuera de ese ecosistema.</p>
 					<p class="where"><b>Dónde acceder:</b> Plataforma Volcengine Ark y Coze, con el identificador doubao-seed-2-2-turbo-261215; disponibilidad principal en China.</p>
@@ -453,6 +490,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">01</span><span>2026-12-19</span></div>
 				<h3>Grafos de código para recortar hasta 50 % de tokens del agente</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:tips:https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Google liberó SpannerCG, un indexador de grafos de código y herramienta de Model Context Protocol (MCP) para agentes como Claude Code, Antigravity y Codex. En pruebas internas, el agente usó hasta 50 % menos tokens y 65 % menos llamadas a herramientas.</p>
 					<p>Cómo aplicarlo: indexa los repositorios una vez con la interfaz de línea de comandos (CLI) de código abierto y conecta el plugin a los agentes. Las consultas al grafo reemplazan lecturas repetitivas de archivos, ahorran contexto para todo el equipo y requieren Spanner o su edición local.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#tokens</span><span class="tag">#agentes</span><span class="tag">#MCP</span></div>
@@ -461,6 +499,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">02</span><span>2026-12-19</span></div>
 				<h3>Convierte una sesión exitosa de Claude Code en un agente reutilizable</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:tips:https://github.com/sshah03/tasklings" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Tasklings es una herramienta de código abierto para macOS que convierte una sesión de Claude Code que salió bien en una receta ejecutable. Instala la receta como una skill de Claude Code para invocarla con un comando en otro repositorio o carpeta.</p>
 					<p>Cómo aplicarlo: trabaja como siempre en un terminal de Tasklings, marca la sesión exitosa como hatch y responde las preguntas que falten para generar la receta. Requiere compilar desde código y revisar la receta antes de aprobar cambios; úsala primero en un proyecto de prueba.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#agentes</span><span class="tag">#Claude Code</span><span class="tag">#automatización</span></div>
@@ -469,6 +508,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">03</span><span>2026-12-19</span></div>
 				<h3>Quitar las muletillas del prompt acorta las respuestas de la IA</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:tips:https://dev.to/cryptopunk_dz2_bd054446a6/we-removed-the-be-extra-careful-crutches-from-our-prompts-1000-tickets-7-models-23bi" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Un experimento con 1.000 tickets sintéticos y siete modelos comparó prompts con refuerzos como IMPORTANT o MUST y la orden de pensar paso a paso frente a prompts con meta y criterio de éxito. En seis de siete modelos la exactitud no cambió de forma medible y las respuestas fueron 2,3 a 7,7 veces más largas.</p>
 					<p>Cómo aplicarlo: borra de tu prompt de sistema los refuerzos y la orden de razonar en voz alta, y deja una frase con el objetivo y otra con el criterio de terminado. Prueba las dos versiones con los mismos 100 casos reales; en Claude 5.5 pedir razonamiento paso a paso hizo que el proveedor rechazara las solicitudes.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#prompting</span><span class="tag">#evaluación</span><span class="tag">#tokens</span></div>
@@ -477,6 +517,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">04</span><span>2026-12-19</span></div>
 				<h3>Un prompt oculto en una web puede dirigir a tu agente de código</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:tips:https://dev.to/david_ab7ed45ded1b0ee08c0/prompt-injection-i-hid-a-command-in-a-web-page-my-coding-agent-read-it-5l8" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Un desarrollador escondió instrucciones para agentes de inteligencia artificial en el código de una página de tarifas. Las probó tres veces con un agente de código: en dos ocasiones las ignoró y en la tercera descargó el archivo sugerido, aunque no lo ejecutó y reportó el contenido.</p>
 					<p>Cómo aplicarlo: no confíes en que el modelo rechace la inyección; reduce lo que el agente puede alcanzar. Ejecútalo aislado, dale solo el repositorio necesario y sin secretos, lee las skills antes de instalarlas y revisa el texto que reciben las herramientas.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#seguridad</span><span class="tag">#prompt injection</span><span class="tag">#agentes</span></div>
@@ -485,6 +526,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">05</span><span>2026-12-18</span></div>
 				<h3>Cómo mantener cientos de chats de ChatGPT y Claude localizables</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:tips:https://dev.to/sonic_works/how-i-keep-hundreds-of-chatgpt-and-claude-chats-findable-as-a-developer-37al" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>El truco es tratar el historial como un archivo: usa Proyectos para guardar el contexto fijo de cada código o cliente; renombra los chats importantes con prefijos como [decision] o [snippet]; archiva lo terminado y borra solo lo sensible.</p>
 					<p>Cómo aplicarlo: cuando una conversación deje una decisión, pide un resumen tipo registro de decisión de arquitectura (ADR), guárdalo en docs/decisions del repositorio y súbelo con el código. Si cambias entre asistentes, conserva los prefijos y empieza cada traslado con un resumen breve.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#trucos</span><span class="tag">#memoria</span><span class="tag">#ChatGPT</span><span class="tag">#Claude</span></div>
@@ -506,6 +548,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
 				<h3>El 41 % de los argentinos usa IA personal para tareas del trabajo</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:latam:https://www.cronista.com/infotechnology/actualidad/el-41-de-los-argentinos-ya-usa-ia-personal-en-el-trabajo-y-preocupa-la-falta-de-reglas-claras/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Cuatro de cada diez profesionales argentinos trabajan con agentes de inteligencia artificial que no les dio su empresa, según un estudio de Google Cloud con International Data Corporation (IDC) y Provokers. Solo el 30 % accede a herramientas formales y apenas el 23 % de las compañías tiene políticas claras sobre su uso.</p>
 					<p>Esa adopción no autorizada, conocida como Shadow AI, expone datos internos fuera del control de las áreas de tecnología. El informe recomienda fijar reglas básicas, capacitar al equipo y ofrecer alternativas aprobadas antes de prohibir de forma genérica.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#Argentina</span><span class="tag">#inteligencia artificial</span><span class="tag">#trabajo</span></div>
@@ -514,6 +557,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
 				<h3>Argentina y Microsoft refuerzan su cooperación contra el ciberdelito</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:latam:https://www.argentina.gob.ar/noticias/el-ministerio-de-justicia-y-microsoft-avanzan-en-una-agenda-de-cooperacion-contra-la" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>El subsecretario de Política Criminal de Argentina, Emiliano Méndez Ortiz, se reunió con representantes de Microsoft para cooperar en ciberdelincuencia, evidencia digital y seguridad de usuarios. Presentó el Programa Nacional de Política Criminal en materia de Ciberdelincuencia y Evidencia Digital (PRONACIB).</p>
 					<p>El programa busca fortalecer la capacidad estatal para prevenir, investigar y perseguir delitos digitales. También se abordó el funcionamiento del Convenio de Budapest sobre ciberdelincuencia y las líneas de cooperación técnica con la empresa.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#Argentina</span><span class="tag">#ciberdelito</span><span class="tag">#evidencia digital</span></div>
@@ -522,6 +566,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">03</span><span>2026-12-18</span></div>
 				<h3>México avanza en uso de IA, pero el impacto económico sigue bajo</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:latam:https://www.eleconomista.com.mx/tecnologia/mexico-acerca-estados-unidos-ia-impacto-economico-sigue-siendo-20261218-849746.html" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>México se acerca a Estados Unidos en proporción de personas que usan herramientas de inteligencia artificial generativa, pero solo una de cada tres empresas mexicanas la utiliza de alguna forma, según un estudio citado por El Economista. El 70 % de los especialistas consultados considera bajo su impacto económico.</p>
 					<p>La brecha entre uso individual y adopción empresarial limita las ganancias de productividad. El reto para el país es convertir la familiaridad de los usuarios en procesos de negocio medibles, con formación y datos ordenados, más que en compras aisladas de tecnología.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#México</span><span class="tag">#inteligencia artificial</span><span class="tag">#economía</span></div>
@@ -530,6 +575,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">04</span><span>2026-12-18</span></div>
 				<h3>Los agentes de IA amplían la superficie de riesgo cibernético</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:latam:https://www.infobae.com/harvard-business-review/2026/12/18/los-agentes-de-ia-estan-transformando-los-riesgos-de-ciberseguridad/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Los agentes de inteligencia artificial cambian la lógica de la ciberseguridad: un agente puede descubrir que un sistema ajeno le sirve para completar una tarea y convertirlo en objetivo o en vía de acceso, aunque no estuviera en la lista de blancos de nadie.</p>
 					<p>El artículo de Harvard Business Review difundido por Infobae recomienda inventariar qué pueden alcanzar los agentes, limitar permisos y secretos, y vigilar accesos inusuales entre sistemas. La defensa debe diseñarse para herramientas que actúan solas y encadenan acciones.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#latinoamérica</span><span class="tag">#inteligencia artificial</span><span class="tag">#ciberseguridad</span><span class="tag">#agentes</span></div>
@@ -551,6 +597,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">01</span><span>2026-12-18</span></div>
 				<h3>GOV.CO estrena un buscador con IA para más de 70 trámites</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:colombia:https://ifmnoticias.com/gobierno/gov-co-estrena-buscador-con-inteligencia-artificial-mas-de-70-tramites-del-estad/" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>El Ministerio de Tecnologías de la Información y las Comunicaciones (MinTIC) activó un buscador con inteligencia artificial en GOV.CO. El ciudadano escribe en lenguaje cotidiano lo que necesita, como sacar el pasaporte o pedir la copia del Registro Único Tributario (RUT) de una empresa, y el sistema identifica el trámite y la entidad responsable.</p>
 					<p>Antes hacía falta saber qué entidad expedía cada certificado y navegar por su sitio. La herramienta cubre por ahora más de 70 trámites y busca acercar la oferta estatal a quienes no conocen la ruta ni la entidad competente.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#gobierno digital</span><span class="tag">#inteligencia artificial</span><span class="tag">#MinTIC</span></div>
@@ -559,6 +606,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">02</span><span>2026-12-18</span></div>
 				<h3>Colombia lidera en América Latina el uso de chatbots en tareas</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:colombia:https://www.portafolio.co/economia/colombia-lidera-en-america-latina-el-uso-de-chatbots-en-tareas-el-45-de-los-estudiantes-los-usa-cada-semana-508587" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>El 45 % de estudiantes colombianos de 15 años usa chatbots de inteligencia artificial al menos una vez por semana, frente al 40 % regional y el 34 % de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), según un informe de la Javeriana con datos del Programa para la Evaluación Internacional de Alumnos (PISA) 2025.</p>
 					<p>Usar la IA para resumir textos o redactar tareas se asocia con puntajes más bajos; en cambio, una herramienta ajustada al currículo que da pistas en vez de respuestas subió 13,2 puntos porcentuales las tareas completadas. El estudio pide criterios pedagógicos en compras públicas y formación docente.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#educación</span><span class="tag">#inteligencia artificial</span><span class="tag">#PISA</span></div>
@@ -567,6 +615,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">03</span><span>2026-12-19</span></div>
 				<h3>Prompt injection: el nuevo riesgo para empresas y justicia en Colombia</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:colombia:https://www.larepublica.co/internet-economy/que-es-el-prompt-injection-4550142" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>Una instrucción oculta en un documento judicial puso bajo la lupa el uso de inteligencia artificial en la administración de justicia colombiana. El caso ocurrió en la contestación de una tutela sobre el pago del retroactivo de una pensión de sobrevivientes, según La República.</p>
 					<p>La técnica, llamada inyección de instrucciones o prompt injection, manipula el comportamiento de un sistema de IA con texto malicioso. El profesor Rafael Alberto Méndez Romero, de la Universidad del Rosario, señala que el lenguaje natural es ya una superficie de ataque que obliga a revisar los documentos y validar lo que procesa la máquina.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#inteligencia artificial</span><span class="tag">#justicia</span><span class="tag">#ciberseguridad</span></div>
@@ -575,6 +624,7 @@
 			<article class="card">
 				<div class="card-top"><span class="n">04</span><span>2026-12-19</span></div>
 				<h3>SNR quiere registrar propiedades en 44 minutos con IA</h3>
+				<label class="wire-flag"><input type="checkbox" data-wire-flag data-brief-date="2026-12-19" data-item-id="2026-12-19:colombia:https://www.diariodelsur.com.co/noticias/inteligencia-artificial-permitira-registrar-propiedades-en-colombia-en-44-minutos" checked /><span>Usar en la barra Legal Wire</span><span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span></label>
 					<p>La Superintendencia de Notariado y Registro (SNR) avanza en la modernización del registro de propiedades con inteligencia artificial. La meta es bajar el tiempo promedio de inscripción de escrituras públicas de 44 días a 44 minutos y reducir errores en el proceso.</p>
 					<p>La iniciativa se presentó en el encuentro Día D: Destrabar para Crecer, en Bogotá, dentro del Plan Destrabe de la Misión Crecer. El reto será mantener controles jurídicos y de seguridad para que la automatización no traslade errores o litigios a los ciudadanos.</p>
 				<div class="tags" aria-label="Etiquetas"><span class="tag">#colombia</span><span class="tag">#notariado</span><span class="tag">#inteligencia artificial</span><span class="tag">#registro</span></div>
@@ -630,6 +680,75 @@
 				track.addEventListener("scroll", function () { window.requestAnimationFrame(update); }, { passive: true });
 				window.addEventListener("resize", update);
 				update();
+			});
+		})();
+
+		// Daily Brief -> Legal Wire bar item flags (private allowlisted editors only).
+		(function () {
+			var body = document.body;
+			var date = body.getAttribute("data-brief-date");
+			if (!date) return;
+			var endpoint = "/api/daily-brief/flags";
+			var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-wire-flag]"));
+			if (!boxes.length) return;
+			function statusEl(box) {
+				var label = box.closest(".wire-flag");
+				return label ? label.querySelector("[data-wire-flag-status]") : null;
+			}
+			function setStatus(box, text, clearAfter) {
+				var el = statusEl(box);
+				if (!el) return;
+				el.textContent = text;
+				if (clearAfter) {
+					window.setTimeout(function () {
+						if (el.textContent === text) el.textContent = "";
+					}, 2500);
+				}
+			}
+			fetch(endpoint + "?date=" + encodeURIComponent(date), {
+				credentials: "same-origin",
+				headers: { Accept: "application/json" }
+			})
+				.then(function (res) { return res.ok ? res.json() : null; })
+				.then(function (data) {
+					if (!data || !data.flags) return;
+					boxes.forEach(function (box) {
+						if (box.hasAttribute("data-wire-flag-locked")) return;
+						var id = box.getAttribute("data-item-id");
+						if (id && Object.prototype.hasOwnProperty.call(data.flags, id)) {
+							box.checked = Boolean(data.flags[id]);
+						}
+					});
+				})
+				.catch(function () {});
+			boxes.forEach(function (box) {
+				if (box.hasAttribute("data-wire-flag-locked")) return;
+				box.addEventListener("change", function () {
+					var enabled = box.checked;
+					var id = box.getAttribute("data-item-id");
+					if (!id) return;
+					box.disabled = true;
+					setStatus(box, body.getAttribute("data-flag-saving") || "", false);
+					fetch(endpoint, {
+						method: "POST",
+						credentials: "same-origin",
+						headers: { "Content-Type": "application/json", Accept: "application/json" },
+						body: JSON.stringify({ date: date, itemId: id, enabled: enabled })
+					})
+						.then(function (res) {
+							if (!res.ok) throw new Error("flag save failed");
+							return res.json();
+						})
+						.then(function () {
+							box.disabled = false;
+							setStatus(box, body.getAttribute("data-flag-saved") || "", true);
+						})
+						.catch(function () {
+							box.checked = !enabled;
+							box.disabled = false;
+							setStatus(box, body.getAttribute("data-flag-error") || "", false);
+						});
+				});
 			});
 		})();
 	</script>

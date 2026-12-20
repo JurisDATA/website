@@ -38,6 +38,10 @@ LABELS = {
         "prev_label": "Carrusel anterior",
         "next_label": "Carrusel siguiente",
         "slide_label": "Ir al elemento",
+        "legal_wire_flag": "Usar en la barra Legal Wire",
+        "legal_wire_flag_saving": "Guardando…",
+        "legal_wire_flag_saved": "Guardado",
+        "legal_wire_flag_error": "No se pudo guardar",
         "source_label": "Fuente",
         "where_label": "Dónde acceder",
         "tags_label": "Etiquetas",
@@ -68,6 +72,10 @@ LABELS = {
         "prev_label": "Previous carousel",
         "next_label": "Next carousel",
         "slide_label": "Go to item",
+        "legal_wire_flag": "Use in the Legal Wire bar",
+        "legal_wire_flag_saving": "Saving…",
+        "legal_wire_flag_saved": "Saved",
+        "legal_wire_flag_error": "Could not save",
         "source_label": "Source",
         "where_label": "How to access",
         "tags_label": "Tags",
@@ -168,10 +176,16 @@ def validate(data: dict, hoy: dt.date, idioma: str) -> list[str]:
             if key == "models":
                 if not isinstance(item.get("where"), str) or not item["where"].strip():
                     errors.append(f"{where}: models items need a non-empty 'where': {title!r}")
+            if "visibility" in item and item["visibility"] not in ("public", "private"):
+                errors.append(f"{where}: visibility must be 'public' or 'private': {title!r}")
+            if "publicSummary" in item and (
+                not isinstance(item["publicSummary"], str) or not item["publicSummary"].strip()
+            ):
+                errors.append(f"{where}: publicSummary must be a non-empty string: {title!r}")
     return errors
 
 
-def render_item(item: dict, n: int, labels: dict, key: str) -> str:
+def render_item(item: dict, n: int, labels: dict, key: str, brief_date: str) -> str:
     date = esc(item["date"])
     paras = "\n".join(f"\t\t\t\t\t<p>{esc(p)}</p>" for p in item["body"])
     where_html = ""
@@ -183,16 +197,28 @@ def render_item(item: dict, n: int, labels: dict, key: str) -> str:
     tags_html = "".join(f"<span class=\"tag\">#{esc(t)}</span>" for t in item["tags"])
     source = esc(item["source"])
     url = esc(item["url"])
+    item_id = f"{brief_date}:{key}:{item['url']}"
+    locked = item.get("visibility") == "private"
+    checked = "" if locked else " checked"
+    locked_attrs = " disabled data-wire-flag-locked" if locked else ""
+    wire_flag = (
+        f'\n\t\t\t\t<label class="wire-flag">'
+        f'<input type="checkbox" data-wire-flag data-brief-date="{esc(brief_date)}" '
+        f'data-item-id="{esc(item_id)}"{checked}{locked_attrs} />'
+        f'<span>{esc(labels["legal_wire_flag"])}</span>'
+        f'<span class="wire-flag-status" data-wire-flag-status aria-live="polite"></span>'
+        f'</label>'
+    )
     return f"""\t\t\t<article class="card">
 \t\t\t\t<div class="card-top"><span class="n">{n:02d}</span><span>{date}</span></div>
-\t\t\t\t<h3>{esc(item["title"])}</h3>
+\t\t\t\t<h3>{esc(item["title"])}</h3>{wire_flag}
 {paras}{where_html}
 \t\t\t\t<div class="tags" aria-label="{esc(labels["tags_label"])}">{tags_html}</div>
 \t\t\t\t<div class="card-foot">{esc(labels["source_label"])}: <a href="{url}" target="_blank" rel="noopener noreferrer">{source}</a></div>
 \t\t\t</article>"""
 
 
-def render_section(key: str, items: list, labels: dict, idx: int) -> str:
+def render_section(key: str, items: list, labels: dict, idx: int, brief_date: str) -> str:
     label = labels["sections"][key]
     sec_id = f"seccion-{key}"
     count = f"{len(items)} {labels['count_label'].lower()}" if labels["count_label"] != "Items" else f"{len(items)} items"
@@ -203,7 +229,9 @@ def render_section(key: str, items: list, labels: dict, idx: int) -> str:
         f'</div>'
     )
     if items:
-        cards = "\n".join(render_item(it, n, labels, key) for n, it in enumerate(items, 1))
+        cards = "\n".join(
+            render_item(it, n, labels, key, brief_date) for n, it in enumerate(items, 1)
+        )
         body = f'\t\t\t<div class="dots"></div>\n\t\t\t<div class="track" tabindex="0">\n{cards}\n\t\t\t</div>'
     else:
         body = f'\t\t<p class="empty">{esc(labels["empty"])}</p>'
@@ -246,7 +274,7 @@ def build_html(data: dict, hoy: dt.date, idioma: str, out_dir: Path) -> str:
     for idx, key in enumerate(SECTION_ORDER, 1):
         items = data.get(key, [])
         total += len(items)
-        sections.append(render_section(key, items, labels, idx))
+        sections.append(render_section(key, items, labels, idx, hoy.isoformat()))
     tokens = {
         "{{LANG}}": idioma,
         "{{PAGE_TITLE}}": esc(labels["page_title_fmt"].format(date=hoy.isoformat())),
@@ -265,6 +293,10 @@ def build_html(data: dict, hoy: dt.date, idioma: str, out_dir: Path) -> str:
         "{{PREV_LABEL}}": esc(labels["prev_label"]),
         "{{NEXT_LABEL}}": esc(labels["next_label"]),
         "{{SLIDE_LABEL}}": esc(labels["slide_label"]),
+        "{{DATE_ISO}}": hoy.isoformat(),
+        "{{FLAG_SAVING}}": esc(labels["legal_wire_flag_saving"]),
+        "{{FLAG_SAVED}}": esc(labels["legal_wire_flag_saved"]),
+        "{{FLAG_ERROR}}": esc(labels["legal_wire_flag_error"]),
     }
     for token, value in tokens.items():
         template = template.replace(token, value)

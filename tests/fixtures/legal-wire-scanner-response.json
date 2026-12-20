@@ -1,0 +1,78 @@
+{
+  "items": [
+    {
+      "id": "wire-001",
+      "title": "  First headline trimmed  ",
+      "url": "https://example.org/legal-wire/first",
+      "publishedAt": "2026-12-20T14:00:00Z",
+      "source": "Example Legal Gazette",
+      "summary": "<b>Plain</b> <script>alert('x')</script>summary text",
+      "rawPayload": { "secret": "raw-scanner-payload-field" },
+      "internalScore": 99
+    },
+    {
+      "id": "wire-002",
+      "title": "Second headline",
+      "url": "http://example.org/legal-wire/second",
+      "publishedAt": "2026-12-20T16:30:00+00:00",
+      "source": "Example Regulator",
+      "token": "scanner-fixture-token"
+    },
+    {
+      "id": "wire-001",
+      "title": "Duplicate older entry for wire-001",
+      "url": "https://example.org/legal-wire/first-old",
+      "publishedAt": "2026-12-20T13:00:00Z",
+      "source": "Example Legal Gazette",
+      "summary": "Older duplicate should be dropped"
+    },
+    {
+      "id": "wire-003",
+      "title": "Newest headline",
+      "url": "https://example.org/legal-wire/newest",
+      "publishedAt": "2026-12-20T17:45:00Z",
+      "source": "Example Wire"
+    },
+    {
+      "id": "wire-bad-url",
+      "title": "JavaScript URL must be dropped",
+      "url": "javascript:alert(1)",
+      "publishedAt": "2026-12-20T18:00:00Z",
+      "source": "Example Wire"
+    },
+    {
+      "id": "wire-bad-credentials",
+      "title": "Credential URL must be dropped",
+      "url": "https://user:password@example.org/private",
+      "publishedAt": "2026-12-20T18:01:00Z",
+      "source": "Example Wire"
+    },
+    {
+      "id": "wire-bad-date",
+      "title": "Invalid date must be dropped",
+      "url": "https://example.org/legal-wire/bad-date",
+      "publishedAt": "not-a-date",
+      "source": "Example Wire"
+    },
+    {
+      "id": "wire-missing-source",
+      "title": "Missing source must be dropped",
+      "url": "https://example.org/legal-wire/no-source",
+      "publishedAt": "2026-12-20T18:02:00Z"
+    },
+    {
+      "id": "",
+      "title": "Empty id must be dropped",
+      "url": "https://example.org/legal-wire/empty-id",
+      "publishedAt": "2026-12-20T18:03:00Z",
+      "source": "Example Wire"
+    },
+    {
+      "id": "wire-missing-title",
+      "title": "   ",
+      "url": "https://example.org/legal-wire/no-title",
+      "publishedAt": "2026-12-20T18:04:00Z",
+      "source": "Example Wire"
+    }
+  ]
+}
