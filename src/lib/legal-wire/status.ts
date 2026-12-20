@@ -22,6 +22,14 @@ export function legalWireStatusLabel(status: LegalWireStatus): string {
 	return LEGAL_WIRE_STATUS_LABELS[status] ?? LEGAL_WIRE_STATUS_LABELS.offline;
 }
 
+/**
+ * Feed panel title. Daily Brief data is not real-time, so the "Live" word is
+ * only shown when the derived status actually says live.
+ */
+export function legalWireFeedTitle(status: LegalWireStatus): string {
+	return status === "live" ? "Live Intel Feed" : "Intel Feed";
+}
+
 export function legalWireStatusDescription(status: LegalWireStatus): string {
 	return LEGAL_WIRE_STATUS_DESCRIPTIONS[status] ?? LEGAL_WIRE_STATUS_DESCRIPTIONS.offline;
 }
