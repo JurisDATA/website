@@ -113,12 +113,19 @@
 /* Base                                                                */
 /* ------------------------------------------------------------------ */
 
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
 html {
 	scroll-behavior: smooth;
 	-webkit-text-size-adjust: 100%;
 }
 
 body {
+	margin: 0;
 	font-family: var(--font-body);
 	background: var(--color-bg);
 	color: var(--color-text);
@@ -621,6 +628,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 		transition: transform 180ms ease;
 		box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
 		padding: 20px 14px;
+		overscroll-behavior: contain;
 	}
 
 	.jd-shell[data-drawer="open"] .jd-sidebar {
@@ -684,7 +692,9 @@ html[data-sidebar="collapsed"] .jd-shell {
 	}
 
 	.jd-mobile-brand {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 
 	.jd-drawer-backdrop {
@@ -1089,13 +1099,7 @@ a.jd-card:hover {
 	padding: 12px 14px;
 	gap: 4px;
 	border-left: 3px solid var(--color-accent-teal);
-	background:
-		linear-gradient(
-			90deg,
-			color-mix(in srgb, var(--color-accent-teal) 7%, transparent),
-			transparent 42%
-		),
-		var(--color-surface);
+	background: var(--color-surface);
 	transition:
 		border-color 140ms ease,
 		box-shadow 140ms ease;
@@ -1271,7 +1275,7 @@ ol.jd-grid {
 }
 
 .jd-field--sm {
-	flex: 0 1 180px;
+	flex: 0 1 240px;
 }
 
 .jd-field-label {
@@ -1295,6 +1299,10 @@ ol.jd-grid {
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
 	box-shadow: var(--jd-recessed);
+}
+
+.jd-select {
+	padding-right: 30px;
 }
 
 .jd-input::placeholder,
@@ -1906,17 +1914,7 @@ ol.jd-grid {
 	align-items: center;
 	padding: clamp(22px, 3.5vw, 40px);
 	margin-bottom: 28px;
-	background:
-		radial-gradient(
-			900px 360px at 92% -10%,
-			color-mix(in srgb, var(--color-accent-teal) 26%, transparent),
-			transparent 62%
-		),
-		linear-gradient(
-			135deg,
-			color-mix(in srgb, var(--color-accent-teal) 8%, var(--color-surface)) 0%,
-			var(--color-surface) 58%
-		);
+	background: color-mix(in srgb, var(--color-accent-teal) 8%, var(--color-bg-subtle));
 	border: 1px solid color-mix(in srgb, var(--color-accent-teal) 32%, var(--color-border));
 	border-top: 3px solid var(--color-accent-teal);
 	border-radius: var(--radius-lg);
@@ -2427,13 +2425,7 @@ ol.jd-grid {
 	gap: 16px;
 	margin: 28px 0;
 	padding: 22px;
-	background:
-		radial-gradient(
-			620px 220px at 100% 0%,
-			color-mix(in srgb, var(--color-accent-teal) 18%, transparent),
-			transparent 65%
-		),
-		color-mix(in srgb, var(--color-accent-teal) 8%, var(--color-surface));
+	background: color-mix(in srgb, var(--color-accent-teal) 8%, var(--color-bg-subtle));
 	border: 1px solid color-mix(in srgb, var(--color-accent-teal) 38%, var(--color-border));
 	border-left: 4px solid var(--color-accent-teal);
 	border-radius: var(--radius-lg);
@@ -2610,8 +2602,8 @@ ol.jd-grid {
 	display: none;
 	align-items: center;
 	justify-content: center;
-	width: 34px;
-	height: 34px;
+	width: 44px;
+	height: 44px;
 	flex: 0 0 auto;
 	background: transparent;
 	border: 1px solid var(--color-border);
@@ -2878,8 +2870,127 @@ ol.jd-grid {
 	color: var(--color-text-secondary);
 }
 
+html.jd-drawer-open,
+html.jd-drawer-open body {
+	overflow: hidden;
+}
+
 @media (max-width: 1024px) {
 	.jd-mobile-drawer-close {
 		display: inline-flex;
+	}
+
+	.jd-nav-link {
+		min-height: 44px;
+	}
+
+	.jd-theme-btn {
+		height: 44px;
+		min-width: 44px;
+	}
+
+	.jd-mobile-menu-btn {
+		width: 44px;
+		height: 44px;
+		flex: 0 0 auto;
+	}
+
+	.jd-btn,
+	.jd-input,
+	.jd-select,
+	.jd-textarea,
+	.jd-article-main .ec-comment-form .ec-comment-form-field input,
+	.jd-article-main .ec-comment-form .ec-comment-form-field textarea,
+	.jd-article-main .ec-comment-form .ec-comment-form-submit,
+	.widget-search__input,
+	.widget-search__button {
+		min-height: 44px;
+	}
+
+	/* iOS Safari zooms focused controls with font-size below 16px. */
+	.jd-input,
+	.jd-select,
+	.jd-textarea,
+	.jd-article-main .ec-comment-form .ec-comment-form-field input,
+	.jd-article-main .ec-comment-form .ec-comment-form-field textarea,
+	.widget-search__input {
+		font-size: 16px;
+	}
+
+	.jd-footer-brand {
+		min-height: 44px;
+	}
+
+	.jd-footer-links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	.jd-section-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
+@media (max-width: 720px) {
+	.jd-topbar {
+		min-height: 56px;
+		padding-top: 6px;
+		padding-bottom: 6px;
+	}
+
+	.jd-main {
+		padding-top: 20px;
+		padding-bottom: 40px;
+	}
+
+	.jd-filter-bar {
+		padding: 12px;
+	}
+
+	.jd-filter-bar .jd-field,
+	.jd-filter-bar .jd-field--sm {
+		flex: 1 1 100%;
+	}
+
+	.jd-filter-actions {
+		width: 100%;
+	}
+
+	.jd-terminal-head {
+		flex-wrap: wrap;
+	}
+
+	.jd-terminal-body {
+		font-size: 11.5px;
+	}
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+	@media (max-width: 1024px) {
+		.jd-topbar {
+			padding-top: max(6px, env(safe-area-inset-top));
+			padding-left: max(16px, env(safe-area-inset-left));
+			padding-right: max(16px, env(safe-area-inset-right));
+		}
+
+		.jd-sidebar {
+			padding-top: max(20px, env(safe-area-inset-top));
+			padding-bottom: max(20px, env(safe-area-inset-bottom));
+			padding-left: max(14px, env(safe-area-inset-left));
+		}
+
+		.jd-main {
+			padding-left: max(clamp(16px, 3vw, 32px), env(safe-area-inset-left));
+			padding-right: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right));
+		}
+
+		.jd-footer {
+			padding-left: max(clamp(16px, 3vw, 32px), env(safe-area-inset-left));
+			padding-right: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right));
+			padding-bottom: max(20px, env(safe-area-inset-bottom));
+		}
 	}
 }

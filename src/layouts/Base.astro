@@ -125,7 +125,7 @@ const currentPath = Astro.url.pathname;
 <html lang={htmlLang} class={htmlClass}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<meta name="color-scheme" content="dark light" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-heading" />
@@ -464,6 +464,7 @@ const currentPath = Astro.url.pathname;
 					"aria-label",
 					open && isMobile ? "Cerrar navegación" : "Abrir navegación",
 				);
+				document.documentElement.classList.toggle("jd-drawer-open", open && isMobile);
 				syncDrawerInert();
 				if (open && isMobile) {
 					const target =
@@ -525,6 +526,7 @@ const currentPath = Astro.url.pathname;
 					drawerBtn?.setAttribute("aria-expanded", "false");
 					drawerBtn?.setAttribute("aria-label", "Abrir navegación");
 					drawerReturnFocus = null;
+					document.documentElement.classList.remove("jd-drawer-open");
 				} else if (!isDrawerOpen() && sidebar?.contains(document.activeElement)) {
 					// If the sidebar becomes an inert drawer while focused, move focus out.
 					drawerBtn?.focus();

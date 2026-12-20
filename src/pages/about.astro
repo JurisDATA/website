@@ -85,7 +85,8 @@ const seo = page
 			<Chip label="Diagrama conceptual, sin datos de despliegue" tone="warning" />
 		</div>
 		<figure class="jd-panel jd-infra-figure">
-			<svg
+			<div class="jd-infra-scroll">
+				<svg
 				viewBox="0 0 920 300"
 				role="img"
 				aria-labelledby="infra-svg-title infra-svg-desc"
@@ -135,7 +136,8 @@ const seo = page
 					</g>
 					<path d="M 710 115 V 78" fill="none" stroke="currentColor" stroke-width="1.5" class="jd-infra-links" />
 				</g>
-			</svg>
+				</svg>
+			</div>
 			<figcaption class="jd-small jd-muted">
 				Diagrama conceptual: muestra relaciones entre componentes, no infraestructura real. No
 				incluye ubicaciones de nodos, cifras de consumo, auditorías ni métricas de sesgo; esos
@@ -182,10 +184,21 @@ const seo = page
 		gap: 12px;
 	}
 
+	.jd-infra-scroll {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
 	.jd-infra-svg {
 		width: 100%;
 		height: auto;
 		color: var(--color-muted);
+	}
+
+	@media (max-width: 720px) {
+		.jd-infra-svg {
+			min-width: 640px;
+		}
 	}
 
 	.jd-infra-nodes rect {
