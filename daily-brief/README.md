@@ -36,6 +36,56 @@ python3 daily-brief/build.py daily-brief/data-2026-12-19.json 2026-12-19 daily-b
 2. Run `build.py` with that date and language.
 3. Publish as above.
 
+## Ticker and live feed source API
+
+`src/lib/daily-brief-source.server.ts` exposes a typed, server-only interface for Astro frontmatter and server routes. It follows the site's SSR rule: no browser-side page-data fetching, and this interface does not add a public JSON endpoint.
+
+- `getTicker(query)` returns headline metadata for the bar.
+- `getFeed(query)` returns feed items plus `briefDate`, `language`, `generatedAt`, and `totalItems`.
+- `listDates(query)` lists eligible archive dates.
+- Every method returns `{ status: "ok", data }`, `{ status: "denied" }`, or `{ status: "not_found" }`. Consumers must handle all three states.
+- `date`, `section`, and `limit` are optional query filters. Limits are positive integers capped at 100.
+
+Import `dailyBriefSource` from `src/lib/daily-brief-source.server.ts` in Astro frontmatter or a server route, then handle the result before rendering:
+
+```ts
+const ticker = dailyBriefSource.getTicker({ audience: "public", limit: 10 });
+const privateFeed = dailyBriefSource.getFeed({
+	audience: "private",
+	user: Astro.locals.user,
+	limit: 50,
+});
+```
+
+### Public approval
+
+Public projections are default-deny. Add these optional fields to a specific existing item to approve its public projection:
+
+```json
+{
+  "visibility": "public",
+  "publicSummary": "Optional summary explicitly approved for public display."
+}
+```
+
+- `visibility: "public"` approves headline metadata only: title, dates, section, source name, source URL, and language.
+- `publicSummary` separately approves a public summary. The source `body` is never reused as a public summary.
+- Full `body`, `tags`, and `where` values are never included in public feed items.
+- Existing items have no `visibility` field and remain private. This interface does not mark any current content as public.
+- Public date lookups return `not_found` when a date has no approved items, avoiding private archive-date enumeration.
+- `build.py` ignores these optional metadata fields; the source API consumes them.
+
+### Private projection
+
+Use `audience: "private"` and pass `user: Astro.locals.user`. The server adapter applies the existing `canViewDailyBrief` allowlist and returns `denied` for everyone else. Private feed items include the full `body`, `tags`, and optional `where` values.
+
+### Runtime, freshness, and tests
+
+- The server adapter bundles `daily-brief/data-*.json` with `import.meta.glob`, matching the existing artifact pattern. Rebuild and redeploy after JSON changes; the production runtime does not read the repo filesystem.
+- Never import `daily-brief-source.server.ts` from browser code because the bundle contains private source documents.
+- Use `briefDate` and `generatedAt` to assess freshness. A Daily Brief is not real-time and must not be labeled `Live` merely because data exists.
+- Run `npm run test:daily-brief`. The tests cover public and private projections, access denial, date selection, sorting, limits, unsafe URLs, and every real `daily-brief/data-*.json` document.
+
 ## Security notes
 
 - Routes return the same plain `404 Not Found` for anonymous visitors, unknown dates and authenticated users outside the allowlist.

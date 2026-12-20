@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
     "bootstrap": "emdash bootstrap",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "test:daily-brief": "node --experimental-strip-types --test scripts/daily-brief-source.test.mjs"
   },
   "dependencies": {
     "@astrojs/node": "11.2.1",
