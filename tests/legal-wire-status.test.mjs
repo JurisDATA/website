@@ -4,6 +4,7 @@ import {
 	deriveLegalWireStatus,
 	LEGAL_WIRE_STATUS_LABELS,
 	legalWireEmptyCopy,
+	legalWireFeedTitle,
 	legalWireStatusDescription,
 	legalWireStatusLabel,
 	legalWireStatusNotice,
@@ -130,4 +131,11 @@ test("Daily Brief copy is default-deny and never presents stale data as real-tim
 	assert.equal(legalWireStatusNotice("live", "daily-brief"), null);
 	assert.match(legalWireStatusNotice("reconnecting", "daily-brief"), /failed/i);
 	assert.match(legalWireStatusNotice("delayed", "daily-brief"), /not real-time/i);
+});
+
+test("feed title only uses Live when the derived status is live", () => {
+	assert.equal(legalWireFeedTitle("live"), "Live Intel Feed");
+	assert.equal(legalWireFeedTitle("reconnecting"), "Intel Feed");
+	assert.equal(legalWireFeedTitle("delayed"), "Intel Feed");
+	assert.equal(legalWireFeedTitle("offline"), "Intel Feed");
 });

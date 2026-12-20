@@ -1,4 +1,6 @@
 ---
+import Icon from "../ui/Icon.astro";
+import LegalWireFeedItem from "./LegalWireFeedItem.astro";
 import { isValidHttpUrl } from "../../lib/legal-wire/config";
 import {
 	buildLegalWireFeedSections,
@@ -7,6 +9,7 @@ import {
 import {
 	deriveLegalWireStatus,
 	legalWireEmptyCopy,
+	legalWireFeedTitle,
 	legalWireStatusDescription,
 	legalWireStatusLabel,
 	legalWireStatusNotice,
@@ -32,9 +35,11 @@ const {
 } = Astro.props;
 
 const resolvedSource: LegalWireSourceKind = source === "scanner" ? "scanner" : "daily-brief";
-const status = deriveLegalWireStatus(snapshot, Date.now(), freshnessThresholdMs);
+const nowMs = Date.now();
+const status = deriveLegalWireStatus(snapshot, nowMs, freshnessThresholdMs);
 const statusLabel = legalWireStatusLabel(status);
 const statusDescription = legalWireStatusDescription(status);
+const feedTitle = legalWireFeedTitle(status);
 const emptyCopy = legalWireEmptyCopy(status, resolvedSource);
 const notice = legalWireStatusNotice(status, resolvedSource);
 const signupUrl = isValidHttpUrl(newsletterUrl) ? newsletterUrl : null;
@@ -58,148 +63,199 @@ const initialSnapshotJson = JSON.stringify({
 	data-refresh-interval-ms={String(refreshIntervalMs)}
 	data-freshness-threshold-ms={String(freshnessThresholdMs)}
 	data-source={resolvedSource}
+	data-status={status}
 	aria-label="Legal Wire updates"
 >
-	<div class="jd-lw-feed-statusbar">
-		<span
-			class="jd-lw-status"
-			data-lw-feed-status
-			data-status={status}
-			title={statusDescription}
+	<div class="jd-lw-feed-panel">
+		<header class="jd-lw-feed-panel-header">
+			<div class="jd-lw-feed-panel-heading">
+				<svg
+					class="jd-lw-feed-signal"
+					viewBox="0 0 44 28"
+					width="44"
+					height="28"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					aria-hidden="true"
+					focusable="false"
+				>
+					<circle class="jd-lw-signal-core" cx="22" cy="14" r="3.6" fill="currentColor" stroke="none"></circle>
+					<path class="jd-lw-signal-ring" d="M13.5 7.5a10 10 0 0 0 0 13"></path>
+					<path class="jd-lw-signal-ring" d="M30.5 7.5a10 10 0 0 1 0 13"></path>
+					<path class="jd-lw-signal-ring jd-lw-signal-ring--outer" d="M7.5 2.5a18 18 0 0 0 0 23"></path>
+					<path class="jd-lw-signal-ring jd-lw-signal-ring--outer" d="M36.5 2.5a18 18 0 0 1 0 23"></path>
+				</svg>
+				<h2 class="jd-lw-feed-panel-title" data-lw-feed-title>{feedTitle}</h2>
+			</div>
+			<div class="jd-lw-feed-panel-dots" aria-hidden="true">
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+		</header>
+
+		<div class="jd-lw-feed-statusbar">
+			<span
+				class="jd-lw-status"
+				data-lw-feed-status
+				data-status={status}
+				title={statusDescription}
+			>
+				<span class="jd-lw-status-dot" aria-hidden="true"></span>
+				<span class="jd-sr-only">Legal Wire status:</span>{" "}
+				<span data-lw-feed-status-label>{statusLabel}</span>
+			</span>
+			<span class="jd-lw-feed-updated" data-lw-feed-updated>{updatedLabel}</span>
+		</div>
+
+		<p
+			class="jd-lw-feed-notice"
+			data-lw-feed-notice
+			hidden={!notice || safeItems.length === 0}
 		>
-			<span class="jd-lw-status-dot" aria-hidden="true"></span>
-			<span class="jd-sr-only">Legal Wire status:</span>{" "}
-			<span data-lw-feed-status-label>{statusLabel}</span>
-		</span>
-		<span class="jd-lw-feed-updated" data-lw-feed-updated>{updatedLabel}</span>
-	</div>
+			{notice ?? ""}
+		</p>
 
-	<p
-		class="jd-lw-feed-notice"
-		data-lw-feed-notice
-		hidden={!notice || safeItems.length === 0}
-	>
-		{notice ?? ""}
-	</p>
+		{
+			sections.map((section) => {
+				if (section.kind === "preview") {
+					return (
+						<section class="jd-lw-feed-section" aria-labelledby="legal-wire-latest-title">
+							<h3 class="jd-lw-feed-heading" id="legal-wire-latest-title">
+								Latest updates
+							</h3>
+							<ol
+								class="jd-lw-feed-list"
+								data-lw-feed-preview
+								hidden={section.items.length === 0}
+							>
+								{section.items.map((item, index) => (
+									<LegalWireFeedItem item={item} index={index} nowMs={nowMs} />
+								))}
+							</ol>
+							<div
+								class="jd-empty jd-lw-feed-empty"
+								data-lw-feed-empty
+								hidden={section.items.length > 0}
+							>
+								<span class="jd-empty-title" data-lw-feed-empty-title>
+									{emptyCopy.title}
+								</span>
+								<p class="jd-empty-desc" data-lw-feed-empty-desc>
+									{emptyCopy.description}
+								</p>
+							</div>
+						</section>
+					);
+				}
 
-	{
-		sections.map((section) => {
-			if (section.kind === "preview") {
+				if (section.kind === "cta") {
+					return (
+						<section class="jd-lw-cta" aria-labelledby="legal-wire-cta-title">
+							<div class="jd-lw-cta-copy">
+								<p class="jd-eyebrow">NEWSLETTER // LEGAL ENGINEER</p>
+								<h3 class="jd-lw-cta-title" id="legal-wire-cta-title">
+									Get Legal Engineer in your inbox
+								</h3>
+								<p class="jd-lw-cta-desc">
+									{
+										signupUrl
+											? "Subscribe to receive Legal Engineer by email."
+											: "Newsletter signup is not available yet."
+									}
+								</p>
+							</div>
+							{
+								signupUrl && (
+									<a
+										class="jd-btn jd-btn--primary"
+										href={signupUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										Subscribe
+										<span class="jd-sr-only"> to Legal Engineer (opens in a new tab)</span>
+									</a>
+								)
+							}
+						</section>
+					);
+				}
+
 				return (
-					<section class="jd-lw-feed-section" aria-labelledby="legal-wire-latest-title">
-						<h2 class="jd-lw-feed-heading" id="legal-wire-latest-title">
-							Latest updates
-						</h2>
-						<ol
-							class="jd-lw-feed-list"
-							data-lw-feed-preview
-							hidden={section.items.length === 0}
-						>
-							{section.items.map((item) => (
-								<li class="jd-lw-feed-item">
-									<article class="jd-lw-feed-card">
-										<h3 class="jd-lw-feed-title">
-											<a href={item.url} target="_blank" rel="noopener noreferrer">
-												{item.title}
-												<span class="jd-sr-only"> (opens in new tab)</span>
-											</a>
-										</h3>
-										<p class="jd-lw-feed-meta">
-											<span class="jd-lw-feed-source">{item.source}</span>
-											<span aria-hidden="true"> · </span>
-											<time datetime={item.publishedAt}>
-												{formatLegalWireTimestamp(item.publishedAt)}
-											</time>
-										</p>
-										{item.summary && <p class="jd-lw-feed-summary">{item.summary}</p>}
-									</article>
-								</li>
+					<section
+						class="jd-lw-feed-section"
+						data-lw-feed-more-wrap
+						aria-labelledby="legal-wire-more-title"
+					>
+						<h3 class="jd-lw-feed-heading" id="legal-wire-more-title">
+							More updates
+						</h3>
+						<ol class="jd-lw-feed-list" data-lw-feed-remaining>
+							{section.items.map((item, index) => (
+								<LegalWireFeedItem item={item} index={index} nowMs={nowMs} />
 							))}
 						</ol>
-						<div
-							class="jd-empty jd-lw-feed-empty"
-							data-lw-feed-empty
-							hidden={section.items.length > 0}
-						>
-							<span class="jd-empty-title" data-lw-feed-empty-title>
-								{emptyCopy.title}
-							</span>
-							<p class="jd-empty-desc" data-lw-feed-empty-desc>
-								{emptyCopy.description}
-							</p>
-						</div>
 					</section>
 				);
-			}
+			})
+		}
+	</div>
 
-			if (section.kind === "cta") {
-				return (
-					<section class="jd-lw-cta" aria-labelledby="legal-wire-cta-title">
-						<div class="jd-lw-cta-copy">
-							<p class="jd-eyebrow">NEWSLETTER // LEGAL ENGINEER</p>
-							<h2 class="jd-lw-cta-title" id="legal-wire-cta-title">
-								Get Legal Engineer in your inbox
-							</h2>
-							<p class="jd-lw-cta-desc">
-								{
-									signupUrl
-										? "Subscribe to receive Legal Engineer by email."
-										: "Newsletter signup is not available yet."
-								}
-							</p>
-						</div>
-						{
-							signupUrl && (
-								<a
-									class="jd-btn jd-btn--primary"
-									href={signupUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Subscribe
-									<span class="jd-sr-only"> to Legal Engineer (opens in a new tab)</span>
-								</a>
-							)
-						}
-					</section>
-				);
-			}
-
-			return (
-				<section
-					class="jd-lw-feed-section"
-					data-lw-feed-more-wrap
-					aria-labelledby="legal-wire-more-title"
-				>
-					<h2 class="jd-lw-feed-heading" id="legal-wire-more-title">
-						More updates
-					</h2>
-					<ol class="jd-lw-feed-list" data-lw-feed-remaining>
-						{section.items.map((item) => (
-							<li class="jd-lw-feed-item">
-								<article class="jd-lw-feed-card">
-									<h3 class="jd-lw-feed-title">
-										<a href={item.url} target="_blank" rel="noopener noreferrer">
-											{item.title}
-											<span class="jd-sr-only"> (opens in new tab)</span>
-										</a>
-									</h3>
-									<p class="jd-lw-feed-meta">
-										<span class="jd-lw-feed-source">{item.source}</span>
-										<span aria-hidden="true"> · </span>
-										<time datetime={item.publishedAt}>
-											{formatLegalWireTimestamp(item.publishedAt)}
-										</time>
-									</p>
-									{item.summary && <p class="jd-lw-feed-summary">{item.summary}</p>}
-								</article>
-							</li>
-						))}
-					</ol>
-				</section>
-			);
-		})
-	}
+	<dialog
+		class="jd-lw-wall"
+		data-lw-wall
+		aria-labelledby="legal-wire-wall-title"
+		aria-describedby="legal-wire-wall-desc"
+	>
+		<div class="jd-lw-wall-card">
+			<button
+				type="button"
+				class="jd-lw-wall-close"
+				data-lw-wall-close
+				aria-label="Close newsletter prompt"
+				title="Close"
+			>
+				<Icon name="close" size={18} />
+			</button>
+			<p class="jd-eyebrow">LEGAL ENGINEER // NEWSLETTER</p>
+			<h2 class="jd-lw-wall-title" id="legal-wire-wall-title">
+				Get Legal Engineer in your inbox
+			</h2>
+			<p class="jd-lw-wall-desc" id="legal-wire-wall-desc">
+				Keep up with the latest public Legal Wire headlines and legal-tech intelligence in one
+				email.
+			</p>
+			<form class="jd-lw-wall-form" data-lw-newsletter-form>
+				<label class="jd-lw-wall-label" for="legal-wire-wall-email">Email address</label>
+				<div class="jd-lw-wall-field">
+					<input
+						class="jd-lw-wall-input"
+						id="legal-wire-wall-email"
+						name="email"
+						type="email"
+						inputmode="email"
+						autocomplete="email"
+						placeholder="you@example.com"
+						required
+						autofocus
+					/>
+					<button type="submit" class="jd-btn jd-btn--primary jd-lw-wall-submit">
+						Subscribe
+					</button>
+				</div>
+				<p class="jd-lw-wall-status" data-lw-newsletter-status role="status" aria-live="polite"></p>
+			</form>
+			<p class="jd-lw-wall-note">
+				Newsletter signup is not connected yet — submitting this form does not send your email.
+			</p>
+			<button type="button" class="jd-lw-wall-dismiss" data-lw-wall-close>
+				Continue reading
+			</button>
+		</div>
+	</dialog>
 </section>
 
 <script>

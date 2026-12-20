@@ -1,5 +1,6 @@
 ---
 import Icon from "../ui/Icon.astro";
+import { LEGAL_WIRE_FEED_PATH } from "../../lib/legal-wire/feed";
 import { isValidHttpUrl } from "../../lib/legal-wire/config";
 import {
 	deriveLegalWireStatus,
@@ -70,9 +71,7 @@ const initialSnapshotJson = JSON.stringify({
 								<>
 									<a
 										class="jd-lw-ticker-link"
-										href={item.url}
-										target="_blank"
-										rel="noopener noreferrer"
+										href={LEGAL_WIRE_FEED_PATH}
 										title={`${item.title} — ${item.source}`}
 									>
 										{item.title}
@@ -96,9 +95,7 @@ const initialSnapshotJson = JSON.stringify({
 							<>
 								<a
 									class="jd-lw-ticker-link"
-									href={item.url}
-									target="_blank"
-									rel="noopener noreferrer"
+									href={LEGAL_WIRE_FEED_PATH}
 									tabindex="-1"
 								>
 									{item.title}

@@ -4,10 +4,17 @@
  * Polls only our same-origin /api/legal-wire endpoint on the configured
  * interval. Never receives or calls the external scanner directly.
  */
-import { formatLegalWireTimestamp, splitLegalWireItems } from "./feed.ts";
+import {
+	formatLegalWireRelativeTime,
+	formatLegalWireTimestamp,
+	LEGAL_WIRE_FEED_PATH,
+	shouldShowNewsletterWall,
+	splitLegalWireItems,
+} from "./feed.ts";
 import {
 	deriveLegalWireStatus,
 	legalWireEmptyCopy,
+	legalWireFeedTitle,
 	legalWireStatusDescription,
 	legalWireStatusLabel,
 	legalWireStatusNotice,
@@ -193,13 +200,11 @@ function subscribeToLegalWire(intervalMs: number, listener: PollListener): () =>
 }
 
 function createTickerLink(item: LegalWireItem, nonFocusable: boolean): HTMLAnchorElement | null {
-	const href = safeHttpUrl(item.url);
-	if (!href) return null;
+	if (!safeHttpUrl(item.url)) return null;
 	const link = document.createElement("a");
 	link.className = "jd-lw-ticker-link";
-	link.href = href;
-	link.target = "_blank";
-	link.rel = "noopener noreferrer";
+	// Ticker headlines open the public Legal Wire feed, not the external source.
+	link.href = LEGAL_WIRE_FEED_PATH;
 	link.textContent = item.title;
 	link.title = item.source ? `${item.title} — ${item.source}` : item.title;
 	if (nonFocusable) link.tabIndex = -1;
@@ -381,17 +386,44 @@ function initTicker(root: HTMLElement): void {
 	});
 }
 
-function createFeedItem(item: LegalWireItem): HTMLLIElement | null {
+function createFeedItem(
+	item: LegalWireItem,
+	options: { index: number; isNew: boolean; nowMs: number },
+): HTMLLIElement | null {
 	const href = safeHttpUrl(item.url);
 	if (!href) return null;
 
 	const li = document.createElement("li");
 	li.className = "jd-lw-feed-item";
+	if (options.isNew) li.classList.add("jd-lw-feed-item--new");
+	li.dataset.lwFeedItem = "";
+	li.style.setProperty("--jd-lw-index", String(options.index));
+
+	const dot = document.createElement("span");
+	dot.className = "jd-lw-feed-dot";
+	dot.setAttribute("aria-hidden", "true");
 
 	const card = document.createElement("article");
 	card.className = "jd-lw-feed-card";
 
-	const heading = document.createElement("h3");
+	const meta = document.createElement("p");
+	meta.className = "jd-lw-feed-meta";
+	const time = document.createElement("time");
+	time.className = "jd-lw-feed-time";
+	time.dateTime = item.publishedAt;
+	time.title = formatLegalWireTimestamp(item.publishedAt);
+	time.dataset.lwRelative = "";
+	time.textContent = formatLegalWireRelativeTime(item.publishedAt, options.nowMs);
+	const separator = document.createElement("span");
+	separator.className = "jd-lw-feed-meta-sep";
+	separator.setAttribute("aria-hidden", "true");
+	separator.textContent = "•";
+	const source = document.createElement("span");
+	source.className = "jd-lw-feed-source";
+	source.textContent = item.source;
+	meta.append(time, separator, source);
+
+	const heading = document.createElement("h4");
 	heading.className = "jd-lw-feed-title";
 	const link = document.createElement("a");
 	link.href = href;
@@ -404,27 +436,14 @@ function createFeedItem(item: LegalWireItem): HTMLLIElement | null {
 	link.append(newTab);
 	heading.append(link);
 
-	const meta = document.createElement("p");
-	meta.className = "jd-lw-feed-meta";
-	const source = document.createElement("span");
-	source.className = "jd-lw-feed-source";
-	source.textContent = item.source;
-	const separator = document.createElement("span");
-	separator.setAttribute("aria-hidden", "true");
-	separator.textContent = " · ";
-	const time = document.createElement("time");
-	time.dateTime = item.publishedAt;
-	time.textContent = formatLegalWireTimestamp(item.publishedAt);
-	meta.append(source, separator, time);
-
-	card.append(heading, meta);
+	card.append(meta, heading);
 	if (item.summary) {
 		const summary = document.createElement("p");
 		summary.className = "jd-lw-feed-summary";
 		summary.textContent = item.summary;
 		card.append(summary);
 	}
-	li.append(card);
+	li.append(dot, card);
 	return li;
 }
 
@@ -434,6 +453,7 @@ function renderFeedLists(
 	status: LegalWireStatus,
 	previewCount: number,
 	source: LegalWireSourceKind,
+	newIds: ReadonlySet<string> = new Set(),
 ): void {
 	const previewList = root.querySelector<HTMLElement>("[data-lw-feed-preview]");
 	const remainingWrap = root.querySelector<HTMLElement>("[data-lw-feed-more-wrap]");
@@ -456,13 +476,29 @@ function renderFeedLists(
 	}
 
 	empty.hidden = true;
+	const nowMs = Date.now();
 	const { preview, remaining } = splitLegalWireItems(items, previewCount);
-	const previewNodes = preview.map(createFeedItem).filter((node): node is HTMLLIElement => node !== null);
-	const remainingNodes = remaining.map(createFeedItem).filter((node): node is HTMLLIElement => node !== null);
+	const previewNodes = preview
+		.map((item, index) =>
+			createFeedItem(item, { index, isNew: newIds.has(item.id), nowMs }),
+		)
+		.filter((node): node is HTMLLIElement => node !== null);
+	const remainingNodes = remaining
+		.map((item, index) =>
+			createFeedItem(item, { index, isNew: newIds.has(item.id), nowMs }),
+		)
+		.filter((node): node is HTMLLIElement => node !== null);
 	previewList.replaceChildren(...previewNodes);
 	previewList.hidden = previewNodes.length === 0;
 	remainingList.replaceChildren(...remainingNodes);
 	remainingWrap.hidden = remainingNodes.length === 0;
+}
+
+function refreshRelativeTimes(root: HTMLElement, nowMs: number): void {
+	root.querySelectorAll<HTMLTimeElement>("time[data-lw-relative]").forEach((time) => {
+		const next = formatLegalWireRelativeTime(time.dateTime, nowMs);
+		if (next) time.textContent = next;
+	});
 }
 
 function applyFeedStatus(
@@ -471,6 +507,9 @@ function applyFeedStatus(
 	status: LegalWireStatus,
 	source: LegalWireSourceKind,
 ): void {
+	root.dataset.status = status;
+	const feedTitle = root.querySelector<HTMLElement>("[data-lw-feed-title]");
+	if (feedTitle) feedTitle.textContent = legalWireFeedTitle(status);
 	const badge = root.querySelector<HTMLElement>("[data-lw-feed-status]");
 	if (badge) {
 		badge.dataset.status = status;
@@ -500,6 +539,104 @@ function applyFeedStatus(
 	}
 }
 
+const WALL_DISMISSED_STORAGE_KEY = "jd:legal-wire-wall-dismissed";
+const WALL_NOT_CONNECTED_MESSAGE =
+	"Newsletter signup is not connected yet — no email was sent.";
+
+function initNewsletterWall(root: HTMLElement): void {
+	const dialog = root.querySelector<HTMLDialogElement>("[data-lw-wall]");
+	if (!dialog) return;
+	const wall: HTMLDialogElement = dialog;
+
+	function wasDismissed(): boolean {
+		try {
+			return window.sessionStorage.getItem(WALL_DISMISSED_STORAGE_KEY) === "1";
+		} catch {
+			return false;
+		}
+	}
+
+	function rememberDismissed(): void {
+		try {
+			window.sessionStorage.setItem(WALL_DISMISSED_STORAGE_KEY, "1");
+		} catch {
+			// Storage can be unavailable in private mode; the wall still works.
+		}
+	}
+
+	let opened = false;
+
+	function closeWall(): void {
+		if (wall.open) wall.close();
+	}
+
+	function openWall(): void {
+		if (opened || wall.open || wasDismissed()) return;
+		opened = true;
+		try {
+			if (typeof wall.showModal === "function") {
+				wall.showModal();
+			} else {
+				wall.setAttribute("open", "");
+			}
+		} catch {
+			wall.setAttribute("open", "");
+		}
+		document.documentElement.classList.add("jd-lw-wall-open");
+	}
+
+	dialog.querySelectorAll<HTMLElement>("[data-lw-wall-close]").forEach((button) => {
+		button.addEventListener("click", closeWall);
+	});
+
+	// Clicking the backdrop (the dialog element itself, outside the card) closes it.
+	dialog.addEventListener("click", (event) => {
+		if (event.target === dialog) closeWall();
+	});
+
+	dialog.addEventListener("close", () => {
+		document.documentElement.classList.remove("jd-lw-wall-open");
+		rememberDismissed();
+	});
+
+	const form = dialog.querySelector<HTMLFormElement>("[data-lw-newsletter-form]");
+	const status = dialog.querySelector<HTMLElement>("[data-lw-newsletter-status]");
+	if (form) {
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			if (!form.reportValidity()) return;
+			if (status) {
+				status.textContent = WALL_NOT_CONNECTED_MESSAGE;
+				status.dataset.state = "unavailable";
+			}
+		});
+	}
+
+	if (wasDismissed()) return;
+
+	let frame: number | null = null;
+	const evaluate = (): void => {
+		frame = null;
+		if (opened || wasDismissed()) return;
+		if (
+			shouldShowNewsletterWall({
+				scrollY: window.scrollY,
+				viewportHeight: window.innerHeight,
+				dismissed: false,
+			})
+		) {
+			openWall();
+		}
+	};
+	const schedule = (): void => {
+		if (frame !== null) return;
+		frame = requestAnimationFrame(evaluate);
+	};
+
+	window.addEventListener("scroll", schedule, { passive: true });
+	window.addEventListener("resize", schedule, { passive: true });
+}
+
 function initFeed(root: HTMLElement): void {
 	const initial = parseSnapshotAttribute(root.dataset.initialSnapshot);
 	const intervalMs = readInterval(root.dataset.refreshIntervalMs);
@@ -510,24 +647,39 @@ function initFeed(root: HTMLElement): void {
 	let state: LegalWirePublicSnapshot = initial;
 	let status = deriveLegalWireStatus(state, Date.now(), freshnessMs);
 	let itemsSignature = JSON.stringify(state.items);
+	const knownIds = new Set(state.items.map((item) => item.id));
 
 	applyFeedStatus(root, state, status, source);
+	refreshRelativeTimes(root, Date.now());
+	initNewsletterWall(root);
 
 	subscribeToLegalWire(intervalMs, (result) => {
+		const nowMs = Date.now();
 		const nextState: LegalWirePublicSnapshot = result.ok
 			? result.snapshot
 			: { ...state, lastAttemptFailed: true };
-		const nextStatus = deriveLegalWireStatus(nextState, Date.now(), freshnessMs);
+		const nextStatus = deriveLegalWireStatus(nextState, nowMs, freshnessMs);
 		const nextSignature = JSON.stringify(nextState.items);
 		const itemsChanged = nextSignature !== itemsSignature;
 		const statusChanged = nextStatus !== status;
+		const newIds = new Set<string>();
+		if (result.ok) {
+			for (const item of nextState.items) {
+				if (!knownIds.has(item.id)) {
+					newIds.add(item.id);
+					knownIds.add(item.id);
+				}
+			}
+		}
 
 		state = nextState;
 		status = nextStatus;
 		itemsSignature = nextSignature;
 
 		if (itemsChanged || (nextState.items.length === 0 && statusChanged)) {
-			renderFeedLists(root, nextState.items, nextStatus, previewCount, source);
+			renderFeedLists(root, nextState.items, nextStatus, previewCount, source, newIds);
+		} else {
+			refreshRelativeTimes(root, nowMs);
 		}
 		applyFeedStatus(root, nextState, nextStatus, source);
 	});
