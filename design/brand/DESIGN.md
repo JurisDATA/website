@@ -61,6 +61,13 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 - **Light mode** = public information. Teal-green (`#34dca2`) as accent.
 - **Purple** (`#5a42a3`) is for highlights, the logo, and small accent details — not large backgrounds.
 
+### Use-of-color guardrails (enforced in `src/styles/theme.css`)
+
+- **Teal-green is a solid accent only:** links, buttons, borders, labels, underlines and small highlight marks (nav active state, section markers, card edge, form focus).
+- **Never use teal-green in shadows, glows, drop shadows or gradients.** Green-tinted shadows are off-brand. Depth comes from 1px borders, neutral inset shadows, or the subtle purple glow token (`--jd-glow`).
+- **No gradient fills on surfaces** (hero, CTA, cards). Use solid brand surfaces or solid `color-mix()` tints instead.
+- **No non-brand colors in light mode:** light-mode danger uses brand purple `#4a3585`; brand green `#096a57` remains the accent.
+
 ## 2. Typography (final — Miro)
 
 | Role | Font | Miro label |
@@ -100,6 +107,7 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 - Hierarchy via 1px borders; primary elements: 0.5px solid purple border + subtle 2px outer glow.
 - Modals/overlays: heavy backdrop blur (20px), ~60% opacity dark-blue tint.
 - Avoid fuzzy black drop shadows.
+- **Never use green/teal shadows or gradients** (see §1 Use-of-color guardrails). Outer glows use the purple `--jd-glow` token only.
 
 ## 5. Shapes
 
