@@ -1,0 +1,58 @@
+name: CI / Deploy Hetz1
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-hetz1-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build site
+        run: npm run build
+
+  deploy:
+    name: Deploy to Hetz1
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, hetz1]
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://jurisdata.me
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deploy main commit to /opt/jurisdata
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: bash scripts/deploy-hetz1.sh --source "$GITHUB_WORKSPACE" --commit "$EXPECTED_COMMIT"
