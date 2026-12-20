@@ -10,7 +10,7 @@ import {
 
 test("defaults apply when env vars are unset", () => {
 	const config = parseLegalWireConfig({});
-	assert.equal(config.tickerPosition, "top");
+	assert.equal(config.tickerPosition, "bottom");
 	assert.equal(config.previewCount, 5);
 	assert.equal(config.refreshIntervalMs, 60000);
 	assert.equal(config.freshnessThresholdMs, 180000);
@@ -44,7 +44,7 @@ test("valid env values parse and expose configuration flags", () => {
 	assert.equal(config.newsletterConfigured, true);
 });
 
-test("ticker placement accepts only top/bottom with top fallback", () => {
+test("ticker placement accepts only top/bottom with bottom fallback", () => {
 	assert.equal(parseLegalWireConfig({ LEGAL_WIRE_TICKER_POSITION: "top" }).tickerPosition, "top");
 	assert.equal(
 		parseLegalWireConfig({ LEGAL_WIRE_TICKER_POSITION: "bottom" }).tickerPosition,
@@ -57,7 +57,7 @@ test("ticker placement accepts only top/bottom with top fallback", () => {
 	for (const invalid of ["left", "fixed", "sticky", "bottom-overlay", "", undefined]) {
 		assert.equal(
 			parseLegalWireConfig({ LEGAL_WIRE_TICKER_POSITION: invalid }).tickerPosition,
-			"top",
+			"bottom",
 		);
 	}
 });

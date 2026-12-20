@@ -7,7 +7,7 @@
 import type { LegalWireConfig, LegalWireTickerPosition } from "./types.ts";
 
 export const LEGAL_WIRE_DEFAULTS = {
-	tickerPosition: "top" as LegalWireTickerPosition,
+	tickerPosition: "bottom" as LegalWireTickerPosition,
 	previewCount: 5,
 	refreshIntervalMs: 60000,
 	minRefreshIntervalMs: 15000,
@@ -55,7 +55,9 @@ function parseOptionalToken(value: string | undefined): string | null {
 export function parseLegalWireConfig(env: LegalWireEnv = {}): LegalWireConfig {
 	const rawPosition = env.LEGAL_WIRE_TICKER_POSITION?.trim().toLowerCase();
 	const tickerPosition: LegalWireTickerPosition =
-		rawPosition === "bottom" ? "bottom" : LEGAL_WIRE_DEFAULTS.tickerPosition;
+		rawPosition === "top" || rawPosition === "bottom"
+			? rawPosition
+			: LEGAL_WIRE_DEFAULTS.tickerPosition;
 
 	const parsedPreviewCount = parsePositiveInteger(env.LEGAL_WIRE_PREVIEW_COUNT);
 	const previewCount = parsedPreviewCount ?? LEGAL_WIRE_DEFAULTS.previewCount;
