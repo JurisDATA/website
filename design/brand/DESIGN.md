@@ -64,8 +64,9 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 ### Use-of-color guardrails (enforced in `src/styles/theme.css`)
 
 - **Teal-green is a solid accent only:** links, buttons, borders, labels, underlines and small highlight marks (nav active state, section markers, card edge, form focus).
+- **Never use teal-green as a surface background** (hero, CTA, cards, page sections). Surfaces use light gray, white, or ultra-light lilac (dark equivalents in dark mode); green never tints a large surface.
 - **Never use teal-green in shadows, glows, drop shadows or gradients.** Green-tinted shadows are off-brand. Depth comes from 1px borders, neutral inset shadows, or the subtle purple glow token (`--jd-glow`).
-- **No gradient fills on surfaces** (hero, CTA, cards). Use solid brand surfaces or solid `color-mix()` tints instead.
+- **No gradient fills on surfaces** (hero, CTA, cards). Use solid brand surfaces with green borders/accents instead.
 - **No non-brand colors in light mode:** light-mode danger uses brand purple `#4a3585`; brand green `#096a57` remains the accent.
 
 ## 2. Typography (final — Miro)
