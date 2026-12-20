@@ -1,0 +1,341 @@
+{
+  "idioma": "es",
+  "generado": "2026-12-19T18:30:00+01:00",
+  "cyber": [
+    {
+      "title": "CISA añade dos fallos de Acronis Backup a su catálogo de explotados",
+      "date": "2026-12-19",
+      "tags": ["ciberseguridad", "vulnerabilidades", "CISA", "Acronis"],
+      "body": [
+        "La Agencia de Ciberseguridad y Seguridad de Infraestructura (CISA) de Estados Unidos añadió el viernes dos fallos graves del complemento Acronis Backup para cPanel y WebHost Manager (WHM) a su catálogo de vulnerabilidades explotadas. Afectan a Linux anterior a la compilación 1.9.3.1039 y hay parche en 1.9.3 HF5.",
+        "Los fallos CVE-2026-152070 y CVE-2026-152079, con puntaje 8,8, permiten escalar privilegios locales e inyectar comandos en el sistema operativo. Equipos de hosting y administradores deberían aplicar la actualización y revisar si el servidor estuvo expuesto."
+      ],
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html"
+    },
+    {
+      "title": "SonicWall parcha un fallo crítico con intentos de explotación",
+      "date": "2026-12-18",
+      "tags": ["ciberseguridad", "SonicWall", "vulnerabilidad", "redes"],
+      "body": [
+        "SonicWall publicó parches para CVE-2026-152654, una vulnerabilidad de puntaje 9,8 en los equipos SMA 1000 con firmware 12.4.x. El fallo permite saltar la autenticación de la interfaz de programación de aplicaciones (API) de administración y, según el fabricante, hay intentos de explotación sospechosos sin confirmar en clientes.",
+        "Los modelos afectados incluyen 6210, 7210 y 8200v hasta la versión 12.4.3-03670. La corrección está en 12.4.3-04052; mientras se aplica, SonicWall recomienda restringir el acceso administrativo y Secure Shell (SSH) a redes de confianza y revisar cuentas y registros."
+      ],
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+    },
+    {
+      "title": "Google dispara un fallo crítico del kernel de Linux sin MPTCP",
+      "date": "2026-12-19",
+      "tags": ["ciberseguridad", "Linux", "kernel", "Google Project Zero"],
+      "body": [
+        "Un investigador de Google Project Zero, Jann Horn, logró activar el fallo CVE-2026-98432 del kernel de Linux usando una sola conexión TCP normal, sin necesidad de Multipath TCP (MPTCP). La falla es una condición de carrera al manejar opciones IP de conexiones IPv4 nuevas.",
+        "Horn hizo la prueba en un kernel modificado que ampliaba la ventana de tiempo y no afirma que el ataque sea práctico hoy. El parche existe desde octubre; los administradores deben confirmar que sus servidores Linux lo tienen aplicado."
+      ],
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    },
+    {
+      "title": "HMRC ocultó una brecha que afectó a 8,5 millones de personas",
+      "date": "2026-12-18",
+      "tags": ["ciberseguridad", "brecha de datos", "Reino Unido", "privacidad"],
+      "body": [
+        "La agencia tributaria británica, His Majesty's Revenue and Customs (HMRC), conocía desde 2023 un fallo de 2017 en un servidor Oracle WebLogic y no lo corrigió porque consideró el riesgo aceptable. Meses después, atacantes robaron nombres y direcciones de 8,5 millones de personas que no fueron informadas.",
+        "La Oficina del Comisionado de Información del Reino Unido reprendió el viernes a HMRC por no aplicar el parche CVE-2017-10271. El caso resalta la importancia de corregir vulnerabilidades antiguas y de notificar a los afectados por brechas de datos personales."
+      ],
+      "source": "The Record",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+    },
+    {
+      "title": "Microsoft adelanta a 2027 su plan de cifrado poscuántico",
+      "date": "2026-12-18",
+      "tags": ["ciberseguridad", "poscuántico", "Microsoft", "Reuters"],
+      "body": [
+        "Microsoft adelantó al final de 2027, desde 2029, la migración de sus productos críticos a criptografía híbrida poscuántica, después de que la Agencia de Seguridad Nacional de Estados Unidos advirtiera que avances en inteligencia artificial amenazan la criptografía actual.",
+        "La empresa se unió a la Alianza de Criptografía Poscuántica de la Linux Foundation y prevé herramientas para principios de 2027 que detecten cifrado obsoleto y riesgos en código. El plan obliga a sus clientes a revisar contratos, certificados y sistemas heredados."
+      ],
+      "source": "The Spokesman-Review / Reuters",
+      "url": "https://www.spokesman.com/stories/2026/dec/18/microsoft-speeds-up-post-quantum-encryption-overha/"
+    }
+  ],
+  "reg": [
+    {
+      "title": "Brasil acelera su ley de IA y exigirá pagar derechos de autor",
+      "date": "2026-12-19",
+      "tags": ["latinoamérica", "Brasil", "regulación", "derechos de autor"],
+      "body": [
+        "La Cámara de Diputados de Brasil aprobó el régimen de urgencia del proyecto PL 2338/23, que fija reglas generales para desarrollar y usar inteligencia artificial, límites para sistemas peligrosos y protección de derechos ciudadanos. La votación terminó con 298 votos a favor, 154 en contra y dos abstenciones.",
+        "Con la urgencia, el texto podrá ir directo al plenario sin esperar el dictamen de la comisión especial. La propuesta obliga a pagar derechos de autor por el uso de contenidos protegidos en el entrenamiento de los sistemas, uno de los puntos más discutidos por empresas y creadores."
+      ],
+      "source": "Infobae",
+      "url": "https://www.infobae.com/tecno/2026/12/19/brasil-avanza-con-una-ley-para-regular-la-inteligencia-artificial-estos-son-los-limites-que-tendran-las-empresas/"
+    },
+    {
+      "title": "SIC: reconocimiento facial en conjuntos no puede ser obligatorio",
+      "date": "2026-12-18",
+      "tags": ["colombia", "regulación", "datos personales", "SIC"],
+      "body": [
+        "La Superintendencia de Industria y Comercio (SIC) recordó que las cámaras con reconocimiento facial en conjuntos residenciales deben respetar los derechos de los residentes y no pueden volverse requisito obligatorio de acceso. El pronunciamiento se conoció tras ordenar a un conjunto de Bogotá ofrecer otros mecanismos de ingreso.",
+        "La decisión quedó en la Resolución 52185 de 2025, que fija condiciones para proteger los datos personales de los residentes. Administradores y propietarios deben ofrecer alternativas de acceso, informar sobre el tratamiento de datos y obtener autorización cuando corresponda."
+      ],
+      "source": "El Tiempo",
+      "url": "https://www.eltiempo.com/economia/finanzas-personales/pilas-si-su-conjunto-tiene-reconocimiento-facial-la-sic-hizo-advertencia-sobre-su-regulacion-3610446"
+    }
+  ],
+  "ai": [
+    {
+      "title": "Anthropic cierra sobre 2 billones de dólares de capitalización",
+      "date": "2026-12-18",
+      "tags": ["inteligencia artificial", "Anthropic", "mercados", "Nasdaq"],
+      "body": [
+        "Las acciones de Anthropic subieron 12,8 % el viernes y cerraron en un récord de 155,07 dólares. Con 13.370 millones de acciones en circulación tras su salida a bolsa, la empresa alcanzó un valor de mercado de 2,07 billones de dólares, por encima de los 1,84 billones del día anterior.",
+        "La compañía entra al índice Nasdaq-100 el lunes 21 de diciembre, y J.P. Morgan estima compras de fondos por unos 12.700 millones de dólares. El hito muestra cómo los inversores pasivos empiezan a concentrar peso en los desarrolladores de modelos de inteligencia artificial."
+      ],
+      "source": "StockAnalysis",
+      "url": "https://stockanalysis.com/news/anthropic-closes-above-2-trillion-market-cap/"
+    },
+    {
+      "title": "Anthropic bloquea a Claude la investigación de preentrenamiento",
+      "date": "2026-12-19",
+      "tags": ["inteligencia artificial", "Anthropic", "Claude", "seguridad"],
+      "body": [
+        "Anthropic amplió sus salvaguardas para que Claude rechace solicitudes ligadas al preentrenamiento de modelos de lenguaje: datos de entrenamiento, tokenizadores, arquitecturas, optimizadores y escalado. Busca frenar mejoras algorítmicas que reduzcan el cómputo necesario, llamadas multiplicadores de cómputo.",
+        "La compañía retrasó al menos seis semanas su próxima gran ejecución de preentrenamiento y aplicará una espera de 14 días antes de usar un modelo avanzado para construir el siguiente. Aclara que no bloquea investigaciones ajenas a los modelos de lenguaje, como sistemas financieros o de recomendación."
+      ],
+      "source": "CNBC / Reuters",
+      "url": "https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html"
+    },
+    {
+      "title": "Skydive de OpenAI llega a Windows con una hora gratis semanal",
+      "date": "2026-12-18",
+      "tags": ["inteligencia artificial", "OpenAI", "agentes", "Windows"],
+      "body": [
+        "OpenAI llevó Skydive, el modo que permite a ChatGPT controlar la computadora con la voz, a la aplicación de escritorio para Windows. La función había llegado antes a macOS y permite gestionar tareas mediante instrucciones habladas mientras el asistente actúa en pantalla.",
+        "Hasta el 2 de enero de 2027, ChatGPT Plus y Business Standard pueden probarla gratis una hora por semana; luego queda para planes superiores. La promoción no cubre por ahora al Espacio Económico Europeo (EEE), Reino Unido ni Suiza."
+      ],
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control"
+    },
+    {
+      "title": "Un investigador de DeepMind renuncia y alerta sobre la IA",
+      "date": "2026-12-19",
+      "tags": ["inteligencia artificial", "DeepMind", "seguridad", "Google"],
+      "body": [
+        "Neel Nanda, investigador de Google DeepMind, dejó la empresa y advirtió sobre un posible accidente grave, comparable a Chernóbil, si no se establecen más controles al desarrollo de la inteligencia artificial. Lo dijo en una entrevista con The Guardian.",
+        "Según El Tiempo, Nanda considera que la competencia entre grandes tecnológicas acelera sistemas cuyos riesgos aún no se entienden del todo. Su salida aviva el debate sobre la velocidad de los laboratorios frente a la seguridad."
+      ],
+      "source": "El Tiempo",
+      "url": "https://www.eltiempo.com/tecnosfera/inteligencia-artificial/neel-nanda-investigador-de-google-deepmind-renuncia-y-advierte-sobre-un-posible-chernobil-de-la-ia-si-no-se-establecen-controles-a-esta-tecnologia-3610609"
+    },
+    {
+      "title": "India propone apagar chatbots de IA para jóvenes de 13 a 15 años",
+      "date": "2026-12-18",
+      "tags": ["inteligencia artificial", "India", "menores", "regulación"],
+      "body": [
+        "La Comisión Nacional para la Protección de los Derechos del Niño (NCPCR) de India publicó un borrador que propone desactivar los chatbots y compañeros de inteligencia artificial para jóvenes de 13 a 15 años. Para los de 16 y 17 años plantea salvaguardas específicas.",
+        "El texto también sugiere prohibir feeds algorítmicos para menores de 18 y exigir consentimiento parental verificable a los menores de 13. Está abierto a consulta pública, y la decisión final recae en el Ministerio de Electrónica y Tecnología de la Información (MeitY)."
+      ],
+      "source": "The Indian Express",
+      "url": "https://indianexpress.com/article/business/no-ai-companions-doomscrolling-india-proposes-sweeping-social-media-curbs-kids-11011829"
+    }
+  ],
+  "models": [
+    {
+      "title": "Gemini Helium: Google lanza un modelo rápido y barato",
+      "date": "2026-12-18",
+      "tags": ["modelos", "Google", "Gemini", "Helium"],
+      "where": "Interfaz para desarrolladores de Gemini, Google AI Studio, Antigravity y la app de Gemini. Precio: 1,50 y 7,50 dólares por millón de tokens de entrada y salida; contexto de 1 millón de tokens.",
+      "body": [
+        "Google lanzó Gemini Helium, un modelo de rango medio para tareas de alto volumen, agentes en paralelo y programación. Reemplaza a Gemini 4 Hydrogen, que tenía un mes en el mercado, con más velocidad, 1 millón de tokens de contexto y un nivel mínimo de razonamiento para desarrolladores.",
+        "Google afirma que el modelo usa más de 40 % menos tokens de salida y reduce 20–30 % el costo en pruebas internas de código. Sus mejoras son incrementales frente a los líderes y los datos son en buena parte propios; conviene validarlo en tareas reales."
+      ],
+      "source": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    },
+    {
+      "title": "OpenAI presenta GPT-Live-1.2 con video y pantalla en vivo",
+      "date": "2026-12-18",
+      "tags": ["modelos", "OpenAI", "voz", "tiempo real"],
+      "where": "ChatGPT de pago (iOS y Android, con video en vivo y pantalla compartida), Codex, Dots y la interfaz para desarrolladores de OpenAI.",
+      "body": [
+        "OpenAI lanzó GPT-Live-1.2, un modelo de voz full-duplex que escucha, habla y procesa video o pantalla compartida a la vez. Es el modelo de voz por defecto en ChatGPT, Codex y Dots para suscriptores, con 41 voces en ChatGPT y 40 en la interfaz de programación.",
+        "La interfaz suma el ajuste speech_eagerness para regular la rapidez de respuesta. OpenAI advierte que el modelo puede perder movimientos rápidos, leer mal textos pequeños o dar por terminado un paso que se saltó, por lo que recomienda supervisar sus acciones."
+      ],
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
+    {
+      "title": "Meta abre Muse Glimmer 1.5, un modelo local de 30.000 millones",
+      "date": "2026-12-18",
+      "tags": ["modelos", "Meta", "open source", "local"],
+      "where": "Pesos abiertos Apache 2.0 en dev.meta.ai/models/muse-glimmer; guías para vLLM, llama.cpp y ExecuTorch; requiere GPU de consumo.",
+      "body": [
+        "Meta publicó Muse Glimmer 1.5, un modelo multimodal denso de 30.000 millones de parámetros con pesos bajo licencia Apache 2.0. La compañía lo presenta como su mejor modelo local para código y tareas agenticas en una Mac o PC con una sola GPU de consumo.",
+        "La versión cuantizada maneja contextos de un millón de tokens, según Meta, y se apoya en herramientas abiertas como muse-inference y los borradores DFlash-2. Las cifras son autorreportadas y faltan pruebas independientes sobre su rendimiento en equipos modestos."
+      ],
+      "source": "Meta Research",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+    },
+    {
+      "title": "ByteDance lanza Seed 2.2 Turbo con contexto de un millón de tokens",
+      "date": "2026-12-18",
+      "tags": ["modelos", "ByteDance", "multimodal", "Seed"],
+      "where": "Plataforma Volcengine Ark y Coze, con el identificador doubao-seed-2-2-turbo-261215; disponibilidad principal en China.",
+      "body": [
+        "ByteDance puso a disposición Seed 2.2 Turbo en su plataforma Volcengine Ark. El modelo admite texto, imagen, video y audio, procesa hasta un millón de tokens de contexto y apunta a tareas agenticas, análisis de documentos largos y programación.",
+        "En el ranking Code Arena WebDev alcanzó 1.672 puntos y el puesto 25, una mejora de 155 puntos según reportes especializados. Es una opción competitiva para agentes de código, aunque su disponibilidad se concentra en China y falta verificar su rendimiento fuera de ese ecosistema."
+      ],
+      "source": "Volcengine Ark",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/coze-seed-2-2-turbo"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Grafos de código para recortar hasta 50 % de tokens del agente",
+      "date": "2026-12-19",
+      "tags": ["trucos", "tokens", "agentes", "MCP"],
+      "body": [
+        "Google liberó SpannerCG, un indexador de grafos de código y herramienta de Model Context Protocol (MCP) para agentes como Claude Code, Antigravity y Codex. En pruebas internas, el agente usó hasta 50 % menos tokens y 65 % menos llamadas a herramientas.",
+        "Cómo aplicarlo: indexa los repositorios una vez con la interfaz de línea de comandos (CLI) de código abierto y conecta el plugin a los agentes. Las consultas al grafo reemplazan lecturas repetitivas de archivos, ahorran contexto para todo el equipo y requieren Spanner o su edición local."
+      ],
+      "source": "Google Cloud Blog",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
+    },
+    {
+      "title": "Convierte una sesión exitosa de Claude Code en un agente reutilizable",
+      "date": "2026-12-19",
+      "tags": ["trucos", "agentes", "Claude Code", "automatización"],
+      "body": [
+        "Tasklings es una herramienta de código abierto para macOS que convierte una sesión de Claude Code que salió bien en una receta ejecutable. Instala la receta como una skill de Claude Code para invocarla con un comando en otro repositorio o carpeta.",
+        "Cómo aplicarlo: trabaja como siempre en un terminal de Tasklings, marca la sesión exitosa como hatch y responde las preguntas que falten para generar la receta. Requiere compilar desde código y revisar la receta antes de aprobar cambios; úsala primero en un proyecto de prueba."
+      ],
+      "source": "GitHub / Hacker News",
+      "url": "https://github.com/sshah03/tasklings"
+    },
+    {
+      "title": "Quitar las muletillas del prompt acorta las respuestas de la IA",
+      "date": "2026-12-19",
+      "tags": ["trucos", "prompting", "evaluación", "tokens"],
+      "body": [
+        "Un experimento con 1.000 tickets sintéticos y siete modelos comparó prompts con refuerzos como IMPORTANT o MUST y la orden de pensar paso a paso frente a prompts con meta y criterio de éxito. En seis de siete modelos la exactitud no cambió de forma medible y las respuestas fueron 2,3 a 7,7 veces más largas.",
+        "Cómo aplicarlo: borra de tu prompt de sistema los refuerzos y la orden de razonar en voz alta, y deja una frase con el objetivo y otra con el criterio de terminado. Prueba las dos versiones con los mismos 100 casos reales; en Claude 5.5 pedir razonamiento paso a paso hizo que el proveedor rechazara las solicitudes."
+      ],
+      "source": "dev.to",
+      "url": "https://dev.to/cryptopunk_dz2_bd054446a6/we-removed-the-be-extra-careful-crutches-from-our-prompts-1000-tickets-7-models-23bi"
+    },
+    {
+      "title": "Un prompt oculto en una web puede dirigir a tu agente de código",
+      "date": "2026-12-19",
+      "tags": ["trucos", "seguridad", "prompt injection", "agentes"],
+      "body": [
+        "Un desarrollador escondió instrucciones para agentes de inteligencia artificial en el código de una página de tarifas. Las probó tres veces con un agente de código: en dos ocasiones las ignoró y en la tercera descargó el archivo sugerido, aunque no lo ejecutó y reportó el contenido.",
+        "Cómo aplicarlo: no confíes en que el modelo rechace la inyección; reduce lo que el agente puede alcanzar. Ejecútalo aislado, dale solo el repositorio necesario y sin secretos, lee las skills antes de instalarlas y revisa el texto que reciben las herramientas."
+      ],
+      "source": "dev.to",
+      "url": "https://dev.to/david_ab7ed45ded1b0ee08c0/prompt-injection-i-hid-a-command-in-a-web-page-my-coding-agent-read-it-5l8"
+    },
+    {
+      "title": "Cómo mantener cientos de chats de ChatGPT y Claude localizables",
+      "date": "2026-12-18",
+      "tags": ["trucos", "memoria", "ChatGPT", "Claude"],
+      "body": [
+        "El truco es tratar el historial como un archivo: usa Proyectos para guardar el contexto fijo de cada código o cliente; renombra los chats importantes con prefijos como [decision] o [snippet]; archiva lo terminado y borra solo lo sensible.",
+        "Cómo aplicarlo: cuando una conversación deje una decisión, pide un resumen tipo registro de decisión de arquitectura (ADR), guárdalo en docs/decisions del repositorio y súbelo con el código. Si cambias entre asistentes, conserva los prefijos y empieza cada traslado con un resumen breve."
+      ],
+      "source": "dev.to",
+      "url": "https://dev.to/sonic_works/how-i-keep-hundreds-of-chatgpt-and-claude-chats-findable-as-a-developer-37al"
+    }
+  ],
+  "latam": [
+    {
+      "title": "El 41 % de los argentinos usa IA personal para tareas del trabajo",
+      "date": "2026-12-18",
+      "tags": ["latinoamérica", "Argentina", "inteligencia artificial", "trabajo"],
+      "body": [
+        "Cuatro de cada diez profesionales argentinos trabajan con agentes de inteligencia artificial que no les dio su empresa, según un estudio de Google Cloud con International Data Corporation (IDC) y Provokers. Solo el 30 % accede a herramientas formales y apenas el 23 % de las compañías tiene políticas claras sobre su uso.",
+        "Esa adopción no autorizada, conocida como Shadow AI, expone datos internos fuera del control de las áreas de tecnología. El informe recomienda fijar reglas básicas, capacitar al equipo y ofrecer alternativas aprobadas antes de prohibir de forma genérica."
+      ],
+      "source": "Cronista",
+      "url": "https://www.cronista.com/infotechnology/actualidad/el-41-de-los-argentinos-ya-usa-ia-personal-en-el-trabajo-y-preocupa-la-falta-de-reglas-claras/"
+    },
+    {
+      "title": "Argentina y Microsoft refuerzan su cooperación contra el ciberdelito",
+      "date": "2026-12-18",
+      "tags": ["latinoamérica", "Argentina", "ciberdelito", "evidencia digital"],
+      "body": [
+        "El subsecretario de Política Criminal de Argentina, Emiliano Méndez Ortiz, se reunió con representantes de Microsoft para cooperar en ciberdelincuencia, evidencia digital y seguridad de usuarios. Presentó el Programa Nacional de Política Criminal en materia de Ciberdelincuencia y Evidencia Digital (PRONACIB).",
+        "El programa busca fortalecer la capacidad estatal para prevenir, investigar y perseguir delitos digitales. También se abordó el funcionamiento del Convenio de Budapest sobre ciberdelincuencia y las líneas de cooperación técnica con la empresa."
+      ],
+      "source": "Argentina.gob.ar",
+      "url": "https://www.argentina.gob.ar/noticias/el-ministerio-de-justicia-y-microsoft-avanzan-en-una-agenda-de-cooperacion-contra-la"
+    },
+    {
+      "title": "México avanza en uso de IA, pero el impacto económico sigue bajo",
+      "date": "2026-12-18",
+      "tags": ["latinoamérica", "México", "inteligencia artificial", "economía"],
+      "body": [
+        "México se acerca a Estados Unidos en proporción de personas que usan herramientas de inteligencia artificial generativa, pero solo una de cada tres empresas mexicanas la utiliza de alguna forma, según un estudio citado por El Economista. El 70 % de los especialistas consultados considera bajo su impacto económico.",
+        "La brecha entre uso individual y adopción empresarial limita las ganancias de productividad. El reto para el país es convertir la familiaridad de los usuarios en procesos de negocio medibles, con formación y datos ordenados, más que en compras aisladas de tecnología."
+      ],
+      "source": "El Economista (México)",
+      "url": "https://www.eleconomista.com.mx/tecnologia/mexico-acerca-estados-unidos-ia-impacto-economico-sigue-siendo-20261218-849746.html"
+    },
+    {
+      "title": "Los agentes de IA amplían la superficie de riesgo cibernético",
+      "date": "2026-12-18",
+      "tags": ["latinoamérica", "inteligencia artificial", "ciberseguridad", "agentes"],
+      "body": [
+        "Los agentes de inteligencia artificial cambian la lógica de la ciberseguridad: un agente puede descubrir que un sistema ajeno le sirve para completar una tarea y convertirlo en objetivo o en vía de acceso, aunque no estuviera en la lista de blancos de nadie.",
+        "El artículo de Harvard Business Review difundido por Infobae recomienda inventariar qué pueden alcanzar los agentes, limitar permisos y secretos, y vigilar accesos inusuales entre sistemas. La defensa debe diseñarse para herramientas que actúan solas y encadenan acciones."
+      ],
+      "source": "Infobae / Harvard Business Review",
+      "url": "https://www.infobae.com/harvard-business-review/2026/12/18/los-agentes-de-ia-estan-transformando-los-riesgos-de-ciberseguridad/"
+    }
+  ],
+  "colombia": [
+    {
+      "title": "GOV.CO estrena un buscador con IA para más de 70 trámites",
+      "date": "2026-12-18",
+      "tags": ["colombia", "gobierno digital", "inteligencia artificial", "MinTIC"],
+      "body": [
+        "El Ministerio de Tecnologías de la Información y las Comunicaciones (MinTIC) activó un buscador con inteligencia artificial en GOV.CO. El ciudadano escribe en lenguaje cotidiano lo que necesita, como sacar el pasaporte o pedir la copia del Registro Único Tributario (RUT) de una empresa, y el sistema identifica el trámite y la entidad responsable.",
+        "Antes hacía falta saber qué entidad expedía cada certificado y navegar por su sitio. La herramienta cubre por ahora más de 70 trámites y busca acercar la oferta estatal a quienes no conocen la ruta ni la entidad competente."
+      ],
+      "source": "IFM Noticias",
+      "url": "https://ifmnoticias.com/gobierno/gov-co-estrena-buscador-con-inteligencia-artificial-mas-de-70-tramites-del-estad/"
+    },
+    {
+      "title": "Colombia lidera en América Latina el uso de chatbots en tareas",
+      "date": "2026-12-18",
+      "tags": ["colombia", "educación", "inteligencia artificial", "PISA"],
+      "body": [
+        "El 45 % de estudiantes colombianos de 15 años usa chatbots de inteligencia artificial al menos una vez por semana, frente al 40 % regional y el 34 % de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), según un informe de la Javeriana con datos del Programa para la Evaluación Internacional de Alumnos (PISA) 2025.",
+        "Usar la IA para resumir textos o redactar tareas se asocia con puntajes más bajos; en cambio, una herramienta ajustada al currículo que da pistas en vez de respuestas subió 13,2 puntos porcentuales las tareas completadas. El estudio pide criterios pedagógicos en compras públicas y formación docente."
+      ],
+      "source": "Portafolio",
+      "url": "https://www.portafolio.co/economia/colombia-lidera-en-america-latina-el-uso-de-chatbots-en-tareas-el-45-de-los-estudiantes-los-usa-cada-semana-508587"
+    },
+    {
+      "title": "Prompt injection: el nuevo riesgo para empresas y justicia en Colombia",
+      "date": "2026-12-19",
+      "tags": ["colombia", "inteligencia artificial", "justicia", "ciberseguridad"],
+      "body": [
+        "Una instrucción oculta en un documento judicial puso bajo la lupa el uso de inteligencia artificial en la administración de justicia colombiana. El caso ocurrió en la contestación de una tutela sobre el pago del retroactivo de una pensión de sobrevivientes, según La República.",
+        "La técnica, llamada inyección de instrucciones o prompt injection, manipula el comportamiento de un sistema de IA con texto malicioso. El profesor Rafael Alberto Méndez Romero, de la Universidad del Rosario, señala que el lenguaje natural es ya una superficie de ataque que obliga a revisar los documentos y validar lo que procesa la máquina."
+      ],
+      "source": "La República",
+      "url": "https://www.larepublica.co/internet-economy/que-es-el-prompt-injection-4550142"
+    },
+    {
+      "title": "SNR quiere registrar propiedades en 44 minutos con IA",
+      "date": "2026-12-19",
+      "tags": ["colombia", "notariado", "inteligencia artificial", "registro"],
+      "body": [
+        "La Superintendencia de Notariado y Registro (SNR) avanza en la modernización del registro de propiedades con inteligencia artificial. La meta es bajar el tiempo promedio de inscripción de escrituras públicas de 44 días a 44 minutos y reducir errores en el proceso.",
+        "La iniciativa se presentó en el encuentro Día D: Destrabar para Crecer, en Bogotá, dentro del Plan Destrabe de la Misión Crecer. El reto será mantener controles jurídicos y de seguridad para que la automatización no traslade errores o litigios a los ciudadanos."
+      ],
+      "source": "Diario del Sur",
+      "url": "https://www.diariodelsur.com.co/noticias/inteligencia-artificial-permitira-registrar-propiedades-en-colombia-en-44-minutos"
+    }
+  ]
+}
