@@ -146,9 +146,20 @@ test("unsafe URLs and invalid visibility metadata fail closed at build time", ()
 	}), /HTTP\(S\) URL/);
 	assert.throws(() => makeSource({
 		"daily-brief/data-2026-12-19.json": {
+			cyber: [makeItem("https://user:password@example.com/private", { visibility: "public" })],
+		},
+	}), /embedded credentials/);
+	assert.throws(() => makeSource({
+		"daily-brief/data-2026-12-19.json": {
 			cyber: [makeItem("https://example.com/public", { visibility: "publick" })],
 		},
 	}), /visibility/);
+});
+
+test("unknown sections are rejected consistently even when no brief is eligible", () => {
+	const source = makeSource({});
+	assert.throws(() => source.getFeed({ audience: "public", section: "unknown" }), RangeError);
+	assert.throws(() => source.getTicker({ audience: "public", section: "unknown" }), RangeError);
 });
 
 test("all real Daily Brief JSON documents satisfy the source contract", () => {

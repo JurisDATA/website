@@ -192,6 +192,9 @@ function normalizeHttpUrl(value: unknown, path: string): string {
 	if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
 		return fail(path, "expected a valid HTTP(S) URL");
 	}
+	if (parsed.username || parsed.password) {
+		return fail(path, "expected a valid HTTP(S) URL without embedded credentials");
+	}
 	return parsed.toString();
 }
 
@@ -362,11 +365,12 @@ export function createDailyBriefSource(
 	}
 
 	function resolveFeed(query: DailyBriefQuery, fallbackLimit: number): DailyBriefSourceResult<ResolvedFeed> {
-		const selected = selectBrief(query);
-		if (selected.status !== "ok") return selected;
+		validateAudience(query);
 		if (query.section !== undefined && !isSection(query.section)) {
 			throw new RangeError("[daily-brief-source] unknown `section`");
 		}
+		const selected = selectBrief(query);
+		if (selected.status !== "ok") return selected;
 
 		const brief = selected.data;
 		let entries = eligibleItems(brief, query.audience);
