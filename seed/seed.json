@@ -462,12 +462,7 @@
       "label": "Navegación principal",
       "items": [
         { "type": "custom", "label": "Home", "url": "/" },
-        { "type": "custom", "label": "Legaton", "url": "/legaton" },
-        { "type": "custom", "label": "Skills", "url": "/skills" },
-        { "type": "custom", "label": "Intelligence", "url": "/posts" },
-        { "type": "custom", "label": "Monitoreo", "url": "/monitoring" },
-        { "type": "custom", "label": "Cine", "url": "/cine" },
-        { "type": "custom", "label": "Marketplace", "url": "/marketplace" },
+        { "type": "custom", "label": "Blogs", "url": "/posts" },
         { "type": "custom", "label": "Guías", "url": "/guides" }
       ]
     },
@@ -477,12 +472,8 @@
       "items": [
         { "type": "custom", "label": "Términos", "url": "/terms" },
         { "type": "custom", "label": "Privacidad", "url": "/privacy" },
-        { "type": "custom", "label": "API Docs", "url": "/api-docs" },
-        { "type": "custom", "label": "Guías", "url": "/guides" },
         { "type": "custom", "label": "FAQ", "url": "/faq" },
-        { "type": "custom", "label": "About", "url": "/about" },
-        { "type": "custom", "label": "Transparencia", "url": "/transparency" },
-        { "type": "custom", "label": "Fun", "url": "/fun" }
+        { "type": "custom", "label": "About", "url": "/about" }
       ]
     }
   ],
@@ -506,31 +497,6 @@
           "componentId": "core:archives",
           "title": "Archivos",
           "props": { "type": "monthly", "limit": 6 }
-        }
-      ]
-    },
-    {
-      "name": "footer",
-      "label": "Footer",
-      "description": "Widget area displayed in the site footer",
-      "widgets": [
-        {
-          "type": "content",
-          "title": "JurisDATA",
-          "content": [
-            {
-              "_type": "block",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "text": "Blindaje legal y seguridad jurídica para todos.",
-                  "_key": "k1"
-                }
-              ],
-              "_key": "k0"
-            }
-          ]
         }
       ]
     }
@@ -618,7 +584,7 @@
               "_key": "home-cta",
               "_type": "cta",
               "_version": 1,
-              "heading": "Documentos que pueden explicarse",
+              "heading": "Recibe el brief legal para legal engineers",
               "body": [
                 {
                   "_type": "block",
@@ -628,13 +594,13 @@
                     {
                       "_type": "span",
                       "_key": "hc1",
-                      "text": "Explora el marketplace de plantillas y las guías para integrar skills en tu flujo de trabajo."
+                      "text": "Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene — sin ruido."
                     }
                   ]
                 }
               ],
-              "link_label": "Ir al Marketplace",
-              "link_url": "/marketplace"
+              "link_label": "Suscribirme al boletín",
+              "link_url": "mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn"
             }
           ]
         }

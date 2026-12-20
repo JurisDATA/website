@@ -72,7 +72,7 @@ const tagsByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntries(
 					const tags = tagsByEntry.get(post.data.id) ?? [];
 					return (
 						<li>
-							<Card>
+							<Card class="jd-brief">
 								<CardImage image={post.data.featured_image} alt={post.data.title} />
 								<div class="jd-card-meta">
 									<Chip label={term.label} tone="lilac" />

@@ -161,6 +161,7 @@ const updateDate = formatDateEs(post.data.updatedAt);
 
 		<aside class="jd-detail-aside" aria-label="Metadatos y navegación del artículo">
 			<MetaList
+				class="jd-meta-compact"
 				title="BRIEFING"
 				items={[
 					{ label: "Publicado", value: publishDate || "Sin fecha" },
@@ -201,7 +202,7 @@ const updateDate = formatDateEs(post.data.updatedAt);
 				<ul class="jd-grid jd-grid--3">
 					{related.map((item) => (
 						<li>
-							<Card>
+							<Card class="jd-brief">
 								<CardImage image={item.data.featured_image} alt={item.data.title} />
 								<h3 class="jd-card-title">
 									<a href={`/posts/${item.id}`}>{item.data.title}</a>

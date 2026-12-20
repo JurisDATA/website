@@ -70,7 +70,7 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 					const cats = categoriesByEntry.get(post.data.id) ?? [];
 					return (
 						<li>
-							<Card>
+							<Card class="jd-brief">
 								<CardImage image={post.data.featured_image} alt={post.data.title} />
 								<div class="jd-card-meta">
 									{cats.map((cat) => (
