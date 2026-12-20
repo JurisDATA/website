@@ -1,0 +1,42 @@
+---
+import {
+	formatLegalWireRelativeTime,
+	formatLegalWireTimestamp,
+} from "../../lib/legal-wire/feed";
+import type { LegalWireItem } from "../../lib/legal-wire/types";
+
+interface Props {
+	item: LegalWireItem;
+	index: number;
+	nowMs: number;
+}
+
+const { item, index, nowMs } = Astro.props;
+const fullTimestamp = formatLegalWireTimestamp(item.publishedAt);
+const relativeTimestamp = formatLegalWireRelativeTime(item.publishedAt, nowMs);
+---
+
+<li class="jd-lw-feed-item" data-lw-feed-item style={`--jd-lw-index:${index}`}>
+	<span class="jd-lw-feed-dot" aria-hidden="true"></span>
+	<article class="jd-lw-feed-card">
+		<p class="jd-lw-feed-meta">
+			<time
+				class="jd-lw-feed-time"
+				datetime={item.publishedAt}
+				title={fullTimestamp}
+				data-lw-relative
+			>
+				{relativeTimestamp}
+			</time>
+			<span class="jd-lw-feed-meta-sep" aria-hidden="true">•</span>
+			<span class="jd-lw-feed-source">{item.source}</span>
+		</p>
+		<h4 class="jd-lw-feed-title">
+			<a href={item.url} target="_blank" rel="noopener noreferrer">
+				{item.title}
+				<span class="jd-sr-only"> (opens in new tab)</span>
+			</a>
+		</h4>
+		{item.summary && <p class="jd-lw-feed-summary">{item.summary}</p>}
+	</article>
+</li>

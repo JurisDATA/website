@@ -2,8 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
 	buildLegalWireFeedSections,
+	formatLegalWireRelativeTime,
 	formatLegalWireTimestamp,
+	LEGAL_WIRE_FEED_PATH,
+	NEWSLETTER_WALL_MAX_SCROLL_PX,
+	NEWSLETTER_WALL_MIN_SCROLL_PX,
+	newsletterWallScrollThreshold,
 	normalizePreviewCount,
+	shouldShowNewsletterWall,
 	splitLegalWireItems,
 } from "../src/lib/legal-wire/feed.ts";
 
@@ -111,4 +117,65 @@ test("timestamps format deterministically in UTC", () => {
 	);
 	assert.equal(formatLegalWireTimestamp(null), "");
 	assert.equal(formatLegalWireTimestamp("bad"), "");
+});
+
+test("relative feed time is derived from the item timestamp", () => {
+	const now = Date.parse("2026-12-20T18:00:00.000Z");
+	const ago = (ms) => new Date(now - ms).toISOString();
+	assert.equal(formatLegalWireRelativeTime(ago(0), now), "JUST NOW");
+	assert.equal(formatLegalWireRelativeTime(ago(30_000), now), "JUST NOW");
+	assert.equal(formatLegalWireRelativeTime(ago(60_000), now), "1 MIN AGO");
+	assert.equal(formatLegalWireRelativeTime(ago(12 * 60_000), now), "12 MIN AGO");
+	assert.equal(formatLegalWireRelativeTime(ago(60 * 60_000), now), "1 HR AGO");
+	assert.equal(formatLegalWireRelativeTime(ago(2 * 60 * 60_000), now), "2 HR AGO");
+	assert.equal(formatLegalWireRelativeTime(ago(24 * 60 * 60_000), now), "1 DAY AGO");
+	assert.equal(formatLegalWireRelativeTime(ago(3 * 24 * 60 * 60_000), now), "3 DAYS AGO");
+	const oldIso = ago(45 * 24 * 60 * 60_000);
+	assert.equal(formatLegalWireRelativeTime(oldIso, now), formatLegalWireTimestamp(oldIso));
+	// Future timestamps clamp to JUST NOW instead of showing negative ages.
+	assert.equal(formatLegalWireRelativeTime(new Date(now + 60_000).toISOString(), now), "JUST NOW");
+	assert.equal(formatLegalWireRelativeTime(null, now), "");
+	assert.equal(formatLegalWireRelativeTime("bad", now), "");
+	assert.equal(formatLegalWireRelativeTime(ago(0), Number.NaN), "");
+});
+
+test("ticker links target the Legal Wire feed path", () => {
+	assert.equal(LEGAL_WIRE_FEED_PATH, "/legal-wire");
+});
+
+test("newsletter wall scroll threshold is bounded and respects dismissal", () => {
+	assert.equal(newsletterWallScrollThreshold(800), 360);
+	assert.equal(newsletterWallScrollThreshold(400), NEWSLETTER_WALL_MIN_SCROLL_PX);
+	assert.equal(newsletterWallScrollThreshold(2000), NEWSLETTER_WALL_MAX_SCROLL_PX);
+	assert.equal(newsletterWallScrollThreshold(Number.NaN), NEWSLETTER_WALL_MIN_SCROLL_PX);
+	assert.equal(newsletterWallScrollThreshold(-10), NEWSLETTER_WALL_MIN_SCROLL_PX);
+
+	assert.equal(
+		shouldShowNewsletterWall({ scrollY: 0, viewportHeight: 800, dismissed: false }),
+		false,
+	);
+	assert.equal(
+		shouldShowNewsletterWall({ scrollY: 359, viewportHeight: 800, dismissed: false }),
+		false,
+	);
+	assert.equal(
+		shouldShowNewsletterWall({ scrollY: 360, viewportHeight: 800, dismissed: false }),
+		true,
+	);
+	assert.equal(
+		shouldShowNewsletterWall({ scrollY: 360, viewportHeight: 800, dismissed: true }),
+		false,
+	);
+	assert.equal(
+		shouldShowNewsletterWall({ scrollY: 279, viewportHeight: 400, dismissed: false }),
+		false,
+	);
+	assert.equal(
+		shouldShowNewsletterWall({ scrollY: 280, viewportHeight: 400, dismissed: false }),
+		true,
+	);
+	assert.equal(
+		shouldShowNewsletterWall({ scrollY: -50, viewportHeight: 400, dismissed: false }),
+		false,
+	);
 });
