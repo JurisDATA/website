@@ -1,6 +1,6 @@
 ---
 name: redaccion-editorial-jurisdata
-description: Redacta, reescribe y revisa blogs, artículos, guías, tutoriales y piezas editoriales de JurisDATA con su voz, tono, estilo, estructura, léxico, FAQ, fuentes, rigor jurídico y CTA. Úsala cuando pidan crear o corregir contenido editorial para JurisDATA o jurisdata.me, o cuando mencionen el tono y estilo editorial de la marca.
+description: Redacción editorial de JurisDATA: crea, reescribe o revisa blogs, guías y tutoriales con la voz, estructura, léxico, rigor jurídico y CTA de la marca. Úsala cuando pidan contenido editorial para JurisDATA o jurisdata.me, o cuando quieran revisar su tono y estilo.
 ---
 
 # Redacción editorial de JurisDATA
