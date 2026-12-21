@@ -20,10 +20,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22.23.4"
           cache: npm
@@ -41,18 +41,49 @@ jobs:
     name: Deploy to Hetz1
     needs: verify
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: [self-hosted, linux, x64, hetz1]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
       name: production
       url: https://jurisdata.me
+    env:
+      HETZ1_TAILSCALE_HOST: ${{ vars.HETZ1_TAILSCALE_HOST || 'hetz1' }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
-          persist-credentials: false
+          oauth-client-id: ${{ secrets.TAILSCALE_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TAILSCALE_OAUTH_CLIENT_SECRET }}
+          tags: tag:github-actions
+          version: "1.104.5"
+          ping: ${{ vars.HETZ1_TAILSCALE_HOST || 'hetz1' }}
 
-      - name: Deploy main commit to /opt/jurisdata
+      - name: Configure restricted SSH access
+        env:
+          HETZ1_SSH_PRIVATE_KEY: ${{ secrets.HETZ1_SSH_PRIVATE_KEY }}
+          HETZ1_SSH_KNOWN_HOSTS: ${{ secrets.HETZ1_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$HETZ1_SSH_PRIVATE_KEY" > "$HOME/.ssh/hetz1_deploy"
+          chmod 600 "$HOME/.ssh/hetz1_deploy"
+          printf '%s\n' "$HETZ1_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          cat > "$HOME/.ssh/config" <<EOF
+          Host hetz1-deploy
+            HostName $HETZ1_TAILSCALE_HOST
+            HostKeyAlias $HETZ1_TAILSCALE_HOST
+            User jurisdata-deploy
+            IdentityFile $HOME/.ssh/hetz1_deploy
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile $HOME/.ssh/known_hosts
+            BatchMode yes
+            ConnectTimeout 20
+          EOF
+          chmod 600 "$HOME/.ssh/config"
+
+      - name: Deploy main commit on Hetz1
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
-        run: bash scripts/deploy-hetz1.sh --source "$GITHUB_WORKSPACE" --commit "$EXPECTED_COMMIT"
+        run: ssh hetz1-deploy "sudo -n /usr/local/sbin/jurisdata-deploy $EXPECTED_COMMIT"

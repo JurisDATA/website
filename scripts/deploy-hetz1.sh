@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # Deploy a committed main checkout of the JurisDATA site to hetz1.
 #
-# Intended to run from .github/workflows/ci-hetz1.yml on the self-hosted
-# hetz1 runner. Keeps the production runbook safety rules:
+# Intended to run on hetz1 as root through the fixed /usr/local/sbin/jurisdata-deploy
+# wrapper, invoked over Tailscale SSH by the GitHub-hosted deploy job. Keeps the
+# production runbook safety rules:
 #   - exports the exact commit with git archive (no working-tree files)
-#   - backs up image, source, uploads and a consistent SQLite snapshot
+#   - checks free disk before mutations and before stopping production
+#   - backs up image, source+uploads, and a consistent SQLite snapshot
+#   - skips image rebuild/restart when runtime files are unchanged
 #   - never applies EmDash schema/content migrations or seed data
-#   - preserves /opt/jurisdata/emdash/uploads and the data volume
-#   - rebuilds the image, recreates only the emdash service, verifies live
-#     routes + DB integrity, and rolls back code/image automatically if
-#     internal post-deploy verification fails
+#   - preserves /opt/jurisdata/emdash/uploads, the data volume, and .env files
+#   - rebuilds the image, recreates only the emdash service, verifies internal,
+#     public, and DB integrity checks, and rolls back image/source automatically
+#     if any post-cutover check fails
 #   - never touches nginx, DNS, WordPress, MariaDB or secrets
 
 set -Eeuo pipefail
@@ -24,6 +27,9 @@ LOCK_FILE="/var/lock/jurisdata-ci-deploy.lock"
 PUBLIC_URL="https://jurisdata.me"
 INTERNAL_URL="http://127.0.0.1:4321"
 KEEP_BACKUPS=3
+MIN_FREE_MB_FULL=4608
+MIN_FREE_MB_SOURCE_ONLY=256
+MIN_FREE_MB_CUTOVER=512
 
 SOURCE_DIR=""
 EXPECTED_COMMIT=""
@@ -32,6 +38,9 @@ STAGE_DIR=""
 BK=""
 ROLLBACK_TAG=""
 SNAPSHOT_SCRIPT=""
+NEED_CUTOVER=1
+MODE="full"
+DEPLOY_TOUCHED=0
 SOURCE_CHANGED=0
 CUTOVER_STARTED=0
 DEPLOY_OK=0
@@ -43,7 +52,8 @@ Usage: scripts/deploy-hetz1.sh --source <checkout-dir> [--commit <sha>] [--dry-r
 
   --source <dir>   Clean git checkout of JurisDATA/website (main)
   --commit <sha>   Require checkout HEAD to equal this commit
-  --dry-run        Validate source and show the rsync plan without changing hetz1
+  --dry-run        Validate source and print the full rsync itemized diff without
+                   changing production
 EOF
 }
 
@@ -56,11 +66,33 @@ die() {
 	exit 1
 }
 
+chown_source() {
+	find "$APP_DIR" \
+		\( -path "$APP_DIR/uploads" -o -name '.env' -o -name '.env.*' \) -prune -o \
+		-exec chown 501:50 -- {} +
+}
+
 restore_source() {
-	[[ -f "$BK/emdash-source.tgz" ]] || return 1
-	find "$APP_DIR" -mindepth 1 -maxdepth 1 ! -name uploads -exec rm -rf -- {} + || return 1
-	tar -xzf "$BK/emdash-source.tgz" -C "$ROOT_DIR" || return 1
-	find "$APP_DIR" -path "$APP_DIR/uploads" -prune -o -exec chown 501:50 -- {} + || return 1
+	[[ -f "$BK/emdash-source-uploads.tgz" ]] || return 1
+	local restore_dir
+	restore_dir="$(mktemp -d /tmp/jurisdata-restore.XXXXXX)" || return 1
+	tar --exclude='emdash/uploads' --exclude='emdash/uploads/*' \
+		--exclude='emdash/.env' --exclude='emdash/.env.*' \
+		-xzf "$BK/emdash-source-uploads.tgz" -C "$restore_dir" || {
+		rm -rf "$restore_dir"
+		return 1
+	}
+	rsync -rltzc --delete \
+		--exclude '.git/' --exclude 'uploads/' --exclude 'data/' \
+		--exclude 'node_modules/' --exclude 'dist/' --exclude '.astro/' \
+		--exclude '.emdash/' --exclude '.env' --exclude '.env.*' \
+		--exclude '*.db' --exclude '*.db-shm' --exclude '*.db-wal' \
+		"$restore_dir/emdash/" "$APP_DIR/" || {
+		rm -rf "$restore_dir"
+		return 1
+	}
+	rm -rf "$restore_dir"
+	chown_source || return 1
 }
 
 rollback() {
@@ -92,6 +124,66 @@ rollback() {
 	return 0
 }
 
+disk_free_mb() {
+	df -Pk "$ROOT_DIR" | awk 'NR == 2 { printf "%d\n", int($4 / 1024) }'
+}
+
+require_free_mb() {
+	local needed_mb="$1" stage="$2" avail_mb
+	avail_mb="$(disk_free_mb)"
+	log "Free space at $ROOT_DIR: ${avail_mb}MB (need ${needed_mb}MB ${stage})"
+	if ((avail_mb < needed_mb)); then
+		die "insufficient disk space: ${avail_mb}MB available, need ${needed_mb}MB ${stage}"
+	fi
+}
+
+prune_build_cache() {
+	if docker builder prune -f >/dev/null 2>&1; then
+		log "Pruned unused Docker build cache"
+	else
+		log "WARNING: could not prune Docker build cache"
+	fi
+}
+
+prune_old_ci_backups() {
+	local keep="${1:-$KEEP_BACKUPS}"
+	local current_present=0 max_others idx=0 dir label
+	if [[ -n "$BK" && -d "$BK" ]]; then
+		current_present=1
+	fi
+	max_others=$((keep - current_present))
+	((max_others < 0)) && max_others=0
+
+	while IFS= read -r dir; do
+		[[ -n "$dir" && -d "$dir" ]] || continue
+		if ((current_present == 1)) && [[ "$dir" == "$BK" ]]; then
+			continue
+		fi
+		idx=$((idx + 1))
+		if ((idx > max_others)); then
+			label="${dir##*/pre-ci-deploy-}"
+			log "Pruning old CI backup $dir"
+			rm -rf -- "$dir"
+			docker rmi "jurisdata-emdash:pre-ci-deploy-$label" >/dev/null 2>&1 || true
+		fi
+	done < <(ls -1dt "$BACKUP_ROOT"/pre-ci-deploy-* 2>/dev/null || true)
+}
+
+runtime_digest() {
+	local dir="$1" path
+	local paths=()
+	for path in Dockerfile package.json package-lock.json astro.config.mjs tsconfig.json emdash-env.d.ts seed src daily-brief; do
+		if [[ -e "$dir/$path" ]]; then
+			paths+=("$path")
+		fi
+	done
+	((${#paths[@]} > 0)) || return 0
+	(
+		cd "$dir"
+		tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf - "${paths[@]}" | sha256sum | awk '{print $1}'
+	)
+}
+
 cleanup() {
 	local rc=$?
 	trap - EXIT
@@ -103,8 +195,16 @@ cleanup() {
 	if [[ -n "$STAGE_DIR" && -d "$STAGE_DIR" ]]; then
 		rm -rf "$STAGE_DIR"
 	fi
-	if [[ "$rc" -ne 0 && "$DEPLOY_OK" != 1 ]]; then
-		rollback
+	if [[ "$DRY_RUN" != 1 ]]; then
+		if [[ "$rc" -ne 0 && "$DEPLOY_OK" != 1 ]]; then
+			rollback
+		fi
+		if [[ "$DEPLOY_TOUCHED" == 1 ]] && command -v docker >/dev/null 2>&1 && [[ -d "$BACKUP_ROOT" ]]; then
+			prune_old_ci_backups "$KEEP_BACKUPS"
+			if [[ "$NEED_CUTOVER" == 1 ]]; then
+				prune_build_cache
+			fi
+		fi
 	fi
 	exit "$rc"
 }
@@ -122,30 +222,37 @@ wait_for_internal() {
 	return 1
 }
 
+http_code() {
+	curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$1" 2>/dev/null || true
+}
+
+expect_http() {
+	local url="$1" expected="$2" attempts="${3:-1}" i code
+	for ((i = 1; i <= attempts; i++)); do
+		code="$(http_code "$url")"
+		if [[ "$code" == "$expected" ]]; then
+			return 0
+		fi
+		if ((i < attempts)); then
+			sleep 2
+		fi
+	done
+	log "HTTP check failed: $url -> ${code:-no response} (expected $expected)"
+	return 1
+}
+
 smoke_internal() {
-	local path code
+	local path
 
 	for path in / /posts /marketplace /monitoring /skills /cine /guides /faq /about /transparency /terms /privacy /legaton /fun /api-docs /legal-wire /api/legal-wire /skills/compliance; do
-		code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$INTERNAL_URL$path" 2>/dev/null || true)"
-		if [[ "$code" != "200" ]]; then
-			log "Smoke failed: $INTERNAL_URL$path -> ${code:-no response}"
-			return 1
-		fi
+		expect_http "$INTERNAL_URL$path" 200 2 || return 1
 	done
 
 	for path in /daily-brief "/daily-brief/$(date -u +%F)" /api/daily-brief/flags; do
-		code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$INTERNAL_URL$path" 2>/dev/null || true)"
-		if [[ "$code" != "404" ]]; then
-			log "Private route smoke failed: $INTERNAL_URL$path -> ${code:-no response} (expected 404)"
-			return 1
-		fi
+		expect_http "$INTERNAL_URL$path" 404 2 || return 1
 	done
 
-	code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$INTERNAL_URL/_emdash/admin" 2>/dev/null || true)"
-	if [[ "$code" != "302" ]]; then
-		log "Admin route smoke failed: $INTERNAL_URL/_emdash/admin -> ${code:-no response} (expected 302)"
-		return 1
-	fi
+	expect_http "$INTERNAL_URL/_emdash/admin" 302 2 || return 1
 
 	if ! curl -fsS --max-time 15 "$INTERNAL_URL/api/legal-wire" |
 		python3 -c 'import json, sys; data = json.load(sys.stdin); assert {"items", "lastSuccessfulAt", "lastAttemptFailed"} <= set(data)'; then
@@ -163,36 +270,14 @@ smoke_internal() {
 }
 
 smoke_public() {
-	local path code
+	local path
 	for path in / /legal-wire /api/legal-wire /posts /marketplace; do
-		code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$PUBLIC_URL$path" 2>/dev/null || true)"
-		if [[ "$code" != "200" ]]; then
-			log "Public smoke failed: $PUBLIC_URL$path -> ${code:-no response}"
-			return 1
-		fi
+		expect_http "$PUBLIC_URL$path" 200 3 || return 1
 	done
 	for path in /daily-brief "/daily-brief/$(date -u +%F)"; do
-		code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "$PUBLIC_URL$path" 2>/dev/null || true)"
-		if [[ "$code" != "404" ]]; then
-			log "Public private-route smoke failed: $PUBLIC_URL$path -> ${code:-no response} (expected 404)"
-			return 1
-		fi
+		expect_http "$PUBLIC_URL$path" 404 3 || return 1
 	done
 	return 0
-}
-
-prune_old_ci_backups() {
-	local idx=0 dir label
-	while IFS= read -r dir; do
-		[[ -n "$dir" && -d "$dir" ]] || continue
-		idx=$((idx + 1))
-		if ((idx > KEEP_BACKUPS)); then
-			label="${dir##*/pre-ci-deploy-}"
-			log "Pruning old CI backup $dir"
-			rm -rf -- "$dir"
-			docker rmi "jurisdata-emdash:pre-ci-deploy-$label" >/dev/null 2>&1 || true
-		fi
-	done < <(ls -1dt "$BACKUP_ROOT"/pre-ci-deploy-* 2>/dev/null || true)
 }
 
 while [[ $# -gt 0 ]]; do
@@ -246,7 +331,7 @@ if [[ "$DRY_RUN" == 1 ]]; then
 		--exclude 'node_modules/' --exclude 'dist/' --exclude '.astro/' \
 		--exclude '.emdash/' --exclude '.env' --exclude '.env.*' \
 		--exclude '*.db' --exclude '*.db-shm' --exclude '*.db-wal' \
-		"$STAGE_DIR/" "$APP_DIR/" | sed -n '1,80p'
+		"$STAGE_DIR/" "$APP_DIR/"
 	exit 0
 fi
 
@@ -264,24 +349,50 @@ flock -n 9 || die "another deploy is already running ($LOCK_FILE)"
 
 OLD_CONTAINER_ID="$(docker inspect "$CONTAINER" --format '{{.Id}}' 2>/dev/null || true)"
 OLD_IMAGE_ID="$(docker inspect "$CONTAINER" --format '{{.Image}}' 2>/dev/null || true)"
+CONTAINER_RUNNING="$(docker inspect "$CONTAINER" --format '{{.State.Running}}' 2>/dev/null || true)"
 [[ -n "$OLD_CONTAINER_ID" && -n "$OLD_IMAGE_ID" ]] || die "existing container $CONTAINER not found; refusing to deploy without a rollback target"
+
+CURRENT_DIGEST="$(runtime_digest "$APP_DIR" 2>/dev/null || true)"
+NEW_DIGEST="$(runtime_digest "$STAGE_DIR")"
+if [[ -n "$CURRENT_DIGEST" && "$CURRENT_DIGEST" == "$NEW_DIGEST" && "$CONTAINER_RUNNING" == "true" ]]; then
+	NEED_CUTOVER=0
+	MODE="source-only"
+else
+	NEED_CUTOVER=1
+	MODE="full"
+fi
+
+if [[ "$NEED_CUTOVER" == 1 ]]; then
+	log "Runtime files changed (or container not running); full image deploy required"
+	prune_build_cache
+	require_free_mb "$MIN_FREE_MB_FULL" "before backup and image build"
+else
+	log "Runtime files unchanged; source-only sync (no image rebuild/restart)"
+	require_free_mb "$MIN_FREE_MB_SOURCE_ONLY" "before source backup and sync"
+fi
 
 TS="$(date -u +%Y%m%d-%H%M%S)"
 BK="$BACKUP_ROOT/pre-ci-deploy-$TS"
 ROLLBACK_TAG="jurisdata-emdash:pre-ci-deploy-$TS"
 UPLOADS_COUNT="$(find "$APP_DIR/uploads" -type f 2>/dev/null | wc -l | tr -d '[:space:]')"
 
+# Keep only the previous two CI backups before adding the current backup,
+# preventing repeated failure runs from filling the host.
+DEPLOY_TOUCHED=1
+prune_old_ci_backups "$((KEEP_BACKUPS - 1))"
 mkdir -p "$BK"
-log "Backing up running image $OLD_IMAGE_ID as $ROLLBACK_TAG"
-docker tag "$OLD_IMAGE_ID" "$ROLLBACK_TAG"
+log "Backing up source and uploads to $BK (excluding .env files)"
+tar --exclude='.env' --exclude='.env.*' --exclude='*/.env' --exclude='*/.env.*' \
+	-czf "$BK/emdash-source-uploads.tgz" -C "$ROOT_DIR" emdash
 
-log "Backing up source and uploads to $BK"
-tar -czf "$BK/emdash-source-uploads.tgz" -C "$ROOT_DIR" emdash
-tar -czf "$BK/emdash-source.tgz" --exclude='emdash/uploads' --exclude='emdash/uploads/*' -C "$ROOT_DIR" emdash
+ROLLBACK_IMAGE_VALUE="$ROLLBACK_TAG"
+if [[ "$NEED_CUTOVER" == 1 ]]; then
+	log "Backing up running image $OLD_IMAGE_ID as $ROLLBACK_TAG"
+	docker tag "$OLD_IMAGE_ID" "$ROLLBACK_TAG"
 
-log "Taking consistent SQLite snapshot"
-SNAPSHOT_SCRIPT="$(mktemp /tmp/jurisdata-snapshot.XXXXXX.mjs)"
-cat > "$SNAPSHOT_SCRIPT" <<'JS'
+	log "Taking consistent SQLite snapshot"
+	SNAPSHOT_SCRIPT="$(mktemp /tmp/jurisdata-snapshot.XXXXXX.mjs)"
+	cat >"$SNAPSHOT_SCRIPT" <<'JS'
 import { createClient } from "@libsql/client";
 import { writeFileSync } from "node:fs";
 const source = createClient({ url: "file:/app/data/data.db" });
@@ -298,19 +409,20 @@ const payload = { integrity: integrity.rows[0], counts };
 writeFileSync("/out/integrity-check.json", JSON.stringify(payload, null, 2) + "\n");
 console.log(JSON.stringify(payload));
 JS
-docker run --rm --memory=1024m --memory-swap=1536m -w /app \
-	-v "$DATA_VOLUME:/app/data" \
-	-v "$BK:/out" \
-	-v "$SNAPSHOT_SCRIPT:/app/snapshot.mjs:ro" \
-	--entrypoint node "$ROLLBACK_TAG" /app/snapshot.mjs
-rm -f "$SNAPSHOT_SCRIPT"
-SNAPSHOT_SCRIPT=""
-grep -Eq '"integrity_check": *"ok"' "$BK/integrity-check.json" || die "SQLite snapshot integrity check failed"
+	docker run --rm --user 0:0 --memory=1024m --memory-swap=1536m -w /app \
+		-v "$DATA_VOLUME:/app/data" \
+		-v "$BK:/out" \
+		-v "$SNAPSHOT_SCRIPT:/app/snapshot.mjs:ro" \
+		--entrypoint node "$ROLLBACK_TAG" /app/snapshot.mjs
+	rm -f "$SNAPSHOT_SCRIPT"
+	SNAPSHOT_SCRIPT=""
+	grep -Eq '"integrity_check": *"ok"' "$BK/integrity-check.json" || die "SQLite snapshot integrity check failed"
 
-cat > "$BK/backup-info.json" <<JSON
+	cat >"$BK/backup-info.json" <<JSON
 {
   "timestamp": "$TS",
   "commit": "$HEAD_SHA",
+  "mode": "full",
   "backup_dir": "$BK",
   "rollback_image": "$ROLLBACK_TAG",
   "old_container_id": "$OLD_CONTAINER_ID",
@@ -318,17 +430,31 @@ cat > "$BK/backup-info.json" <<JSON
   "uploads_count": $UPLOADS_COUNT
 }
 JSON
-cat > "$BK/rollback.txt" <<TXT
+else
+	ROLLBACK_IMAGE_VALUE="none"
+	cat >"$BK/backup-info.json" <<JSON
+{
+  "timestamp": "$TS",
+  "commit": "$HEAD_SHA",
+  "mode": "source-only",
+  "backup_dir": "$BK",
+  "uploads_count": $UPLOADS_COUNT
+}
+JSON
+fi
+
+cat >"$BK/rollback.txt" <<TXT
 timestamp=$TS
 commit=$HEAD_SHA
+mode=$MODE
 backup_dir=$BK
-rollback_image=$ROLLBACK_TAG
+rollback_image=$ROLLBACK_IMAGE_VALUE
 old_container_id=$OLD_CONTAINER_ID
 old_image_id=$OLD_IMAGE_ID
 uploads_count=$UPLOADS_COUNT
 TXT
 
-log "Syncing commit $HEAD_SHA into $APP_DIR (preserving uploads/ and data/)"
+log "Syncing commit $HEAD_SHA into $APP_DIR (preserving uploads/, data/, and .env files)"
 SOURCE_CHANGED=1
 rsync -rltzc --delete \
 	--exclude '.git/' --exclude 'uploads/' --exclude 'data/' \
@@ -336,38 +462,40 @@ rsync -rltzc --delete \
 	--exclude '.emdash/' --exclude '.env' --exclude '.env.*' \
 	--exclude '*.db' --exclude '*.db-shm' --exclude '*.db-wal' \
 	"$STAGE_DIR/" "$APP_DIR/"
-find "$APP_DIR" -path "$APP_DIR/uploads" -prune -o -exec chown 501:50 -- {} +
+chown_source
 
-log "Building $APP_IMAGE"
-(cd "$ROOT_DIR" && docker compose build emdash)
+if [[ "$NEED_CUTOVER" == 1 ]]; then
+	log "Building $APP_IMAGE"
+	(cd "$ROOT_DIR" && docker compose build emdash)
 
-CUTOVER_STARTED=1
-log "Stopping $CONTAINER for cutover"
-(cd "$ROOT_DIR" && docker compose stop emdash)
+	require_free_mb "$MIN_FREE_MB_CUTOVER" "before stopping $CONTAINER"
+	CUTOVER_STARTED=1
+	log "Stopping $CONTAINER for cutover"
+	(cd "$ROOT_DIR" && docker compose stop emdash)
 
-mkdir -p "$BK/data-volume"
-cp -a "$DATA_VOLUME/." "$BK/data-volume/"
+	mkdir -p "$BK/data-volume"
+	cp -a "$DATA_VOLUME/." "$BK/data-volume/" || die "could not copy data volume backup"
 
-log "Starting updated $CONTAINER"
-(cd "$ROOT_DIR" && docker compose up -d --no-build emdash)
-wait_for_internal || die "updated container did not return HTTP 200 on $INTERNAL_URL/"
+	log "Starting updated $CONTAINER"
+	(cd "$ROOT_DIR" && docker compose up -d --no-build emdash)
+fi
+
+wait_for_internal || die "container did not return HTTP 200 on $INTERNAL_URL/"
 smoke_internal || die "internal post-deploy smoke checks failed"
-
-# Internal health, routes and DB integrity passed; future failures no longer
-# auto-roll back so transient public networking issues cannot discard a good deploy.
+smoke_public || die "public post-deploy smoke checks failed"
 DEPLOY_OK=1
 
-smoke_public || die "public post-deploy smoke checks failed"
-
-cat > "$BK/deploy-info.json" <<JSON
+CONTAINER_CURRENT_ID="$(docker inspect "$CONTAINER" --format '{{.Id}}' 2>/dev/null || true)"
+CONTAINER_CURRENT_IMAGE="$(docker inspect "$CONTAINER" --format '{{.Image}}' 2>/dev/null || true)"
+cat >"$BK/deploy-info.json" <<JSON
 {
   "status": "deployed",
+  "mode": "$MODE",
   "commit": "$HEAD_SHA",
   "deployed_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-  "container_id": "$(docker inspect "$CONTAINER" --format '{{.Id}}')",
-  "image_id": "$(docker inspect "$CONTAINER" --format '{{.Image}}')",
+  "container_id": "$CONTAINER_CURRENT_ID",
+  "image_id": "$CONTAINER_CURRENT_IMAGE",
   "uploads_count": $UPLOADS_COUNT
 }
 JSON
-prune_old_ci_backups
-log "Deployed commit $HEAD_SHA successfully (backup: $BK)"
+log "Deployed commit $HEAD_SHA successfully (mode: $MODE, backup: $BK)"
