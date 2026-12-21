@@ -19,3 +19,4 @@ Hard rules:
 - `seed/seed.json` is authoritative for fresh DBs; production configured locale is `en` even though the seed says `es`. Do not run the raw seed against production. Never hand-edit `emdash-env.d.ts`.
 - Verify with `npm run build` + current typecheck baseline (60 errors in unrelated legacy files; not green), `git diff --check`, route/404/empty-state checks, images, accessibility/responsive checks, and live verification when deploying.
 - Daily brief (`/daily-brief`) is private: do not expose it in nav/search; its rules live in `Skills/resumen-diario-noticias/SKILL.md` and `daily-brief/README.md` (both in `main`).
+- Issue tracking: all new issues enter the Website project Backlog by default; move them only when the owner directs otherwise. Every PR must link an issue with `Closes #N`; CI enforces it.

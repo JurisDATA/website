@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -36,6 +37,29 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+  linked-issue:
+    name: Require linked issue
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check linked issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          count=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json closingIssuesReferences --jq '.closingIssuesReferences | length')
+          if [ "$count" -eq 0 ]; then
+            echo "::error::PR must link an issue with Closes/Fixes/Resolves #N."
+            exit 1
+          fi
+          echo "PR links $count issue(s)."
 
   deploy:
     name: Deploy to Hetz1
