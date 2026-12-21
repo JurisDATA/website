@@ -124,7 +124,7 @@ import { PortableText, Blocks } from "emdash/ui";
 ### E. Issue-first workflow and PRs
 
 - Check for an existing issue before starting work. If the owner has not created one, create a proposed issue with `.github/ISSUE_TEMPLATE/implementation-task.md`.
-- New issues enter the Website project **Backlog** until work starts; move the issue to **In progress** when work begins (use project automation when available, otherwise update the Status field manually) unless the owner directs otherwise.
+- New issues enter the Website project **Backlog** until work starts; the project's built-in automation moves an issue to **In progress** when a PR links it. If work starts before a PR exists, update the Status field manually when possible, unless the owner directs otherwise.
 - Implementation may start once the issue exists, but do not open or request a PR until the owner reviews and approves the issue. Agents must not self-approve or treat silence as approval.
 - Open every PR against the approved issue and put `Closes #<issue>` in the PR body (`.github/PULL_REQUEST_TEMPLATE.md`). The `Require linked issue` CI check fails PRs without a linked issue.
 - If the owner changes scope during implementation, update the issue before opening the PR.
