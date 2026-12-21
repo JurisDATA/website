@@ -36,7 +36,9 @@ export function createMemoryRateLimiter(options: RateLimiterOptions): RateLimite
 		!Number.isFinite(maxPerKey) ||
 		maxPerKey <= 0 ||
 		!Number.isFinite(maxGlobal) ||
-		maxGlobal <= 0
+		maxGlobal <= 0 ||
+		!Number.isSafeInteger(maxKeys) ||
+		maxKeys <= 0
 	) {
 		throw new TypeError("Invalid newsletter rate limiter options");
 	}
@@ -62,8 +64,11 @@ export function createMemoryRateLimiter(options: RateLimiterOptions): RateLimite
 			const cutoffMs = currentMs - windowMs;
 			globalHits = prune(globalHits, cutoffMs);
 			const existing = prune(buckets.get(key) ?? [], cutoffMs);
+			buckets.delete(key);
+
+			// Keep recently active keys at the end of Map insertion order so the
+			// bounded bucket cache evicts least-recently-used keys, not active ones.
 			if (existing.length > 0) buckets.set(key, existing);
-			else buckets.delete(key);
 
 			if (existing.length >= maxPerKey) {
 				return { allowed: false, retryAfterSeconds: retryAfter(existing, currentMs) };
@@ -74,6 +79,7 @@ export function createMemoryRateLimiter(options: RateLimiterOptions): RateLimite
 
 			existing.push(currentMs);
 			globalHits.push(currentMs);
+			buckets.delete(key);
 			buckets.set(key, existing);
 
 			if (buckets.size > maxKeys) {

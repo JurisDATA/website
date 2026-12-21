@@ -45,11 +45,12 @@ function makeRequest({
 	method = "POST",
 	headers = {},
 	rawBody,
+	forwardedIp = "203.0.113.10",
 } = {}) {
 	const finalHeaders = {
 		"Content-Type": "application/json",
 		Origin: "https://jurisdata.me",
-		"x-forwarded-for": "203.0.113.10",
+		...(forwardedIp ? { "x-forwarded-for": forwardedIp } : {}),
 		...headers,
 	};
 	const payload =
@@ -127,6 +128,8 @@ test("newsletter config defaults and validation", () => {
 		"ftp://example.org/api",
 		"javascript:alert(1)",
 		"https://user:pass@example.org/api",
+		"https://stub.example/api/1/?x=1",
+		"https://stub.example/api/1/#frag",
 		"not a url",
 	]) {
 		const config = parseNewsletterConfig({
@@ -168,6 +171,7 @@ test("email and explicit consent validation", () => {
 	for (const valid of [
 		"owner@example.org",
 		"  owner+tag@sub.example.co  ",
+		"first.last+tag@example.org",
 		"a@b.co",
 	]) {
 		const normalized = normalizeNewsletterEmail(valid);
@@ -183,6 +187,9 @@ test("email and explicit consent validation", () => {
 		"a@@b.co",
 		"a b@example.org",
 		"a@example\n.org",
+		".owner@example.org",
+		"owner.@example.org",
+		"own..er@example.org",
 		"a".repeat(65) + "@example.org",
 		"a@example.org".padEnd(255, "x"),
 		null,
@@ -207,12 +214,51 @@ test("memory rate limiter enforces per-key and global limits with retry-after", 
 	assert.equal(limiter.check("ip-a", 1_000_000).allowed, true);
 	const keyDenied = limiter.check("ip-a", 1_000_000);
 	assert.equal(keyDenied.allowed, false);
-	assert.ok(keyDenied.retryAfterSeconds >= 1);
+	assert.equal(keyDenied.retryAfterSeconds, 60);
 	assert.equal(limiter.check("ip-b", 1_000_000).allowed, true);
 	const globalDenied = limiter.check("ip-c", 1_000_000);
 	assert.equal(globalDenied.allowed, false);
-	// After the window, requests are allowed again.
-	assert.equal(limiter.check("ip-a", 1_060_001).allowed, true);
+	assert.equal(globalDenied.retryAfterSeconds, 60);
+	// Partial-window wait rounds up, and the exact boundary releases the key.
+	const partial = limiter.check("ip-a", 1_030_500);
+	assert.equal(partial.allowed, false);
+	assert.equal(partial.retryAfterSeconds, 30);
+	const near = limiter.check("ip-a", 1_059_001);
+	assert.equal(near.retryAfterSeconds, 1);
+	assert.equal(limiter.check("ip-a", 1_060_000).allowed, true);
+});
+
+test("rate limiter validates maxKeys and keeps active keys when evicting", () => {
+	for (const bad of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+		assert.throws(
+			() =>
+				createMemoryRateLimiter({
+					windowMs: 60_000,
+					maxPerKey: 2,
+					maxGlobal: 10,
+					maxKeys: bad,
+				}),
+			TypeError,
+		);
+	}
+	const limiter = createMemoryRateLimiter({
+		windowMs: 60_000,
+		maxPerKey: 2,
+		maxGlobal: 100,
+		maxKeys: 2,
+	});
+	assert.equal(limiter.check("a", 1_000).allowed, true);
+	assert.equal(limiter.check("b", 1_001).allowed, true);
+	assert.equal(limiter.check("a", 1_002).allowed, true);
+	// Adding "c" evicts the least-recently-used key ("b"), not active "a".
+	assert.equal(limiter.check("c", 1_003).allowed, true);
+	const activeDenied = limiter.check("a", 1_004);
+	assert.equal(activeDenied.allowed, false);
+	assert.equal(activeDenied.retryAfterSeconds, 60);
+	// Key churn remains bounded and evicted keys start with a fresh bucket.
+	assert.equal(limiter.check("d", 1_005).allowed, true);
+	assert.equal(limiter.check("e", 1_006).allowed, true);
+	assert.equal(limiter.check("f", 1_007).allowed, true);
 });
 
 test("valid POST calls Acumbamail addSubscriber with double opt-in and generic response", async () => {
@@ -247,6 +293,144 @@ test("upstream 201 is accepted too", async () => {
 	const response = await handleNewsletterSubscription(request, url, deps);
 	assert.equal(response.status, 200);
 	assert.deepEqual(await response.json(), { ok: true, status: "accepted" });
+});
+
+test("upstream response bodies are canceled on every status branch", async () => {
+	for (const upstreamStatus of [200, 201, 400, 401, 429, 500]) {
+		let canceled = false;
+		const stream = new ReadableStream({
+			start(controller) {
+				controller.enqueue(new TextEncoder().encode(UPSTREAM_SECRET));
+			},
+			cancel() {
+				canceled = true;
+			},
+		});
+		const { request, url } = makeRequest();
+		const { deps } = makeDeps({
+			fetchImpl: async () => new Response(stream, { status: upstreamStatus }),
+		});
+		const result = await readJson(
+			await handleNewsletterSubscription(request, url, deps),
+		);
+		assert.equal(canceled, true, `status ${upstreamStatus} body not canceled`);
+		assertNoSecrets(JSON.stringify(result.data));
+	}
+});
+
+test("urlencoded form fallback works and returns safe HTML pages", async () => {
+	function formRequest(fields = { email: TEST_EMAIL, consent: "yes", company_website: "" }) {
+		return makeRequest({
+			headers: { "Content-Type": "application/x-www-form-urlencoded" },
+			rawBody: new URLSearchParams(fields).toString(),
+		});
+	}
+
+	const successPayload = formRequest();
+	const successDeps = makeDeps();
+	const successResponse = await handleNewsletterSubscription(
+		successPayload.request,
+		successPayload.url,
+		successDeps.deps,
+	);
+	const successHtml = await successResponse.text();
+	assert.equal(successResponse.status, 200);
+	assert.match(successResponse.headers.get("content-type"), /^text\/html/);
+	assert.equal(successResponse.headers.get("cache-control"), "no-store");
+	assert.match(successResponse.headers.get("content-security-policy"), /default-src 'none'/);
+	assert.match(successHtml, /Revisa tu correo y confirma tu suscripción\./);
+	assertNoSecrets(successHtml + JSON.stringify(successDeps.logs));
+	assert.equal(successDeps.calls.length, 1);
+	const upstreamForm = new URLSearchParams(successDeps.calls[0].init.body);
+	assert.equal(upstreamForm.get("merge_fields[email]"), TEST_EMAIL);
+	assert.equal(upstreamForm.get("double_optin"), "1");
+
+	for (const [fields, expectedPattern] of [
+		[{ email: "bad", consent: "yes" }, /correo electrónico válido/],
+		[{ email: TEST_EMAIL }, /consentimiento/],
+	]) {
+		const payload = formRequest(fields);
+		const { deps, calls, logs } = makeDeps();
+		const response = await handleNewsletterSubscription(payload.request, payload.url, deps);
+		const html = await response.text();
+		assert.equal(response.status, 400);
+		assert.match(response.headers.get("content-type"), /^text\/html/);
+		assert.match(html, expectedPattern);
+		assert.equal(calls.length, 0);
+		assertNoSecrets(html + JSON.stringify(logs));
+	}
+
+	const missingConfigPayload = formRequest();
+	const missingConfig = makeDeps({ config: parseNewsletterConfig({}) });
+	const missingConfigResponse = await handleNewsletterSubscription(
+		missingConfigPayload.request,
+		missingConfigPayload.url,
+		missingConfig.deps,
+	);
+	const missingConfigHtml = await missingConfigResponse.text();
+	assert.equal(missingConfigResponse.status, 503);
+	assert.match(missingConfigHtml, /No pudimos procesar tu suscripción/);
+	assertNoSecrets(missingConfigHtml + JSON.stringify(missingConfig.logs));
+});
+
+test("client IP header precedence and missing-header fallback", async () => {
+	const statusFor = async (deps, headers, forwardedIp = null) => {
+		const payload = makeRequest({ headers, forwardedIp });
+		const response = await handleNewsletterSubscription(
+			payload.request,
+			payload.url,
+			deps.deps,
+		);
+		return response.status;
+	};
+
+	const realIpDeps = makeDeps({
+		rateLimiter: createMemoryRateLimiter({ windowMs: 60_000, maxPerKey: 1, maxGlobal: 10 }),
+	});
+	assert.equal(
+		await statusFor(realIpDeps, {
+			"x-real-ip": "198.51.100.1",
+			"x-forwarded-for": "203.0.113.10",
+		}),
+		200,
+	);
+	assert.equal(
+		await statusFor(realIpDeps, {
+			"x-real-ip": "198.51.100.1",
+			"x-forwarded-for": "203.0.113.11",
+		}),
+		429,
+	);
+	assert.equal(
+		await statusFor(realIpDeps, {
+			"x-real-ip": "198.51.100.2",
+			"x-forwarded-for": "203.0.113.10",
+		}),
+		200,
+	);
+
+	const forwardedDeps = makeDeps({
+		rateLimiter: createMemoryRateLimiter({ windowMs: 60_000, maxPerKey: 1, maxGlobal: 10 }),
+	});
+	assert.equal(
+		await statusFor(forwardedDeps, { "x-forwarded-for": "203.0.113.10, 10.0.0.1" }),
+		200,
+	);
+	assert.equal(
+		await statusFor(forwardedDeps, { "x-forwarded-for": "203.0.113.10, 10.0.0.2" }),
+		429,
+	);
+	assert.equal(
+		await statusFor(forwardedDeps, { "x-forwarded-for": "203.0.113.11, 10.0.0.1" }),
+		200,
+	);
+
+	const unknownDeps = makeDeps({
+		rateLimiter: createMemoryRateLimiter({ windowMs: 60_000, maxPerKey: 1, maxGlobal: 10 }),
+	});
+	assert.equal(await statusFor(unknownDeps, {}), 200);
+	assert.equal(await statusFor(unknownDeps, {}), 429);
+	assert.equal(await statusFor(unknownDeps, { "x-real-ip": "198.51.100.9" }), 200);
 });
 
 test("upstream error statuses map to generic non-leaking responses", async () => {

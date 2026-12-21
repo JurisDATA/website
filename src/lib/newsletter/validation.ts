@@ -19,6 +19,12 @@ export function normalizeNewsletterEmail(value: unknown): string | null {
 	const atIndex = email.indexOf("@");
 	if (atIndex <= 0 || atIndex !== email.lastIndexOf("@")) return null;
 	if (atIndex > 64) return null;
+	const localPart = email.slice(0, atIndex);
+	// Local part must be dot-separated non-empty atoms: no leading/trailing dot
+	// and no consecutive dots.
+	if (localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) {
+		return null;
+	}
 	if (!EMAIL_PATTERN.test(email)) return null;
 	return email;
 }

@@ -25,6 +25,8 @@ function parseApiBaseUrl(value: string | undefined): string | null {
 		const url = new URL(raw);
 		if (url.protocol !== "http:" && url.protocol !== "https:") return null;
 		if (url.username || url.password) return null;
+		// The endpoint is appended to the path; query/fragment would corrupt it.
+		if (url.search || url.hash) return null;
 		return raw;
 	} catch {
 		return null;

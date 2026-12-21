@@ -12,7 +12,7 @@ const honeypotId = `${idPrefix}-website`;
 const statusId = `${idPrefix}-status`;
 ---
 
-<form class="jd-newsletter-form" data-newsletter-form novalidate>
+<form class="jd-newsletter-form" data-newsletter-form method="post" action="/api/newsletter">
 	<div class="jd-newsletter-field">
 		<label class="jd-newsletter-label" for={emailId}>Correo electrónico</label>
 		<div class="jd-newsletter-controls">
@@ -47,6 +47,7 @@ const statusId = `${idPrefix}-status`;
 			type="checkbox"
 			value="yes"
 			required
+			aria-describedby={statusId}
 		/>
 		<label for={consentId}>
 			Acepto recibir <strong>JurisDATA Newsletter</strong> y he leído la <a
@@ -80,6 +81,12 @@ const statusId = `${idPrefix}-status`;
 	<p class="jd-newsletter-note">
 		Recibirás un correo de confirmación; tu suscripción se activa tras confirmarlo.
 	</p>
+	<noscript>
+		<p class="jd-newsletter-note">
+			JavaScript está desactivado; el formulario se enviará de forma segura y verás la
+			confirmación en una página aparte.
+		</p>
+	</noscript>
 </form>
 
 <script>

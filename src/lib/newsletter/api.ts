@@ -4,6 +4,10 @@
  * Calls Acumbamail's addSubscriber API server-side with double opt-in enabled.
  * No local subscriber database or CMS/schema change is involved. Tokens,
  * subscriber emails, and raw upstream responses are never returned or logged.
+ *
+ * Accepts JSON (progressive enhancement / client JS) and, as a no-JS fallback,
+ * application/x-www-form-urlencoded native form POSTs (returns a small HTML
+ * confirmation/error page). Never relies on GET for subscriber data.
  */
 import {
 	ACUMBAMAIL_DEFAULT_TIMEOUT_MS,
@@ -63,8 +67,119 @@ function jsonResponse(
 	});
 }
 
-function serviceUnavailableResponse(): Response {
-	return jsonResponse({ ok: false, error: "service_unavailable" }, 503);
+function escapeHtml(value: string): string {
+	return value
+		.replaceAll("&", "&amp;")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;")
+		.replaceAll('"', "&quot;")
+		.replaceAll("'", "&#39;");
+}
+
+function htmlPageResponse(
+	status: number,
+	title: string,
+	message: string,
+	extraHeaders: Record<string, string> = {},
+): Response {
+	const safeTitle = escapeHtml(title);
+	const safeMessage = escapeHtml(message);
+	const html = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>${safeTitle} — JurisDATA</title>
+<style>
+body { margin: 0; padding: 2rem 1rem; background: #1c1b40; color: #f1f2f4; font-family: Poppins, system-ui, sans-serif; line-height: 1.6; }
+main { max-width: 36rem; margin: 0 auto; }
+h1 { font-size: 1.6rem; line-height: 1.2; }
+a { color: #34dca2; }
+</style>
+</head>
+<body>
+<main>
+<h1>${safeTitle}</h1>
+<p>${safeMessage}</p>
+<p><a href="/legal-wire">Volver a Legal Wire</a></p>
+</main>
+</body>
+</html>`;
+	return new Response(html, {
+		status,
+		headers: {
+			"Content-Type": "text/html; charset=utf-8",
+			"Cache-Control": "no-store",
+			"X-Content-Type-Options": "nosniff",
+			"Referrer-Policy": "no-referrer",
+			"Content-Security-Policy":
+				"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+			...extraHeaders,
+		},
+	});
+}
+
+type NewsletterResponseMode = "json" | "form";
+
+const FORM_ERROR_COPY: Record<string, { title: string; message: string }> = {
+	invalid_email: {
+		title: "Revisa tu correo electrónico",
+		message: "Introduce un correo electrónico válido.",
+	},
+	consent_required: {
+		title: "Falta el consentimiento",
+		message: "Debes aceptar el consentimiento para suscribirte.",
+	},
+	invalid_input: {
+		title: "Revisa el formulario",
+		message: "Revisa los datos del formulario e inténtalo de nuevo.",
+	},
+	invalid_json: {
+		title: "Revisa el formulario",
+		message: "Revisa los datos del formulario e inténtalo de nuevo.",
+	},
+	invalid_body: {
+		title: "Revisa el formulario",
+		message: "Revisa los datos del formulario e inténtalo de nuevo.",
+	},
+	payload_too_large: {
+		title: "Solicitud demasiado grande",
+		message: "Revisa los datos del formulario e inténtalo de nuevo.",
+	},
+	rate_limited: {
+		title: "Demasiados intentos",
+		message: "Inténtalo de nuevo más tarde.",
+	},
+	service_unavailable: {
+		title: "No pudimos procesar tu suscripción",
+		message: "Inténtalo de nuevo más tarde.",
+	},
+};
+
+function errorResponse(
+	mode: NewsletterResponseMode,
+	error: string,
+	status: number,
+	extraHeaders: Record<string, string> = {},
+): Response {
+	if (mode === "form") {
+		const copy = FORM_ERROR_COPY[error] ?? FORM_ERROR_COPY.service_unavailable;
+		return htmlPageResponse(status, copy.title, copy.message, extraHeaders);
+	}
+	return jsonResponse({ ok: false, error }, status, extraHeaders);
+}
+
+function successResponse(mode: NewsletterResponseMode): Response {
+	if (mode === "form") {
+		return htmlPageResponse(
+			200,
+			"Revisa tu correo",
+			"Revisa tu correo y confirma tu suscripción.",
+		);
+	}
+	// Double opt-in: accepted for processing, not active until confirmation.
+	return jsonResponse({ ok: true, status: "accepted" }, 200);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -144,10 +259,20 @@ async function readLimitedBody(
 	}
 }
 
-function contentTypeIsJson(request: Request): boolean {
+function requestResponseMode(request: Request): NewsletterResponseMode | null {
 	const raw = request.headers.get("content-type") ?? "";
 	const mediaType = raw.split(";")[0]?.trim().toLowerCase();
-	return mediaType === "application/json";
+	if (mediaType === "application/json") return "json";
+	if (mediaType === "application/x-www-form-urlencoded") return "form";
+	return null;
+}
+
+async function cancelUpstreamBody(response: Response): Promise<void> {
+	try {
+		await response.body?.cancel();
+	} catch {
+		// The status is all we need; ignore body-cancellation errors.
+	}
 }
 
 export async function handleNewsletterSubscription(
@@ -163,7 +288,8 @@ export async function handleNewsletterSubscription(
 	if (!isSameOrigin(request, url)) {
 		return jsonResponse({ ok: false, error: "forbidden" }, 403);
 	}
-	if (!contentTypeIsJson(request)) {
+	const mode = requestResponseMode(request);
+	if (!mode) {
 		return jsonResponse({ ok: false, error: "unsupported_media_type" }, 415);
 	}
 
@@ -171,7 +297,7 @@ export async function handleNewsletterSubscription(
 	if (declaredLength !== null) {
 		const length = Number(declaredLength);
 		if (!Number.isFinite(length) || length > NEWSLETTER_MAX_BODY_BYTES) {
-			return jsonResponse({ ok: false, error: "payload_too_large" }, 413);
+			return errorResponse(mode, "payload_too_large", 413);
 		}
 	}
 
@@ -179,7 +305,7 @@ export async function handleNewsletterSubscription(
 	const limiter = deps.rateLimiter ?? defaultRateLimiter;
 	const limit = limiter.check(clientIp(request), nowMs);
 	if (!limit.allowed) {
-		return jsonResponse({ ok: false, error: "rate_limited" }, 429, {
+		return errorResponse(mode, "rate_limited", 429, {
 			"Retry-After": String(limit.retryAfterSeconds),
 		});
 	}
@@ -187,39 +313,52 @@ export async function handleNewsletterSubscription(
 	const bodyResult = await readLimitedBody(request, NEWSLETTER_MAX_BODY_BYTES);
 	if (!bodyResult.ok) {
 		if (bodyResult.reason === "too_large") {
-			return jsonResponse({ ok: false, error: "payload_too_large" }, 413);
+			return errorResponse(mode, "payload_too_large", 413);
 		}
-		return jsonResponse({ ok: false, error: "invalid_body" }, 400);
+		return errorResponse(mode, "invalid_body", 400);
 	}
 
-	let body: unknown;
-	try {
-		body = JSON.parse(bodyResult.text);
-	} catch {
-		return jsonResponse({ ok: false, error: "invalid_json" }, 400);
-	}
-	if (!isRecord(body)) {
-		return jsonResponse({ ok: false, error: "invalid_input" }, 400);
+	let emailValue: unknown;
+	let consentValue: unknown;
+	let honeypot: string;
+	if (mode === "form") {
+		const params = new URLSearchParams(bodyResult.text);
+		emailValue = params.get("email");
+		// Native checkbox posts its value ("yes") only when checked.
+		consentValue = params.get("consent") === "yes";
+		honeypot = params.get("company_website")?.trim() ?? "";
+	} else {
+		let body: unknown;
+		try {
+			body = JSON.parse(bodyResult.text);
+		} catch {
+			return errorResponse(mode, "invalid_json", 400);
+		}
+		if (!isRecord(body)) {
+			return errorResponse(mode, "invalid_input", 400);
+		}
+		emailValue = body.email;
+		consentValue = body.consent;
+		honeypot = typeof body.company_website === "string" ? body.company_website.trim() : "";
 	}
 
 	// Honeypot: silently accept bots without calling Acumbamail or revealing anything.
-	const honeypot = typeof body.company_website === "string" ? body.company_website.trim() : "";
 	if (honeypot) {
-		return jsonResponse({ ok: true, status: "accepted" }, 200);
+		return successResponse(mode);
 	}
 
-	const email = normalizeNewsletterEmail(body.email);
+	const email = normalizeNewsletterEmail(emailValue);
 	if (!email) {
-		return jsonResponse({ ok: false, error: "invalid_email" }, 400);
+		return errorResponse(mode, "invalid_email", 400);
 	}
-	if (!hasExplicitNewsletterConsent(body.consent)) {
-		return jsonResponse({ ok: false, error: "consent_required" }, 400);
+	if (!hasExplicitNewsletterConsent(consentValue)) {
+		return errorResponse(mode, "consent_required", 400);
 	}
 
 	const config = deps.config ?? getNewsletterConfig();
 	if (!config.configured || !config.authToken || !config.listId || !config.apiBaseUrl) {
 		logError("newsletter_config_missing", {});
-		return serviceUnavailableResponse();
+		return errorResponse(mode, "service_unavailable", 503);
 	}
 
 	const form = new URLSearchParams();
@@ -255,23 +394,25 @@ export async function handleNewsletterSubscription(
 			timeoutPromise,
 		]);
 		const upstreamStatus = response.status;
+		// Release the upstream body on every branch so undici can reuse the
+		// socket/connection instead of holding it until GC.
+		await cancelUpstreamBody(response);
 
 		if (upstreamStatus === 200 || upstreamStatus === 201) {
-			// Double opt-in: accepted for processing, not active until confirmation.
-			return jsonResponse({ ok: true, status: "accepted" }, 200);
+			return successResponse(mode);
 		}
 		if (upstreamStatus === 400) {
-			return jsonResponse({ ok: false, error: "invalid_input" }, 400);
+			return errorResponse(mode, "invalid_input", 400);
 		}
 		if (upstreamStatus === 429) {
-			return jsonResponse({ ok: false, error: "rate_limited" }, 429, { "Retry-After": "60" });
+			return errorResponse(mode, "rate_limited", 429, { "Retry-After": "60" });
 		}
 		if (upstreamStatus === 401) {
 			logError("newsletter_upstream_auth_failed", { status: upstreamStatus });
-			return serviceUnavailableResponse();
+			return errorResponse(mode, "service_unavailable", 503);
 		}
 		logError("newsletter_upstream_error", { status: upstreamStatus });
-		return serviceUnavailableResponse();
+		return errorResponse(mode, "service_unavailable", 503);
 	} catch {
 		logError(
 			controller.signal.aborted
@@ -279,7 +420,7 @@ export async function handleNewsletterSubscription(
 				: "newsletter_upstream_network_error",
 			{},
 		);
-		return serviceUnavailableResponse();
+		return errorResponse(mode, "service_unavailable", 503);
 	} finally {
 		if (timer !== undefined) clearTimeout(timer);
 	}

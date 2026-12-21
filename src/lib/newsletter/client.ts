@@ -39,8 +39,14 @@ function markInvalid(
 	invalid: boolean,
 ): void {
 	if (!input) return;
-	if (invalid) input.setAttribute("aria-invalid", "true");
-	else input.removeAttribute("aria-invalid");
+	if (invalid) {
+		input.setAttribute("aria-invalid", "true");
+		const status = input.form?.querySelector<HTMLElement>("[data-newsletter-status]");
+		if (status?.id) input.setAttribute("aria-errormessage", status.id);
+	} else {
+		input.removeAttribute("aria-invalid");
+		input.removeAttribute("aria-errormessage");
+	}
 }
 
 function messageForError(code: string): string {
@@ -101,6 +107,7 @@ async function submitNewsletterForm(
 
 	const controller = new AbortController();
 	const timeout = window.setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
+	let focusTarget: HTMLInputElement | null = null;
 	try {
 		const response = await fetch(NEWSLETTER_ENDPOINT, {
 			method: "POST",
@@ -132,10 +139,10 @@ async function submitNewsletterForm(
 		setStatus(form, messageForError(code), "error");
 		if (code === "invalid_email" && emailInput) {
 			markInvalid(emailInput, true);
-			emailInput.focus();
+			focusTarget = emailInput;
 		} else if (code === "consent_required" && consentInput) {
 			markInvalid(consentInput, true);
-			consentInput.focus();
+			focusTarget = consentInput;
 		}
 	} catch {
 		setStatus(form, GENERIC_ERROR_MESSAGE, "error");
@@ -149,12 +156,16 @@ async function submitNewsletterForm(
 			submitButton.disabled = false;
 			submitButton.textContent = originalButtonLabel;
 		}
+		// Focus must happen after disabled controls are re-enabled.
+		focusTarget?.focus();
 	}
 }
 
 function initNewsletterForm(form: HTMLFormElement): void {
 	if (form.dataset.newsletterBound === "true") return;
 	form.dataset.newsletterBound = "true";
+	// Native validation remains active without JS; JS supplies localized messages.
+	form.noValidate = true;
 	const state = { submitting: false };
 
 	form.addEventListener("submit", (event) => {
