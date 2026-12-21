@@ -8,6 +8,8 @@ assignees: ""
 
 <!--
 Guidance: Write in English (repo default) unless the owner requests Spanish.
+New issues enter the Website project Backlog by default; change status only
+when the owner directs otherwise. Every PR must link an issue with `Closes #N`.
 Use direct, concrete language; no filler or restating linked docs.
 Match length to scope: 2-4 sentences for small fixes; full sections for
 multi-file or cross-cutting work. Name exact files, commands, constraints,
