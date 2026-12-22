@@ -3,7 +3,7 @@ name: JurisDATA — Galactic Design System
 brand: JurisDATA
 style: Galactic / Cyber-Legal
 mode: dark-first (dark blue base) with light mode for public information
-status: implemented (owner-approved Dec 2026: cleanup PR #11 + design PR #17)
+status: implemented design iteration (owner-approved Dec 2026: design PR #17)
 colors:
   dark_blue: '#1c1b40'
   purple: '#5a42a3'
@@ -41,7 +41,7 @@ Single brand: **JurisDATA**. One project, two working sources:
 
 Style: **Galactic / Cyber-Legal**. Dark mode based on **dark blue** (`#1c1b40`), hacker/tech privacy aesthetic, purple for highlights/logo, teal-green for public information.
 
-> **Current site state (owner-approved Dec 2026: cleanup PR #11 + design PR #17):** §11 records the implemented website decisions (home cleanup, navigation, footer, naming, compact blog cards, newsletter CTA, brand guardrails and responsive rules). Information cleanup ships in PR #11; visual/branding iteration and compact cards/responsiveness ship in stacked PR #17. Where older Miro/Stitch notes below conflict with §11 or with the semantic tokens in §1, §11 and the implemented tokens win.
+> **Current design state (owner-approved Dec 2026: design PR #17):** §11 records the implemented design decisions (brand tokens/guardrails, teal interaction accent, neutral hairlines, no gradients or green surfaces/shadows, compact blog cards and briefing panel, minimalist footer with logo + favicon, responsive rules). Where older Miro/Stitch notes below conflict with §11 or with the semantic tokens in §1, §11 and the implemented tokens win.
 
 ## 1. Brand palette (final — Miro)
 
@@ -80,26 +80,32 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 | `--color-brand` | `#096a57` | `#baaee9` |
 | `--color-brand-hover` | `#085a4a` | `#d4ccf5` |
 | `--color-on-brand` | `#ffffff` | `#1c1b40` |
+| `--color-action` | `#096a57` | `#34dca2` |
+| `--color-action-hover` | `#085a4a` | `#5fe8b8` |
+| `--color-on-action` | `#ffffff` | `#1c1b40` |
+| `--color-focus` | `#096a57` | `#34dca2` |
 | `--color-accent-teal` | `#096a57` | `#34dca2` |
 | `--color-accent-lilac` | `#4a3585` | `#baaee9` |
 | `--color-accent-purple` | `#4a3585` | `#c4b8f0` |
 | `--color-success` | `#096a57` | `#34dca2` |
-| `--color-warning` | `#8a5300` | `#ffd166` |
+| `--color-warning` | `#4a3585` | `#baaee9` |
 | `--color-danger` | `#4a3585` | `#ff9a9a` |
 | `--color-info` | `#1f5f8b` | `#8ecdf7` |
 
-- Measured contrast corrections: light brand `#096a57` is 5.84:1 on `#f1f2f4`, 5.19:1 on `#e4e4f2`, and white on it is 6.54:1; light muted `#5a5778` is 6.11:1 on `#f1f2f4`, 5.43:1 on `#e4e4f2`; dark lilac `#baaee9` is 8.06:1 on `#1c1b40`, 7.36:1 on `#23214f`.
-- Light mode has **no non-brand red**: danger uses brand purple `#4a3585`. Dark mode uses `#ff9a9a` for danger contrast only. Bright teal `#34dca2` is reserved for dark backgrounds and decoration; light mode uses `#096a57`.
+- Measured contrast corrections: light brand/action `#096a57` is 5.84:1 on `#f1f2f4`, 5.19:1 on `#e4e4f2`, and white on it is 6.54:1; light muted `#5a5778` is 6.11:1 on `#f1f2f4`, 5.43:1 on `#e4e4f2`; dark lilac `#baaee9` is 8.06:1 on `#1c1b40`, 7.36:1 on `#23214f`.
+- Dark action teal `#34dca2` is 9.3:1 on `#1c1b40`; dark ink `#1c1b40` on teal fill is also 9.3:1. It also passes AA on card surfaces (`#24224f`, `#2b2957`).
+- Light mode has **no non-brand red**: danger uses brand purple `#4a3585`. Dark mode uses `#ff9a9a` for danger contrast only. Caution/warning uses lilac (`#baaee9` dark, `#4a3585` light); no amber/orange anywhere. Light mode action uses `#096a57`; dark mode action uses `#34dca2`.
 
 ### Use-of-color guardrails (enforced in `src/styles/theme.css`)
 
-- **Teal-green is a solid accent only:** links, primary buttons in light mode, borders, labels, underlines and small highlight marks (active nav background tint, section markers, card edge, form focus).
+- **Teal-green is an interaction and state accent only:** links, primary and secondary buttons, focus rings, eyebrows (with the 1px eyebrow dash), active nav text + 2px label underline, live/state dots and terminal prompts. Teal never forms a container edge (top, left, right, bottom), accent bar, pill border or pill fill on any box; boxes use neutral 1px hairlines and surface steps.
+- **Lilac is brand identity only in dark:** logo details, `::selection`, `--jd-glow`, category chips and risk-medium. Never a filled button background.
+- **No amber/orange:** risk and status use teal, lilac and danger only; caution/warning chips use lilac; delayed status uses a danger outline. Risk-low segments are teal, medium lilac, high/critical danger.
 - **Never use teal-green as a surface background or large tint** (hero, CTA, cards, page sections). Surfaces use the brand surface tokens in the table above and §6; green never tints a large surface.
 - **Never use teal-green in shadows, glows, drop shadows or gradients.** Green-tinted shadows are off-brand. Depth comes from 1px borders, neutral inset shadows, or the subtle purple glow token (`--jd-glow`).
-- **No gradient fills on surfaces** (hero, CTA, cards, or any page section). Use solid brand surfaces with green borders/accents instead.
-- **Purple only for highlighting:** purple `--jd-glow` (`0 0 0 1px` purple 45% + `0 0 18px` purple 22%) may be used for primary buttons/focus and logo details; purple is not a large background.
-- **No non-brand colors in light mode:** light-mode danger uses brand purple `#4a3585`; brand green `#096a57` remains the accent.
-- **Spanish copy rule:** do not use em dashes (`—`) in Spanish UI copy; use commas or periods. Current home copy follows this rule (§7).
+- **No gradient fills anywhere** (hero, CTA, cards, or any page section); no gradient-drawn patterns. Use solid brand surfaces with neutral 1px hairlines; teal stays in type and actions.
+- **Purple only for highlights and identity:** purple `--jd-glow` (`0 0 0 1px` purple 45% + `0 0 18px` purple 22%) may be used for primary buttons and logo details; purple/lilac are not large backgrounds.
+- **No non-brand colors in light mode:** light-mode danger uses brand purple `#4a3585`; brand green `#096a57` remains the action accent.
 
 ## 2. Typography (final — Miro)
 
@@ -139,7 +145,7 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 - Modals/overlays: heavy backdrop blur (20px), ~60% opacity dark-blue tint.
 - Avoid fuzzy black drop shadows.
 - **Never use green/teal shadows or gradients** (see §1 Use-of-color guardrails). Outer glows use the purple `--jd-glow` token only, applied to primary buttons/focus.
-- Hero, CTA, cards and compact blog cards use solid `--color-surface` backgrounds with tinted 1px borders and green/teal accent bars; no gradient fills and no green surface tint.
+- Hero, CTA, cards and compact blog cards use solid surfaces with neutral 1px hairlines; no accent bars, no gradient fills and no green surface tint. CTA steps to `--color-bg-subtle`.
 
 ## 5. Shapes
 
@@ -149,29 +155,24 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 
 ## 6. Components (from Silk Dark, adapted to the final palette)
 
-- **Buttons:** `.jd-btn--primary` uses semantic `--color-brand` (solid green `#096a57` in light mode, lilac `#baaee9` in dark mode) with `--color-on-brand` text and the purple `--jd-glow`; hover uses `--color-brand-hover`. `.jd-btn--secondary` is transparent with a 1px brand border and mono label; `.jd-btn--ghost` uses a surface fill.
-- **Inputs:** recessed look (neutral inset `--jd-recessed`), focus outline in `--color-brand`. On viewports ≤1024px, form controls are 16px font size (prevents iOS zoom) and ≥44px tall.
-- **Chips/Tags:** monospaced text inside a subtle surface capsule; brand accent for "active"/"verified" states.
-- **Cards:** no outer shadows; solid `--color-surface`; 1px border with brand tint; subtle horizontal rule under headers. Compact blog card (`.jd-card.jd-brief`): 3px left `--color-accent-teal` bar, 64px square thumbnail beside content, mono date, 2-line title clamp, 1-line excerpt clamp, `Leer análisis →` footer.
-- **Hero / CTA:** solid `--color-surface`; 1px border tinted with `--color-accent-teal`; hero has 3px top accent bar, CTA has 4px left accent bar; radius 8px; no gradients, no green surface fill, no outer shadow. Small pills (hero eyebrow, section link, chips) may use low-percentage green border/tint highlights.
-- **Footer:** minimalist; logo + 32px favicon mark on the left, links (Términos, Privacidad, FAQ, Nosotros) on the right, bottom row `©` + `Información legal técnica · No es asesoría jurídica`; no widget area, social/RSS/search links, or admin button.
-- **Topbar:** sticky; narrow screens show only the menu button + JURISDATA brand; no global search box or admin button for now; respects safe-area insets.
+- **Buttons:** `.jd-btn--primary` uses `--color-action` (solid green `#096a57` in light mode, bright teal `#34dca2` in dark mode) with `--color-on-action` text and the purple `--jd-glow`; hover uses `--color-action-hover`. `.jd-btn--secondary` is transparent with a 1px action border and mono label; `.jd-btn--ghost` uses a surface fill.
+- **Inputs:** recessed look (neutral inset `--jd-recessed`), focus outline in `--color-focus`. On viewports ≤1024px, form controls are 16px font size (prevents iOS zoom) and ≥44px tall.
+- **Chips/Tags:** monospaced text inside a subtle capsule; lilac for category/identity chips, neutral capsule with teal text for verified/active states, neutral for informational notes; no amber.
+- **Cards:** no outer shadows; solid `--color-surface`; 1px neutral `--color-border-subtle` hairline (neutral `--color-border` on hover); title turns teal on hover; subtle horizontal rule under headers. Compact blog card (`.jd-card.jd-brief`): no accent bar; 64px square thumbnail beside content, muted mono date, 2-line title clamp, 1-line excerpt clamp, no footer divider, teal `Leer análisis →` footer. Article headers add a 1px rule under the metadata row.
+- **Hero / CTA:** solid `--color-surface` (CTA `--color-bg-subtle`), 1px neutral `--color-border-subtle` hairline, radius 8px; no gradients, no green surface fill, no outer shadow, no accent bar. Hero collapses to one column when it has no media; distinction comes from type scale, surface step and spacing. Eyebrows use the plain `.jd-eyebrow` 1px dash; section links are plain teal mono text, not pills.
+- **Footer:** minimalist; brand logo + 32px favicon mark left, footer navigation right, bottom row `©` + legal note, single-row top with bottom rule; wraps on mobile.
+- **Topbar:** sticky; narrow screens show menu button + JURISDATA brand; respects safe-area insets.
 - **Data tables:** high density, zebra rows, horizontal dividers only.
-- **Terminal block:** recessed background, JetBrains Mono text (logs, clauses, code); compact wrapping on mobile with no preformatted indentation overflow.
+- **Terminal block:** recessed background, neutral 1px border, compact padding, JetBrains Mono text (logs, clauses, code); compact wrapping on mobile with no preformatted indentation overflow.
 
-## 7. Brand copy (current implemented site)
+## 7. Brand copy examples (from Miro sticky notes)
 
 - Headline: **"Laboratorio de Ingeniería Legal"**.
-- Hero copy: *"Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti. Bienvenido al lado feliz del derecho."* (no em dash in Spanish copy).
+- Hero copy: *"Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti — bienvenido al lado feliz del derecho."*
 - Brand lockup / label: `JURISDATA // LEGAL_ENGINEERING_LAB`.
-- Hero CTAs: `[ VER SKILLS DE COMPLIANCE ]`, `[ CONOCE NUESTRA MISIÓN ]`.
-- Home section: eyebrow `FORO`, title `Blogs`, description `Análisis legal y técnico publicado en el sitio.`, link `Ver Blogs →`; latest 3 compact cards use `Leer análisis →`.
-- Final home CTA (newsletter):
-  - Heading: **"Recibe el brief legal para legal engineers"**.
-  - Body: *"Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido."*
-  - Button: `Suscribirme al boletín` → `mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn` (placeholder until a real newsletter signup endpoint exists; override in `src/pages/index.astro` and `seed/seed.json`).
+- CTAs: `[ VER SKILLS DE COMPLIANCE ]`, `[ CONOCE NUESTRA MISIÓN ]`.
+- Section names on Home: `SKILLS`, `NOTICIAS`, `FORO`.
 - Tone: tech/hacker privacy ("Privacidad estilo techi, hacker, blockchain"), security-first, evidence-based, no legal counsel — AI skills + document automation.
-- Spanish copy rule: avoid em dashes (`—`); use commas, periods, or parentheses.
 
 ## 8. Stitch `Silk Dark` tokens (reference)
 
@@ -199,34 +200,28 @@ Stitch Silk Dark surface/action roles (M3 naming):
 - Stitch design system is one `DESIGN.md` per **design system** (`Silk Dark`), not one per screen via API. The per-page docs in `design/pages/<slug>/DESIGN.md` exist only for the chosen pages (21: 20 from Miro + About from the last Stitch draft) and combine the final Miro image + fix comments + mapped Stitch HTML/CSS.
 - Board fix notes not tied to one page: see [`design/miro/pages.json`](../miro/pages.json) (`general_tasks`).
 
-## 11. Implemented website decisions (owner-approved Dec 2026: cleanup PR #11 + design PR #17)
+## 11. Implemented design decisions (owner-approved Dec 2026: design PR #17)
 
-Baseline backup branch: `home_backup` preserves the pre-change `design/handoff` state (`cb18d3f`). The information cleanup (navigation, removed home sections, footer link/content filtering, copy corrections, seed) lives on `home-cleanup` (PR #11, targeting `main`). The design/style/branding iteration (brand colors/guardrails, no gradients or green surfaces/shadows, compact blog cards, minimalist footer with logo + favicon, iPhone responsiveness, and these docs) lives on `design/style-branding` (PR #17, stacked on PR #11).
+Baseline backup branch: `home_backup` preserves the pre-change `design/handoff` state (`cb18d3f`). The information cleanup (navigation, removed home sections, footer link/content filtering, copy corrections, seed) lives on `home-cleanup` (PR #11, targeting `main`). This section records the design/style/branding iteration on `design/style-branding` (PR #17, stacked on PR #11): brand colors/guardrails, teal interaction accent on neutral hairlines (no accent bars or pill tints), no gradients or green surfaces/shadows, compact blog cards and briefing panel, minimalist footer with logo + favicon, iPhone responsiveness, and these docs.
 
-### 11.1 Navigation and shell
+### 11.1 Shell and navigation design
 
-- **Primary navigation shows only:** Home (`/`), Blogs (`/posts`), Guías (`/guides`).
-- **Hidden from the primary navigation for now** even when a CMS menu still lists them (`HIDDEN_NAV_PATHS` in `Base.astro`): Legaton (`/legaton`), Skills (`/skills`), Monitoreo (`/monitoring`), Cine (`/cine`), Marketplace (`/marketplace`). Route files remain available; only nav visibility changes.
-- **Naming:** user-facing `Intelligence` is replaced by **Blogs** everywhere (nav, home section, listing title, breadcrumbs, category/tag, search results, 404, monitoring); CMS menu items pointing to `/posts` or labeled `Intelligence` render as `Blogs`. Canonical routes remain `/posts`, `/category`, `/tag`. Internal migration compatibility still recognizes the old string.
-- **Topbar:** global search box removed and Admin button hidden for now; narrow screens show only the menu button + `JURISDATA` brand. `viewport-fit=cover` + safe-area insets are enabled.
-- **About → Nosotros:** the visible label `About` is now **Nosotros** on the `/about` page (title, breadcrumb, eyebrow) and in the footer; route `/about` is unchanged (seed page title updated).
+- **Layout:** left navigation remains the main navigation: collapsible sidebar to a thin icon rail on desktop (localStorage `jd:sidebar-collapsed`), drawer on narrow screens; sticky topbar; narrow phones show only the menu button + `JURISDATA` brand.
+- **Theme switch:** dark default; light/dark/system control uses a teal active icon with neutral recess in both modes.
+- **Accessibility:** `viewport-fit=cover` + safe-area insets; skip link; focus rings use `--color-focus`; drawer scroll lock, inert/focus trap/Escape; interactive targets ≥44px.
+- **Footer:** minimalist single-row layout: brand logo + 32px favicon mark left, footer navigation right, `©` + legal note bottom; neutral 1px top border; wraps on mobile.
+- **Favicon:** `public/favicon.svg` fallback `<link rel="icon" type="image/svg+xml" href="/favicon.svg">` when no CMS favicon is configured.
 
-### 11.2 Home
+### 11.2 Cards, typography and theme
 
-- **Current order:** hero → Blogs section (`FORO` eyebrow, `Blogs` title, `Ver Blogs` link, latest 3 posts) → final newsletter CTA.
-- **Removed from Home:** `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE` and `MARKETPLACE` sections. Their underlying routes/collections are not deleted; they are hidden from the primary navigation until enabled again.
-- **Compact Blog cards:** `.jd-card.jd-brief` reduces height by ~35–40% (home 218px → 141px measured; `/posts` 238px → 166px): 64px square thumbnail beside text, mono date, 2-line title clamp, 1-line excerpt clamp, `Leer análisis →`. The post-detail `BRIEFING` panel is compacted to ~half height as well.
-- **Newsletter CTA:** copy and `mailto` button from §7; code override in `src/pages/index.astro` plus seed ensures deployed DBs with older block content show the newsletter CTA. Replace the `mailto:` destination when a real signup service exists.
+- **Interaction accent:** teal `#096a57` (light) / `#34dca2` (dark) is the interaction and state accent: links, primary and secondary buttons, focus rings, eyebrows + 1px dash, active nav text + 2px underline, live dots and terminal prompts; dark filled buttons use ink `#1c1b40` (9.3:1 contrast). Teal never forms a container edge, accent bar, pill border or pill fill; boxes use neutral hairlines and surface steps. Lilac `#baaee9` is brand identity only in dark (logo details, `::selection`, `--jd-glow`, category chips, risk-medium); never a filled button background. No amber/orange: risk-low is teal, medium lilac, high/critical danger; delayed status is a danger outline; caution chips use lilac.
+- **Surfaces / gradients:** hero and cards use solid `--color-surface`; CTA uses `--color-bg-subtle`; all containers use a 1px neutral `--color-border-subtle` hairline; no accent bars, no gradients anywhere; no green surface fills, green shadows or green glows; `--jd-glow` purple only. Light mode danger uses brand purple `#4a3585` (no non-brand red); dark danger `#ff9a9a`.
+- **Compact Blog cards / briefing:** `.jd-card.jd-brief` reduces height by ~35–40% (home 218px → 141px measured; `/posts` 238px → 166px): neutral hairline, 64px square thumbnail beside text, muted mono date, 2-line title clamp, 1-line excerpt clamp, no footer divider, teal `Leer análisis →`. The post-detail `BRIEFING` panel is compacted to ~half height with a neutral hairline.
+- **Other components:** hero collapses to one column when it has no media; CTA uses the `--color-bg-subtle` surface step and no accent bar; article header has a 1px rule under the metadata row; terminal monitor cards use a neutral 1px border and compact padding; section links are plain teal mono text; active nav is teal text + 2px underline with no box; footer top rule is neutral.
 
-### 11.3 Footer and favicon
+- **Typography:** Josefin Sans headings, Poppins body, JetBrains Mono labels; implemented scale in §2.
 
-- Minimalist footer: left brand logo + 32px favicon mark; right links **Términos, Privacidad, FAQ, Nosotros**; bottom row `©` and `Información legal técnica · No es asesoría jurídica`.
-- Removed: footer widget text ("Blindaje legal y seguridad jurídica para todos."), RSS, Buscar, API Docs, Guías, Fun, Transparencia, long copyright line (`© 2026 JurisDATA · JurisDATA`), and admin button. `HIDDEN_FOOTER_PATHS` in `Base.astro` also filters older DB menus.
-- `public/favicon.svg` added with a fallback `<link rel="icon" type="image/svg+xml" href="/favicon.svg">` when no CMS favicon is configured.
+### 11.3 Responsive and verification
 
-### 11.4 Brand, gradients and responsive rules
-
-- **Light mode** uses brand green `#096a57` as accent and brand purple `#4a3585` for danger; no non-brand red. **Dark mode** keeps lilac brand/accent, bright teal accent, and `#ff9a9a` danger.
-- **No gradients anywhere** (hero, CTA, cards, page surfaces); **no green surface backgrounds, green shadows or green glows**. Hero/CTA/cards use solid brand surface tokens; green remains links, buttons, borders, labels and small highlight bars; purple `--jd-glow` only.
 - **Responsive/iOS:** tested portrait widths `320×568` (iPhone SE 1st), `375×667` (SE/8), `375×812` (X/11 Pro), `390×844` (14), `393×852` (15), `414×896` (11/XR), `430×932` (15 Pro Max) and landscape `844×390`; no horizontal overflow. Interactive controls ≥44px tall, form controls 16px on ≤1024px to avoid iOS zoom, drawer scroll lock/focus trap/Escape, safe-area padding, and full-width mobile filters.
-- **Verification:** `npm run build` passes; browser checks cover light/dark, mobile drawer, compact cards with/without media, and all public routes at the tested widths.
+- **Verification:** `npm run build` passes; browser checks cover light/dark, mobile drawer, compact cards with/without media, no amber/gradient regressions, and all public routes at the tested widths.

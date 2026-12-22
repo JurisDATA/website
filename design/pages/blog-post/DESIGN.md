@@ -6,14 +6,14 @@
 - **Miro final image:** resource `3458764518122866445` (widget `3458764680198411547`, canvas 12639,-628, 714×1600)
 - **Mockup file (in this repo):** [`blog-post.png`](../../miro/images/blog-post.png)
 
-## Implemented state (owner-approved Dec 2026: cleanup PR #11 + design PR #17 — current)
+## Implemented design state (owner-approved Dec 2026: design PR #17 — current)
 
-- **Label:** post pages use **Blogs** wording where the handoff used Intelligence; route remains `/posts/[slug]`.
-- **Briefing panel:** the `.jd-brief` metadata sidebar (`BRIEFING`) is compacted to ~half height (solid brand surface, green left accent, compact meta rows) while preserving published/updated dates, reading time, category and risk details.
-- **Visual/accordion:** no gradients, no green surface backgrounds/shadows; hero/cards use solid brand surfaces with green accents; light-mode danger uses brand purple `#4a3585`; responsive verified at iPhone portrait/landscape widths.
+- **Briefing panel:** the `.jd-brief` metadata sidebar (`BRIEFING`) is compacted to ~half height (solid brand surface, neutral 1px hairline, compact meta rows) while preserving published/updated dates, reading time, category and risk details.
+- **Article header and visual guardrails:** 1px rule under the metadata row; no gradients, no green surface backgrounds/shadows; containers use solid surfaces with neutral hairlines; teal is an interaction/state accent only (links, buttons, focus, eyebrow dash, terminal prompts), never a container edge or bar; no amber; light-mode danger uses brand purple `#4a3585`; responsive verified at iPhone portrait/landscape widths.
+
 - **See also:** `brand/DESIGN.md` §11, `SITE-STRUCTURE.md` §3.1.
 
-## Fix comments from Miro (historical source)
+## Fix comments from Miro
 
 - None attached to this page on the board.
 

@@ -8,13 +8,20 @@
 	  src/styles/theme.css (canonical); this file + tokens.json document it.
 
 	  Rule: dark mode = private info (dark blue base),
-	        light mode = public info (teal-green accent),
-	        purple = highlights, logo, small accents.
+	        light mode = public info (teal-green accent).
+	  Teal-green is an interaction and state accent only (links, buttons,
+	  focus, active nav text/underline, eyebrows + 1px dash, terminal prompts);
+	  never container edges, accent bars or pill fills. Purple/lilac are brand
+	  identity only (logo, selection, glow, category chips).
 
-	  Brand guardrails: teal-green is a solid accent only (links, buttons,
-	  borders, labels, small highlights). Never use green as a surface
-	  background, shadow, glow or gradient. No gradient fills. Outer glow
-	  is purple --jd-glow only. Light mode has no non-brand red.
+	  Brand guardrails: containers use neutral 1px hairlines and surface steps
+	  (CTA = --color-bg-subtle); never use teal-green as a surface background,
+	  large tint, border/bar, shadow, glow or gradient, and no gradients
+	  anywhere. Outer glow
+
+	  is purple --jd-glow only (primary buttons). Lilac is never a filled
+	  button background. No amber/orange; risk and status use teal, lilac
+	  and danger only. Light mode has no non-brand red.
 	*/
 
 	/* Brand palette */
@@ -36,20 +43,27 @@
 	--color-surface: light-dark(var(--jd-ultra-light-lilac), #24224f);
 	--color-surface-raised: light-dark(#ffffff, #2b2957);
 
-	/* Brand / links / buttons.
+	/* Brand identity.
 	   Light = public info -> dark teal for AA; dark = private -> lilac readable
 	   on dark blue; purple stays for highlights and the logo. */
 	--color-brand: light-dark(#096a57, var(--jd-lilac));
 	--color-brand-hover: light-dark(#085a4a, #d4ccf5);
 	--color-on-brand: light-dark(#ffffff, var(--jd-dark-blue));
-	--color-brand-ring: color-mix(in srgb, var(--color-accent-teal) 45%, transparent);
+
+	/* Action layer (links, buttons, focus, emphasis) — teal in both modes. */
+	--color-action: light-dark(#096a57, var(--jd-teal));
+	--color-action-hover: light-dark(#085a4a, #5fe8b8);
+	--color-on-action: light-dark(#ffffff, var(--jd-dark-blue));
+	--color-focus: var(--color-action);
+	--color-brand-ring: color-mix(in srgb, var(--color-action) 45%, transparent);
 
 	/* Semantic accents (WCAG AA on their intended surfaces) */
 	--color-accent-teal: light-dark(#096a57, var(--jd-teal));
 	--color-accent-lilac: light-dark(#4a3585, var(--jd-lilac));
 	--color-accent-purple: light-dark(#4a3585, #c4b8f0);
 	--color-success: light-dark(#096a57, var(--jd-teal));
-	--color-warning: light-dark(#8a5300, #ffd166);
+	/* No amber/orange in the palette: caution uses lilac/purple. */
+	--color-warning: var(--color-accent-lilac);
 	/* Light mode avoids non-brand red: danger uses brand purple (AA on light). */
 	--color-danger: light-dark(#4a3585, #ff9a9a);
 	--color-info: light-dark(#1f5f8b, #8ecdf7);

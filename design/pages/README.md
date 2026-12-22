@@ -10,7 +10,7 @@ Site map: [`../SITE-STRUCTURE.md`](../SITE-STRUCTURE.md). Brand: [`../brand/DESI
 | Legaton (AI Agent Command) | [`legaton/`](legaton/) | [`legaton.png`](../miro/images/legaton.png) | 0 | Legaton — AI Agent Command |
 | Skills (grouped by categories) | [`skills/`](skills/) | [`skills.png`](../miro/images/skills.png) | 0 | Skill Forge — Categories |
 | Skill category — category, skills and detail | [`categoria-skill/`](categoria-skill/) | [`categoria-skill.png`](../miro/images/categoria-skill.png) | 0 | Compliance Skill Cluster |
-| Blogs feed (historically Intelligence in handoff) | [`blogs/`](blogs/) | [`blogs.png`](../miro/images/blogs.png) | 0 | Intelligence — Filtered Feed |
+| Blogs / Intelligence feed | [`blogs/`](blogs/) | [`blogs.png`](../miro/images/blogs.png) | 0 | Intelligence — Filtered Feed |
 | Blog categories | [`categorias/`](categorias/) | [`categorias.png`](../miro/images/categorias.png) | 0 | Intelligence — Categories |
 | Blog post | [`blog-post/`](blog-post/) | [`blog-post.png`](../miro/images/blog-post.png) | 0 | Intelligence — Post Detail |
 | Monitoreo (news monitoring) | [`monitoreo/`](monitoreo/) | [`monitoreo.png`](../miro/images/monitoreo.png) | 4 | Monitoring — AI & Compliance Intel (Filtered) |
@@ -26,4 +26,4 @@ Site map: [`../SITE-STRUCTURE.md`](../SITE-STRUCTURE.md). Brand: [`../brand/DESI
 | Fun (Snake terminal) | [`fun/`](fun/) | [`fun.png`](../miro/images/fun.png) | 0 | SNAKE_PROTOCOL — Terminal Fun |
 | Guides (+ How-Tos) | [`guias/`](guias/) | [`guias.png`](../miro/images/guias.png) | 0 | Guides & How-Tos |
 | API documentation | [`api-docs/`](api-docs/) | [`api-docs.png`](../miro/images/api-docs.png) | 0 | API Documentation |
-| About (visible label **Nosotros**) | [`about/`](about/) | — (sitemap only) | 0 | About — Neural Command Center (Enhanced) |
+| About | [`about/`](about/) | — (sitemap only) | 0 | About — Neural Command Center (Enhanced) |

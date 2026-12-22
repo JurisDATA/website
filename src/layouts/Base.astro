@@ -576,6 +576,17 @@ const currentPath = Astro.url.pathname;
 			};
 			mobileDrawerQuery.addEventListener("change", onDrawerViewportChange);
 			syncDrawerInert();
+
+			// ⌘K / Ctrl+K focuses search
+			document.addEventListener("keydown", (e) => {
+				if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+					e.preventDefault();
+					const input = document.querySelector(
+						".jd-topbar-search input",
+					) as HTMLInputElement | null;
+					input?.focus();
+				}
+			});
 		</script>
 		<EmDashBodyEnd page={pageCtx} />
 	</body>
