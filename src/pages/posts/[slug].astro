@@ -84,7 +84,7 @@ const updateDate = formatDateEs(post.data.updatedAt);
 	<Breadcrumbs
 		items={[
 			{ label: "Inicio", href: "/" },
-			{ label: "Intelligence", href: "/posts" },
+			{ label: "Blogs", href: "/posts" },
 			...(category ? [{ label: category.label, href: `/category/${category.slug}` }] : []),
 			{ label: post.data.title },
 		]}

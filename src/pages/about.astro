@@ -23,8 +23,8 @@ const seo = page
 			path: "/about",
 		})
 	: {
-			title: "Acerca de JurisDATA",
-			ogTitle: "Acerca de JurisDATA",
+			title: "Nosotros",
+			ogTitle: "Nosotros",
 			description: "Misión y enfoque de JurisDATA (contenido pendiente de publicación).",
 			canonical: new URL("/about", Astro.url.origin).href,
 		};
@@ -41,15 +41,15 @@ const seo = page
 	<Breadcrumbs
 		items={[
 			{ label: "Inicio", href: "/" },
-			{ label: "Acerca de" },
+			{ label: "Nosotros" },
 		]}
 	/>
 	<header class="jd-page-header">
-		<p class="jd-eyebrow">ACERCA DE // MISIÓN</p>
+		<p class="jd-eyebrow">NOSOTROS // MISIÓN</p>
 		{page ? (
 			<h1 class="jd-page-title" {...page.edit.title}>{page.data.title}</h1>
 		) : (
-			<h1 class="jd-page-title">Acerca de JurisDATA</h1>
+			<h1 class="jd-page-title">Nosotros</h1>
 		)}
 		{page?.data.excerpt && <p class="jd-page-desc">{page.data.excerpt}</p>}
 	</header>

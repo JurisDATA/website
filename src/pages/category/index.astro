@@ -12,11 +12,11 @@ const terms = await getTaxonomyTerms("category", { includeCounts: true }).catch(
 );
 ---
 
-<Base title="Categorías" description="Categorías de análisis de JurisDATA Intelligence.">
+<Base title="Categorías" description="Categorías de análisis de JurisDATA Blogs.">
 	<header class="jd-page-header">
-		<p class="jd-eyebrow">INTELLIGENCE // CATEGORÍAS</p>
+		<p class="jd-eyebrow">BLOGS // CATEGORÍAS</p>
 		<h1 class="jd-page-title">Categorías</h1>
-		<p class="jd-page-desc">Explora los análisis de Intelligence por área temática.</p>
+		<p class="jd-page-desc">Explora los análisis de Blogs por área temática.</p>
 	</header>
 
 	{
@@ -26,7 +26,7 @@ const terms = await getTaxonomyTerms("category", { includeCounts: true }).catch(
 				description="Las categorías aparecerán aquí cuando se publiquen análisis."
 				icon="layers"
 				linkHref="/posts"
-				linkLabel="Ver Intelligence"
+				linkLabel="Ver Blogs"
 			/>
 		) : (
 			<ul class="jd-grid jd-grid--3">

@@ -172,7 +172,7 @@ const sectorOptions = [
 								<span class="jd-alert-meta jd-mono jd-small">
 									{(sectorsByEntry.get(item.data.id) ?? []).map((s) => s.label).join(" · ") || "General"}
 									{formatDateShortEs(item.data.publishedAt)
-										? ` — ${formatDateShortEs(item.data.publishedAt)}`
+										? ` · ${formatDateShortEs(item.data.publishedAt)}`
 										: ""}
 								</span>
 							</span>
