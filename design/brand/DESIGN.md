@@ -41,7 +41,7 @@ Single brand: **JurisDATA**. One project, two working sources:
 
 Style: **Galactic / Cyber-Legal**. Dark mode based on **dark blue** (`#1c1b40`), hacker/tech privacy aesthetic, purple for highlights/logo, teal-green for public information.
 
-> **Current design state (owner-approved Dec 2026: design PR #17):** §11 records the implemented design decisions (brand tokens/guardrails, teal interaction accent, neutral hairlines, no gradients or green surfaces/shadows, compact blog cards and briefing panel, minimalist footer with logo + favicon, responsive rules). Where older Miro/Stitch notes below conflict with §11 or with the semantic tokens in §1, §11 and the implemented tokens win.
+> **Current design state (owner-approved Dec 2026: design PR #17):** §11 records the implemented design decisions (brand tokens/guardrails, teal interaction accent, neutral hairlines, no gradients or green surfaces/shadows, compact blog cards and briefing panel, preserved CMS footer, responsive rules). Where older Miro/Stitch notes below conflict with §11 or with the semantic tokens in §1, §11 and the implemented tokens win.
 
 ## 1. Brand palette (final — Miro)
 
@@ -160,7 +160,7 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 - **Chips/Tags:** monospaced text inside a subtle capsule; lilac for category/identity chips, neutral capsule with teal text for verified/active states, neutral for informational notes; no amber.
 - **Cards:** no outer shadows; solid `--color-surface`; 1px neutral `--color-border-subtle` hairline (neutral `--color-border` on hover); title turns teal on hover; subtle horizontal rule under headers. Compact blog card (`.jd-card.jd-brief`): no accent bar; 64px square thumbnail beside content, muted mono date, 2-line title clamp, 1-line excerpt clamp, no footer divider, teal `Leer análisis →` footer. Article headers add a 1px rule under the metadata row.
 - **Hero / CTA:** solid `--color-surface` (CTA `--color-bg-subtle`), 1px neutral `--color-border-subtle` hairline, radius 8px; no gradients, no green surface fill, no outer shadow, no accent bar. Hero collapses to one column when it has no media; distinction comes from type scale, surface step and spacing. Eyebrows use the plain `.jd-eyebrow` 1px dash; section links are plain teal mono text, not pills.
-- **Footer:** minimalist; brand logo + 32px favicon mark left, footer navigation right, bottom row `©` + legal note, single-row top with bottom rule; wraps on mobile.
+- **Footer:** preserves the current CMS footer: 3-column grid with brand name + site tagline, `Explorar` CMS footer links, social/`Feeds` menu plus RSS/Search links, bottom row `© {year} {siteTitle} · JurisDATA` + legal note, and footer widget area (`WidgetArea name="footer"`); neutral 1px top border; single column on narrow screens.
 - **Topbar:** sticky; narrow screens show menu button + JURISDATA brand; respects safe-area insets.
 - **Data tables:** high density, zebra rows, horizontal dividers only.
 - **Terminal block:** recessed background, neutral 1px border, compact padding, JetBrains Mono text (logs, clauses, code); compact wrapping on mobile with no preformatted indentation overflow.
@@ -202,15 +202,16 @@ Stitch Silk Dark surface/action roles (M3 naming):
 
 ## 11. Implemented design decisions (owner-approved Dec 2026: design PR #17)
 
-Baseline backup branch: `home_backup` preserves the pre-change `design/handoff` state (`cb18d3f`). The information cleanup (navigation, removed home sections, footer link/content filtering, copy corrections, seed) lives on `home-cleanup` (PR #11, targeting `main`). This section records the design/style/branding iteration on `design/style-branding` (PR #17, stacked on PR #11): brand colors/guardrails, teal interaction accent on neutral hairlines (no accent bars or pill tints), no gradients or green surfaces/shadows, compact blog cards and briefing panel, minimalist footer with logo + favicon, iPhone responsiveness, and these docs.
+Baseline backup branch: `home_backup` preserves the pre-change `design/handoff` state (`cb18d3f`). The information cleanup (navigation, removed home sections, copy corrections, seed) lives on `home-cleanup` (PR #11, targeting `main`). This section records the design/style/branding iteration on `design/style-branding` (PR #17, stacked on PR #11): brand colors/guardrails, teal interaction accent on neutral hairlines (no accent bars or pill tints), no gradients or green surfaces/shadows, compact blog cards and briefing panel, preserved current footer, iPhone responsiveness, and these docs.
 
 ### 11.1 Shell and navigation design
 
 - **Layout:** left navigation remains the main navigation: collapsible sidebar to a thin icon rail on desktop (localStorage `jd:sidebar-collapsed`), drawer on narrow screens; sticky topbar; narrow phones show only the menu button + `JURISDATA` brand.
 - **Theme switch:** dark default; light/dark/system control uses a teal active icon with neutral recess in both modes.
 - **Accessibility:** `viewport-fit=cover` + safe-area insets; skip link; focus rings use `--color-focus`; drawer scroll lock, inert/focus trap/Escape; interactive targets ≥44px.
-- **Footer:** minimalist single-row layout: brand logo + 32px favicon mark left, footer navigation right, `©` + legal note bottom; neutral 1px top border; wraps on mobile.
-- **Favicon:** `public/favicon.svg` fallback `<link rel="icon" type="image/svg+xml" href="/favicon.svg">` when no CMS favicon is configured.
+- **Footer:** current 3-column layout preserved: brand lockup + site tagline from site settings, `Explorar` from the EmDash footer menu, social/`Feeds` menu (with RSS/Search links), `© {year} {siteTitle} · JurisDATA` + legal note, and `<WidgetArea name="footer" />`; neutral 1px top border; single column at ≤720px.
+- **Favicon:** native EmDash `EmDashHead` renders `<link rel="icon">` from CMS `siteSettings.favicon`; no static fallback asset in the repo.
+
 
 ### 11.2 Cards, typography and theme
 

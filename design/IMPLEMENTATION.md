@@ -4,7 +4,8 @@ This is the **authoritative execution brief** for the design agent implementing 
 
 The design sources remain in this branch. The branch now also contains current `main`, including **EmDash 1.8.0**, so implementation must target the 1.8 APIs and the existing Node/SQLite deployment.
 
-> **Post-handoff design iteration (Dec 2026: design PR #17):** The Miro/Stitch handoff below is the original design source. Current owner-approved design decisions supersede conflicting design notes: compact blog cards and briefing panel, minimalist footer design, brand color guardrails (teal interaction accent on neutral hairlines with no accent bars or pill tints, lilac identity only, no gradients or amber), and iPhone responsiveness. Information cleanup lives separately in PR #11 (`home-cleanup`). See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+> **Post-handoff design iteration (Dec 2026: design PR #17):** The Miro/Stitch handoff below is the original design source. Current owner-approved design decisions supersede conflicting design notes: compact blog cards and briefing panel, preserved CMS footer, brand color guardrails (teal interaction accent on neutral hairlines with no accent bars or pill tints, lilac identity only, no gradients or amber), and iPhone responsiveness. Information cleanup lives separately in PR #11 (`home-cleanup`). See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+
 
 
 ## 1. Mission
