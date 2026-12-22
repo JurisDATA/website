@@ -117,7 +117,7 @@ import { PortableText, Blocks } from "emdash/ui";
 ### D. Add content / demo content / edit copy
 
 - Content lives in EmDash collections; edit via `/_emdash/admin` for normal editorial changes. Seed content is for fresh DBs and deliberate live imports; never overwrite live rows with sample data accidentally.
-- To write or review blog posts and editorial articles (voice, tone, style, structure, lexicon, sources, legal rigor, and CTA), follow `Skills/redaccion-editorial-jurisdata/SKILL.md` before drafting or editing copy. It is an agent writing guide, not a product skill from the CMS `skills` collection.
+- Blog/editorial writing or review: follow `Skills/redaccion-editorial-jurisdata/SKILL.md` (agent writing guide, not a CMS product skill).
 - Current production demo import was **selective**: `pages` fixed `home` + 4 guide pages, 8 `skills`, 5 `news`, 4 `cinema_reviews`, 6 `faqs`, `skill_category` 9 terms, `sector` 6 terms, byline update, primary/footer menus, widget areas, and 4 settings values. Demo `posts` and demo `products` were deliberately **not** imported — live posts/products remain authoritative real content.
 - Seed content has no media references; keep `--skip-media` unless you have verified/upload local media. Never drop or overwrite `/opt/jurisdata/emdash/uploads` (354 files at last check).
 - Approved Spanish site copy is in `design/brand/DESIGN.md` / `seed/seed.json` (`home` hero copy: “Sabemos que no sabes preguntarle a la IA…”, CTAs `VER SKILLS DE COMPLIANCE` → `/skills`, `CONOCE NUESTRA MISIÓN` → `/about`). If the home hero falls back to a plain page header, check whether `pages` entry `home` exists and its `layout` hero block is published; on a fresh DB run the seed, on production use the selective import/backup procedure.
