@@ -206,10 +206,10 @@ Baseline backup branch: `home_backup` preserves the pre-change `design/handoff` 
 
 ### 11.1 Shell and navigation design
 
-- **Layout:** left navigation remains the main navigation: collapsible sidebar to a thin icon rail on desktop (localStorage `jd:sidebar-collapsed`), drawer on narrow screens; sticky topbar; narrow phones show only the menu button + `JURISDATA` brand.
+- **Layout:** left navigation remains the main navigation: collapsible sidebar to a thin compact-label rail on desktop (localStorage `jd:sidebar-collapsed`), drawer on narrow screens; sticky topbar; narrow phones show only the menu button + `JURISDATA` brand.
 - **Theme switch:** dark default; light/dark/system control uses a teal active icon with neutral recess in both modes.
 - **Accessibility:** `viewport-fit=cover` + safe-area insets; skip link; focus rings use `--color-focus`; drawer scroll lock, inert/focus trap/Escape; interactive targets ≥44px.
-- **Footer:** current 3-column layout preserved: brand lockup + site tagline from site settings, `Explorar` from the EmDash footer menu, social/`Feeds` menu (with RSS/Search links), `© {year} {siteTitle} · JurisDATA` + legal note, and `<WidgetArea name="footer" />`; neutral 1px top border; single column at ≤720px.
+- **Footer:** current 3-column layout preserved on every route (no page opt-out): brand lockup + site tagline from site settings, `Explorar` from the EmDash footer menu, social/`Feeds` menu (with RSS/Search links), `© {year} {siteTitle} · JurisDATA` + legal note, and `<WidgetArea name="footer" />`; neutral 1px top border; single column at ≤720px.
 - **Favicon:** native EmDash `EmDashHead` renders `<link rel="icon">` from CMS `siteSettings.favicon`; no static fallback asset in the repo.
 
 

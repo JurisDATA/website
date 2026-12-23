@@ -277,7 +277,6 @@ html[data-sidebar="collapsed"] .jd-shell {
 }
 
 [data-sidebar="collapsed"] .jd-brand-text,
-[data-sidebar="collapsed"] .jd-sidebar-label,
 [data-sidebar="collapsed"] .jd-sidebar-section-label {
 	position: absolute;
 	width: 1px;
@@ -399,13 +398,18 @@ html[data-sidebar="collapsed"] .jd-shell {
 	text-underline-offset: 6px;
 }
 
-.jd-nav-link svg {
-	flex: 0 0 auto;
-}
-
 [data-sidebar="collapsed"] .jd-nav-link {
 	justify-content: center;
 	padding: 10px 6px;
+	text-align: center;
+}
+
+[data-sidebar="collapsed"] .jd-sidebar-label {
+	max-width: 100%;
+	font-size: 10px;
+	line-height: 1.25;
+	letter-spacing: 0;
+	overflow-wrap: anywhere;
 }
 
 .jd-sidebar-footer {
@@ -716,7 +720,6 @@ html[data-sidebar="collapsed"] .jd-shell {
 	}
 
 	[data-sidebar="collapsed"] .jd-brand-text,
-	[data-sidebar="collapsed"] .jd-sidebar-label,
 	[data-sidebar="collapsed"] .jd-sidebar-section-label {
 		position: static;
 		width: auto;

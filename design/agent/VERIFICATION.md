@@ -82,11 +82,11 @@ Record the result per route in the PR; do not replace this with a single “all 
 - [ ] Light, dark, and system choices work and persist as intended.
 - [ ] Switching themes never exposes private data; authorization is server-side.
 - [ ] Sidebar expanded and collapsed states are keyboard operable.
-- [ ] Collapsed navigation remains a thin icon rail with accessible names; it does not disappear.
+- [ ] Collapsed navigation remains a thin rail with compact CMS labels and accessible names; it does not disappear.
 - [ ] All primary destinations remain reachable at mobile widths.
 - [ ] The horizontal logo comes from approved site settings/media and has suitable alt text.
 - [ ] Primary/footer/social menus come from EmDash menus; no real destination is `href="#"`.
-- [ ] Footer contains the approved links; Legaton has no footer menu.
+- [ ] Footer contains the approved links and renders on every route, including Legaton.
 - [ ] Existing EmDash search, admin link, preview/edit hooks, and body/head contributions still work.
 - [ ] A skip link and visible focus indicators are present.
 - [ ] `/category/[slug]`, `/tag/[slug]`, `/pages/[slug]`, `/search`, `/404`, and `/rss.xml` do not regress.

@@ -9,7 +9,7 @@ import {
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
-import { isActivePath, navIconFor } from "../utils/nav";
+import { isActivePath } from "../utils/nav";
 import Icon from "../components/ui/Icon.astro";
 import LegalWireTicker from "../components/legal-wire/LegalWireTicker.astro";
 import { getLegalWireConfig } from "../lib/legal-wire/config";
@@ -31,8 +31,6 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
-	/** Hide the footer menu on routes that opt out (Legaton). */
-	footerMenu?: boolean;
 	/** Page-level language override; Spanish is the site default. */
 	lang?: string;
 }
@@ -49,7 +47,6 @@ const {
 	modifiedTime,
 	author,
 	content,
-	footerMenu = true,
 	lang = "es",
 } = Astro.props;
 
@@ -68,29 +65,6 @@ const [
 	getLegalWireSnapshot().catch(() => offlineLegalWireSnapshot()),
 ]);
 const legalWireSnapshot = toPublicLegalWireSnapshot(legalWireSnapshotRaw);
-
-const normalizeMenuPath = (url: string) => {
-	const path = (url || "").split(/[?#]/)[0] || "/";
-	return path.length > 1 ? path.replace(/\/+$/, "") : path;
-};
-
-// Hidden from navigation for now even when the CMS menu still lists them.
-const HIDDEN_NAV_PATHS = new Set([
-	"/legaton",
-	"/skills",
-	"/monitoring",
-	"/cine",
-	"/marketplace",
-]);
-const primaryMenuItems = (menu?.items ?? [])
-	.filter((item) => !HIDDEN_NAV_PATHS.has(normalizeMenuPath(item.url)))
-	.map((item) => {
-		const path = normalizeMenuPath(item.url);
-		if (path === "/posts" || item.label.trim().toLowerCase() === "intelligence") {
-			return { ...item, label: "Blogs" };
-		}
-		return item;
-	});
 
 const fullTitle = title.includes(siteTitle) ? title : `${title} · ${siteTitle}`;
 
@@ -210,7 +184,7 @@ const year = new Date().getFullYear();
 				<nav class="jd-nav" aria-label="Principal">
 					<span class="jd-sidebar-section-label">Navegación</span>
 					{
-						primaryMenuItems.map((item) => {
+						(menu?.items ?? []).map((item) => {
 							const href = sanitizeHref(item.url);
 							const active = isActivePath(currentPath, item.url);
 							return (
@@ -221,7 +195,6 @@ const year = new Date().getFullYear();
 									target={item.target || undefined}
 									rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
 								>
-									<Icon name={navIconFor(item.url, item.label)} size={18} />
 									<span class="jd-sidebar-label">{item.label}</span>
 								</a>
 							);
@@ -313,71 +286,68 @@ const year = new Date().getFullYear();
 					)
 				}
 
-				{
-					footerMenu && (
-						<footer class="jd-footer">
-							<div class="jd-footer-inner">
-								<div class="jd-footer-grid">
-									<div>
-										<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
-										<p class="jd-footer-tagline">{siteTagline}</p>
-									</div>
-									<div>
-										<h2 class="jd-footer-heading">Explorar</h2>
-										<ul class="jd-footer-links">
-											{(footerMenuData?.items ?? []).map((item) => (
-												<li>
-													<a
-														href={sanitizeHref(item.url)}
-														target={item.target || undefined}
-														rel={
-															item.target === "_blank"
-																? "noopener noreferrer"
-																: undefined
-														}
-													>
-														{item.label}
-													</a>
-												</li>
-											))}
-										</ul>
-									</div>
-									<div>
-										<h2 class="jd-footer-heading">
-											{(socialMenu?.items?.length ?? 0) > 0 ? "Conecta" : "Feeds"}
-										</h2>
-										<ul class="jd-footer-links">
-											{(socialMenu?.items ?? []).map((item) => (
-												<li>
-													<a
-														href={sanitizeHref(item.url)}
-														target={item.target || undefined}
-														rel={
-															item.target === "_blank"
-																? "noopener noreferrer"
-																: undefined
-														}
-													>
-														{item.label}
-													</a>
-												</li>
-											))}
-											<li><a href="/rss.xml">RSS</a></li>
-											<li><a href="/search">Buscar</a></li>
-										</ul>
-									</div>
-								</div>
-								<div class="jd-footer-bottom">
-									<span>© {year} {siteTitle} · JurisDATA</span>
-									<span>Información legal técnica · No es asesoría jurídica</span>
-								</div>
-								<div class="jd-footer-widgets">
-									<WidgetArea name="footer" />
-								</div>
+				<footer class="jd-footer">
+					<div class="jd-footer-inner">
+						<div class="jd-footer-grid">
+							<div>
+								<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
+								<p class="jd-footer-tagline">{siteTagline}</p>
 							</div>
-						</footer>
-					)
-				}
+							<div>
+								<h2 class="jd-footer-heading">Explorar</h2>
+								<ul class="jd-footer-links">
+									{(footerMenuData?.items ?? []).map((item) => (
+										<li>
+											<a
+												href={sanitizeHref(item.url)}
+												target={item.target || undefined}
+												rel={
+													item.target === "_blank"
+														? "noopener noreferrer"
+														: undefined
+												}
+											>
+												{item.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+							<div>
+								<h2 class="jd-footer-heading">
+									{(socialMenu?.items?.length ?? 0) > 0 ? "Conecta" : "Feeds"}
+								</h2>
+								<ul class="jd-footer-links">
+									{(socialMenu?.items ?? []).map((item) => (
+										<li>
+											<a
+												href={sanitizeHref(item.url)}
+												target={item.target || undefined}
+												rel={
+													item.target === "_blank"
+														? "noopener noreferrer"
+														: undefined
+												}
+											>
+												{item.label}
+											</a>
+										</li>
+									))}
+									<li><a href="/rss.xml">RSS</a></li>
+									<li><a href="/search">Buscar</a></li>
+								</ul>
+							</div>
+						</div>
+						<div class="jd-footer-bottom">
+							<span>© {year} {siteTitle} · JurisDATA</span>
+							<span>Información legal técnica · No es asesoría jurídica</span>
+						</div>
+						<div class="jd-footer-widgets">
+							<WidgetArea name="footer" />
+						</div>
+					</div>
+				</footer>
+
 			</div>
 		</div>
 

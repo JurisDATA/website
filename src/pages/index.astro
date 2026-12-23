@@ -26,37 +26,7 @@ const siteIdentity = resolveBlogSiteIdentity(settings);
 const blocks = home && Array.isArray(home.data.layout) ? home.data.layout : [];
 const heroBlocks = blocks.filter((block) => block._type === "hero");
 
-// The final CTA on home is the newsletter invitation. Override the CMS/DB copy
-// so deployed sites with older block content still show the current newsletter CTA.
-const newsletterCta = {
-	heading: "Recibe el brief legal para legal engineers",
-	body: [
-		{
-			_type: "block",
-			style: "normal",
-			children: [
-				{
-					_type: "span",
-					text: "Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido.",
-				},
-			],
-			_key: "home-cta-body",
-		},
-	],
-	link_label: "Suscribirme al boletín",
-	link_url: "mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn",
-};
-
-const tailBlocks = blocks
-	.filter((block) => block._type !== "hero")
-	.map((block) =>
-		block._type === "cta"
-			? {
-					...block,
-					...newsletterCta,
-				}
-			: block,
-	);
+const tailBlocks = blocks.filter((block) => block._type !== "hero");
 ---
 
 <Base

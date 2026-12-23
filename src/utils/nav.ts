@@ -17,32 +17,6 @@ export function isActivePath(currentPath: string, href: string): boolean {
 	return path === target || path.startsWith(`${target}/`);
 }
 
-export function navIconFor(href: string, label = ""): string {
-	const key = `${href} ${label}`.toLowerCase();
-	const rules: Array<[RegExp, string]> = [
-		[/^\/$|\bhome\b|\binicio\b/, "home"],
-		[/legaton/, "chat"],
-		[/marketplace|tienda/, "store"],
-		[/\/skills|\bskills\b|\bhabilidades\b/, "sparkles"],
-		[/monitoring|monitoreo/, "activity"],
-		[/\/cine|\bcine\b/, "film"],
-		[/\/posts|\bintelligence\b|\binteligencia\b|\bblog\b/, "newspaper"],
-		[/guides|\bguías\b|\bguias\b/, "book"],
-		[/api-docs|\bapi\b/, "terminal"],
-		[/faq|\bpreguntas\b/, "help"],
-		[/terms|términos/, "scale"],
-		[/privacy|privacidad/, "lock"],
-		[/transparency|transparencia/, "eye"],
-		[/\babout\b|nosotros/, "info"],
-		[/\/fun\b|snake/, "gamepad"],
-		[/category|categories|categor/, "layers"],
-	];
-	for (const [pattern, icon] of rules) {
-		if (pattern.test(key)) return icon;
-	}
-	return "chevron-right";
-}
-
 const ES_MONTHS = [
 	"enero",
 	"febrero",
