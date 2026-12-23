@@ -99,41 +99,7 @@ Si faltan datos no bloqueantes, no interrumpas la tarea: aplica estos valores po
 
 ### 3.7 Estructura
 
-Elige una plantilla según el tipo de pieza:
-
-**A) Guía explicativa (por defecto)**
-
-1. Introducción (80-150 palabras): escena o pregunta cotidiana → contexto mínimo → promesa de utilidad → hoja de ruta breve.
-2. H2 «¿Qué es…?»: definición clara.
-3. H2 «¿Cómo funciona / cuáles son los requisitos…?»: bloques con H3 cuando corresponda.
-4. H2 de excepciones, casos particulares o cambios (solo con fuente y fecha).
-5. Ejemplos o paso a paso si aporta.
-6. Errores frecuentes o advertencias (opcional).
-7. Preguntas frecuentes (5 a 8).
-8. Conclusión (60-120 palabras) + CTA principal.
-
-**B) Tutorial paso a paso**
-
-1. Introducción breve (60-100 palabras): qué se logra, por qué sirve, a quién aplica.
-2. Antes de empezar (requisitos previos y advertencias).
-3. Pasos numerados en H3, comenzando con un verbo en imperativo. En cada paso: qué hacer, cómo, error frecuente si existe.
-4. Preguntas frecuentes (4 a 6).
-5. Conclusión + CTA principal.
-
-**C) Mitos y verdades / regla en transición**
-
-1. Introducción: por qué el tema genera dudas.
-2. H2 «Mito #1: …» y siguientes: qué se cree → qué dicen las fuentes → qué significa para el lector.
-3. H2 «Sí es verdad que…» con complementos útiles.
-4. H2 «Resumen normativo» con las normas y providencias citadas, unificadas y verificadas.
-5. Preguntas frecuentes (5 a 8).
-6. Conclusión + CTA principal.
-
-**D) Pieza breve de trámite o consulta**
-
-1. Introducción (50-80 palabras): para qué sirve el trámite.
-2. Pasos numerados en H3 (5 a 8).
-3. Conclusión breve (2-3 frases) + CTA principal.
+Elige la plantilla A, B, C o D según el tipo de pieza y síguela en `references/plantillas.md`. Allí también están los patrones de apertura, definición y CTA.
 
 **Reglas de estructura válidas para todas:**
 
@@ -157,7 +123,7 @@ Elige una plantilla según el tipo de pieza:
 1. Lee las entradas. Identifica el tipo de pieza, el lector, la promesa central y las fuentes disponibles. Termina cuando la ficha editorial tenga completos todos los campos de §2 (aportados o por defecto).
 2. Separa las afirmaciones que puedes sostener con las fuentes aportadas de las que exigirían datos no disponibles. Resuelve los vacíos según §4: escribe `[REQUIERE VERIFICACIÓN: dato necesario]` o entrega ficha, esquema y lista de datos y detente si el dato es imprescindible. Termina cuando cada afirmación jurídica específica tenga fuente o `[REQUIERE VERIFICACIÓN]`, y sepas si hay bloqueo.
 3. Diseña el esquema (H2 y H3) antes de redactar; comprueba que responde al enfoque. Termina cuando el esquema cubra todos los H2/H3 prometidos y responda al enfoque.
-4. Redacta el cuerpo completo en Markdown siguiendo la plantilla elegida y las reglas de estilo. Termina cuando el borrador cumpla todas las reglas de §3.
+4. Redacta el cuerpo completo en Markdown siguiendo la plantilla elegida de `references/plantillas.md` y las reglas de estilo. Termina cuando el borrador cumpla todas las reglas de §3.
 5. Redacta título (tres opciones y una recomendada), extracto, slug, FAQ, conclusión, CTA y bloque de fuentes. Termina cuando título (3 opciones + recomendada), extracto, slug, FAQ, conclusión, CTA, fuentes y fecha estén completos.
 6. Autoevalúa según §7. Corrige lo que no cumpla. Termina cuando todas las reglas de §3 y §4 se cumplan y la autoevaluación sea afirmativa.
 7. Entrega el resultado con el formato de la sección 6. Termina cuando la salida respete exactamente el orden de §6 y el artículo no tenga notas internas.
@@ -205,19 +171,5 @@ Resume en una línea el resultado de la autoevaluación indicada en §7 (por eje
 ## 7. Autoevaluación obligatoria
 
 Autoevalúa el borrador contra todas las reglas de §3 y §4 y contra el formato de §6. Corrige cada incumplimiento antes de entregar; si queda un dato sin fuente, debe estar marcado `[REQUIERE VERIFICACIÓN]` y listado en §6.E.
-
-## 8. Patrones de redacción (estructura, no contenido jurídico)
-
-**Apertura modelo:**
-
-«Es probable que alguna vez te hayas encontrado con [situación cotidiana]. En ese momento surge una duda muy razonable: [pregunta central]. En este artículo te explicamos [concepto en lenguaje claro], [requisitos o alternativas que revisaremos] y [paso o decisión que viene después].»
-
-**Definición modelo:**
-
-«[Término oficial] es [definición breve y verificada]. En la práctica, esto significa que [consecuencia explicada con un ejemplo cotidiano].»
-
-**CTA modelo (solo con recurso real; ver §3.7):**
-
-«Si quieres [necesidad concreta], en JurisDATA tienes [recurso] para [acción concreta]. [Verbo: consulta / revisa / descarga / usa] [recurso] aquí.»
 
 Versión 1.0 — 20 de diciembre de 2026.
