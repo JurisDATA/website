@@ -122,9 +122,19 @@ import { PortableText, Blocks } from "emdash/ui";
 - Seed content has no media references; keep `--skip-media` unless you have verified/upload local media. Never drop or overwrite `/opt/jurisdata/emdash/uploads` (354 files at last check).
 - Approved Spanish site copy is in `design/brand/DESIGN.md` / `seed/seed.json` (`home` hero copy: “Sabemos que no sabes preguntarle a la IA…”, CTAs `VER SKILLS DE COMPLIANCE` → `/skills`, `CONOCE NUESTRA MISIÓN` → `/about`). If the home hero falls back to a plain page header, check whether `pages` entry `home` exists and its `layout` hero block is published; on a fresh DB run the seed, on production use the selective import/backup procedure.
 
+### E. Issue-first workflow and PRs
+
+- Check for an existing issue before starting work. If the owner has not created one, create a proposed issue with `.github/ISSUE_TEMPLATE/implementation-task.md`.
+- New issues enter the Website project **Backlog** until work starts; the project's built-in automation moves an issue to **In progress** when a PR links it. If work starts before a PR exists, update the Status field manually when possible, unless the owner directs otherwise.
+- Implementation may start once the issue exists, but do not open or request a PR until the owner reviews and approves the issue. Agents must not self-approve or treat silence as approval.
+- Open every PR against the approved issue and put `Closes #<issue>` in the PR body (`.github/PULL_REQUEST_TEMPLATE.md`). The `Require linked issue` CI check fails PRs without a linked issue.
+- If the owner changes scope during implementation, update the issue before opening the PR.
+
 ## 6. Production operations (`hetz1`)
 
 **Scope:** production is `root@hetz1` → `/opt/jurisdata`; frontend container `jurisdata-emdash-1` (compose service `emdash`) behind nginx. Do not touch nginx/mariadb/wordpress/DNS/secrets unless the user explicitly asks. Disk `/` is tight (~1.3 GB free; 97% used after deploy; Docker build cache ~4–5 GB reclaimable). Avoid repeated full image builds; clean staging artifacts and untag unused test images when done. Do not delete other projects' images/volumes.
+
+**CI code deploy:** `.github/workflows/ci-hetz1.yml` runs a GitHub-hosted deploy job on every push to `main` (setup and security model: `docs/ci-deploy.md`). The job joins Tailscale and SSHes as non-root `jurisdata-deploy` to the root-owned `/usr/local/sbin/jurisdata-deploy` wrapper, which accepts only a SHA equal to current public `origin/main` and runs `scripts/deploy-hetz1.sh`. No self-hosted runner is used. The script performs the code-only backup/sync/build/cutover/verification sequence below, skips rebuild/restart when runtime files are unchanged, preserves `uploads/`, data volume, and `.env*`, auto-rolls back post-cutover failures, and never applies seed/schema/content/migration writes—those remain on this manual runbook with explicit owner approval.
 
 **Current state as of Dec 2026 deployment (verify with commands before relying on counts):**
 - **One source of truth:** `main` contains the design implementation (`design/handoff`, PR #8), live-data compatibility (`84ee081a6f`), the private daily brief (`d7eaa59`, `8256baa`), and the repo skills/docs (`13affc9` plus follow-up docs). Merge commit `3d8a7e6` unified these on `main`; production source `/opt/jurisdata/emdash` is synchronized to `main` (preserving `uploads/`). Work on short-lived branches, merge into `main`, then deploy from `main`; do not recreate a separate production overlay.

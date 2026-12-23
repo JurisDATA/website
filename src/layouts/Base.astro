@@ -12,6 +12,10 @@ import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { isActivePath, navIconFor } from "../utils/nav";
 import Icon from "../components/ui/Icon.astro";
+import LegalWireTicker from "../components/legal-wire/LegalWireTicker.astro";
+import { getLegalWireConfig } from "../lib/legal-wire/config";
+import { offlineLegalWireSnapshot, toPublicLegalWireSnapshot } from "../lib/legal-wire/service";
+import { getLegalWireSnapshot } from "../lib/legal-wire/runtime.server";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -50,13 +54,21 @@ const {
 	lang = "es",
 } = Astro.props;
 
-const [{ siteTitle, siteTagline, siteLogo }, menu, footerMenuData, socialMenu] =
-	await Promise.all([
-		getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
-		getMenu("primary"),
-		getMenu("footer"),
-		getMenu("social"),
-	]);
+const legalWireConfig = getLegalWireConfig();
+const [
+	{ siteTitle, siteTagline, siteLogo },
+	menu,
+	footerMenuData,
+	socialMenu,
+	legalWireSnapshotRaw,
+] = await Promise.all([
+	getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
+	getMenu("primary"),
+	getMenu("footer"),
+	getMenu("social"),
+	getLegalWireSnapshot().catch(() => offlineLegalWireSnapshot()),
+]);
+const legalWireSnapshot = toPublicLegalWireSnapshot(legalWireSnapshotRaw);
 
 const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
 
@@ -137,7 +149,11 @@ const searchCollections = [
 	<body>
 		<EmDashBodyStart page={pageCtx} />
 		<a class="jd-skip-link" href="#main-content">Saltar al contenido principal</a>
-		<div class="jd-shell" id="jd-shell">
+		<div
+			class="jd-shell"
+			id="jd-shell"
+			data-ticker-position={legalWireConfig.tickerPosition}
+		>
 			<div class="jd-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
 			<aside class="jd-sidebar" id="jd-sidebar" aria-label="Navegación principal">
 				<div class="jd-sidebar-head">
@@ -275,9 +291,35 @@ const searchCollections = [
 					</div>
 				</header>
 
+				{
+					legalWireConfig.tickerPosition === "top" && (
+						<LegalWireTicker
+							snapshot={legalWireSnapshot}
+							previewCount={legalWireConfig.previewCount}
+							refreshIntervalMs={legalWireConfig.refreshIntervalMs}
+							freshnessThresholdMs={legalWireConfig.freshnessThresholdMs}
+							source={legalWireConfig.source}
+							position="top"
+						/>
+					)
+				}
+
 				<main class="jd-main" id="main-content" tabindex="-1">
 					<slot />
 				</main>
+
+				{
+					legalWireConfig.tickerPosition === "bottom" && (
+						<LegalWireTicker
+							snapshot={legalWireSnapshot}
+							previewCount={legalWireConfig.previewCount}
+							refreshIntervalMs={legalWireConfig.refreshIntervalMs}
+							freshnessThresholdMs={legalWireConfig.freshnessThresholdMs}
+							source={legalWireConfig.source}
+							position="bottom"
+						/>
+					)
+				}
 
 				{
 					footerMenu && (

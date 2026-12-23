@@ -36,6 +36,82 @@ python3 daily-brief/build.py daily-brief/data-2026-12-19.json 2026-12-19 daily-b
 2. Run `build.py` with that date and language.
 3. Publish as above.
 
+## Ticker and live feed source API
+
+`src/lib/daily-brief-source.server.ts` exposes a typed, server-only interface for Astro frontmatter and server routes. It follows the site's SSR rule: no browser-side page-data fetching, and this interface does not add a public JSON endpoint.
+
+- `getTicker(query)` returns headline metadata for the bar.
+- `getFeed(query)` returns feed items plus `briefDate`, `language`, `generatedAt`, and `totalItems`.
+- `listDates(query)` lists eligible archive dates.
+- Every method returns `{ status: "ok", data }`, `{ status: "denied" }`, or `{ status: "not_found" }`. Consumers must handle all three states.
+- `date`, `section`, and `limit` are optional query filters. Limits are positive integers capped at 100.
+
+Import `dailyBriefSource` from `src/lib/daily-brief-source.server.ts` in Astro frontmatter or a server route, then handle the result before rendering:
+
+```ts
+const ticker = dailyBriefSource.getTicker({ audience: "public", limit: 10 });
+const privateFeed = dailyBriefSource.getFeed({
+	audience: "private",
+	user: Astro.locals.user,
+	limit: 50,
+});
+```
+
+### Public approval
+
+Public projections are default-include for Legal Wire: every item is available
+using its approved headline metadata (title, dates, section, source name,
+source URL, and language). Optional fields in the JSON let an author opt out or
+add a public summary:
+
+```json
+{
+  "visibility": "private",
+  "publicSummary": "Optional summary explicitly approved for public display."
+}
+```
+
+- Omit `visibility` (or set `visibility: "public"`) to include the item's headline metadata.
+- Set `visibility: "private"` to exclude that item from public projections.
+- `publicSummary` is opt-in; the source `body` is never reused as a public summary.
+- Full `body`, `tags`, and `where` values are never included in public feed items.
+- Public date lookups return `not_found` when all items on a date are explicitly private.
+- `build.py` validates these optional metadata fields and renders the Legal Wire checkbox; the source API consumes them.
+
+### Legal Wire selection checkboxes
+
+The generated private `/daily-brief` page renders one checkbox per item
+(“Usar en la barra Legal Wire” / “Use in the Legal Wire bar”):
+
+- All items are checked by default. Unchecking saves an override and removes
+  the item from the Legal Wire ticker/feed on its next refresh; re-checking
+  restores it.
+- Explicit `visibility: "private"` items render unchecked and disabled as a
+  hard opt-out.
+- The checkbox UI is rendered by `build.py` from `template.html`; rebuild the
+  archive artifact with:
+  `python3 daily-brief/build.py daily-brief/data-YYYY-MM-DD.json YYYY-MM-DD daily-brief/archive --idioma es`
+- Toggles use the private allowlisted endpoint `/api/daily-brief/flags`
+  (`GET ?date=YYYY-MM-DD`, `POST { date, itemId, enabled }`). Anonymous and
+  non-allowlisted requests get the same plain 404 as `/daily-brief`.
+- Overrides are stored in `<cwd>/data/legal-wire-flags.json` (production:
+  `/app/data/legal-wire-flags.json` on the persistent data volume); no
+  database or CMS schema change is required. Missing/corrupt files fall back to
+  default-all.
+- The Daily Brief HTML CSP includes `connect-src 'self'` for this private
+  checkbox flow.
+
+### Private projection
+
+Use `audience: "private"` and pass `user: Astro.locals.user`. The server adapter applies the existing `canViewDailyBrief` allowlist and returns `denied` for everyone else. Private feed items include the full `body`, `tags`, and optional `where` values.
+
+### Runtime, freshness, and tests
+
+- The server adapter bundles `daily-brief/data-*.json` with `import.meta.glob`, matching the existing artifact pattern. Rebuild and redeploy after JSON changes; the production runtime does not read the repo filesystem.
+- Never import `daily-brief-source.server.ts` from browser code because the bundle contains private source documents.
+- Use `briefDate` and `generatedAt` to assess freshness. A Daily Brief is not real-time and must not be labeled `Live` merely because data exists.
+- Run `npm run test:daily-brief`. The tests cover public and private projections, access denial, date selection, sorting, limits, unsafe URLs, and every real `daily-brief/data-*.json` document.
+
 ## Security notes
 
 - Routes return the same plain `404 Not Found` for anonymous visitors, unknown dates and authenticated users outside the allowlist.

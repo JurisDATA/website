@@ -1,0 +1,113 @@
+name: CI / Deploy Hetz1
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-hetz1-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Test & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.23.4"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build site
+        run: npm run build
+
+  linked-issue:
+    name: Require linked issue
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check linked issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          count=$(gh pr view "$PR_NUMBER" --repo "$REPO" --json closingIssuesReferences --jq '.closingIssuesReferences | length')
+          if [ "$count" -eq 0 ]; then
+            echo "::error::PR must link an issue with Closes/Fixes/Resolves #N."
+            exit 1
+          fi
+          echo "PR links $count issue(s)."
+
+  deploy:
+    name: Deploy to Hetz1
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://jurisdata.me
+    env:
+      HETZ1_TAILSCALE_HOST: ${{ vars.HETZ1_TAILSCALE_HOST || 'hetz1' }}
+    steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TAILSCALE_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TAILSCALE_OAUTH_CLIENT_SECRET }}
+          tags: tag:github-actions
+          version: "1.104.5"
+          ping: ${{ vars.HETZ1_TAILSCALE_HOST || 'hetz1' }}
+
+      - name: Configure restricted SSH access
+        env:
+          HETZ1_SSH_PRIVATE_KEY: ${{ secrets.HETZ1_SSH_PRIVATE_KEY }}
+          HETZ1_SSH_KNOWN_HOSTS: ${{ secrets.HETZ1_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$HETZ1_SSH_PRIVATE_KEY" > "$HOME/.ssh/hetz1_deploy"
+          chmod 600 "$HOME/.ssh/hetz1_deploy"
+          printf '%s\n' "$HETZ1_SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          cat > "$HOME/.ssh/config" <<EOF
+          Host hetz1-deploy
+            HostName $HETZ1_TAILSCALE_HOST
+            HostKeyAlias $HETZ1_TAILSCALE_HOST
+            User jurisdata-deploy
+            IdentityFile $HOME/.ssh/hetz1_deploy
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile $HOME/.ssh/known_hosts
+            BatchMode yes
+            ConnectTimeout 20
+          EOF
+          chmod 600 "$HOME/.ssh/config"
+
+      - name: Deploy main commit on Hetz1
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: ssh hetz1-deploy "sudo -n /usr/local/sbin/jurisdata-deploy $EXPECTED_COMMIT"

@@ -50,7 +50,18 @@ export function dailyBriefHtmlResponse(html: string): Response {
 			...PRIVATE_HEADERS,
 			"Content-Type": "text/html; charset=utf-8",
 			"Content-Security-Policy":
-				"default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+				"default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+		},
+	});
+}
+
+/** Private, non-cacheable JSON response for an allowlisted Daily Brief user. */
+export function dailyBriefPrivateJsonResponse(data: unknown, status = 200): Response {
+	return new Response(JSON.stringify(data), {
+		status,
+		headers: {
+			...PRIVATE_HEADERS,
+			"Content-Type": "application/json; charset=utf-8",
 		},
 	});
 }

@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/ui/Breadcrumbs.astro";
+import LegalWireFeed from "../components/legal-wire/LegalWireFeed.astro";
+import { getLegalWireConfig } from "../lib/legal-wire/config";
+import { offlineLegalWireSnapshot, toPublicLegalWireSnapshot } from "../lib/legal-wire/service";
+import { getLegalWireSnapshot } from "../lib/legal-wire/runtime.server";
+
+const config = getLegalWireConfig();
+const snapshot = toPublicLegalWireSnapshot(
+	await getLegalWireSnapshot().catch(() => offlineLegalWireSnapshot()),
+);
+const canonical = new URL("/legal-wire", Astro.url.origin).href;
+---
+
+<Base
+	title="Legal Wire"
+	description="Public Legal Wire feed with the latest headlines, relative freshness, and a Legal Engineer newsletter signup."
+	canonical={canonical}
+	type="website"
+>
+	<Breadcrumbs
+		items={[
+			{ label: "Inicio", href: "/" },
+			{ label: "Legal Wire" },
+		]}
+	/>
+
+	<header class="jd-page-header">
+		<p class="jd-eyebrow">LEGAL WIRE // FEED PÚBLICO</p>
+		<h1 class="jd-page-title">Legal Wire</h1>
+		<p class="jd-page-desc">
+			Public headlines from Legal Wire, newest first. No account is required.
+		</p>
+	</header>
+
+	<LegalWireFeed
+		snapshot={snapshot}
+		previewCount={config.previewCount}
+		refreshIntervalMs={config.refreshIntervalMs}
+		freshnessThresholdMs={config.freshnessThresholdMs}
+		newsletterUrl={config.newsletterUrl}
+		source={config.source}
+	/>
+</Base>
