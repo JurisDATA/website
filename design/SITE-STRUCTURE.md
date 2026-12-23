@@ -3,6 +3,8 @@
 Source: Miro board [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/), diagram **"Mapa del sitio"** (`x≈4537–5657, y≈-2934…-1655`) plus the final page columns and the Stitch session notes.
 
 > Miro node **TYCO = T&C (Terms & Conditions)**, confirmed. **About** is in the Miro sitemap but has no final Miro mockup; its design comes from the last Stitch About draft (`About — Neural Command Center (Enhanced)`).
+>
+> **Status:** this page records the original Miro handoff plan. Current owner-approved design decisions (design PR #17, Dec 2026) are in §3.1 and `brand/DESIGN.md` §11; where the older handoff notes conflict with §3.1, the design state wins.
 
 ## 1. Sitemap graph (Miro connectors)
 
@@ -60,7 +62,7 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 | Section / Miro node | Final page label in Miro | Page doc (`design/pages/`) | Notes |
 |---|---|---|---|
 | Home Privacy (root) | Home (center cluster) | [`home/`](pages/home/) | Dashboard-style home; 15 fix notes |
-| Legaton | Legaton | [`legaton/`](pages/legaton/) | AI agent command page; light mode variant + no footer menu |
+| Legaton | Legaton | [`legaton/`](pages/legaton/) | AI agent command page; light mode variant; shared CMS footer |
 | Skills | Skills (agrupadas en categorías) | [`skills/`](pages/skills/) | Skills grouped by domain/category |
 | Hub de categorías → Skills de la categoría | Página de la categoría con las skills que tiene y su detalle | [`categoria-skill/`](pages/categoria-skill/) | Category page with skills + detail; links to API Docs, FAQs, Guides |
 | Cine | Cine | [`cine/`](pages/cine/) | Cinema section |
@@ -87,11 +89,25 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 
 ## 3. Global layout and navigation rules
 
-From Miro comments and Stitch session prompts:
+### 3.1 Implemented design state (owner-approved Dec 2026: design PR #17)
+
+- **Shell:** left navigation remains the main navigation: collapsible sidebar to a thin compact-label rail on desktop and drawer on narrow screens; sticky topbar; phones show only the menu button + `JURISDATA` brand; `viewport-fit=cover` + safe-area insets.
+- **Theme and color:** dark mode default (dark blue `#1c1b40`), light mode for public info. Teal-green is the interaction and state accent only (links, primary/secondary buttons, focus rings, eyebrows + 1px dash, active nav text + 2px underline, terminal prompts, live dots); teal never forms a container edge, accent bar, pill border or pill fill. Containers use neutral 1px hairlines and surface steps. Lilac is brand identity only in dark (logo details, selection, `--jd-glow`, category chips, risk-medium); never a filled button background. No amber/orange; warning/caution uses lilac; delayed status is a danger outline. Light danger uses brand purple `#4a3585` (no non-brand red), dark danger `#ff9a9a`. No gradients, no green surface fills/shadows/glows; hero/cards use `--color-surface`, CTA uses `--color-bg-subtle`; purple `--jd-glow` only.
+- **Footer:** current 3-column layout preserved on every route (no page opt-out): brand lockup + site tagline, `Explorar` CMS footer links, social/`Feeds` links (with RSS/Search), `© {year} {siteTitle} · JurisDATA` + legal note, and footer `WidgetArea`; neutral 1px top border; single column at ≤720px.
+- **Favicon:** native EmDash `<EmDashHead>` renders the favicon from CMS site settings; no static fallback asset.
+
+- **Cards and panels:** compact `.jd-brief` cards (solid surface, 1px neutral hairline, 64px thumbnail, muted mono date, title/excerpt clamps, `Leer análisis →`, no footer divider); compact `BRIEFING` panel ~half height; hero single column when no media; CTA uses the `--color-bg-subtle` step with no accent bar; terminal cards use a neutral 1px border with teal `>` prompt; article header rule under metadata; section links are plain teal mono text; active nav is teal text + 2px underline with no box.
+
+- **Responsive:** verified on iPhone SE 320×568 / 375×667, X/11 Pro 375×812, 14 390×844, 15 393×852, 11/XR 414×896, 15 Pro Max 430×932, and landscape 844×390; no horizontal overflow. Interactive controls ≥44px, form controls 16px at ≤1024px (no iOS zoom), drawer scroll lock/focus trap/Escape, safe-area padding, full-width mobile filters.
+- **See also:** `brand/DESIGN.md` §1 and §11, [`pages/home/DESIGN.md`](pages/home/DESIGN.md), [`pages/blogs/DESIGN.md`](pages/blogs/DESIGN.md), [`pages/blog-post/DESIGN.md`](pages/blog-post/DESIGN.md).
+
+### 3.2 Miro handoff rules (historical)
+
+From Miro comments and Stitch session prompts (superseded where §3.1 differs):
 
 - **Left navigation menu** is the main navigation (Miro Home + session 11). It can collapse into a **thin rail with icons only** — it must not disappear completely (Miro Home fix note).
 - **Top-left:** only the **JurisDATA horizontal logo** (session 9).
-- **Footer links:** Terms and conditions, Privacy, API documentation, Guides, FAQs, About, social networks, and **Fun** (snake game) (session 15). The **Legaton page has no footer menu** (sessions 19–21).
+- **Footer links:** Terms and conditions, Privacy, API documentation, Guides, FAQs, About, social networks, and **Fun** (snake game) (session 15). The Miro handoff excluded the Legaton footer menu (sessions 19–21); the current implementation renders the shared CMS footer on every route.
 - **Theme switch:** dark mode ↔ light mode. Dark mode = private information (base `#1c1b40`), light mode = public information (teal `#34dca2`). Legaton page has a light mode variant (sessions 18, 20, 21).
 - **Home:** dashboard-style with left nav; columns **SKILLS / NOTICIAS / FORO**; headline **"Laboratorio de Ingeniería Legal"**; hero copy + CTAs; data visuals (heatmap grid, radar chart, skill onboarding flow, skill execution diagram, 4 compliance fronts) — see [`pages/home/DESIGN.md`](pages/home/DESIGN.md).
 - **Search / filters by page** (Stitch sessions 12–14):

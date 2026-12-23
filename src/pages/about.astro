@@ -82,11 +82,12 @@ const seo = page
 	<section class="jd-section" aria-labelledby="infra-title">
 		<div class="jd-panel-head">
 			<h2 class="jd-section-title" id="infra-title">Mapa conceptual del sistema</h2>
-			<Chip label="Diagrama conceptual, sin datos de despliegue" tone="warning" />
+			<Chip label="Diagrama conceptual, sin datos de despliegue" />
 		</div>
 		<figure class="jd-panel jd-infra-figure">
-			<svg
-				viewBox="0 0 920 300"
+			<div class="jd-infra-scroll">
+				<svg
+				viewBox="0 0 920 200"
 				role="img"
 				aria-labelledby="infra-svg-title infra-svg-desc"
 				class="jd-infra-svg"
@@ -135,7 +136,8 @@ const seo = page
 					</g>
 					<path d="M 710 115 V 78" fill="none" stroke="currentColor" stroke-width="1.5" class="jd-infra-links" />
 				</g>
-			</svg>
+				</svg>
+			</div>
 			<figcaption class="jd-small jd-muted">
 				Diagrama conceptual: muestra relaciones entre componentes, no infraestructura real. No
 				incluye ubicaciones de nodos, cifras de consumo, auditorías ni métricas de sesgo; esos
@@ -182,10 +184,21 @@ const seo = page
 		gap: 12px;
 	}
 
+	.jd-infra-scroll {
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
 	.jd-infra-svg {
 		width: 100%;
 		height: auto;
 		color: var(--color-muted);
+	}
+
+	@media (max-width: 720px) {
+		.jd-infra-svg {
+			min-width: 640px;
+		}
 	}
 
 	.jd-infra-nodes rect {
@@ -195,7 +208,7 @@ const seo = page
 	}
 
 	.jd-infra-nodes text {
-		fill: var(--color-fg);
+		fill: var(--color-text);
 		font-family: var(--font-mono);
 		font-size: 14px;
 	}

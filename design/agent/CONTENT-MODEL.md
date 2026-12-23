@@ -176,7 +176,7 @@ Update the fresh seed with CMS-managed menus and keep production menu changes as
 - `footer`: Terms, Privacy, API Docs, Guides, FAQ, About, Transparency, Fun.
 - `social`: add only real owner-supplied social URLs; omit the menu if none exist.
 
-`Base.astro` should consume these with `getMenu()` rather than duplicating the structures as permanent template constants. Legaton suppresses the footer through a layout prop, not by deleting menu data.
+`Base.astro` should consume these with `getMenu()` rather than duplicating the structures as permanent template constants or filtering routes/labels. Every route renders the shared CMS footer; there is no per-page footer exception.
 
 ### Settings and media
 

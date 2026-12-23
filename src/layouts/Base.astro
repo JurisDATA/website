@@ -1,6 +1,7 @@
 ---
 import { getMenu, getSiteSettings, sanitizeHref } from "emdash";
 import {
+	WidgetArea,
 	EmDashHead,
 	EmDashBodyStart,
 	EmDashBodyEnd,
@@ -8,7 +9,7 @@ import {
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
-import { isActivePath, navIconFor } from "../utils/nav";
+import { isActivePath } from "../utils/nav";
 import Icon from "../components/ui/Icon.astro";
 import LegalWireTicker from "../components/legal-wire/LegalWireTicker.astro";
 import { getLegalWireConfig } from "../lib/legal-wire/config";
@@ -30,8 +31,6 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
-	/** Hide the footer menu on routes that opt out (Legaton). */
-	footerMenu?: boolean;
 	/** Page-level language override; Spanish is the site default. */
 	lang?: string;
 }
@@ -48,7 +47,6 @@ const {
 	modifiedTime,
 	author,
 	content,
-	footerMenu = true,
 	lang = "es",
 } = Astro.props;
 
@@ -57,52 +55,16 @@ const [
 	{ siteTitle, siteTagline, siteLogo },
 	menu,
 	footerMenuData,
+	socialMenu,
 	legalWireSnapshotRaw,
 ] = await Promise.all([
 	getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
 	getMenu("primary"),
 	getMenu("footer"),
+	getMenu("social"),
 	getLegalWireSnapshot().catch(() => offlineLegalWireSnapshot()),
 ]);
 const legalWireSnapshot = toPublicLegalWireSnapshot(legalWireSnapshotRaw);
-
-const normalizeMenuPath = (url: string) => {
-	const path = (url || "").split(/[?#]/)[0] || "/";
-	return path.length > 1 ? path.replace(/\/+$/, "") : path;
-};
-
-// Hidden from navigation for now even when the CMS menu still lists them.
-const HIDDEN_NAV_PATHS = new Set([
-	"/legaton",
-	"/skills",
-	"/monitoring",
-	"/cine",
-	"/marketplace",
-]);
-const HIDDEN_FOOTER_PATHS = new Set([
-	"/api-docs",
-	"/guides",
-	"/fun",
-	"/transparency",
-	"/rss.xml",
-	"/search",
-]);
-
-const primaryMenuItems = (menu?.items ?? [])
-	.filter((item) => !HIDDEN_NAV_PATHS.has(normalizeMenuPath(item.url)))
-	.map((item) => {
-		const path = normalizeMenuPath(item.url);
-		if (path === "/posts" || item.label.trim().toLowerCase() === "intelligence") {
-			return { ...item, label: "Blogs" };
-		}
-		return item;
-	});
-
-const footerItems = (footerMenuData?.items ?? []).filter(
-	(item) =>
-		!HIDDEN_FOOTER_PATHS.has(normalizeMenuPath(item.url)) &&
-		!/^(api docs|gu[ií]as?|fun|transparencia|rss|buscar)$/i.test(item.label.trim()),
-);
 
 const fullTitle = title.includes(siteTitle) ? title : `${title} · ${siteTitle}`;
 
@@ -130,13 +92,14 @@ const pageCtx = createPublicPageContext({
 });
 
 const currentPath = Astro.url.pathname;
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
 <html lang={htmlLang} class={htmlClass}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<meta name="color-scheme" content="dark light" />
 		<Font cssVariable="--font-body" preload />
 		<Font cssVariable="--font-heading" />
@@ -221,7 +184,7 @@ const currentPath = Astro.url.pathname;
 				<nav class="jd-nav" aria-label="Principal">
 					<span class="jd-sidebar-section-label">Navegación</span>
 					{
-						primaryMenuItems.map((item) => {
+						(menu?.items ?? []).map((item) => {
 							const href = sanitizeHref(item.url);
 							const active = isActivePath(currentPath, item.url);
 							return (
@@ -232,7 +195,6 @@ const currentPath = Astro.url.pathname;
 									target={item.target || undefined}
 									rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
 								>
-									<Icon name={navIconFor(item.url, item.label)} size={18} />
 									<span class="jd-sidebar-label">{item.label}</span>
 								</a>
 							);
@@ -324,44 +286,68 @@ const currentPath = Astro.url.pathname;
 					)
 				}
 
-				{
-					footerMenu && (
-						<footer class="jd-footer">
-							<div class="jd-footer-inner">
-								<div class="jd-footer-grid">
-									<div>
-										<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
-										<p class="jd-footer-tagline">{siteTagline}</p>
-									</div>
-									<div>
-										<h2 class="jd-footer-heading">Explorar</h2>
-										<ul class="jd-footer-links">
-											{footerItems.map((item) => (
-												<li>
-													<a
-														href={sanitizeHref(item.url)}
-														target={item.target || undefined}
-														rel={
-															item.target === "_blank"
-																? "noopener noreferrer"
-																: undefined
-														}
-													>
-														{item.label}
-													</a>
-												</li>
-											))}
-										</ul>
-									</div>
-								</div>
-								<div class="jd-footer-bottom">
-									<span>©</span>
-									<span>Información legal técnica · No es asesoría jurídica</span>
-								</div>
+				<footer class="jd-footer">
+					<div class="jd-footer-inner">
+						<div class="jd-footer-grid">
+							<div>
+								<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
+								<p class="jd-footer-tagline">{siteTagline}</p>
 							</div>
-						</footer>
-					)
-				}
+							<div>
+								<h2 class="jd-footer-heading">Explorar</h2>
+								<ul class="jd-footer-links">
+									{(footerMenuData?.items ?? []).map((item) => (
+										<li>
+											<a
+												href={sanitizeHref(item.url)}
+												target={item.target || undefined}
+												rel={
+													item.target === "_blank"
+														? "noopener noreferrer"
+														: undefined
+												}
+											>
+												{item.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</div>
+							<div>
+								<h2 class="jd-footer-heading">
+									{(socialMenu?.items?.length ?? 0) > 0 ? "Conecta" : "Feeds"}
+								</h2>
+								<ul class="jd-footer-links">
+									{(socialMenu?.items ?? []).map((item) => (
+										<li>
+											<a
+												href={sanitizeHref(item.url)}
+												target={item.target || undefined}
+												rel={
+													item.target === "_blank"
+														? "noopener noreferrer"
+														: undefined
+												}
+											>
+												{item.label}
+											</a>
+										</li>
+									))}
+									<li><a href="/rss.xml">RSS</a></li>
+									<li><a href="/search">Buscar</a></li>
+								</ul>
+							</div>
+						</div>
+						<div class="jd-footer-bottom">
+							<span>© {year} {siteTitle} · JurisDATA</span>
+							<span>Información legal técnica · No es asesoría jurídica</span>
+						</div>
+						<div class="jd-footer-widgets">
+							<WidgetArea name="footer" />
+						</div>
+					</div>
+				</footer>
+
 			</div>
 		</div>
 
@@ -488,6 +474,7 @@ const currentPath = Astro.url.pathname;
 					"aria-label",
 					open && isMobile ? "Cerrar navegación" : "Abrir navegación",
 				);
+				document.documentElement.classList.toggle("jd-drawer-open", open && isMobile);
 				syncDrawerInert();
 				if (open && isMobile) {
 					const target =
@@ -549,6 +536,7 @@ const currentPath = Astro.url.pathname;
 					drawerBtn?.setAttribute("aria-expanded", "false");
 					drawerBtn?.setAttribute("aria-label", "Abrir navegación");
 					drawerReturnFocus = null;
+					document.documentElement.classList.remove("jd-drawer-open");
 				} else if (!isDrawerOpen() && sidebar?.contains(document.activeElement)) {
 					// If the sidebar becomes an inert drawer while focused, move focus out.
 					drawerBtn?.focus();

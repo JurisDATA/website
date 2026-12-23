@@ -12,6 +12,16 @@
   - resource `3458764518147055897` (widget `3458764681245320931`, canvas 7195,1424, 374×363)
 - **Mockup files (in this repo):** [`home-1.png`](../../miro/images/home-1.png), [`home-2.png`](../../miro/images/home-2.png), [`home-3.png`](../../miro/images/home-3.png), [`home-4.png`](../../miro/images/home-4.png), [`home-5.png`](../../miro/images/home-5.png), [`home-6.png`](../../miro/images/home-6.png)
 
+## Implemented design state (owner-approved Dec 2026: design PR #17 — current)
+
+- **Blog cards:** `.jd-card.jd-brief` compact cards — solid `--color-surface`, 1px neutral hairline, 64px square thumbnail beside text, muted mono date, 2-line title clamp, 1-line excerpt clamp, no footer divider, teal `Leer análisis →`. Measured height: home 218px → 141px; `/posts` 238px → 166px. The post-detail `BRIEFING` panel is compacted to ~half height as well.
+- **Hero:** neutral hairline on `--color-surface`; collapses to a single column when there is no hero media; copy constrained to 860px; plain eyebrow with 1px teal dash.
+- **CTA:** `--color-bg-subtle` surface step with neutral hairline; no accent bar, no title bar.
+- **Visual guardrails:** hero and cards use solid `--color-surface`, CTA uses `--color-bg-subtle`, all containers use neutral 1px hairlines; teal is an interaction/state accent only (links, buttons, focus, eyebrow dash, active nav underline, terminal prompts) and never a container edge, bar or pill tint; lilac is brand identity only in dark; no amber; no gradients, no green surface backgrounds, no green shadows/glows; purple `--jd-glow` only. Light mode uses brand purple `#4a3585` for danger (no non-brand red).
+
+- **Responsive:** verified on iPhone SE 320×568 / 375×667, X/11 Pro 375×812, 14 390×844, 15 393×852, 11/XR 414×896, 15 Pro Max 430×932, and landscape 844×390; no horizontal overflow.
+- **See also:** `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+
 ## Fix comments from Miro
 
 - JURISDATA // LEGAL_ENGINEERING_LAB

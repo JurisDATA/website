@@ -17,9 +17,7 @@ const { title = "TERMINAL", status, lines, class: className, label } = Astro.pro
 	</div>
 	{
 		lines ? (
-			<pre class="jd-terminal-body" aria-label={label}>
-				{lines.join("\n")}
-			</pre>
+			<pre class="jd-terminal-body" aria-label={label}>{lines.join("\n")}</pre>
 		) : (
 			<div class="jd-terminal-body" aria-label={label}>
 				<slot />

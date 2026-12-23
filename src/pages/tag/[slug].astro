@@ -70,21 +70,23 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 					const cats = categoriesByEntry.get(post.data.id) ?? [];
 					return (
 						<li>
-							<Card>
+							<Card class="jd-brief">
 								<CardImage image={post.data.featured_image} alt={post.data.title} />
-								<div class="jd-card-meta">
-									{cats.map((cat) => (
-										<Chip label={cat.label} href={`/category/${cat.slug}`} tone="lilac" />
-									))}
-								</div>
-								<h2 class="jd-card-title">
-									<a href={`/posts/${post.id}`}>{post.data.title}</a>
-								</h2>
-								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<span class="jd-mono jd-small">
-										{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
-									</span>
+								<div class="jd-brief-body">
+									<div class="jd-card-meta">
+										{cats.map((cat) => (
+											<Chip label={cat.label} href={`/category/${cat.slug}`} tone="lilac" />
+										))}
+									</div>
+									<h2 class="jd-card-title">
+										<a href={`/posts/${post.id}`}>{post.data.title}</a>
+									</h2>
+									{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
+									<div class="jd-card-footer">
+										<span class="jd-mono jd-small">
+											{formatDateEs(post.data.publishedAt)} · {getReadingTime(post.data.content)} min
+										</span>
+									</div>
 								</div>
 							</Card>
 						</li>

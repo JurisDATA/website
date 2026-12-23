@@ -4,6 +4,10 @@ This is the **authoritative execution brief** for the design agent implementing 
 
 The design sources remain in this branch. The branch now also contains current `main`, including **EmDash 1.8.0**, so implementation must target the 1.8 APIs and the existing Node/SQLite deployment.
 
+> **Post-handoff design iteration (Dec 2026: design PR #17):** The Miro/Stitch handoff below is the original design source. Current owner-approved design decisions supersede conflicting design notes: compact blog cards and briefing panel, preserved CMS footer, brand color guardrails (teal interaction accent on neutral hairlines with no accent bars or pill tints, lilac identity only, no gradients or amber), and iPhone responsiveness. Information cleanup lives separately in PR #11 (`home-cleanup`). See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+
+
+
 ## 1. Mission
 
 Turn the **21 chosen design templates** into production Astro/EmDash routes and reusable components. Do not ship the Stitch HTML files as the site.
@@ -115,11 +119,11 @@ Complete the phases in order. Small, reviewable commits are preferred.
 
 Rework `src/layouts/Base.astro` and add reusable components for:
 
-- left sidebar navigation with an expanded state and a thin, icon-only collapsed rail;
+- left sidebar navigation with an expanded state and a thin, compact-label collapsed rail (CMS menu labels, no route-to-icon mapping);
 - the horizontal JurisDATA logo from site settings/media;
 - CMS-managed primary, footer, and optional social menus;
 - the existing EmDash search and admin/editing hooks;
-- footer variants, including no footer menu on Legaton;
+- shared CMS footer menu and widget area on every route;
 - buttons/links, cards, chips, form fields, filters, terminals, metadata lists, accordions, data tables, empty states, and accessible SVG icons/charts.
 
 Use local inline SVG icons with `currentColor`; do not add a runtime icon-font dependency. Keep one `<main>` landmark and one primary `<h1>` per route. Add a skip link, visible focus states, accessible names, and `prefers-reduced-motion` handling.
@@ -184,7 +188,7 @@ The implementation is ready for owner review only when:
 
 - all 21 route-matrix rows are implemented and checked;
 - all unambiguous Miro fix comments are addressed, especially Home and Monitoreo;
-- global navigation/footer/theme rules work, including the Legaton footer exception;
+- global navigation/footer/theme rules work, with the shared CMS footer on every route;
 - CMS-managed copy, menus, media, and collection entries are editable rather than hardcoded;
 - search/filter/accordion/tab/game interactions are real, keyboard-operable, and honest about data sources;
 - there are no dead links, fake live metrics, remote demo dependencies, or exposed secrets;

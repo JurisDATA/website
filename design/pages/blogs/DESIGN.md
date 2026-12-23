@@ -6,6 +6,14 @@
 - **Miro final image:** resource `3458764518122848574` (widget `3458764680197739778`, canvas 8967,-1134, 1503×1600)
 - **Mockup file (in this repo):** [`blogs.png`](../../miro/images/blogs.png)
 
+## Implemented design state (owner-approved Dec 2026: design PR #17 — current)
+
+- **Listing:** `/posts` keeps the three terminal monitors (`MONITOR_01`–`MONITOR_03`), the GET search + category filter bar, and a responsive grid of compact `.jd-brief` cards: solid `--color-surface`, 1px neutral hairline, 64px square thumbnail beside text, muted mono date, 2-line title clamp, 1-line excerpt clamp, no footer divider, teal `Leer análisis →`. Home shows the latest 3 cards in the same style.
+- **Terminal cards:** neutral 1px border and compact padding; teal `>` prompt and links carry the accent (no left edge bar).
+- **Guardrails:** teal is an interaction/state accent only in both modes (no container edges, accent bars or pill tints); containers use neutral hairlines and surface steps; lilac identity only in dark; no amber; no gradients, no green surface backgrounds/shadows/glows; light-mode danger uses brand purple; verified responsive from 320px through iPhone Pro Max widths and landscape.
+
+- **See also:** `brand/DESIGN.md` §11, `SITE-STRUCTURE.md` §3.1.
+
 ## Fix comments from Miro
 
 - None attached to this page on the board.
