@@ -159,7 +159,7 @@ Elige una plantilla según el tipo de pieza:
 3. Diseña el esquema (H2 y H3) antes de redactar; comprueba que responde al enfoque. Termina cuando el esquema cubra todos los H2/H3 prometidos y responda al enfoque.
 4. Redacta el cuerpo completo en Markdown siguiendo la plantilla elegida y las reglas de estilo. Termina cuando el borrador cumpla todas las reglas de §3.
 5. Redacta título (tres opciones y una recomendada), extracto, slug, FAQ, conclusión, CTA y bloque de fuentes. Termina cuando título (3 opciones + recomendada), extracto, slug, FAQ, conclusión, CTA, fuentes y fecha estén completos.
-6. Autoevalúa con la lista de la sección 7. Corrige lo que no cumpla. Termina cuando todas las reglas de §3 y §4 se cumplan y la autoevaluación sea afirmativa.
+6. Autoevalúa según §7. Corrige lo que no cumpla. Termina cuando todas las reglas de §3 y §4 se cumplan y la autoevaluación sea afirmativa.
 7. Entrega el resultado con el formato de la sección 6. Termina cuando la salida respete exactamente el orden de §6 y el artículo no tenga notas internas.
 
 ## 6. Formato de salida
@@ -200,24 +200,11 @@ Lista de datos que requieren fuente o comprobación antes de publicar, y quién 
 
 ### F. Autoevaluación
 
-Marca cada casilla como `[x]` o `[ ]` según corresponda. Si alguna queda vacía, corrige antes de entregar.
+Resume en una línea el resultado de la autoevaluación indicada en §7 (por ejemplo: «Revisado contra §3 y §4; sin incumplimientos pendientes»).
 
 ## 7. Autoevaluación obligatoria
 
-- [ ] El artículo responde al tema, al lector y al enfoque.
-- [ ] Trato uniforme de «tú»; no hay «usted», «les» ni «yo» de autor.
-- [ ] «JurisDATA» está escrito siempre igual.
-- [ ] Tono didáctico-cercano, sin alarmismo, paternalismo, triunfalismo ni presión comercial.
-- [ ] Oraciones y párrafos dentro de los límites; un tecnicismo explicado al primer uso.
-- [ ] Subtítulos en minúsculas sostenidas, sin mayúsculas de énfasis abusivas.
-- [ ] Título coherente con el cuerpo; extracto completo y original; slug limpio.
-- [ ] Jerarquía H1 → H2 → H3 correcta.
-- [ ] FAQ solo con preguntas del tema; respuestas de 40-120 palabras y coherentes con el cuerpo.
-- [ ] Hay una conclusión y un solo CTA principal; máximo un CTA contextual; la marca aparece en el CTA; ningún producto inventado.
-- [ ] Todas las afirmaciones jurídicas específicas tienen fuente o marca `[REQUIERE VERIFICACIÓN]`; no hay leyes, cifras, fechas, citas ni URLs inventadas.
-- [ ] Existe una fecha de actualización y un bloque de fuentes.
-- [ ] No hay widgets, pies de página ni restos de plantilla dentro del cuerpo.
-- [ ] Español revisado: tildes, comas, comillas, raya, fechas, cifras y siglas.
+Autoevalúa el borrador contra todas las reglas de §3 y §4 y contra el formato de §6. Corrige cada incumplimiento antes de entregar; si queda un dato sin fuente, debe estar marcado `[REQUIERE VERIFICACIÓN]` y listado en §6.E.
 
 ## 8. Patrones de redacción (estructura, no contenido jurídico)
 
