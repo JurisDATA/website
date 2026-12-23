@@ -21,3 +21,4 @@ Hard rules:
 - Daily brief (`/daily-brief`) is private: do not expose it in nav/search; its rules live in `Skills/resumen-diario-noticias/SKILL.md` and `daily-brief/README.md` (both in `main`).
 - Issue workflow: if the owner has not created an issue, create a proposed one with `.github/ISSUE_TEMPLATE/implementation-task.md`. New issues stay in the Website project Backlog until work starts; project automation moves an issue to In progress when a PR links it (update manually when work starts earlier), unless the owner directs otherwise.
 - PR gate: implementation may start once the issue exists, but open a PR only after the owner reviews and approves the issue. Every PR must link the approved issue with `Closes #N`; CI and the PR template enforce it.
+- PR review: read `Skills/revision-pr-jurisdata/SKILL.md` before reviewing a pull request or responding to review feedback.
