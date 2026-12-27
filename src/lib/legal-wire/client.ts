@@ -559,8 +559,6 @@ function applyFeedStatus(
 }
 
 const WALL_DISMISSED_STORAGE_KEY = "jd:legal-wire-wall-dismissed";
-const WALL_NOT_CONNECTED_MESSAGE =
-	"Newsletter signup is not connected yet — no email was sent.";
 
 function initNewsletterWall(root: HTMLElement): void {
 	const dialog = root.querySelector<HTMLDialogElement>("[data-lw-wall]");
@@ -617,19 +615,6 @@ function initNewsletterWall(root: HTMLElement): void {
 		document.documentElement.classList.remove("jd-lw-wall-open");
 		rememberDismissed();
 	});
-
-	const form = dialog.querySelector<HTMLFormElement>("[data-lw-newsletter-form]");
-	const status = dialog.querySelector<HTMLElement>("[data-lw-newsletter-status]");
-	if (form) {
-		form.addEventListener("submit", (event) => {
-			event.preventDefault();
-			if (!form.reportValidity()) return;
-			if (status) {
-				status.textContent = WALL_NOT_CONNECTED_MESSAGE;
-				status.dataset.state = "unavailable";
-			}
-		});
-	}
 
 	if (wasDismissed()) return;
 

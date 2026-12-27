@@ -1,5 +1,6 @@
 ---
 import Icon from "../ui/Icon.astro";
+import NewsletterSignupForm from "../newsletter/NewsletterSignupForm.astro";
 import LegalWireFeedItem from "./LegalWireFeedItem.astro";
 import { isValidHttpUrl } from "../../lib/legal-wire/config";
 import {
@@ -160,26 +161,25 @@ const initialSnapshotJson = JSON.stringify({
 									Get Legal Engineer in your inbox
 								</h3>
 								<p class="jd-lw-cta-desc">
-									{
-										signupUrl
-											? "Subscribe to receive Legal Engineer by email."
-											: "Newsletter signup is not available yet."
-									}
+									Suscríbete para recibir Legal Engineer por correo.
 								</p>
+								{
+									signupUrl && (
+										<p class="jd-lw-cta-desc">
+											<a
+												class="jd-link"
+												href={signupUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												Abrir página de suscripción
+												<span class="jd-sr-only"> (se abre en una pestaña nueva)</span>
+											</a>
+										</p>
+									)
+								}
 							</div>
-							{
-								signupUrl && (
-									<a
-										class="jd-btn jd-btn--primary"
-										href={signupUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										Subscribe
-										<span class="jd-sr-only"> to Legal Engineer (opens in a new tab)</span>
-									</a>
-								)
-							}
+							<NewsletterSignupForm idPrefix="legal-wire-cta" />
 						</section>
 					);
 				}
@@ -228,29 +228,7 @@ const initialSnapshotJson = JSON.stringify({
 				Keep up with the latest public Legal Wire headlines and legal-tech intelligence in one
 				email.
 			</p>
-			<form class="jd-lw-wall-form" data-lw-newsletter-form>
-				<label class="jd-lw-wall-label" for="legal-wire-wall-email">Email address</label>
-				<div class="jd-lw-wall-field">
-					<input
-						class="jd-lw-wall-input"
-						id="legal-wire-wall-email"
-						name="email"
-						type="email"
-						inputmode="email"
-						autocomplete="email"
-						placeholder="you@example.com"
-						required
-						autofocus
-					/>
-					<button type="submit" class="jd-btn jd-btn--primary jd-lw-wall-submit">
-						Subscribe
-					</button>
-				</div>
-				<p class="jd-lw-wall-status" data-lw-newsletter-status role="status" aria-live="polite"></p>
-			</form>
-			<p class="jd-lw-wall-note">
-				Newsletter signup is not connected yet — submitting this form does not send your email.
-			</p>
+			<NewsletterSignupForm idPrefix="legal-wire-wall" autofocus />
 			<button type="button" class="jd-lw-wall-dismiss" data-lw-wall-close>
 				Continue reading
 			</button>
