@@ -9,8 +9,11 @@ import Chip from "../components/ui/Chip.astro";
 import EmptyState from "../components/ui/EmptyState.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { backendFallback } from "../utils/backend";
+import { isSectionEnabled } from "../config/sections";
 
 const fixedSlug = "about";
+const showLegaton = isSectionEnabled("legaton");
+const showSkills = isSectionEnabled("skills");
 const { entry: page } = await getEmDashEntry("pages", fixedSlug);
 
 const { siteTitle } = resolveBlogSiteIdentity(
@@ -72,10 +75,14 @@ const seo = page
 					icon="file-text"
 				/>
 			)}
-			<div class="jd-card-footer jd-mt-4">
-				<Button href="/legaton" variant="primary">Conoce Legaton</Button>
-				<Button href="/skills" variant="secondary">Ver skills de compliance</Button>
-			</div>
+			{(showLegaton || showSkills) && (
+				<div class="jd-card-footer jd-mt-4">
+					{showLegaton && <Button href="/legaton" variant="primary">Conoce Legaton</Button>}
+					{showSkills && (
+						<Button href="/skills" variant="secondary">Ver skills de compliance</Button>
+					)}
+				</div>
+			)}
 		</div>
 	</section>
 
@@ -145,27 +152,34 @@ const seo = page
 		</figure>
 	</section>
 
-	<div class="jd-grid jd-grid--2">
-		<Card class="jd-panel">
-			<h2 class="jd-card-title">Legaton</h2>
-			<p class="jd-card-desc">
-				Interfaz conversacional para explorar problemas legales. El chat en vivo y la generación
-				de documentos requieren integración aprobada.
-			</p>
-			<div class="jd-card-footer">
-				<Button href="/legaton" variant="secondary">Explorar Legaton</Button>
-			</div>
-		</Card>
-		<Card class="jd-panel">
-			<h2 class="jd-card-title">Skills de compliance</h2>
-			<p class="jd-card-desc">
-				Catálogo de skills publicadas por dominio, con versión y disponibilidad registradas.
-			</p>
-			<div class="jd-card-footer">
-				<Button href="/skills" variant="secondary">Ver catálogo</Button>
-			</div>
-		</Card>
-	</div>
+	{(showLegaton || showSkills) && (
+		<div class="jd-grid jd-grid--2">
+			{showLegaton && (
+				<Card class="jd-panel">
+					<h2 class="jd-card-title">Legaton</h2>
+					<p class="jd-card-desc">
+						Interfaz conversacional para explorar problemas legales. El chat en vivo y la
+						generación de documentos requieren integración aprobada.
+					</p>
+					<div class="jd-card-footer">
+						<Button href="/legaton" variant="secondary">Explorar Legaton</Button>
+					</div>
+				</Card>
+			)}
+			{showSkills && (
+				<Card class="jd-panel">
+					<h2 class="jd-card-title">Skills de compliance</h2>
+					<p class="jd-card-desc">
+						Catálogo de skills publicadas por dominio, con versión y disponibilidad
+						registradas.
+					</p>
+					<div class="jd-card-footer">
+						<Button href="/skills" variant="secondary">Ver catálogo</Button>
+					</div>
+				</Card>
+			)}
+		</div>
+	)}
 </Base>
 
 <style>

@@ -4,12 +4,12 @@
   "defaultLocale": "es",
   "meta": {
     "name": "JurisDATA",
-    "description": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización para el derecho",
+    "description": "Laboratorio de Ingeniería Legal: regulación de IA, privacidad, datos y automatización para el derecho",
     "author": "JurisDATA"
   },
   "settings": {
     "title": "JurisDATA",
-    "tagline": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización para el derecho.",
+    "tagline": "Laboratorio de Ingeniería Legal: regulación de IA, privacidad, datos y automatización para el derecho.",
     "dateFormat": "d 'de' MMMM 'de' yyyy",
     "timezone": "America/Bogota"
   },
@@ -538,7 +538,7 @@
         "status": "published",
         "data": {
           "title": "Home",
-          "excerpt": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización documental.",
+          "excerpt": "Laboratorio de Ingeniería Legal: regulación de IA, privacidad, datos y automatización con rigor técnico.",
           "template": "home",
           "content": [
             {
@@ -549,7 +549,7 @@
                 {
                   "_type": "span",
                   "_key": "h1",
-                  "text": "JurisDATA es un laboratorio de ingeniería legal: reunimos skills, monitoreo regulatorio y documentos técnicos para que el trabajo jurídico sea verificable, trazable y automatizable."
+                  "text": "JurisDATA es un laboratorio de ingeniería legal: traducimos problemas jurídicos complejos en análisis, guías y documentos verificables, con énfasis en privacidad, trazabilidad y evidencia."
                 }
               ]
             }

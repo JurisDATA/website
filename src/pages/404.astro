@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Button from "../components/ui/Button.astro";
 import Icon from "../components/ui/Icon.astro";
+import { isSectionEnabled } from "../config/sections";
 
 Astro.response.status = 404;
 ---
@@ -19,7 +20,13 @@ Astro.response.status = 404;
 		</p>
 		<div class="jd-not-found-actions">
 			<Button href="/" variant="primary"><Icon name="home" size={16} /> Volver al inicio</Button>
-			<Button href="/search" variant="secondary"><Icon name="search" size={16} /> Buscar contenido</Button>
+			{
+				isSectionEnabled("search") && (
+					<Button href="/search" variant="secondary">
+						<Icon name="search" size={16} /> Buscar contenido
+					</Button>
+				)
+			}
 			<Button href="/posts" variant="ghost"><Icon name="newspaper" size={16} /> Ver Blogs</Button>
 		</div>
 	</section>

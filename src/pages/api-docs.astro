@@ -11,6 +11,7 @@ import TocNav from "../components/ui/TocNav.astro";
 import EmptyState from "../components/ui/EmptyState.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { backendFallback } from "../utils/backend";
+import { isSectionEnabled } from "../config/sections";
 
 const fixedSlug = "api-docs";
 const { entry: page } = await getEmDashEntry("pages", fixedSlug);
@@ -213,7 +214,16 @@ const errorRows = [
 				<ul class="jd-list">
 					<li class="jd-list-item"><a class="jd-list-link" href="/guides"><strong>Guías</strong><span class="jd-small jd-muted">Uso de skills en tu LLM</span></a></li>
 					<li class="jd-list-item"><a class="jd-list-link" href="/faq"><strong>Preguntas frecuentes</strong><span class="jd-small jd-muted">Dudas técnicas y legales</span></a></li>
-					<li class="jd-list-item"><a class="jd-list-link" href="/skills"><strong>Skills</strong><span class="jd-small jd-muted">Catálogo publicado</span></a></li>
+					{
+						isSectionEnabled("skills") && (
+							<li class="jd-list-item">
+								<a class="jd-list-link" href="/skills">
+									<strong>Skills</strong>
+									<span class="jd-small jd-muted">Catálogo publicado</span>
+								</a>
+							</li>
+						)
+					}
 				</ul>
 			</Card>
 		</aside>

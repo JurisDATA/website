@@ -13,6 +13,7 @@ import CardImage from "../components/ui/CardImage.astro";
 import { formatDateEs } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { backendFallback } from "../utils/backend";
+import { isHomeModuleEnabled } from "../config/sections";
 
 const { entry: home } = await getEmDashEntry("pages", "home");
 const homeTitle = home?.data.title ?? "Laboratorio de Ingeniería Legal";
@@ -26,37 +27,8 @@ const siteIdentity = resolveBlogSiteIdentity(settings);
 const blocks = home && Array.isArray(home.data.layout) ? home.data.layout : [];
 const heroBlocks = blocks.filter((block) => block._type === "hero");
 
-// The final CTA on home is the newsletter invitation. Override the CMS/DB copy
-// so deployed sites with older block content still show the current newsletter CTA.
-const newsletterCta = {
-	heading: "Recibe el brief legal para legal engineers",
-	body: [
-		{
-			_type: "block",
-			style: "normal",
-			children: [
-				{
-					_type: "span",
-					text: "Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido.",
-				},
-			],
-			_key: "home-cta-body",
-		},
-	],
-	link_label: "Suscribirme al boletín",
-	link_url: "mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn",
-};
-
-const tailBlocks = blocks
-	.filter((block) => block._type !== "hero")
-	.map((block) =>
-		block._type === "cta"
-			? {
-					...block,
-					...newsletterCta,
-				}
-			: block,
-	);
+// Every non-hero block (including the CMS CTA) renders below the home modules.
+const tailBlocks = blocks.filter((block) => block._type !== "hero");
 ---
 
 <Base
@@ -76,45 +48,51 @@ const tailBlocks = blocks
 		</header>
 	)}
 
-	<section class="jd-section" aria-labelledby="home-blogs-title">
-		<SectionHeader
-			id="home-blogs-title"
-			eyebrow="FORO"
-			title="Blogs"
-			description="Análisis legal y técnico publicado en el sitio."
-			linkHref="/posts"
-			linkLabel="Ver Blogs"
-		/>
-		{
-			posts.length === 0 ? (
-				<EmptyState
-					title="Sin análisis publicados"
-					description="Los artículos de Blogs aparecerán aquí."
-					icon="newspaper"
+	{
+		isHomeModuleEnabled("blogs") && (
+			<section class="jd-section" aria-labelledby="home-blogs-title">
+				<SectionHeader
+					id="home-blogs-title"
+					eyebrow="FORO"
+					title="Blogs"
+					description="Análisis legal y técnico publicado en el sitio."
 					linkHref="/posts"
-					linkLabel="Ir a Blogs"
+					linkLabel="Ver Blogs"
 				/>
-			) : (
-				<ul class="jd-grid jd-grid--dash">
-					{posts.slice(0, 3).map((post) => (
-						<li class="jd-col-4">
-							<Card>
-								<CardImage image={post.data.featured_image} alt={post.data.title} />
-								<span class="jd-card-meta jd-mono">{formatDateEs(post.data.publishedAt)}</span>
-								<h3 class="jd-card-title">
-									<a href={`/posts/${post.id}`}>{post.data.title}</a>
-								</h3>
-								{post.data.excerpt && <p class="jd-card-desc">{post.data.excerpt}</p>}
-								<div class="jd-card-footer">
-									<a class="jd-link" href={`/posts/${post.id}`}>Leer análisis →</a>
-								</div>
-							</Card>
-						</li>
-					))}
-				</ul>
-			)
-		}
-	</section>
+				{posts.length === 0 ? (
+					<EmptyState
+						title="Sin análisis publicados"
+						description="Los artículos de Blogs aparecerán aquí."
+						icon="newspaper"
+						linkHref="/posts"
+						linkLabel="Ir a Blogs"
+					/>
+				) : (
+					<ul class="jd-grid jd-grid--dash">
+						{posts.slice(0, 3).map((post) => (
+							<li class="jd-col-4">
+								<Card>
+									<CardImage image={post.data.featured_image} alt={post.data.title} />
+									<span class="jd-card-meta jd-mono">
+										{formatDateEs(post.data.publishedAt)}
+									</span>
+									<h3 class="jd-card-title">
+										<a href={`/posts/${post.id}`}>{post.data.title}</a>
+									</h3>
+									{post.data.excerpt && (
+										<p class="jd-card-desc">{post.data.excerpt}</p>
+									)}
+									<div class="jd-card-footer">
+										<a class="jd-link" href={`/posts/${post.id}`}>Leer análisis →</a>
+									</div>
+								</Card>
+							</li>
+						))}
+					</ul>
+				)}
+			</section>
+		)
+	}
 
 	<PageBlocks blocks={tailBlocks} />
 </Base>
