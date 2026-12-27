@@ -12,7 +12,17 @@
   - resource `3458764518147055897` (widget `3458764681245320931`, canvas 7195,1424, 374×363)
 - **Mockup files (in this repo):** [`home-1.png`](../../miro/images/home-1.png), [`home-2.png`](../../miro/images/home-2.png), [`home-3.png`](../../miro/images/home-3.png), [`home-4.png`](../../miro/images/home-4.png), [`home-5.png`](../../miro/images/home-5.png), [`home-6.png`](../../miro/images/home-6.png)
 
-## Fix comments from Miro
+## Implemented cleanup (owner-approved Dec 2026: cleanup PR #11 — current)
+
+- **Order:** hero → Blogs module (`FORO` eyebrow, `Blogs` title, description `Análisis legal y técnico publicado en el sitio.`, `Ver Blogs` link, latest posts) → final newsletter CTA. The Blogs module renders only when `isHomeModuleEnabled("blogs")` is true (mapped to `posts`).
+- **Removed from Home:** `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE`, and `MARKETPLACE` sections. Their underlying routes/collections are not deleted; hidden sections are gated in `src/config/sections.ts` and return 404 via `src/middleware.ts` while disabled.
+- **Hero copy:** approved Spanish copy without em dash: *"Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti. Bienvenido al lado feliz del derecho."* Hero CTAs are `VER BLOGS` → `/posts` and `CONOCE NUESTRA MISIÓN` → `/about`.
+- **Final CTA (newsletter):** the CMS `pages.home` `cta` block, with no code override in `src/pages/index.astro`. Heading **"Recibe el brief legal para legal engineers"**; body *"Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido."*; button `Suscribirme al boletín` → `mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn`.
+- **Seed copy:** `pages.home` excerpt/content and site tagline/meta drop skills/inteligencia/monitoreo wording. Spanish UI copy never uses an em dash; use commas or periods.
+- **Navigation/footer:** primary nav seed subset Home / Blogs / Guías; footer Términos / Privacidad / FAQ / Nosotros; topbar search box and admin button removed; footer widget copy and old footer items removed; copyright row shows `©` plus `Información legal técnica · No es asesoría jurídica`. See `SITE-STRUCTURE.md` §3.1 and `brand/DESIGN.md` §11.
+- **Live state:** seed/code cleanup is on PR #11; the production CMS content migration (menus, home layout CTA/hero/excerpt, footer `About`→`Nosotros` label) is pending owner approval, backup, and disposable-copy rehearsal.
+
+## Fix comments from Miro (historical source)
 
 - JURISDATA // LEGAL_ENGINEERING_LAB
 - Que se puede esconder el nav-bar y que al colapsar, quede una franja delgada con solo los íconos (no que desaparezca del todo)

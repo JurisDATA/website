@@ -3,6 +3,7 @@ name: JurisDATA — Galactic Design System
 brand: JurisDATA
 style: Galactic / Cyber-Legal
 mode: dark-first (dark blue base) with light mode for public information
+status: implemented cleanup (owner-approved Dec 2026: cleanup PR #11)
 colors:
   dark_blue: '#1c1b40'
   purple: '#5a42a3'
@@ -39,6 +40,8 @@ Single brand: **JurisDATA**. One project, two working sources:
 | [Stitch — Galactic Privacy Legal Hub](https://stitch.google.com/projects/8177823146573612939) | Design system (`Silk Dark`) + generated page HTML/prompts (source for components and implementation) |
 
 Style: **Galactic / Cyber-Legal**. Dark mode based on **dark blue** (`#1c1b40`), hacker/tech privacy aesthetic, purple for highlights/logo, teal-green for public information.
+
+> **Current site state (owner-approved Dec 2026: cleanup PR #11):** §11 records the implemented information cleanup (navigation subset, hidden-section 404 gating, search disabled, Blogs/Nosotros naming, home order and newsletter CTA, minimalist footer, Spanish copy rule). Where older Miro/Stitch notes below conflict with §11, §11 wins. The production CMS content migration is not yet applied (see `Skills/jurisdata-web/SKILL.md` §6).
 
 ## 1. Brand palette (final — Miro)
 
@@ -116,14 +119,19 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 - **Data tables:** high density, zebra rows, horizontal dividers only.
 - **Terminal block:** recessed background, JetBrains Mono text (logs, clauses, code).
 
-## 7. Brand copy examples (from Miro sticky notes)
+## 7. Brand copy (current implemented site)
 
 - Headline: **"Laboratorio de Ingeniería Legal"**.
-- Hero copy: *"Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti — bienvenido al lado feliz del derecho."*
+- Hero copy: *"Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti. Bienvenido al lado feliz del derecho."* (no em dash).
 - Brand lockup / label: `JURISDATA // LEGAL_ENGINEERING_LAB`.
-- CTAs: `[ VER BLOGS ]`, `[ CONOCE NUESTRA MISIÓN ]`.
-- Section names on Home: `SKILLS`, `NOTICIAS`, `FORO`.
+- Hero CTAs: `VER BLOGS` → `/posts`, `CONOCE NUESTRA MISIÓN` → `/about`.
+- Home section: eyebrow `FORO`, title `Blogs`, description `Análisis legal y técnico publicado en el sitio.`, link `Ver Blogs` → `/posts`; latest posts.
+- Final home CTA (newsletter, CMS `pages.home` `cta` block with no code override):
+  - Heading: **"Recibe el brief legal para legal engineers"**.
+  - Body: *"Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido."*
+  - Button: `Suscribirme al boletín` → `mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn`.
 - Tone: tech/hacker privacy ("Privacidad estilo techi, hacker, blockchain"), security-first, evidence-based, no legal counsel — AI skills + document automation.
+- **Spanish UI copy rule:** never use an em dash in user-facing Spanish copy; use commas or periods.
 
 ## 8. Stitch `Silk Dark` tokens (reference)
 
@@ -150,3 +158,28 @@ Stitch Silk Dark surface/action roles (M3 naming):
 - Miro page images were read as metadata (resource IDs); original binaries were not downloaded (Miro renders them in canvas). Download from the board if needed.
 - Stitch design system is one `DESIGN.md` per **design system** (`Silk Dark`), not one per screen via API. The per-page docs in `design/pages/<slug>/DESIGN.md` exist only for the chosen pages (21: 20 from Miro + About from the last Stitch draft) and combine the final Miro image + fix comments + mapped Stitch HTML/CSS.
 - Board fix notes not tied to one page: see [`design/miro/pages.json`](../miro/pages.json) (`general_tasks`).
+
+## 11. Implemented cleanup decisions (owner-approved Dec 2026: cleanup PR #11)
+
+Information cleanup lives on `home-cleanup` (PR #11, targeting `main`; baseline backup branch `home_backup` preserves the pre-change `design/handoff` state `cb18d3f`). The visual/branding iteration is separate stacked PR #17. Code and seed changes are on the branch; the production CMS content migration (menus, home layout CTA/hero/excerpt, footer `About`→`Nosotros` label) is **not** applied yet, pending owner approval, a backup, and a disposable-copy rehearsal.
+
+### 11.1 Navigation and shell
+
+- **Primary navigation (CMS-managed, seed subset):** Home (`/`), Blogs (`/posts`), Guías (`/guides`). Menus stay CMS-managed; `Base.astro` only filters items defensively through `isSectionEnabledPath` from `src/config/sections.ts`.
+- **Hidden sections:** Legaton (`/legaton`), Skills (`/skills`), Monitoreo (`/monitoring`), Cine (`/cine`), and Marketplace (`/marketplace`, `/products/*`) are `enabled: false` in the typed `SECTIONS` registry; `src/middleware.ts` returns the standard `/404` while disabled. Content stays in EmDash, so re-enabling is a registry flag + CMS menu edit.
+- **Search disabled:** the topbar search box and admin button were removed; `search` is disabled (`.enabled=false`, path `/search`) because there is no CMS menu entry point. Re-enable it together with a CMS menu entry. `search.astro` derives collections, labels, description, and page-template targets from enabled registry sections; disabled sections never appear in results or copy. The 404 search button, About Legaton/Skills buttons and cards, the api-docs Skills resource link, and the `pages/[slug]` sidebar search link are hidden while their sections are disabled.
+- **Naming:** user-facing `Intelligence` is now **Blogs** (nav, home, listing, breadcrumbs, category/tag, search, 404); canonical routes `/posts`, `/category`, `/tag` are unchanged. **About** is labeled **Nosotros** (footer, page title, breadcrumb, eyebrow `NOSOTROS // MISIÓN`); route `/about` is unchanged; `About` remains only the historical Miro/Stitch name.
+- **Footer:** seed subset Términos (`/terms`), Privacidad (`/privacy`), FAQ (`/faq`), Nosotros (`/about`); widget copy, RSS, Buscar, API Docs, Guías, Fun, Transparencia, and the long copyright were removed; the bottom row shows `©` plus `Información legal técnica · No es asesoría jurídica`. `footerMenu={false}` remains supported for Legaton if re-enabled.
+- **Spanish copy rule:** never use an em dash in user-facing Spanish copy; use commas or periods.
+
+### 11.2 Home
+
+- **Order:** hero → Blogs module (gated by `isHomeModuleEnabled("blogs")`, mapped to `posts`) → newsletter CTA.
+- **Removed sections:** `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE`, and `MARKETPLACE`; only the underlying routes/collections remain (hidden sections gated).
+- **Hero:** body without em dash; CTAs `VER BLOGS` → `/posts` and `CONOCE NUESTRA MISIÓN` → `/about` (seed `pages.home` hero block).
+- **Newsletter CTA:** CMS `pages.home` `cta` block with no code override; copy and URL are in §7. Seed home excerpt/content and site tagline/meta drop skills/inteligencia/monitoreo wording.
+
+### 11.3 Footer, seed and production status
+
+- **Seed updates (fresh DB):** primary/footer menu subsets, `pages.home` hero + CTA + excerpt/content, `Nosotros` title for `pages.about`, and updated site tagline/meta.
+- **Production migration:** not yet applied; pending owner approval, a backup, and a disposable-copy rehearsal. Do not describe PR #11 cleanup as live until that procedure runs (see `Skills/jurisdata-web/SKILL.md` §6).

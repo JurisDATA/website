@@ -1,4 +1,4 @@
-# Blogs / Intelligence feed — DESIGN.md
+# Blogs feed — DESIGN.md
 
 - **Brand:** JurisDATA — Galactic / Cyber-Legal, dark mode based on dark blue (`../../brand/DESIGN.md`)
 - **Site structure:** see [`../../SITE-STRUCTURE.md`](../../SITE-STRUCTURE.md)
@@ -6,7 +6,15 @@
 - **Miro final image:** resource `3458764518122848574` (widget `3458764680197739778`, canvas 8967,-1134, 1503×1600)
 - **Mockup file (in this repo):** [`blogs.png`](../../miro/images/blogs.png)
 
-## Fix comments from Miro
+## Implemented cleanup (owner-approved Dec 2026: cleanup PR #11 — current)
+
+- **Label:** user-facing name is **Blogs** (primary nav, home module with `FORO` eyebrow and `Blogs` title, listing `Blogs` / `BLOGS // ANÁLISIS`, breadcrumbs, category/tag pages, search, 404). `Intelligence` remains only in historical Stitch screen names and source notes; internal menu compatibility maps `/posts` and `Intelligence` to `Blogs`.
+- **Routes:** canonical URLs stay `/posts`, `/posts/[slug]`, `/category`, `/category/[slug]`, `/tag/[slug]`.
+- **Search:** the global topbar search box and admin button were removed; the page-level GET search and category filter on `/posts` remain. Site search (`/search`) is disabled in `src/config/sections.ts` while there is no CMS menu entry point.
+- **Home module:** the home page renders the Blogs section only when `isHomeModuleEnabled("blogs")` is true (mapped to the `posts` section).
+- **Live state:** seed/code cleanup is on PR #11; the production CMS content migration is pending owner approval, backup, and disposable-copy rehearsal.
+
+## Fix comments from Miro (historical source)
 
 - None attached to this page on the board.
 
