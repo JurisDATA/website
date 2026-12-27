@@ -76,6 +76,7 @@ const footerItems = (footerMenuData?.items ?? []).filter((item) =>
 );
 
 const fullTitle = title.includes(siteTitle) ? title : `${title} · ${siteTitle}`;
+const copyrightYear = new Date().getFullYear();
 
 // Dark is the default when no preference cookie exists.
 const themeCookie = Astro.cookies.get("theme")?.value;
@@ -326,7 +327,7 @@ const currentPath = Astro.url.pathname;
 									</div>
 								</div>
 								<div class="jd-footer-bottom">
-									<span>©</span>
+									<span>© {copyrightYear} {siteTitle}</span>
 									<span>Información legal técnica · No es asesoría jurídica</span>
 								</div>
 							</div>
