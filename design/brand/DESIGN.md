@@ -121,7 +121,7 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 - Headline: **"Laboratorio de Ingeniería Legal"**.
 - Hero copy: *"Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti — bienvenido al lado feliz del derecho."*
 - Brand lockup / label: `JURISDATA // LEGAL_ENGINEERING_LAB`.
-- CTAs: `[ VER SKILLS DE COMPLIANCE ]`, `[ CONOCE NUESTRA MISIÓN ]`.
+- CTAs: `[ VER BLOGS ]`, `[ CONOCE NUESTRA MISIÓN ]`.
 - Section names on Home: `SKILLS`, `NOTICIAS`, `FORO`.
 - Tone: tech/hacker privacy ("Privacidad estilo techi, hacker, blockchain"), security-first, evidence-based, no legal counsel — AI skills + document automation.
 
