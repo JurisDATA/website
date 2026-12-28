@@ -40,6 +40,7 @@ This is the working playbook for changing the JurisDATA site without breaking th
 | Schema/seed | `seed/seed.json` (authoritative fresh-DB seed + sample content), `emdash-env.d.ts` (generated — never hand-edit) |
 | Design references | `design/` (Miro, Stitch, page docs, tokens, brand rules; not shipped) |
 | Existing AI skills | `Skills/jurisdata-web/SKILL.md` (this playbook), `Skills/resumen-diario-noticias/SKILL.md` (private daily brief generation) |
+| PR review skill | `Skills/judge/SKILL.md` (evidence-first review before opening or merging a PR) |
 | Daily brief code/assets | `daily-brief/`, `src/lib/daily-brief-access.ts`, `src/lib/daily-brief-artifacts.ts`, `src/pages/daily-brief/` (see §8) |
 
 ## 3. Content model and EmDash query patterns
