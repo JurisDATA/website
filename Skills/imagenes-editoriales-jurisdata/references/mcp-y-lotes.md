@@ -36,14 +36,14 @@ Para una foto vertical o con caras/manos que conservar, usa `centering=(0.5, 0.4
 
 ```python
 import os, json, time
-from curl_cffi import requests as cr
+import requests
 
 URL = "https://jurisdata.me/_emdash/api/mcp"
 TOKEN = os.environ["EMDASH_TOKEN"]  # nunca lo escribas en el código
 H = {"content-type": "application/json",
      "accept": "application/json, text/event-stream",
      "authorization": "Bearer " + TOKEN}
-_s = cr.Session(impersonate="chrome")
+_s = requests.Session()
 _seq = 0
 
 def call(name, args=None, tries=3):
@@ -106,8 +106,7 @@ def call(name, args=None, tries=3):
 {
   "collection": "posts",
   "slug": "<slug>",
-  "status": "published",
-  "publishedAt": "<ISO UTC, p. ej. 2026-12-20T15:00:00Z>",
+  "status": "draft",
   "data": {
     "title": "<título>",
     "featured_image": { "...": "objeto de la sección 3" },
@@ -119,7 +118,7 @@ def call(name, args=None, tries=3):
 }
 ```
 
-5. Si es una entrada destacada del home (como «Píldoras de actualidad»), publícala con la fecha actual: la sección Intelligence del home muestra los posts publicados más recientes y la nueva quedará arriba sin tocar código ni despublicar las anteriores. Avisa a la persona de que la entrada anterior solo baja de posición.
+5. Si es una entrada destacada del home (como «Píldoras de actualidad»), publícala con `content_publish` cuando el owner la apruebe: la sección Intelligence del home muestra los posts publicados más recientes y la nueva quedará arriba sin tocar código ni despublicar las anteriores. Avisa a la persona de que la entrada anterior solo baja de posición.
 6. Verifica en CMS, URL del medio, página del post, categoría y home.
 
 ## 5. Lotes grandes
@@ -128,11 +127,11 @@ def call(name, args=None, tries=3):
 2. **Excluye lo aprobado:** saca del lote los posts con imagen ya aprobada (por ejemplo, los destacados del home). Guarda una copia del estado previo de `featured_image` para poder restaurar.
 3. **Clasifica por tema:** agrupa cada post por tema (palabras clave en slug/título y ajustes manuales). Los temas son internos para buscar; no son categorías públicas. Reutiliza consultas de temas parecidos como inspiración, pero cada post puede necesitar consultas propias.
 4. **Asigna y valida:** crea un `assignments` con `slug`, `topic`, `photo` (photo-id), `alt` y `queries`. Comprueba que no haya `photo-id` repetidos y que cada post tenga una foto adecuada.
-5. **Descarga y optimiza** en paralelo (por ejemplo 8 hilos) a `final_webp/{slug}.webp`; valida formato, tamaño y peso. Registra calidad y bytes.
+5. **Descarga** cada foto según §5.3 de la skill y **optimiza** en paralelo (por ejemplo 8 hilos) a `final_webp/{slug}.webp`; valida formato, tamaño y peso. Registra calidad y bytes.
 6. **Recomprime** los que superen 135 KB desde el original con la escalera agresiva.
-7. **Sube y publica** con pocos hilos (por ejemplo 4), progreso atómico y verificación por post. Registra cada resultado.
+7. **Sube y deja en borrador** con pocos hilos (por ejemplo 4), progreso atómico y verificación por post. **Publica** solo los posts que el owner apruebe. Registra cada resultado.
 8. **Verifica todo al final:** estado, campos de `featured_image`, URL de medios, `storageKey` únicas, `alt` no vacío, sin `/wp-content/` y home/listado correctos.
 9. **Borra medios antiguos** solo si se pidió y tras comprobar que no están compartidos. Si existieron cargas erróneas, límpialas y regístralas.
 10. **Manifiesto del lote:** guarda un JSON compacto (fuera de los scripts temporales) con `slug`, `postTitle`, `topic`, `queries`, `photoId`, `sourceUrl`, `license`, `author`, `downloadedAt`, `filename`, `sha256`, `bytes`, `quality`, `width`, `height`, `alt`, `mediaId`, `storageKey`, `publishedAt` y `verifiedAt`. No incluyas tokens.
 
-Antes de procesar, excluye explícitamente cualquier slug con imagen aprobada; si el lote es grande, pide confirmación del alcance y de si se publica o se deja en borrador.
+Antes de procesar, excluye explícitamente cualquier slug con imagen aprobada; confirma con el owner el alcance del lote antes de empezar.

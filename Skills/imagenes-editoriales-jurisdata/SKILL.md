@@ -1,6 +1,6 @@
 ---
 name: imagenes-editoriales-jurisdata
-description: Crea, reemplaza, optimiza o audita la imagen de portada del contenido editorial de JurisDATA (blogs, Píldoras de actualidad y entradas con imagen destacada en EmDash), sin importar el tema. Usa fotos reales con licencia gratuita para uso comercial (Unsplash), WebP 1200×675, ≤130–135 KB y alt en español, y publica verificando por EmDash MCP.
+description: Crea, reemplaza, optimiza o audita la imagen de portada del contenido editorial de JurisDATA (blogs, Píldoras de actualidad y entradas con imagen destacada en EmDash), sin importar el tema. Usa fotos reales con licencia gratuita para uso comercial (Unsplash), WebP 1200×675, ≤130–135 KB y alt en español, y deja el cambio en borrador en EmDash para que una persona apruebe la publicación.
 ---
 
 # Imágenes editoriales de JurisDATA
@@ -30,7 +30,7 @@ Toma de la solicitud lo que esté disponible: slug o URL, tema, si es un post nu
 - **Nombre:** `{slug}-unsplash.webp` (slug recortado a 78 caracteres).
 - **`alt`:** en español, específico de la foto, 4–12 palabras.
 - **Crédito:** `caption: "Foto: Unsplash"` (recomendado, no obligatorio).
-- **Publicación:** si el post ya está publicado y el pedido es cambiar su imagen, publica el cambio; si es contenido nuevo, deja borrador salvo que pidan publicar.
+- **Publicación:** deja siempre el cambio en borrador y pide aprobación (regla 14).
 
 ## 3. Reglas duras
 
@@ -47,6 +47,7 @@ Toma de la solicitud lo que esté disponible: slug o URL, tema, si es un post nu
 11. **Verifica** en el CMS, en la URL del medio y en la página pública antes de dar por terminado.
 12. Borra un medio antiguo **solo** después de verificar el nuevo y comprobar que ningún otro post lo usa.
 13. **Excluye** del lote los posts con imagen ya aprobada. Ante la duda, pregunta.
+14. **Publica solo con aprobación explícita del owner** para esos posts concretos, después de mostrarle foto, `alt` y enlace al borrador. EmDash guarda como borrador los cambios de un post publicado: la versión pública no cambia hasta `content_publish`. Para lotes, borrado de medios, categorías nuevas o cambios de esquema, sigue además la regla de escrituras en producción de `AGENTS.md` (aprobación, copia de seguridad y ensayo).
 
 ## 4. Ficha técnica estándar
 
@@ -86,17 +87,13 @@ Unsplash funciona mejor con consultas en inglés. Para cada post arma 3–6 cons
 
 ### 5.3 Buscar candidatas y verificar licencia
 
-- **Manual (ideal si hay navegador):** busca en `https://unsplash.com/es/s/photos/{consulta}`, abre la ficha y confirma que es **licencia estándar de Unsplash** y no **Unsplash+**. Evita `plus.unsplash.com`.
-- **Automatizada:** el buscador de Unsplash bloquea automatización. Usa Yahoo Images con el prefijo `unsplash`:
+1. Entrega a la persona las consultas de §5.2 con su enlace de búsqueda: `https://unsplash.com/es/s/photos/{consulta}`.
+2. La persona (o un agente que navega con ella en su navegador, al ritmo normal de una visita) abre la ficha de cada candidata y confirma que indica **Unsplash License**, no **Unsplash+**.
+3. Descarga la foto con el botón **Descargar** de la ficha y guarda la URL de la ficha y el autor.
 
-  ```text
-  https://images.search.yahoo.com/search/images?p=unsplash+{consulta}&pz=60&fr=yfp-t
-  ```
+Unsplash bloquea las búsquedas automatizadas: respeta ese límite y trabaja con la selección manual. La API oficial tampoco sirve para este flujo, porque exige enlazar las imágenes desde sus servidores y aquí se alojan en EmDash.
 
-  Haz la petición con `curl_cffi` e `impersonate="chrome"`. Extrae solo URLs de `images.unsplash.com/photo-...` (el `photo-id` es el segmento `photo-...`) y descarta duplicados. Descarta resultados de `plus.unsplash.com` o cuya licencia no puedas confirmar.
-- **Miniaturas:** `https://images.unsplash.com/{photo-id}?w=480&h=270&fit=crop&crop=entropy&q=65&fm=jpg`
-- **Fuente:** `https://images.unsplash.com/{photo-id}?w=1200&h=675&fit=crop&crop=entropy&q=86&fm=jpg`. Si la foto es vertical o hay caras/manos que decidir, descarga en alta resolución (`?w=2000&q=90&fm=jpg`) y recorta a mano.
-- Valida siempre: HTTP 200, `content-type` que empiece por `image/` y tamaño mínimo (~2,5 KB). Un 200 con HTML no es una imagen.
+Antes de optimizar, comprueba que el archivo descargado se abre como imagen y mide al menos 1200 px de ancho.
 
 ### 5.4 Revisar y elegir
 
@@ -118,7 +115,7 @@ Unsplash funciona mejor con consultas en inglés. Para cada post arma 3–6 cons
 - **Requisito:** la imagen debe tener **licencia gratuita para uso comercial**. La **Unsplash License** estándar lo permite: descarga y uso gratis, también comercial, sin pedir permiso ni pagar. La atribución se agradece pero no es obligatoria.
 - **No válidas:** fotos de **Unsplash+** (de pago), de `plus.unsplash.com`, o de fuentes con licencia restrictiva o dudosa. Si dudas, descarta la foto y elige otra.
 - **Restricciones de la licencia Unsplash:** no vender una copia sin modificar de la foto; no usarla para crear un servicio que compita con Unsplash; no sugerir que una persona, marca o producto retratado patrocina a JurisDATA. En temas sensibles (salud, accidentes, sanciones, dinero) evita personas fácilmente identificables en contextos que parezcan respaldo.
-- **Registra por foto:** `photoId`, URL de la ficha si la obtuviste, autor si es visible, licencia («Unsplash License»), fecha de descarga y consultas usadas.
+- **Registra por foto:** `photoId`, URL de la ficha, autor, licencia («Unsplash License»), fecha de descarga y consultas usadas.
 - **Crédito:** usa `caption: "Foto: Unsplash"` al subir el medio. No inventes nombres de fotógrafos.
 - Si la persona aporta una foto propia, úsala solo si confirma que tiene derechos de uso comercial; aplícale la misma ficha técnica y registra la procedencia.
 
@@ -139,14 +136,14 @@ El acceso es por **EmDash MCP** (`https://jurisdata.me/_emdash/api/mcp`), JSON-R
 1. **Leer el post:** `content_get` con `{"collection": "posts", "id": slug}`. Guarda `_rev`, `data.title` y la longitud de `data.content` para comparar después.
 2. **Subir el archivo:** `media_upload` con `filename`, `base64`, `contentType: "image/webp"`, `alt` y, si quieres, `caption: "Foto: Unsplash"`. La respuesta trae `item` con `id`, `url`, `storageKey`, `size` y `mimeType`.
 3. **Actualizar `featured_image`** con `content_update`: envía `collection`, `id`, `data.featured_image` y el `_rev` obtenido. `featured_image` lleva `id`, `src` (`/_emdash/api/media/file/<storageKey>` o `item.url`), `alt`, `width: 1200`, `height: 675`, `provider: "local"` y `meta.storageKey` (que ya incluye `.webp`).
-4. **Publicar** con `content_publish` (`{"collection": "posts", "id": slug}`) si el post está publicado o te pidieron publicar.
+4. **Pedir aprobación y publicar:** muestra la foto, el `alt` y el borrador. Con el visto bueno explícito del owner, usa `content_publish` (`{"collection": "posts", "id": slug}`). Sin él, termina aquí y reporta el borrador como pendiente.
 5. **Verificar en el CMS** con `content_get`: estado `published` (o borrador si se pidió), `featured_image.id == media.id`, `alt` correcto, `width == 1200`, `height == 675`, `provider == "local"`, `meta.storageKey` terminado en `.webp`, `mimeType == "image/webp"`, y título y contenido intactos.
 6. **Verificar el medio y la página pública:** `HEAD` (o `GET` si devuelve 405) a `https://jurisdata.me/_emdash/api/media/file/<storageKey>` debe dar 200 con `content-type` de imagen WebP; la página pública del post (y el home, listado o categoría si aplica) debe responder 200 y mostrar la imagen nueva.
 7. **Borrar el medio anterior:** solo ahora, con `media_delete` usando su `id`, y solo si ningún otro post lo usa. Si hay duda, déjalo y repórtalo.
 
 ### 8.2 Post nuevo y piezas del home
 
-Para un post nuevo o una pieza tipo «Píldoras de actualidad»: comprueba que el slug no exista, crea la categoría con `taxonomy_create_term` si hace falta, sube la imagen, crea la entrada con `content_create` (acepta Markdown en `content`) y publica con fecha actual si debe quedar arriba en el home. El detalle y los payloads están en `references/mcp-y-lotes.md`.
+Para un post nuevo o una pieza tipo «Píldoras de actualidad»: comprueba que el slug no exista, crea la categoría con `taxonomy_create_term` si hace falta, sube la imagen, crea la entrada como borrador con `content_create` (acepta Markdown en `content`) y, con la aprobación del owner, publícala con fecha actual si debe quedar arriba en el home. El detalle y los payloads están en `references/mcp-y-lotes.md`.
 
 ### 8.3 Reintentos, progreso y errores MCP
 
@@ -160,7 +157,7 @@ Para un post nuevo o una pieza tipo «Píldoras de actualidad»: comprueba que e
 
 ## 9. Lotes grandes (cualquier tema)
 
-Para varios posts a la vez: obtén la lista exacta con `content_list` paginado (`limit: 100` + `cursor`; no uses el listado `/posts`, que limita a 100 entradas); excluye los posts con imagen aprobada y guarda una copia de su `featured_image`; clasifica cada post por tema (palabras clave y ajustes manuales) y genera consultas propias; construye un `assignments` con `slug`, `topic`, `photo`, `alt` y `queries`, y comprueba que no haya `photo-id` repetidos; descarga y optimiza en paralelo; sube y publica con pocos hilos, progreso atómico y verificación por post; verifica todo al final; borra medios antiguos solo si se pidió y no están compartidos; guarda un manifiesto del lote. El procedimiento detallado y los campos del manifiesto están en `references/mcp-y-lotes.md`.
+Para varios posts a la vez: obtén la lista exacta con `content_list` paginado (`limit: 100` + `cursor`; no uses el listado `/posts`, que limita a 100 entradas); excluye los posts con imagen aprobada y guarda una copia de su `featured_image`; clasifica cada post por tema (palabras clave y ajustes manuales) y genera consultas propias; construye un `assignments` con `slug`, `topic`, `photo`, `alt` y `queries`, y comprueba que no haya `photo-id` repetidos; optimiza en paralelo; sube y deja en borrador con pocos hilos; publica solo los posts aprobados, progreso atómico y verificación por post; verifica todo al final; borra medios antiguos solo si se pidió y no están compartidos; guarda un manifiesto del lote. El procedimiento detallado y los campos del manifiesto están en `references/mcp-y-lotes.md`.
 
 ## 10. Verificación de cierre (Definition of Done)
 
@@ -186,7 +183,7 @@ Para varios posts a la vez: obtén la lista exacta con `content_list` paginado (
 | Imagen rota del antiguo WordPress | URL `/wp-content/uploads/...` que ya no existe | Reemplazar por una foto nueva, subirla a EmDash y actualizar `featured_image`. |
 | URL responde 200 pero no es imagen | Devuelve HTML de error | Validar `content-type` de imagen y tamaño mínimo; volver a subir a EmDash. |
 | Un post aprobado cambió sin querer | El lote incluía un slug ya aprobado | Congelar y excluir aprobados; tener copia para restaurar. |
-| Unsplash bloquea la búsqueda automatizada | Bloqueo de acceso automatizado | Buscar con Yahoo Images + prefijo `unsplash` con `curl_cffi`; o revisar manualmente. |
+| Unsplash bloquea la búsqueda automatizada | Bloqueo de acceso automatizado | Usar la selección manual de §5.3. |
 | Foto de Unsplash+ o licencia dudosa | Se coló una foto de pago o sin verificar | Descartarla; usar solo licencia gratuita para uso comercial verificada. |
 | `content_update` rechazado | Falta `_rev` o el post está bloqueado | Enviar el `_rev` de `content_get`; reintentar con espera si es `[ENTRY_LOCKED]`. |
 | Dos posts con la misma foto | Se reutilizó una candidata | Controlar `photo-id` únicos antes de procesar. |
@@ -201,7 +198,6 @@ Para varios posts a la vez: obtén la lista exacta con `content_list` paginado (
 - El token de EmDash es personal y da acceso de edición al sitio publicado. **Nunca** debe quedar en el repositorio, capturas, documentos, commits ni logs. Revócalo en **EmDash → Settings → API Tokens** si fue temporal.
 - No borres medios sin verificar antes que ningún otro post los usa.
 - No toques contenido, SEO ni taxonomías que no formen parte del encargo.
-- No publiques si te pidieron borrador; si el post ya estaba publicado y el pedido es reemplazar su imagen, publica el cambio y dilo.
 - Para temas sensibles, elige escenas sobrias y evita personas identificables en contextos que sugieran respaldo a JurisDATA.
 - La imagen debe corresponder al contenido del post; no uses una foto llamativa que prometa algo que el texto no trata.
 - Las fuentes del sitio (Josefin Sans, Poppins, JetBrains Mono) son parte de la plantilla web: no se incrustan en las fotos.

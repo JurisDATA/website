@@ -2,7 +2,9 @@
 
 For any work on this website, read `Skills/jurisdata-web/SKILL.md` first. It contains the architecture, design-system rules, page/component/schema workflows, live-data landmines, safe production deployment procedure, verification baseline, and current production state.
 
-For any task that adds, replaces, optimizes, or audits cover images in JurisDATA editorial content (any topic, collections with `featured_image`), read `Skills/imagenes-editoriales-jurisdata/SKILL.md` first. It contains the license requirement, image specs, selection method, EmDash MCP upload/publish flow, and verification checklist.
+For editorial writing or review, read `Skills/redaccion-editorial-jurisdata/SKILL.md` before drafting or editing.
+
+For cover images in editorial content (`featured_image`: add, replace, optimize, audit), read `Skills/imagenes-editoriales-jurisdata/SKILL.md` first.
 
 Also read the relevant design contract files before UI changes:
 - `design/IMPLEMENTATION.md`
