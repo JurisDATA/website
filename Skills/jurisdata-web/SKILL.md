@@ -17,6 +17,7 @@ This is the working playbook for changing the JurisDATA site without breaking th
 6. `design/agent/VERIFICATION.md` — required verification and accessibility/contrast checklist.
 7. For the specific page being changed: `design/pages/<slug>/DESIGN.md` and its linked PNG in `design/miro/images/`; use `index.html` / `styles.css` there only as secondary structure references.
 8. `Skills/resumen-diario-noticias/SKILL.md` and `daily-brief/README.md` before touching the private daily brief.
+9. `Skills/imagenes-editoriales-jurisdata/SKILL.md` before adding, replacing, optimizing, or auditing cover images for editorial content.
 
 **Source-of-truth order:** final Miro PNGs + fix comments → final brand rules (`design/brand/DESIGN.md`) → `IMPLEMENTATION.md` and route/content matrices → Stitch HTML/CSS. Mockup PNGs contain placeholder branding, old copy, fake metrics, and inconsistent nav shells; never copy those. Do not use `seed/wayback-import.json` as live content. `DEPLOYMENT.md` mainly documents the original VPS/WordPress/EmDash baseline (including DNS/certbot steps); it is not a license to touch nginx, DNS, WordPress, MariaDB, or secrets.
 
@@ -39,7 +40,7 @@ This is the working playbook for changing the JurisDATA site without breaking th
 | Content helpers/formatting | `src/utils/nav.ts`, `site-identity.ts`, `image.ts`, `backend.ts`, `reading-time.ts`, `html-to-portable-text.ts` |
 | Schema/seed | `seed/seed.json` (authoritative fresh-DB seed + sample content), `emdash-env.d.ts` (generated — never hand-edit) |
 | Design references | `design/` (Miro, Stitch, page docs, tokens, brand rules; not shipped) |
-| Existing AI skills | `Skills/jurisdata-web/SKILL.md` (this playbook), `Skills/resumen-diario-noticias/SKILL.md` (private daily brief generation), `Skills/revision-pr-jurisdata/SKILL.md` (repository pull request gates), `Skills/judge/SKILL.md` (evidence-first review before opening or merging a PR) |
+| Existing AI skills | `Skills/jurisdata-web/SKILL.md` (this playbook), `Skills/resumen-diario-noticias/SKILL.md` (private daily brief generation), `Skills/redaccion-editorial-jurisdata/SKILL.md` (editorial blog writing and review), `Skills/imagenes-editoriales-jurisdata/SKILL.md` (editorial cover images for any topic), `Skills/revision-pr-jurisdata/SKILL.md` (repository pull request gates), `Skills/judge/SKILL.md` (evidence-first review before opening or merging a PR) |
 | Daily brief code/assets | `daily-brief/`, `src/lib/daily-brief-access.ts`, `src/lib/daily-brief-artifacts.ts`, `src/pages/daily-brief/` (see §8) |
 
 ## 3. Content model and EmDash query patterns
@@ -117,6 +118,7 @@ import { PortableText, Blocks } from "emdash/ui";
 ### D. Add content / demo content / edit copy
 
 - Content lives in EmDash collections; edit via `/_emdash/admin` for normal editorial changes. Seed content is for fresh DBs and deliberate live imports; never overwrite live rows with sample data accidentally.
+- Blog/editorial writing or review: follow `Skills/redaccion-editorial-jurisdata/SKILL.md` (agent writing guide, not a CMS product skill).
 - Current production demo import was **selective**: `pages` fixed `home` + 4 guide pages, 8 `skills`, 5 `news`, 4 `cinema_reviews`, 6 `faqs`, `skill_category` 9 terms, `sector` 6 terms, byline update, primary/footer menus, widget areas, and 4 settings values. Demo `posts` and demo `products` were deliberately **not** imported — live posts/products remain authoritative real content.
 - Seed content has no media references; keep `--skip-media` unless you have verified/upload local media. Never drop or overwrite `/opt/jurisdata/emdash/uploads` (354 files at last check).
 - Approved Spanish site copy is in `design/brand/DESIGN.md` / `seed/seed.json` (`home` hero copy: “Sabemos que no sabes preguntarle a la IA…”, CTAs `VER SKILLS DE COMPLIANCE` → `/skills`, `CONOCE NUESTRA MISIÓN` → `/about`). If the home hero falls back to a plain page header, check whether `pages` entry `home` exists and its `layout` hero block is published; on a fresh DB run the seed, on production use the selective import/backup procedure.
