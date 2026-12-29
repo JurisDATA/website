@@ -8,10 +8,19 @@ Closes #
 
 -
 
+## Layer
+
+<!-- Skills/jurisdata-web/SKILL.md §1. Text, menu and settings changes belong in the EmDash admin, not in a PR. -->
+
+- [ ] Theme
+- [ ] Code
+- [ ] Schema (needs owner approval and a production step before merge)
+- [ ] Docs or skills only
+
 ## Verification
 
-- [ ] `npm test` passes (when tests exist or are added).
-- [ ] `npm run build` passes.
+- [ ] `node scripts/check-standards.mjs`, `npm test` and `npm run build` pass.
+- [ ] `node scripts/check-standards.mjs --types` reports no new type errors.
 - [ ] `git diff --check` passes.
-- [ ] `npm run typecheck` compared with the documented legacy baseline.
-- [ ] UI changes verified at 320px and desktop, including keyboard/focus, reduced motion, and light/dark contrast (when applicable).
+- [ ] Visual changes: before/after screenshots in light and dark, at 320px and desktop; keyboard and reduced motion checked.
+- [ ] Production content or schema this depends on: none, or listed here with who applies it and when.

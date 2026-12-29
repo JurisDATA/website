@@ -1,0 +1,24 @@
+{
+	"raw-img": {
+		"src/components/PostCard.astro": 1,
+		"src/layouts/Base.astro": 1
+	},
+	"raw-color": {
+		"src/components/SnakeGame.astro": 8,
+		"src/lib/newsletter/api.ts": 3,
+		"src/styles/theme.css": 17
+	},
+	"shell-route": {
+		"src/layouts/Base.astro": 2
+	},
+	"important": {
+		"src/styles/theme.css": 25
+	},
+	"type-suppression": {
+		"src/utils/html-to-portable-text.ts": 1
+	},
+	"types": {
+		"scripts/wp-to-emdash.js": 41,
+		"src/utils/html-to-portable-text.ts": 19
+	}
+}

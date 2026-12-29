@@ -1,6 +1,6 @@
 # JurisDATA repository agent guide
 
-For any work on this website, read `Skills/jurisdata-web/SKILL.md` first. It contains the architecture, design-system rules, page/component/schema workflows, live-data landmines, safe production deployment procedure, verification baseline, and current production state.
+For any work on this website, read `Skills/jurisdata-web/SKILL.md` first. It says which layer owns a change (CMS, theme, code or schema), the rules CI enforces, and the steps to a PR.
 
 For editorial writing or review, read `Skills/redaccion-editorial-jurisdata/SKILL.md` before drafting or editing.
 
@@ -17,11 +17,11 @@ Also read the relevant design contract files before UI changes:
 
 Hard rules:
 - `main` is the single deploy branch and production source `/opt/jurisdata/emdash` mirrors `main`. Work on short-lived branches and merge into `main` before deploying; don't maintain separate production overlays.
-- All production schema/content writes require explicit owner approval, a backup, and a disposable-copy rehearsal. Use additive schema changes only unless told otherwise; never touch nginx, DNS, WordPress, MariaDB, or secrets.
+- Production schema changes, seed imports, bulk edits and deletions require explicit owner approval, a backup, and a disposable-copy rehearsal. A single entry, menu or setting edited in the EmDash admin requires owner approval before it is published. Use additive schema changes only unless told otherwise; never touch nginx, DNS, WordPress, MariaDB, or secrets.
 - Always sync production source from a clean `git archive main`, excluding `uploads/`, `data/`, and `.git/`; preserve `/opt/jurisdata/emdash/uploads` and the SQLite volume.
 - Live content is authoritative; demo posts/products were not seeded. Preserve `/opt/jurisdata/emdash/uploads` and the SQLite volume.
 - `seed/seed.json` is authoritative for fresh DBs; production configured locale is `en` even though the seed says `es`. Do not run the raw seed against production. Never hand-edit `emdash-env.d.ts`.
-- Verify with `npm run build` + current typecheck baseline (60 errors in unrelated legacy files; not green), `git diff --check`, route/404/empty-state checks, images, accessibility/responsive checks, and live verification when deploying.
+- Verify with the commands in `Skills/jurisdata-web/SKILL.md` §3, route/404/empty-state checks, images, accessibility/responsive checks, and live verification when deploying.
 - Daily brief (`/daily-brief`) is private: do not expose it in nav/search; its rules live in `Skills/resumen-diario-noticias/SKILL.md` and `daily-brief/README.md` (both in `main`).
 - Issue workflow: if the owner has not created an issue, create a proposed one with `.github/ISSUE_TEMPLATE/implementation-task.md`. New issues stay in the Website project Backlog until work starts; project automation moves an issue to In progress when a PR links it (update manually when work starts earlier), unless the owner directs otherwise.
 - PR gate: implementation may start once the issue exists, but open a PR only after the owner reviews and approves the issue. Every PR must link the approved issue with `Closes #N`; CI and the PR template enforce it.

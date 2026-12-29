@@ -1,0 +1,22 @@
+# Files where one edit changes every page, the database or the deploy.
+# Everything else (pages, components, content, other skills) needs one approval from anyone on the team.
+/.github/                @faramirezs
+/standards/              @faramirezs
+/Skills/jurisdata-web/   @faramirezs
+/scripts/                @faramirezs
+/seed/                   @faramirezs
+/src/layouts/            @faramirezs
+/src/styles/             @faramirezs
+/src/config/             @faramirezs
+/src/lib/                @faramirezs
+/src/middleware.ts       @faramirezs
+/src/live.config.ts      @faramirezs
+/astro.config.mjs        @faramirezs
+/emdash-env.d.ts         @faramirezs
+/package.json            @faramirezs
+/package-lock.json       @faramirezs
+/Dockerfile              @faramirezs
+/tests/standards.test.mjs      @faramirezs
+/tests/theme-tokens.test.mjs   @faramirezs
+/tests/deploy-routes.test.mjs  @faramirezs
+/design/brand/           @faramirezs
