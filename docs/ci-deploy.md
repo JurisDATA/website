@@ -173,6 +173,8 @@ gh api -X PUT repos/JurisDATA/website/rulesets/29993340 --input .github/rulesets
 
 It requires `Test & build` and `Require linked issue`, one approval, resolved
 conversations, and the owner's approval for files in `.github/CODEOWNERS`. Admins can
-bypass it only from a pull request, where GitHub records it. It leaves out "Restrict
+bypass it only from a pull request, where GitHub records it. GitHub does not let authors
+approve their own PR, so the owner's PRs to owned files need that bypass until a second
+code owner is added. It leaves out "Restrict
 updates": with that rule on, every merge is an admin bypass and no other rule applies.
 Without it, anyone with write access can merge a PR that meets the rules, which deploys it.

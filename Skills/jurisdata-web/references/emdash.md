@@ -10,7 +10,7 @@ Read before writing or changing a query, a block, a collection, or a page. Colle
 | Site name, tagline, logo, favicon, SEO defaults | Settings | `resolveBlogSiteIdentity(await getSiteSettings())`, `EmDashHead` |
 | Page sections an editor can reorder or rewrite | Blocks in `pages.layout` | `<PageBlocks blocks={...} />` |
 | Short text repeated in the footer or a sidebar | Widget areas | `<WidgetArea name="footer" />` |
-| Public name of a collection ("Blogs") | Collection label | `(await getCollectionInfo("posts"))?.label` |
+| Public name of a collection ("Blogs") | Collection label, set in Admin > Content Types | `(await getCollectionInfo("posts"))?.label`. The seed label for `posts` is "Posts", so set the live label before the code that shows it |
 | Reusable snippet an editor inserts into an entry | Sections | inserted by the editor |
 | Moved URL | Redirects | handled by EmDash middleware |
 | Images | Media library | `<Image>` from `emdash/ui`, `CardImage` |

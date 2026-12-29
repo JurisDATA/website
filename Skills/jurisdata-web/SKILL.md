@@ -15,6 +15,7 @@ The site is an Astro application that renders content from the EmDash CMS. Most 
 | Which links appear in the menu or footer, their name or order | Content | Admin > Menus | No |
 | Home hero, calls to action, section text | Content | The page entry's `layout` blocks | No |
 | Site name, tagline, logo, favicon | Content | Admin > Settings | No |
+| Renaming a section ("Intelligence" to "Blogs") | Content and code | Its menu item in the admin; page titles that still have the name typed in `src/pages/` switch to `getCollectionInfo()` | Yes, for the page titles |
 | A color, spacing or component style | Theme | `src/styles/theme.css` | Yes |
 | A new kind of section, page or behavior | Code | `src/components/`, `src/pages/` | Yes |
 | A new field or content type | Schema | `seed/seed.json`, then production | Yes, plus owner approval |

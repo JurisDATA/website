@@ -1,6 +1,8 @@
-# Files where one edit changes every page, the database or the deploy.
+# Files where one edit changes every page, the database, private access, the agent rules or the deploy.
 # Everything else (pages, components, content, other skills) needs one approval from anyone on the team.
 /.github/                @faramirezs
+/AGENTS.md               @faramirezs
+/CLAUDE.md               @faramirezs
 /standards/              @faramirezs
 /Skills/jurisdata-web/   @faramirezs
 /scripts/                @faramirezs
@@ -9,6 +11,8 @@
 /src/styles/             @faramirezs
 /src/config/             @faramirezs
 /src/lib/                @faramirezs
+/src/pages/api/          @faramirezs
+/src/pages/daily-brief/  @faramirezs
 /src/middleware.ts       @faramirezs
 /src/live.config.ts      @faramirezs
 /astro.config.mjs        @faramirezs
