@@ -3,7 +3,9 @@ import Base from "../layouts/Base.astro";
 import Button from "../components/ui/Button.astro";
 import Icon from "../components/ui/Icon.astro";
 import { isSectionEnabled } from "../config/sections";
+import { getCollectionLabel } from "../utils/collection-label";
 
+const postsLabel = await getCollectionLabel("posts", "Publicaciones");
 Astro.response.status = 404;
 ---
 
@@ -27,7 +29,7 @@ Astro.response.status = 404;
 					</Button>
 				)
 			}
-			<Button href="/posts" variant="ghost"><Icon name="newspaper" size={16} /> Ver Blogs</Button>
+			<Button href="/posts" variant="ghost"><Icon name="newspaper" size={16} /> Ver {postsLabel}</Button>
 		</div>
 	</section>
 </Base>

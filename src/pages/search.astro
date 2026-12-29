@@ -65,6 +65,10 @@ if (rawResults.some((item) => item.collection === "pages")) {
 function hrefForResult(collection: string, id: string, slug?: string): string | null {
 	const segment = slug || id;
 	if (collection === "posts") return `/posts/${segment}`;
+	if (collection === "products") return `/products/${segment}`;
+	if (collection === "skills") return "/skills";
+	if (collection === "news") return `/monitoring/${segment}`;
+	if (collection === "cinema_reviews") return `/cine/${segment}`;
 	if (collection === "faqs") return `/faq#faq-${id}`;
 	if (collection === "pages") {
 		const page = pagesById.get(id);

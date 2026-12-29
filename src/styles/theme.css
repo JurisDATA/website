@@ -515,7 +515,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 
 .jd-footer-grid {
 	display: grid;
-	grid-template-columns: minmax(200px, 1.4fr) minmax(140px, 1fr);
+	grid-template-columns: minmax(200px, 1.4fr) repeat(auto-fit, minmax(140px, 1fr));
 	gap: 28px;
 	margin-bottom: 28px;
 }
@@ -562,6 +562,12 @@ html[data-sidebar="collapsed"] .jd-shell {
 
 .jd-footer-links a:hover {
 	color: var(--color-brand);
+}
+
+.jd-footer-widgets {
+	margin-bottom: 18px;
+	font-size: 13px;
+	color: var(--color-muted);
 }
 
 .jd-footer-bottom {

@@ -8,9 +8,9 @@
 
 ## Implemented cleanup (owner-approved Dec 2026: cleanup PR #11 — current)
 
-- **Label:** user-facing name is **Blogs** (primary nav, home module with `FORO` eyebrow and `Blogs` title, listing `Blogs` / `BLOGS // ANÁLISIS`, breadcrumbs, category/tag pages, search, 404). `Intelligence` remains only in historical Stitch screen names and source notes; internal menu compatibility maps `/posts` and `Intelligence` to `Blogs`.
+- **Label:** user-facing name is **Blogs** (primary nav, home module with `FORO` eyebrow and `Blogs` title, listing `Blogs` / `BLOGS // ANÁLISIS`, breadcrumbs, category/tag pages, search, 404). `Intelligence` remains only in historical Stitch screen names and source notes. The name is the `posts` collection label in EmDash.
 - **Routes:** canonical URLs stay `/posts`, `/posts/[slug]`, `/category`, `/category/[slug]`, `/tag/[slug]`.
-- **Search:** the global topbar search box and admin button were removed; the page-level GET search and category filter on `/posts` remain. Site search (`/search`) is disabled in `src/config/sections.ts` while there is no CMS menu entry point.
+- **Search:** `/posts` keeps its own GET search and category filter.
 - **Home module:** the home page renders the Blogs section only when `isHomeModuleEnabled("blogs")` is true (mapped to the `posts` section).
 - **Live state:** seed/code cleanup is on PR #11; the production CMS content migration is pending owner approval, backup, and disposable-copy rehearsal.
 

@@ -2,7 +2,7 @@
 
 This matrix is binding unless the owner changes the implementation issue. It maps all **21 design templates** to canonical routes, actual repo files, content sources, and route-specific acceptance targets.
 
-> **Current labels/shell (owner-approved Dec 2026: cleanup PR #11):** `/posts` is the **Blogs** feed (the handoff called it Intelligence; user-facing label is now Blogs), `/about` is labeled **Nosotros**, and the primary navigation seed subset is Home / Blogs / Guías with footer Términos / Privacidad / FAQ / Nosotros. Hidden sections (Legaton, Skills, Monitoring, Cine, Marketplace, search) are disabled in the typed `src/config/sections.ts` registry (`SECTIONS` enabled flags + path prefixes); content stays in EmDash, and `src/middleware.ts` returns the standard `/404` for their routes (including `/products/*` and `/search`) while disabled. Menus stay CMS-managed; `Base.astro` filters items defensively through `isSectionEnabledPath`. Home order is hero → Blogs module → newsletter CTA; the topbar search box/admin button and footer widget copy were removed. See `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1.
+> **Current labels and shell:** `/posts` is the **Blogs** feed (the handoff called it Intelligence) and `/about` is labeled **Nosotros**. Current navigation and hidden sections are in `design/SITE-STRUCTURE.md` §3.1.
 
 ## Global rules for every row
 
@@ -17,9 +17,9 @@ This matrix is binding unless the owner changes the implementation issue. It map
 
 ## Route decisions
 
-- Existing public routes stay stable: `/posts`, `/posts/[slug]`, `/category/[slug]`, `/tag/[slug]`, `/products/[slug]`, `/pages/[slug]`, `/search`, `/404`, and `/rss.xml`. Canonical paths are unchanged; while a section is disabled in the registry, `src/middleware.ts` returns the standard `/404` for its paths (currently Legaton, Skills, Monitoring, Cine, Marketplace including `/products/*`, and Search).
+- Existing public routes stay stable: `/posts`, `/posts/[slug]`, `/category/[slug]`, `/tag/[slug]`, `/products/[slug]`, `/pages/[slug]`, `/search`, `/404`, and `/rss.xml`. Canonical paths are unchanged; a section switched off in the registry returns the standard 404.
 - `/posts` is the Blogs feed (historically called Intelligence in the handoff). `/intelligence` is **not** introduced in this pass.
-- Section visibility is code-owned by the typed `SECTIONS` registry in `src/config/sections.ts` (`enabled` flags, path prefixes, search collections) and enforced by `src/middleware.ts`. Content stays in EmDash; re-enable a section with `enabled: true` plus CMS menu items. Menus stay CMS-managed and `Base.astro` filters items defensively through `isSectionEnabledPath`. `/search` is disabled while there is no topbar search or CMS menu entry point; `search.astro` derives collections, labels, description, and page-template targets from enabled registry sections, so disabled sections never appear in results or copy.
+- Section visibility is owned by `src/config/sections.ts` and enforced by `src/middleware.ts`.
 - `/category` is added as the category overview; `/category/[slug]` remains the existing category archive.
 - Clean routes for fixed CMS pages query a known `pages` entry slug. The generic `/pages/[slug]` route remains available for other pages.
 - Route renames and redirect migrations are separate owner-approved work.
@@ -56,7 +56,7 @@ These are not additional design specs, but they remain part of the site:
 
 - `/category/[slug]` and `/tag/[slug]`: restyle with shared cards/shell and preserve working archives.
 - `/pages/[slug]`: retain the generic PortableText page renderer for non-fixed pages.
-- `/search`: preserve EmDash search and update result URLs/collections as the content model evolves; route is gated by the registry while `search` is disabled, and results/copy only include enabled sections.
+- `/search`: preserve EmDash search and update result URLs/collections as the content model evolves; results only include enabled sections.
 - `/404`: apply the global shell and brand.
 - `/rss.xml`: keep valid and ensure its URLs match the canonical routes that remain public.
-- `/legaton`, `/skills`, `/monitoring`, `/cine`, `/marketplace`, `/products/*`: exist in the codebase but return standard 404 via `src/middleware.ts` while disabled in `src/config/sections.ts`.
+- `/legaton`, `/skills`, `/monitoring`, `/cine`: exist in the codebase but return the standard 404 while disabled in `src/config/sections.ts`.

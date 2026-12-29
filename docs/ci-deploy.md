@@ -1,11 +1,11 @@
 # Hetz1 CI deployment
 
 `.github/workflows/ci-hetz1.yml` automates the safe production deploy runbook in
-`Skills/jurisdata-web/SKILL.md` §6 for every push to `main`.
+`Skills/jurisdata-web/references/production.md` for every push to `main`.
 
 ## Triggers and jobs
 
-- `pull_request`: runs only the `verify` job (`npm ci`, `npm test`, `npm run build`) on a
+- `pull_request`: runs only the `verify` job (`npm ci`, website standards, tests, build, type errors) on a
   GitHub-hosted runner. The deploy job is skipped, and **no self-hosted runner is used
   anywhere in this repository**.
 - `push` to `main`: runs `verify`, then the `deploy` job on a GitHub-hosted
@@ -119,8 +119,7 @@ environment is restricted to `main`, and the remote wrapper only deploys current
    only `emdash`, copies the raw data volume into the backup, then starts the new
    container with `docker compose up -d --no-build emdash`.
 7. Verifies:
-   - internal routes (`/`, main sections, `/legal-wire`, `/api/legal-wire`,
-     `/skills/compliance`) return 200;
+   - internal routes (every enabled section, `/legal-wire`, `/api/legal-wire`) return 200;
    - anonymous `/daily-brief`, dated daily brief, and `/api/daily-brief/flags` return
      404; `/_emdash/admin` returns 302;
    - `/api/legal-wire` returns the expected public JSON shape;
@@ -161,3 +160,20 @@ sudo /usr/local/sbin/jurisdata-deploy "$(git -C /path/to/main-checkout rev-parse
 To roll back manually after a successful deploy, use the backup directory's
 `rollback.txt` / `pre-ci-deploy-<timestamp>` image tag and follow the rollback steps in
 the skill.
+
+## Branch rules for `main`
+
+`.github/rulesets/main.json` is the intended ruleset. GitHub does not read this file: an
+admin applies it, and again after each edit.
+
+```bash
+gh api -X PUT repos/JurisDATA/website/rulesets/29993340 --input .github/rulesets/main.json
+```
+
+It requires `Test & build` and `Require linked issue`, one approval, resolved
+conversations, and the owner's approval for files in `.github/CODEOWNERS`. Admins can
+bypass it only from a pull request, where GitHub records it. GitHub does not let authors
+approve their own PR, so the owner's PRs to owned files need that bypass until a second
+code owner is added. It leaves out "Restrict
+updates": with that rule on, every merge is an admin bypass and no other rule applies.
+Without it, anyone with write access can merge a PR that meets the rules, which deploys it.

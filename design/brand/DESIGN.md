@@ -129,7 +129,7 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 - Final home CTA (newsletter, CMS `pages.home` `cta` block with no code override):
   - Heading: **"Recibe el brief legal para legal engineers"**.
   - Body: *"Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido."*
-  - Button: `Suscribirme al boletín` → `mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn`.
+  - Button: `Suscribirme al boletín` → `/legal-wire#boletin`.
 - Tone: tech/hacker privacy ("Privacidad estilo techi, hacker, blockchain"), security-first, evidence-based, no legal counsel — AI skills + document automation.
 - **Spanish UI copy rule:** never use an em dash in user-facing Spanish copy; use commas or periods.
 
@@ -165,11 +165,8 @@ Information cleanup lives on `home-cleanup` (PR #11, targeting `main`; baseline 
 
 ### 11.1 Navigation and shell
 
-- **Primary navigation (CMS-managed, seed subset):** Home (`/`), Blogs (`/posts`), Guías (`/guides`). Menus stay CMS-managed; `Base.astro` only filters items defensively through `isSectionEnabledPath` from `src/config/sections.ts`.
-- **Hidden sections:** Legaton (`/legaton`), Skills (`/skills`), Monitoreo (`/monitoring`), Cine (`/cine`), and Marketplace (`/marketplace`, `/products/*`) are `enabled: false` in the typed `SECTIONS` registry; `src/middleware.ts` returns the standard `/404` while disabled. Content stays in EmDash, so re-enabling is a registry flag + CMS menu edit.
-- **Search disabled:** the topbar search box and admin button were removed; `search` is disabled (`.enabled=false`, path `/search`) because there is no CMS menu entry point. Re-enable it together with a CMS menu entry. `search.astro` derives collections, labels, description, and page-template targets from enabled registry sections; disabled sections never appear in results or copy. The 404 search button, About Legaton/Skills buttons and cards, the api-docs Skills resource link, and the `pages/[slug]` sidebar search link are hidden while their sections are disabled.
+- **Navigation, hidden sections, search and footer:** see `design/SITE-STRUCTURE.md` §3.1.
 - **Naming:** user-facing `Intelligence` is now **Blogs** (nav, home, listing, breadcrumbs, category/tag, search, 404); canonical routes `/posts`, `/category`, `/tag` are unchanged. **About** is labeled **Nosotros** (footer, page title, breadcrumb, eyebrow `NOSOTROS // MISIÓN`); route `/about` is unchanged; `About` remains only the historical Miro/Stitch name.
-- **Footer:** seed subset Términos (`/terms`), Privacidad (`/privacy`), FAQ (`/faq`), Nosotros (`/about`); widget copy, RSS, Buscar, API Docs, Guías, Fun, Transparencia, and the long copyright were removed; the bottom row shows `©` plus `Información legal técnica · No es asesoría jurídica`. `footerMenu={false}` remains supported for Legaton if re-enabled.
 - **Spanish copy rule:** never use an em dash in user-facing Spanish copy; use commas or periods.
 
 ### 11.2 Home

@@ -1,6 +1,7 @@
 ---
 import { getMenu, getSiteSettings, sanitizeHref } from "emdash";
 import {
+	WidgetArea,
 	EmDashHead,
 	EmDashBodyStart,
 	EmDashBodyEnd,
@@ -58,11 +59,13 @@ const [
 	{ siteTitle, siteTagline, siteLogo },
 	menu,
 	footerMenuData,
+	socialMenu,
 	legalWireSnapshotRaw,
 ] = await Promise.all([
 	getSiteSettings().then((settings) => resolveBlogSiteIdentity(settings)),
 	getMenu("primary"),
 	getMenu("footer"),
+	getMenu("social"),
 	getLegalWireSnapshot().catch(() => offlineLegalWireSnapshot()),
 ]);
 const legalWireSnapshot = toPublicLegalWireSnapshot(legalWireSnapshotRaw);
@@ -71,9 +74,15 @@ const primaryMenuItems = (menu?.items ?? []).filter((item) =>
 	isSectionEnabledPath(item.url),
 );
 
-const footerItems = (footerMenuData?.items ?? []).filter((item) =>
-	isSectionEnabledPath(item.url),
-);
+const footerColumns = [
+	{ heading: "Explorar", items: footerMenuData?.items ?? [] },
+	{ heading: "Conecta", items: socialMenu?.items ?? [] },
+]
+	.map(({ heading, items }) => ({
+		heading,
+		items: items.filter((item) => isSectionEnabledPath(item.url)),
+	}))
+	.filter(({ items }) => items.length > 0);
 
 const fullTitle = title.includes(siteTitle) ? title : `${title} · ${siteTitle}`;
 const copyrightYear = new Date().getFullYear();
@@ -305,27 +314,30 @@ const currentPath = Astro.url.pathname;
 										<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
 										<p class="jd-footer-tagline">{siteTagline}</p>
 									</div>
-									<div>
-										<h2 class="jd-footer-heading">Explorar</h2>
-										<ul class="jd-footer-links">
-											{footerItems.map((item) => (
-												<li>
-													<a
-														href={sanitizeHref(item.url)}
-														target={item.target || undefined}
-														rel={
-															item.target === "_blank"
-																? "noopener noreferrer"
-																: undefined
-														}
-													>
-														{item.label}
-													</a>
-												</li>
-											))}
-										</ul>
-									</div>
+									{footerColumns.map(({ heading, items }) => (
+										<div>
+											<h2 class="jd-footer-heading">{heading}</h2>
+											<ul class="jd-footer-links">
+												{items.map((item) => (
+													<li>
+														<a
+															href={sanitizeHref(item.url)}
+															target={item.target || undefined}
+															rel={
+																item.target === "_blank"
+																	? "noopener noreferrer"
+																	: undefined
+															}
+														>
+															{item.label}
+														</a>
+													</li>
+												))}
+											</ul>
+										</div>
+									))}
 								</div>
+								<WidgetArea name="footer" class="jd-footer-widgets" />
 								<div class="jd-footer-bottom">
 									<span>© {copyrightYear} {siteTitle}</span>
 									<span>Información legal técnica · No es asesoría jurídica</span>

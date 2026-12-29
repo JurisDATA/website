@@ -52,7 +52,7 @@ export const SECTIONS: Record<SectionId, SectionConfig> = {
 	posts: {
 		enabled: true,
 		paths: ["/posts", "/category", "/tag"],
-		search: [{ collection: "posts", label: "Blogs", descriptionLabel: "Blogs" }],
+		search: [{ collection: "posts", label: "Artículo", descriptionLabel: "artículos" }],
 	},
 	pages: {
 		enabled: true,
@@ -74,15 +74,31 @@ export const SECTIONS: Record<SectionId, SectionConfig> = {
 	transparency: { enabled: true, paths: ["/transparency"] },
 	fun: { enabled: true, paths: ["/fun"] },
 	legalWire: { enabled: true, paths: ["/legal-wire"] },
+	marketplace: {
+		enabled: true,
+		paths: ["/marketplace", "/products"],
+		search: [{ collection: "products", label: "Protocolo", descriptionLabel: "protocolos" }],
+	},
+	// The post sidebar's search widget submits here.
+	search: { enabled: true, paths: ["/search"] },
 
 	// Hidden for now: content stays in EmDash; routes, links and search are gated.
 	legaton: { enabled: false, paths: ["/legaton"] },
-	skills: { enabled: false, paths: ["/skills"] },
-	monitoring: { enabled: false, paths: ["/monitoring"] },
-	cine: { enabled: false, paths: ["/cine"] },
-	marketplace: { enabled: false, paths: ["/marketplace", "/products"] },
-	// Topbar search was removed; re-enable together with a CMS menu entry point.
-	search: { enabled: false, paths: ["/search"] },
+	skills: {
+		enabled: false,
+		paths: ["/skills"],
+		search: [{ collection: "skills", label: "Skill", descriptionLabel: "skills" }],
+	},
+	monitoring: {
+		enabled: false,
+		paths: ["/monitoring"],
+		search: [{ collection: "news", label: "Monitoreo", descriptionLabel: "monitoreo" }],
+	},
+	cine: {
+		enabled: false,
+		paths: ["/cine"],
+		search: [{ collection: "cinema_reviews", label: "Cine", descriptionLabel: "cine" }],
+	},
 };
 
 /** Code-owned home modules mapped to the section that enables them. */

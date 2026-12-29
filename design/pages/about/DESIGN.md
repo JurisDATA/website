@@ -8,7 +8,7 @@
 ## Implemented cleanup (owner-approved Dec 2026: cleanup PR #11 — current)
 
 - **Section links:** the Legaton and Skills buttons and cards render only when the matching section is enabled in `src/config/sections.ts` (`isSectionEnabled("legaton")` / `isSectionEnabled("skills")`); both are disabled now, so the page shows neither.
-- **Shell:** primary nav seed subset Home / Blogs / Guías; footer Términos / Privacidad / FAQ / Nosotros; topbar search box and admin button removed; global search disabled while there is no CMS menu entry point.
+- **Shell:** see `design/SITE-STRUCTURE.md` §3.1.
 - **Live state:** seed/code cleanup is on PR #11; the production CMS content migration (footer `About`→`Nosotros` label and page title) is pending owner approval, backup, and disposable-copy rehearsal.
 
 ## Mockup

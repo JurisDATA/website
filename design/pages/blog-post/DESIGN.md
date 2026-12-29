@@ -9,7 +9,7 @@
 ## Implemented cleanup (owner-approved Dec 2026: cleanup PR #11 — current)
 
 - **Label:** user-facing wording uses **Blogs** where the handoff said Intelligence (breadcrumb `Blogs`, post navigation and related sections); canonical route remains `/posts/[slug]`. `Intelligence` persists only as the historical Stitch screen name and source notes.
-- **Shell:** primary nav seed subset Home / Blogs / Guías; footer Términos / Privacidad / FAQ / Nosotros; topbar search box and admin button removed; global search disabled while there is no CMS menu entry point. Disabled sections never appear in search results or copy.
+- **Shell:** see `design/SITE-STRUCTURE.md` §3.1.
 - **Live state:** seed/code cleanup is on PR #11; the production CMS content migration is pending owner approval, backup, and disposable-copy rehearsal.
 
 ## Fix comments from Miro (historical source)

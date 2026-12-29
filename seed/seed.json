@@ -156,8 +156,8 @@
   "collections": [
     {
       "slug": "posts",
-      "label": "Posts",
-      "labelSingular": "Post",
+      "label": "Blogs",
+      "labelSingular": "Blog",
       "description": "Inteligencia y análisis legal",
       "urlPattern": "/posts/{slug}",
       "routable": true,
@@ -463,6 +463,8 @@
       "items": [
         { "type": "custom", "label": "Home", "url": "/" },
         { "type": "custom", "label": "Blogs", "url": "/posts" },
+        { "type": "custom", "label": "Noticias en vivo", "url": "/legal-wire" },
+        { "type": "custom", "label": "Marketplace", "url": "/marketplace" },
         { "type": "custom", "label": "Guías", "url": "/guides" }
       ]
     },
@@ -499,6 +501,12 @@
           "props": { "type": "monthly", "limit": 6 }
         }
       ]
+    },
+    {
+      "name": "footer",
+      "label": "Footer",
+      "description": "Widget area displayed in the site footer",
+      "widgets": []
     }
   ],
   "sections": [
@@ -600,7 +608,7 @@
                 }
               ],
               "link_label": "Suscribirme al boletín",
-              "link_url": "mailto:hablemos@jurisdata.me?subject=Suscribirme%20al%20bolet%C3%ADn"
+              "link_url": "/legal-wire#boletin"
             }
           ]
         }

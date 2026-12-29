@@ -14,7 +14,9 @@ import { formatDateEs } from "../utils/nav";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { backendFallback } from "../utils/backend";
 import { isHomeModuleEnabled } from "../config/sections";
+import { getCollectionLabel } from "../utils/collection-label";
 
+const postsLabel = await getCollectionLabel("posts", "Publicaciones");
 const { entry: home } = await getEmDashEntry("pages", "home");
 const homeTitle = home?.data.title ?? "Laboratorio de Ingeniería Legal";
 
@@ -54,18 +56,18 @@ const tailBlocks = blocks.filter((block) => block._type !== "hero");
 				<SectionHeader
 					id="home-blogs-title"
 					eyebrow="FORO"
-					title="Blogs"
+					title={postsLabel}
 					description="Análisis legal y técnico publicado en el sitio."
 					linkHref="/posts"
-					linkLabel="Ver Blogs"
+					linkLabel={`Ver ${postsLabel}`}
 				/>
 				{posts.length === 0 ? (
 					<EmptyState
 						title="Sin análisis publicados"
-						description="Los artículos de Blogs aparecerán aquí."
+						description="Los artículos aparecerán aquí."
 						icon="newspaper"
 						linkHref="/posts"
-						linkLabel="Ir a Blogs"
+						linkLabel={`Ir a ${postsLabel}`}
 					/>
 				) : (
 					<ul class="jd-grid jd-grid--dash">
