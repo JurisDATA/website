@@ -4,6 +4,8 @@ For any work on this website, read `Skills/jurisdata-web/SKILL.md` first. It con
 
 For editorial writing or review, read `Skills/redaccion-editorial-jurisdata/SKILL.md` before drafting or editing.
 
+For cover images in editorial content (`featured_image`: add, replace, optimize, audit), read `Skills/imagenes-editoriales-jurisdata/SKILL.md` first.
+
 Also read the relevant design contract files before UI changes:
 - `design/IMPLEMENTATION.md`
 - `design/agent/ROUTE-MATRIX.md`
