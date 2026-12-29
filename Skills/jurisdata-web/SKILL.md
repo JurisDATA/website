@@ -17,6 +17,7 @@ This is the working playbook for changing the JurisDATA site without breaking th
 6. `design/agent/VERIFICATION.md` — required verification and accessibility/contrast checklist.
 7. For the specific page being changed: `design/pages/<slug>/DESIGN.md` and its linked PNG in `design/miro/images/`; use `index.html` / `styles.css` there only as secondary structure references.
 8. `Skills/resumen-diario-noticias/SKILL.md` and `daily-brief/README.md` before touching the private daily brief.
+9. `Skills/imagenes-editoriales-jurisdata/SKILL.md` before adding, replacing, optimizing, or auditing cover images for editorial content.
 
 **Source-of-truth order:** final Miro PNGs + fix comments → final brand rules (`design/brand/DESIGN.md`) → `IMPLEMENTATION.md` and route/content matrices → Stitch HTML/CSS. Mockup PNGs contain placeholder branding, old copy, fake metrics, and inconsistent nav shells; never copy those. Do not use `seed/wayback-import.json` as live content. `DEPLOYMENT.md` mainly documents the original VPS/WordPress/EmDash baseline (including DNS/certbot steps); it is not a license to touch nginx, DNS, WordPress, MariaDB, or secrets.
 
@@ -39,7 +40,7 @@ This is the working playbook for changing the JurisDATA site without breaking th
 | Content helpers/formatting | `src/utils/nav.ts`, `site-identity.ts`, `image.ts`, `backend.ts`, `reading-time.ts`, `html-to-portable-text.ts` |
 | Schema/seed | `seed/seed.json` (authoritative fresh-DB seed + sample content), `emdash-env.d.ts` (generated — never hand-edit) |
 | Design references | `design/` (Miro, Stitch, page docs, tokens, brand rules; not shipped) |
-| Existing AI skills | `Skills/jurisdata-web/SKILL.md` (this playbook), `Skills/resumen-diario-noticias/SKILL.md` (private daily brief generation), `Skills/revision-pr-jurisdata/SKILL.md` (repository pull request gates), `Skills/judge/SKILL.md` (evidence-first review before opening or merging a PR) |
+| Existing AI skills | `Skills/jurisdata-web/SKILL.md` (this playbook), `Skills/resumen-diario-noticias/SKILL.md` (private daily brief generation), `Skills/revision-pr-jurisdata/SKILL.md` (repository pull request gates), `Skills/judge/SKILL.md` (evidence-first review before opening or merging a PR), `Skills/imagenes-editoriales-jurisdata/SKILL.md` (editorial cover images for any topic) |
 | Daily brief code/assets | `daily-brief/`, `src/lib/daily-brief-access.ts`, `src/lib/daily-brief-artifacts.ts`, `src/pages/daily-brief/` (see §8) |
 
 ## 3. Content model and EmDash query patterns
