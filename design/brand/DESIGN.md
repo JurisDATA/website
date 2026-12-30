@@ -3,7 +3,6 @@ name: JurisDATA — Galactic Design System
 brand: JurisDATA
 style: Galactic / Cyber-Legal
 mode: dark-first (dark blue base) with light mode for public information
-status: implemented cleanup (owner-approved Dec 2026: cleanup PR #11)
 colors:
   dark_blue: '#1c1b40'
   purple: '#5a42a3'
@@ -41,7 +40,7 @@ Single brand: **JurisDATA**. One project, two working sources:
 
 Style: **Galactic / Cyber-Legal**. Dark mode based on **dark blue** (`#1c1b40`), hacker/tech privacy aesthetic, purple for highlights/logo, teal-green for public information.
 
-> **Current site state (owner-approved Dec 2026: cleanup PR #11):** §11 records the implemented information cleanup (navigation subset, hidden-section 404 gating, search disabled, Blogs/Nosotros naming, home order and newsletter CTA, minimalist footer, Spanish copy rule). Where older Miro/Stitch notes below conflict with §11, §11 wins. The production CMS content migration is not yet applied (see `Skills/jurisdata-web/SKILL.md` §6).
+> **Current state:** §11 records what is implemented. Where the Miro or Stitch notes below conflict with §11, §11 wins.
 
 ## 1. Brand palette (final — Miro)
 
@@ -112,12 +111,14 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 
 ## 6. Components (from Silk Dark, adapted to the final palette)
 
-- **Buttons:** primary solid purple (`#5a42a3`) with light text (`#f1f2f4`); secondary transparent with 1px teal (`#34dca2`) border and mono label.
-- **Inputs:** recessed look (darker inner surface), focus line in teal/purple.
-- **Chips/Tags:** monospaced text inside a subtle dark-blue capsule; teal for "active"/"verified".
-- **Cards:** no shadows; 1px border; subtle horizontal rule under card headers.
+- **Buttons:** `.jd-btn--primary` uses `--color-action` (solid green `#096a57` in light mode, bright teal `#34dca2` in dark mode) with `--color-on-action` text and the purple `--jd-glow`; hover uses `--color-action-hover`. `.jd-btn--secondary` is transparent with a 1px action border and mono label; `.jd-btn--ghost` uses a surface fill.
+- **Inputs:** recessed look (neutral inset `--jd-recessed`), focus outline in `--color-focus`. On viewports ≤1024px, form controls are 16px font size (prevents iOS zoom) and ≥44px tall.
+- **Chips/Tags:** monospaced text inside a subtle capsule; lilac for category/identity chips, neutral capsule with teal text for verified/active states, neutral for informational notes, amber for cautions.
+- **Cards:** no outer shadows; solid `--color-surface`; 1px neutral `--color-border-subtle` hairline (neutral `--color-border` on hover); title turns teal on hover; subtle horizontal rule under headers. Compact blog card (`.jd-card.jd-brief`): no accent bar; 64px square thumbnail beside content, muted mono date, 2-line title clamp, 1-line excerpt clamp, no footer divider, teal `Leer análisis →` footer. Article headers add a 1px rule under the metadata row.
+- **Hero / CTA:** solid `--color-surface` (CTA `--color-bg-subtle`), 1px neutral `--color-border-subtle` hairline, radius 8px; no gradients, no green surface fill, no outer shadow, no accent bar. Hero collapses to one column when it has no media; distinction comes from type scale, surface step and spacing. Eyebrows use the plain `.jd-eyebrow` 1px dash; section links are plain teal mono text, not pills.
+- **Topbar:** sticky; narrow screens show menu button + JURISDATA brand; respects safe-area insets.
 - **Data tables:** high density, zebra rows, horizontal dividers only.
-- **Terminal block:** recessed background, JetBrains Mono text (logs, clauses, code).
+- **Terminal block:** recessed background, neutral 1px border, compact padding, JetBrains Mono text (logs, clauses, code); compact wrapping on mobile with no preformatted indentation overflow.
 
 ## 7. Brand copy (current implemented site)
 
@@ -159,24 +160,30 @@ Stitch Silk Dark surface/action roles (M3 naming):
 - Stitch design system is one `DESIGN.md` per **design system** (`Silk Dark`), not one per screen via API. The per-page docs in `design/pages/<slug>/DESIGN.md` exist only for the chosen pages (21: 20 from Miro + About from the last Stitch draft) and combine the final Miro image + fix comments + mapped Stitch HTML/CSS.
 - Board fix notes not tied to one page: see [`design/miro/pages.json`](../miro/pages.json) (`general_tasks`).
 
-## 11. Implemented cleanup decisions (owner-approved Dec 2026: cleanup PR #11)
+## 11. Current implementation
 
-Information cleanup lives on `home-cleanup` (PR #11, targeting `main`; baseline backup branch `home_backup` preserves the pre-change `design/handoff` state `cb18d3f`). The visual/branding iteration is separate stacked PR #17. Code and seed changes are on the branch; the production CMS content migration (menus, home layout CTA/hero/excerpt, footer `About`→`Nosotros` label) is **not** applied yet, pending owner approval, a backup, and a disposable-copy rehearsal.
+### 11.1 Content and navigation
 
-### 11.1 Navigation and shell
-
-- **Navigation, hidden sections, search and footer:** see `design/SITE-STRUCTURE.md` §3.1.
-- **Naming:** user-facing `Intelligence` is now **Blogs** (nav, home, listing, breadcrumbs, category/tag, search, 404); canonical routes `/posts`, `/category`, `/tag` are unchanged. **About** is labeled **Nosotros** (footer, page title, breadcrumb, eyebrow `NOSOTROS // MISIÓN`); route `/about` is unchanged; `About` remains only the historical Miro/Stitch name.
+- **Navigation, hidden sections, search, footer, naming and home order:** see `design/SITE-STRUCTURE.md` §3.1.
 - **Spanish copy rule:** never use an em dash in user-facing Spanish copy; use commas or periods.
 
-### 11.2 Home
+### 11.2 Color
 
-- **Order:** hero → Blogs module (gated by `isHomeModuleEnabled("blogs")`, mapped to `posts`) → newsletter CTA.
-- **Removed sections:** `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE`, and `MARKETPLACE`; only the underlying routes/collections remain (hidden sections gated).
-- **Hero:** body without em dash; CTAs `VER BLOGS` → `/posts` and `CONOCE NUESTRA MISIÓN` → `/about` (seed `pages.home` hero block).
-- **Newsletter CTA:** CMS `pages.home` `cta` block with no code override; copy and URL are in §7. Seed home excerpt/content and site tagline/meta drop skills/inteligencia/monitoreo wording.
+Values live in `src/styles/theme.css`. How to choose a token is in `Skills/jurisdata-web/references/design.md`.
 
-### 11.3 Footer, seed and production status
+- **Teal is the action accent** in both modes: links, buttons, focus, eyebrows, the active menu item and terminal prompts. It never fills a surface, borders a container, glows or casts a shadow.
+- **Lilac is brand identity:** logo details, text selection, the purple glow and category chips. It never fills a button.
+- **Risk uses green, amber and red**, always with a text label, so high risk stands out from the brand purple.
+- **Containers** use solid surfaces with a neutral 1px border. There are no gradients or accent bars.
 
-- **Seed updates (fresh DB):** primary/footer menu subsets, `pages.home` hero + CTA + excerpt/content, `Nosotros` title for `pages.about`, and updated site tagline/meta.
-- **Production migration:** not yet applied; pending owner approval, a backup, and a disposable-copy rehearsal. Do not describe PR #11 cleanup as live until that procedure runs (see `Skills/jurisdata-web/SKILL.md` §6).
+### 11.3 Components
+
+- **Blog cards** (`.jd-card.jd-brief`): 64px thumbnail beside the text, two-line title, one-line excerpt.
+- **Post briefing panel** (`.jd-meta-compact`): one row per item, about half the previous height.
+- **Hero:** one column when it has no image.
+- **Sidebar:** the active item is teal text with an underline. Collapsed, it is a thin rail of icons, as the Miro note asks.
+
+### 11.4 Small screens
+
+- Controls are at least 44px tall, and form text is 16px so iOS does not zoom.
+- The drawer locks page scroll, traps focus and closes with Escape. Safe-area insets are respected.
