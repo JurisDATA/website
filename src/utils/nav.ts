@@ -22,6 +22,7 @@ export function navIconFor(href: string, label = ""): string {
 	const rules: Array<[RegExp, string]> = [
 		[/^\/$|\bhome\b|\binicio\b/, "home"],
 		[/legaton/, "chat"],
+		[/legal-wire/, "radar"],
 		[/marketplace|tienda/, "store"],
 		[/\/skills|\bskills\b|\bhabilidades\b/, "sparkles"],
 		[/monitoring|monitoreo/, "activity"],

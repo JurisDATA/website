@@ -6,7 +6,7 @@
 	"raw-color": {
 		"src/components/SnakeGame.astro": 8,
 		"src/lib/newsletter/api.ts": 3,
-		"src/styles/theme.css": 15
+		"src/styles/theme.css": 14
 	},
 	"important": {
 		"src/styles/theme.css": 25

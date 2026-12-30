@@ -9,7 +9,6 @@
 
 - **Section links:** the Legaton and Skills buttons and cards render only when the matching section is enabled in `src/config/sections.ts` (`isSectionEnabled("legaton")` / `isSectionEnabled("skills")`); both are disabled now, so the page shows neither.
 - **Shell:** see `design/SITE-STRUCTURE.md` §3.1.
-- **Live state:** seed/code cleanup is on PR #11; the production CMS content migration (footer `About`→`Nosotros` label and page title) is pending owner approval, backup, and disposable-copy rehearsal.
 
 ## Mockup
 

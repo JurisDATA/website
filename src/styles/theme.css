@@ -5,15 +5,16 @@
 
 	  Dark = private information (dark blue base).
 	  Light = public information (teal-green accent).
-	  Purple = highlights, logo, small accents only.
+	  Teal-green = action layer in both modes (links, buttons, focus, emphasis).
+	  Purple/lilac = brand identity only (logo, selection, glow, category chips).
 
 	  Contrast corrections (measured WCAG 2.1):
-	  - Light brand #096a57: 5.84:1 on #f1f2f4, 5.19:1 on #e4e4f2,
+	  - Light brand/action #096a57: 5.84:1 on #f1f2f4, 5.19:1 on #e4e4f2,
 	    white on it 6.54:1.
 	  - Light muted #5a5778: 6.11:1 on #f1f2f4, 5.43:1 on #e4e4f2.
 	  - Dark lilac #baaee9: 8.06:1 on #1c1b40, 7.36:1 on #23214f.
+	  - Dark action teal #34dca2: 9.3:1 on #1c1b40; ink on teal 9.3:1.
 	  - Purple #5a42a3 (2.14:1 on dark blue) is decorative only.
-	  - Bright teal #34dca2 is reserved for dark backgrounds and decoration.
 	*/
 
 	/* Brand palette */
@@ -35,18 +36,25 @@
 	--color-surface: light-dark(var(--jd-ultra-light-lilac), #24224f);
 	--color-surface-raised: light-dark(#ffffff, #2b2957);
 
-	/* Brand / links / buttons.
+	/* Brand identity.
 	   Light = public info -> dark teal; dark = private -> lilac on dark blue. */
 	--color-brand: light-dark(#096a57, var(--jd-lilac));
 	--color-brand-hover: light-dark(#085a4a, #d4ccf5);
 	--color-on-brand: light-dark(#ffffff, var(--jd-dark-blue));
-	--color-brand-ring: color-mix(in srgb, var(--jd-purple) 45%, transparent);
+
+	/* Action layer (links, buttons, focus, emphasis) — teal in both modes. */
+	--color-action: light-dark(#096a57, var(--jd-teal));
+	--color-action-hover: light-dark(#085a4a, #5fe8b8);
+	--color-on-action: light-dark(#ffffff, var(--jd-dark-blue));
+	--color-focus: var(--color-action);
+	--color-brand-ring: color-mix(in srgb, var(--color-action) 45%, transparent);
 
 	/* Semantic accents (all AA on their intended surfaces) */
 	--color-accent-teal: light-dark(#096a57, var(--jd-teal));
 	--color-accent-lilac: light-dark(#4a3585, var(--jd-lilac));
 	--color-accent-purple: light-dark(#4a3585, #c4b8f0);
 	--color-success: light-dark(#096a57, #34dca2);
+	/* Risk colors carry meaning, so they stay apart from the brand purple. */
 	--color-warning: light-dark(#8a5300, #ffd166);
 	--color-danger: light-dark(#a4262c, #ff9a9a);
 	--color-info: light-dark(#1f5f8b, #8ecdf7);
@@ -68,6 +76,7 @@
 	--jd-gutter-desktop: 32px;
 	--jd-recessed: inset 2px 2px 4px rgba(0, 0, 0, 0.35),
 		inset -1px -1px 2px rgba(255, 255, 255, 0.04);
+	/* Brand rule: purple may glow; green/teal is never used in shadows, glows, gradients or surface backgrounds (hero/CTA/cards). */
 	--jd-glow: 0 0 0 1px color-mix(in srgb, var(--jd-purple) 45%, transparent),
 		0 0 18px color-mix(in srgb, var(--jd-purple) 22%, transparent);
 }
@@ -98,6 +107,10 @@
 		--color-brand: #096a57;
 		--color-brand-hover: #085a4a;
 		--color-on-brand: #ffffff;
+		--color-action: #096a57;
+		--color-action-hover: #085a4a;
+		--color-on-action: #ffffff;
+		--color-focus: #096a57;
 		--color-accent-teal: #096a57;
 		--color-accent-lilac: #4a3585;
 		--color-accent-purple: #4a3585;
@@ -112,12 +125,19 @@
 /* Base                                                                */
 /* ------------------------------------------------------------------ */
 
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
 html {
 	scroll-behavior: smooth;
 	-webkit-text-size-adjust: 100%;
 }
 
 body {
+	margin: 0;
 	font-family: var(--font-body);
 	background: var(--color-bg);
 	color: var(--color-text);
@@ -133,7 +153,7 @@ body {
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-	outline: 2px solid var(--color-brand);
+	outline: 2px solid var(--color-focus);
 	outline-offset: 2px;
 	border-radius: 2px;
 }
@@ -156,8 +176,8 @@ body {
 	left: 16px;
 	z-index: 1000;
 	padding: 10px 16px;
-	background: var(--color-brand);
-	color: var(--color-on-brand);
+	background: var(--color-action);
+	color: var(--color-on-action);
 	border-radius: var(--radius);
 	font-family: var(--font-mono);
 	font-size: 13px;
@@ -242,7 +262,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 	font-family: var(--font-mono);
 	font-size: 9.5px;
 	letter-spacing: 0.08em;
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
@@ -288,7 +308,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 	border-radius: var(--radius);
 	border: 1px solid color-mix(in srgb, var(--jd-purple) 60%, transparent);
 	background: color-mix(in srgb, var(--jd-purple) 22%, transparent);
-	color: var(--jd-lilac);
+	color: var(--color-accent-lilac);
 	font-family: var(--font-mono);
 	font-weight: 700;
 	font-size: 14px;
@@ -318,10 +338,11 @@ html[data-sidebar="collapsed"] .jd-shell {
 
 .jd-collapse-btn:hover {
 	color: var(--color-text);
-	border-color: var(--color-brand);
+	border-color: var(--color-action);
 }
 
 [data-sidebar="collapsed"] .jd-sidebar-head {
+	flex-direction: column;
 	justify-content: center;
 }
 
@@ -367,19 +388,25 @@ html[data-sidebar="collapsed"] .jd-shell {
 }
 
 .jd-nav-link[aria-current="page"] {
-	color: var(--color-text);
-	background: color-mix(in srgb, var(--jd-purple) 20%, transparent);
-	border-color: color-mix(in srgb, var(--jd-purple) 55%, transparent);
-	box-shadow: var(--jd-glow);
+	color: var(--color-action);
+	background: transparent;
+	border-color: transparent;
 }
 
 .jd-nav-link svg {
 	flex: 0 0 auto;
 }
 
+.jd-nav-link[aria-current="page"] .jd-sidebar-label {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 6px;
+}
+
 [data-sidebar="collapsed"] .jd-nav-link {
 	justify-content: center;
 	padding: 10px 6px;
+	text-align: center;
 }
 
 .jd-sidebar-footer {
@@ -424,8 +451,8 @@ html[data-sidebar="collapsed"] .jd-shell {
 
 .jd-theme-btn[aria-pressed="true"] {
 	background: var(--color-bg);
-	color: var(--color-text);
-	border-color: var(--color-border);
+	color: var(--color-accent-teal);
+	border-color: transparent;
 }
 
 .jd-sidebar-footnote {
@@ -601,12 +628,18 @@ html[data-sidebar="collapsed"] .jd-shell {
 		height: 100dvh;
 		transform: translateX(-105%);
 		transition: transform 180ms ease;
-		box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
 		padding: 20px 14px;
+		overscroll-behavior: contain;
 	}
 
 	.jd-shell[data-drawer="open"] .jd-sidebar {
 		transform: translateX(0);
+		box-shadow: 0 0 40px rgba(0, 0, 0, 0.45);
+	}
+
+	[data-sidebar="collapsed"] .jd-sidebar-head {
+		flex-direction: row;
+		justify-content: space-between;
 	}
 
 	[data-sidebar="collapsed"] .jd-sidebar {
@@ -666,7 +699,9 @@ html[data-sidebar="collapsed"] .jd-shell {
 	}
 
 	.jd-mobile-brand {
-		display: inline-block;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 
 	.jd-drawer-backdrop {
@@ -736,7 +771,7 @@ h1 {
 	font-size: 11.5px;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	color: var(--color-brand);
+	color: var(--color-action);
 }
 
 .jd-eyebrow::before {
@@ -745,18 +780,6 @@ h1 {
 	height: 1px;
 	background: currentColor;
 	opacity: 0.7;
-}
-
-.jd-gradient-text {
-	background: linear-gradient(
-		100deg,
-		var(--color-text) 0%,
-		var(--color-accent-lilac) 48%,
-		var(--color-accent-teal) 100%
-	);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
 }
 
 .jd-page-header {
@@ -793,9 +816,6 @@ h1 {
 
 .jd-section-title {
 	font-size: clamp(21px, 2.4vw, 28px);
-	display: flex;
-	align-items: center;
-	gap: 10px;
 }
 
 .jd-section-desc {
@@ -810,13 +830,15 @@ h1 {
 	font-size: 11.5px;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--color-brand);
+	color: var(--color-action);
 	text-decoration: none;
 	white-space: nowrap;
+	padding: 6px 0;
 }
 
 .jd-section-link:hover {
 	text-decoration: underline;
+	text-underline-offset: 4px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -853,27 +875,27 @@ h1 {
 }
 
 .jd-btn--primary {
-	background: var(--color-brand);
-	color: var(--color-on-brand);
-	border-color: var(--color-brand);
+	background: var(--color-action);
+	color: var(--color-on-action);
+	border-color: var(--color-action);
 	box-shadow: var(--jd-glow);
 }
 
 .jd-btn--primary:hover {
-	background: var(--color-brand-hover);
-	border-color: var(--color-brand-hover);
-	color: var(--color-on-brand);
+	background: var(--color-action-hover);
+	border-color: var(--color-action-hover);
+	color: var(--color-on-action);
 }
 
 .jd-btn--secondary {
 	background: transparent;
-	color: var(--color-brand);
-	border-color: var(--color-brand);
+	color: var(--color-action);
+	border-color: var(--color-action);
 }
 
 .jd-btn--secondary:hover {
-	background: color-mix(in srgb, var(--color-brand) 12%, transparent);
-	color: var(--color-brand-hover);
+	background: color-mix(in srgb, var(--color-action) 12%, transparent);
+	color: var(--color-action-hover);
 }
 
 .jd-btn--ghost {
@@ -884,7 +906,7 @@ h1 {
 
 .jd-btn--ghost:hover {
 	color: var(--color-text);
-	border-color: var(--color-brand);
+	border-color: var(--color-action);
 }
 
 .jd-btn--sm {
@@ -910,9 +932,9 @@ h1 {
 }
 
 .jd-chip--teal {
-	border-color: color-mix(in srgb, var(--color-accent-teal) 55%, transparent);
-	color: var(--color-accent-teal);
-	background: color-mix(in srgb, var(--color-accent-teal) 8%, transparent);
+	border-color: var(--color-border);
+	color: var(--color-action);
+	background: var(--color-surface);
 }
 
 .jd-chip--lilac {
@@ -932,7 +954,7 @@ h1 {
 }
 
 a.jd-chip:hover {
-	border-color: var(--color-brand);
+	border-color: var(--color-action);
 	color: var(--color-text);
 }
 
@@ -950,8 +972,11 @@ a.jd-chip:hover {
 }
 
 a.jd-card:hover {
-	border-color: color-mix(in srgb, var(--jd-purple) 60%, transparent);
-	box-shadow: var(--jd-glow);
+	border-color: var(--color-border);
+}
+
+a.jd-card:hover .jd-card-title {
+	color: var(--color-accent-teal);
 }
 
 .jd-card--flat {
@@ -1005,7 +1030,7 @@ a.jd-card:hover {
 }
 
 .jd-card-title a:hover {
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 }
 
 .jd-card-desc {
@@ -1039,10 +1064,89 @@ a.jd-card:hover {
 	color: var(--color-muted);
 }
 
+/* Compact blog post brief cards (home, posts listing, category/tag) */
+.jd-card.jd-brief {
+	padding: 12px 14px;
+	gap: 4px;
+	background: var(--color-surface);
+}
+
+.jd-card.jd-brief:has(.jd-card-media) {
+	display: grid;
+	grid-template-columns: 64px minmax(0, 1fr);
+	column-gap: 12px;
+	row-gap: 0;
+	align-items: center;
+}
+
+.jd-card.jd-brief .jd-card-media {
+	margin: 0;
+	width: 64px;
+	height: 64px;
+	aspect-ratio: 1;
+	border-radius: var(--radius);
+}
+
+.jd-card.jd-brief .jd-brief-body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.jd-card.jd-brief .jd-card-title {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.25;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.jd-card.jd-brief .jd-card-desc {
+	margin: 0;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	font-size: 12.5px;
+	line-height: 1.35;
+}
+
+.jd-card.jd-brief .jd-card-meta {
+	gap: 6px;
+	color: var(--color-muted);
+}
+
+.jd-card.jd-brief .jd-card-footer {
+	padding-top: 2px;
+	margin-top: 2px;
+	font-size: 11px;
+	border-top: 0;
+}
+
 /* Grids */
 .jd-grid {
 	display: grid;
 	gap: 16px;
+}
+
+ul.jd-grid,
+ol.jd-grid {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.jd-grid > li {
+	display: flex;
+	min-width: 0;
+}
+
+.jd-grid > li > .jd-card {
+	flex: 1 1 auto;
+	width: 100%;
 }
 
 .jd-grid--2 {
@@ -1133,7 +1237,7 @@ a.jd-card:hover {
 }
 
 .jd-field--sm {
-	flex: 0 1 180px;
+	flex: 0 1 240px;
 }
 
 .jd-field-label {
@@ -1157,6 +1261,10 @@ a.jd-card:hover {
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
 	box-shadow: var(--jd-recessed);
+}
+
+.jd-select {
+	padding-right: 30px;
 }
 
 .jd-input::placeholder,
@@ -1248,7 +1356,52 @@ a.jd-card:hover {
 }
 
 .jd-meta-value a {
-	color: var(--color-brand);
+	color: var(--color-action);
+}
+
+/* Compact BRIEFING panel on blog posts (roughly half the stacked height) */
+.jd-meta-compact {
+	padding: 12px;
+}
+
+.jd-meta-compact .jd-panel-head {
+	padding-bottom: 6px;
+	margin-bottom: 6px;
+}
+
+.jd-meta-compact .jd-panel-title {
+	font-size: 10.5px;
+}
+
+.jd-meta-compact .jd-meta-list {
+	gap: 0;
+}
+
+.jd-meta-compact .jd-meta-item {
+	flex-direction: row;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	padding-bottom: 4px;
+	margin-bottom: 4px;
+	line-height: 1.3;
+}
+
+.jd-meta-compact .jd-meta-item:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+	margin-bottom: 0;
+}
+
+.jd-meta-compact .jd-meta-label {
+	white-space: nowrap;
+	font-size: 9px;
+	letter-spacing: 0.1em;
+}
+
+.jd-meta-compact .jd-meta-value {
+	text-align: right;
+	font-size: 12px;
 }
 
 .jd-terminal {
@@ -1275,7 +1428,7 @@ a.jd-card:hover {
 }
 
 .jd-terminal-body {
-	padding: 12px 14px;
+	padding: 10px 12px;
 	font-family: var(--font-mono);
 	font-size: 12px;
 	line-height: 1.7;
@@ -1291,7 +1444,11 @@ a.jd-card:hover {
 }
 
 .jd-terminal-body a {
-	color: #baaee9;
+	color: var(--jd-teal);
+}
+
+.jd-terminal-body a:hover {
+	color: #5fe8b8;
 }
 
 .jd-table-wrap {
@@ -1360,7 +1517,7 @@ a.jd-card:hover {
 }
 
 .jd-empty-icon {
-	color: var(--color-brand);
+	color: var(--color-action);
 }
 
 .jd-empty-title {
@@ -1376,7 +1533,7 @@ a.jd-card:hover {
 
 .jd-empty-link {
 	margin-top: 6px;
-	color: var(--color-brand);
+	color: var(--color-action);
 	font-family: var(--font-mono);
 	font-size: 12px;
 	letter-spacing: 0.05em;
@@ -1400,7 +1557,7 @@ a.jd-card:hover {
 }
 
 .jd-breadcrumbs a:hover {
-	color: var(--color-brand);
+	color: var(--color-action);
 }
 
 .jd-breadcrumbs span[aria-hidden="true"] {
@@ -1449,7 +1606,7 @@ a.jd-card:hover {
 
 .jd-accordion-summary svg {
 	flex: 0 0 auto;
-	color: var(--color-brand);
+	color: var(--color-action);
 	transition: transform 140ms ease;
 }
 
@@ -1493,9 +1650,9 @@ a.jd-card:hover {
 }
 
 .jd-tab[aria-selected="true"] {
-	color: var(--color-on-brand);
-	background: var(--color-brand);
-	border-color: var(--color-brand);
+	color: var(--color-on-action);
+	background: var(--color-action);
+	border-color: var(--color-action);
 }
 
 .jd-tabpanel {
@@ -1663,7 +1820,7 @@ a.jd-card:hover {
 .jd-bar-fill {
 	display: block;
 	height: 100%;
-	background: var(--color-brand);
+	background: var(--color-action);
 	border-radius: 999px;
 }
 
@@ -1699,8 +1856,8 @@ a.jd-card:hover {
 }
 
 .jd-risk-seg[data-on="true"] {
-	background: var(--color-brand);
-	border-color: var(--color-brand);
+	background: var(--color-accent-teal);
+	border-color: var(--color-accent-teal);
 }
 
 .jd-risk[data-level="critical"] .jd-risk-seg[data-on="true"],
@@ -1723,33 +1880,14 @@ a.jd-card:hover {
 	align-items: center;
 	padding: clamp(22px, 3.5vw, 40px);
 	margin-bottom: 28px;
-	background:
-		radial-gradient(
-			1100px 320px at 88% -10%,
-			color-mix(in srgb, var(--jd-purple) 26%, transparent),
-			transparent 65%
-		),
-		var(--color-surface);
-	border: 1px solid var(--color-border);
+	background: var(--color-surface);
+	border: 1px solid var(--color-border-subtle);
 	border-radius: var(--radius-lg);
 	overflow: hidden;
 }
 
-.jd-hero::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background-image:
-		linear-gradient(color-mix(in srgb, var(--color-border) 35%, transparent) 1px, transparent 1px),
-		linear-gradient(90deg, color-mix(in srgb, var(--color-border) 35%, transparent) 1px, transparent 1px);
-	background-size: 36px 36px;
-	mask-image: radial-gradient(circle at 80% 15%, rgba(0, 0, 0, 0.55), transparent 62%);
-	pointer-events: none;
-}
-
-.jd-hero > * {
-	position: relative;
-	z-index: 1;
+.jd-hero:not(:has(.jd-hero-media)) {
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .jd-hero-title {
@@ -1788,7 +1926,7 @@ a.jd-card:hover {
 .jd-stat-value {
 	font-family: var(--font-mono);
 	font-size: 22px;
-	color: var(--color-brand);
+	color: var(--color-action);
 	line-height: 1.1;
 }
 
@@ -1834,7 +1972,7 @@ a.jd-card:hover {
 }
 
 .jd-prose a {
-	color: var(--color-brand);
+	color: var(--color-action);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
@@ -1851,7 +1989,7 @@ a.jd-card:hover {
 .jd-prose blockquote {
 	margin-left: 0;
 	padding: 4px 0 4px 16px;
-	border-left: 2px solid var(--color-brand);
+	border-left: 2px solid var(--color-action);
 	color: var(--color-text-secondary);
 }
 
@@ -1921,6 +2059,11 @@ a.jd-card:hover {
 	}
 }
 
+.jd-article-main .jd-page-header {
+	padding-bottom: 18px;
+	border-bottom: 1px solid var(--color-border-subtle);
+}
+
 .jd-article-hero {
 	width: 100%;
 	max-height: 380px;
@@ -1963,13 +2106,13 @@ a.jd-card:hover {
 }
 
 .jd-back-link:hover {
-	color: var(--color-brand);
+	color: var(--color-action);
 }
 
 /* Callout */
 .jd-callout {
 	padding: 14px 16px;
-	border-left: 2px solid var(--color-brand);
+	border-left: 2px solid var(--color-action);
 	background: var(--color-surface);
 	border-radius: 0 var(--radius) var(--radius) 0;
 	color: var(--color-text-secondary);
@@ -2070,7 +2213,7 @@ a.jd-card:hover {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
-	color: var(--color-brand);
+	color: var(--color-action);
 	text-decoration: none;
 	font-size: 14px;
 }
@@ -2119,7 +2262,7 @@ a.jd-card:hover {
 
 .jd-list-item svg {
 	flex: 0 0 auto;
-	color: var(--color-brand);
+	color: var(--color-action);
 }
 
 .jd-list-link {
@@ -2140,7 +2283,7 @@ a.jd-card:hover {
 
 .jd-list-link:hover,
 .jd-list-link:focus-visible {
-	border-color: var(--color-brand);
+	border-color: var(--color-action);
 	color: var(--color-text);
 }
 
@@ -2170,7 +2313,7 @@ a.jd-card:hover {
 
 .jd-toc-body .jd-link:hover,
 .jd-toc-body .jd-link:focus-visible {
-	color: var(--color-brand);
+	color: var(--color-action);
 }
 
 /* Block components */
@@ -2202,7 +2345,7 @@ a.jd-card:hover {
 	font-family: var(--font-mono);
 	font-size: 24px;
 	line-height: 1.1;
-	color: var(--color-brand);
+	color: var(--color-action);
 }
 
 .jd-metric-label {
@@ -2223,9 +2366,10 @@ a.jd-card:hover {
 	gap: 16px;
 	margin: 28px 0;
 	padding: 22px;
-	background: var(--color-surface);
-	border: 1px solid var(--color-border);
+	background: var(--color-bg-subtle);
+	border: 1px solid var(--color-border-subtle);
 	border-radius: var(--radius-lg);
+	overflow: hidden;
 }
 
 .jd-cta-title {
@@ -2240,6 +2384,7 @@ a.jd-card:hover {
 
 .jd-hero-copy {
 	min-width: 0;
+	max-width: 860px;
 }
 
 .jd-hero-body {
@@ -2379,7 +2524,7 @@ a.jd-card:hover {
 }
 
 .jd-table-wrap:focus-visible {
-	outline: 2px solid var(--color-brand);
+	outline: 2px solid var(--color-focus);
 	outline-offset: 2px;
 }
 
@@ -2388,8 +2533,8 @@ a.jd-card:hover {
 	display: none;
 	align-items: center;
 	justify-content: center;
-	width: 34px;
-	height: 34px;
+	width: 44px;
+	height: 44px;
 	flex: 0 0 auto;
 	background: transparent;
 	border: 1px solid var(--color-border);
@@ -2400,7 +2545,7 @@ a.jd-card:hover {
 
 .jd-mobile-drawer-close:hover {
 	color: var(--color-text);
-	border-color: var(--color-brand);
+	border-color: var(--color-action);
 }
 
 /* EmDash comments + comment form: tokenized overrides for the default light styles */
@@ -2495,18 +2640,18 @@ a.jd-card:hover {
 
 .jd-article-main .ec-comment-form .ec-comment-form-field input:focus-visible,
 .jd-article-main .ec-comment-form .ec-comment-form-field textarea:focus-visible {
-	border-color: var(--color-brand);
-	outline: 2px solid var(--color-brand);
+	border-color: var(--color-action);
+	outline: 2px solid var(--color-focus);
 	outline-offset: 1px;
 }
 
 .jd-article-main .ec-comment-form .ec-comment-form-submit {
 	align-self: flex-start;
 	padding: 8px 14px;
-	border: 1px solid var(--color-brand);
+	border: 1px solid var(--color-action);
 	border-radius: var(--radius);
-	background: var(--color-brand);
-	color: var(--color-on-brand);
+	background: var(--color-action);
+	color: var(--color-on-action);
 	font-family: var(--font-mono);
 	font-size: 11px;
 	letter-spacing: 0.08em;
@@ -2574,7 +2719,7 @@ a.jd-card:hover {
 }
 
 .widget a:hover {
-	color: var(--color-brand);
+	color: var(--color-action);
 	text-decoration: underline;
 }
 
@@ -2615,15 +2760,20 @@ a.jd-card:hover {
 
 .widget-search__button {
 	padding: 7px 10px;
-	border: 1px solid var(--color-brand);
+	border: 1px solid var(--color-action);
 	border-radius: var(--radius);
-	background: var(--color-brand);
-	color: var(--color-on-brand);
+	background: var(--color-action);
+	color: var(--color-on-action);
 	font-family: var(--font-mono);
 	font-size: 10px;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	cursor: pointer;
+}
+
+.widget-search__button:hover {
+	border-color: var(--color-action-hover);
+	background: var(--color-action-hover);
 }
 
 .widget-categories li,
@@ -2656,9 +2806,118 @@ a.jd-card:hover {
 	color: var(--color-text-secondary);
 }
 
+html.jd-drawer-open,
+html.jd-drawer-open body {
+	overflow: hidden;
+}
+
 @media (max-width: 1024px) {
 	.jd-mobile-drawer-close {
 		display: inline-flex;
+	}
+
+	.jd-nav-link {
+		min-height: 44px;
+	}
+
+	.jd-theme-btn {
+		height: 44px;
+		min-width: 44px;
+	}
+
+	.jd-mobile-menu-btn {
+		width: 44px;
+		height: 44px;
+		flex: 0 0 auto;
+	}
+
+	.jd-btn,
+	.jd-input,
+	.jd-select,
+	.jd-textarea,
+	.jd-article-main .ec-comment-form .ec-comment-form-field input,
+	.jd-article-main .ec-comment-form .ec-comment-form-field textarea,
+	.jd-article-main .ec-comment-form .ec-comment-form-submit,
+	.widget-search__input,
+	.widget-search__button {
+		min-height: 44px;
+	}
+
+	/* iOS Safari zooms focused controls with font-size below 16px. */
+	.jd-input,
+	.jd-select,
+	.jd-textarea,
+	.jd-article-main .ec-comment-form .ec-comment-form-field input,
+	.jd-article-main .ec-comment-form .ec-comment-form-field textarea,
+	.widget-search__input {
+		font-size: 16px;
+	}
+
+	.jd-section-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+}
+
+@media (max-width: 720px) {
+	.jd-topbar {
+		min-height: 56px;
+		padding-top: 6px;
+		padding-bottom: 6px;
+	}
+
+	.jd-main {
+		padding-top: 20px;
+		padding-bottom: 40px;
+	}
+
+	.jd-filter-bar {
+		padding: 12px;
+	}
+
+	.jd-filter-bar .jd-field,
+	.jd-filter-bar .jd-field--sm {
+		flex: 1 1 100%;
+	}
+
+	.jd-filter-actions {
+		width: 100%;
+	}
+
+	.jd-terminal-head {
+		flex-wrap: wrap;
+	}
+
+	.jd-terminal-body {
+		font-size: 11.5px;
+	}
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+	@media (max-width: 1024px) {
+		.jd-topbar {
+			padding-top: max(6px, env(safe-area-inset-top));
+			padding-left: max(16px, env(safe-area-inset-left));
+			padding-right: max(16px, env(safe-area-inset-right));
+		}
+
+		.jd-sidebar {
+			padding-top: max(20px, env(safe-area-inset-top));
+			padding-bottom: max(20px, env(safe-area-inset-bottom));
+			padding-left: max(14px, env(safe-area-inset-left));
+		}
+
+		.jd-main {
+			padding-left: max(clamp(16px, 3vw, 32px), env(safe-area-inset-left));
+			padding-right: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right));
+		}
+
+		.jd-footer {
+			padding-left: max(clamp(16px, 3vw, 32px), env(safe-area-inset-left));
+			padding-right: max(clamp(16px, 3vw, 32px), env(safe-area-inset-right));
+			padding-bottom: max(20px, env(safe-area-inset-bottom));
+		}
 	}
 }
 
@@ -2726,7 +2985,7 @@ a.jd-card:hover {
 	font-family: var(--font-mono);
 	font-size: 12px;
 	line-height: 1;
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 }
 
 .jd-lw-ticker-label {
@@ -2798,7 +3057,7 @@ a.jd-card:hover {
 
 .jd-lw-ticker-link:hover,
 .jd-lw-ticker-link:focus-visible {
-	color: var(--color-brand);
+	color: var(--color-action);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
@@ -2808,7 +3067,7 @@ a.jd-card:hover {
 	margin: 0 10px;
 	font-size: 10px;
 	letter-spacing: 0.08em;
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 }
 
 .jd-lw-ticker-empty {
@@ -2822,7 +3081,7 @@ a.jd-card:hover {
 	font-family: var(--font-mono);
 	font-size: 11px;
 	line-height: 1;
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 	animation: jd-lw-blink 1.2s steps(2, start) infinite;
 }
 
@@ -2873,8 +3132,6 @@ a.jd-card:hover {
 
 .jd-lw-status[data-status="live"] {
 	color: var(--color-accent-teal);
-	border-color: color-mix(in srgb, var(--color-accent-teal) 55%, transparent);
-	background: color-mix(in srgb, var(--color-accent-teal) 8%, transparent);
 }
 
 .jd-lw-status[data-status="live"] .jd-lw-status-dot {
@@ -2902,7 +3159,7 @@ a.jd-card:hover {
 .jd-lw-status[data-status="delayed"] {
 	color: var(--color-warning);
 	border-color: color-mix(in srgb, var(--color-warning) 55%, transparent);
-	background: color-mix(in srgb, var(--color-warning) 8%, transparent);
+	background: transparent;
 }
 
 .jd-lw-status[data-status="offline"] {
@@ -2927,7 +3184,7 @@ a.jd-card:hover {
 
 .jd-lw-pause:hover {
 	color: var(--color-text);
-	border-color: var(--color-brand);
+	border-color: var(--color-action);
 }
 
 .jd-lw-pause-icon {
@@ -2954,7 +3211,7 @@ a.jd-card:hover {
 	font-size: 10.5px;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	color: var(--color-brand);
+	color: var(--color-action);
 	text-decoration: none;
 	white-space: nowrap;
 }
@@ -3066,7 +3323,6 @@ a.jd-card:hover {
 
 .jd-lw-feed-panel-dots span:nth-child(3) {
 	background: var(--color-accent-teal);
-	box-shadow: 0 0 9px color-mix(in srgb, var(--color-accent-teal) 65%, transparent);
 	animation: jd-lw-dot-blink 2.8s ease-in-out infinite;
 }
 
@@ -3248,7 +3504,7 @@ a.jd-card:hover {
 
 .jd-lw-feed-title a:hover,
 .jd-lw-feed-title a:focus-visible {
-	color: var(--color-brand);
+	color: var(--color-action);
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
@@ -3273,7 +3529,7 @@ a.jd-card:hover {
 }
 
 .jd-lw-feed-meta-sep {
-	color: var(--color-brand);
+	color: var(--color-accent-teal);
 	opacity: 0.85;
 }
 
@@ -3316,7 +3572,6 @@ a.jd-card:hover {
 	padding: clamp(18px, 3vw, 26px);
 	background: var(--color-surface);
 	border: 1px solid var(--color-border);
-	border-left: 2px solid var(--color-brand);
 	border-radius: var(--radius-lg);
 	min-width: 0;
 }
@@ -3398,11 +3653,9 @@ a.jd-card:hover {
 @keyframes jd-lw-item-flash {
 	0% {
 		background: color-mix(in srgb, var(--color-accent-teal) 18%, transparent);
-		box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent-teal) 12%, transparent);
 	}
 	100% {
 		background: transparent;
-		box-shadow: 0 0 0 8px transparent;
 	}
 }
 
@@ -3837,8 +4090,10 @@ html.jd-lw-wall-open body {
 		margin: 0 6px;
 	}
 
+	/* Two lines, then scroll: the full list would cover a phone screen. */
 	.jd-lw-ticker-viewport {
-		overflow: visible;
+		max-height: 38px;
+		overflow-y: auto;
 	}
 
 	.jd-lw-ticker-cursor,

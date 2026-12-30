@@ -98,7 +98,6 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 - **Footer (CMS-managed, seed subset):** Términos (`/terms`), Privacidad (`/privacy`), FAQ (`/faq`), Nosotros (`/about`). The `social` menu adds a "Conecta" column and the `footer` widget area renders below; each appears only when it has content. The bottom row shows `© {year} {site title}` and `Información legal técnica · No es asesoría jurídica`.
 - **Home:** order hero → Blogs module (gated by `isHomeModuleEnabled("blogs")`, mapped to `posts`) → newsletter CTA. Removed `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE`, and `MARKETPLACE` sections. Hero body has no em dash; hero CTAs `VER BLOGS` → `/posts` and `CONOCE NUESTRA MISIÓN` → `/about`. The newsletter CTA is the CMS `pages.home` `cta` block (no code override): heading "Recibe el brief legal para legal engineers", button "Suscribirme al boletín" → `/legal-wire#boletin`. Seed home excerpt/content and site tagline/meta drop skills/inteligencia/monitoreo wording.
 - **Spanish UI copy:** never use an em dash; use commas or periods.
-- **Production status:** code and seed changes are on PR #11 (`home-cleanup`). The live CMS content migration (menus, home layout CTA/hero/excerpt, footer `About`→`Nosotros` label) is **not** applied in production yet; it is pending owner approval, a backup, and a disposable-copy rehearsal. Design/style/branding iteration is stacked PR #17.
 
 ### 3.2 Miro handoff rules (historical)
 

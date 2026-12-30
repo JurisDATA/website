@@ -12,7 +12,7 @@
 - **Routes:** canonical URLs stay `/posts`, `/posts/[slug]`, `/category`, `/category/[slug]`, `/tag/[slug]`.
 - **Search:** `/posts` keeps its own GET search and category filter.
 - **Home module:** the home page renders the Blogs section only when `isHomeModuleEnabled("blogs")` is true (mapped to the `posts` section).
-- **Live state:** seed/code cleanup is on PR #11; the production CMS content migration is pending owner approval, backup, and disposable-copy rehearsal.
+- **Cards, colors and small screens:** see `design/brand/DESIGN.md` §11.
 
 ## Fix comments from Miro (historical source)
 

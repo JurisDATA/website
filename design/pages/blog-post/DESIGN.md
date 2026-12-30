@@ -10,7 +10,7 @@
 
 - **Label:** user-facing wording uses **Blogs** where the handoff said Intelligence (breadcrumb `Blogs`, post navigation and related sections); canonical route remains `/posts/[slug]`. `Intelligence` persists only as the historical Stitch screen name and source notes.
 - **Shell:** see `design/SITE-STRUCTURE.md` §3.1.
-- **Live state:** seed/code cleanup is on PR #11; the production CMS content migration is pending owner approval, backup, and disposable-copy rehearsal.
+- **Cards, colors and small screens:** see `design/brand/DESIGN.md` §11.
 
 ## Fix comments from Miro (historical source)
 

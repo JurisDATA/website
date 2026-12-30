@@ -20,7 +20,7 @@
 - **Final CTA (newsletter):** the CMS `pages.home` `cta` block, with no code override in `src/pages/index.astro`. Heading **"Recibe el brief legal para legal engineers"**; body *"Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido."*; button `Suscribirme al boletín` → `/legal-wire#boletin`.
 - **Seed copy:** `pages.home` excerpt/content and site tagline/meta drop skills/inteligencia/monitoreo wording. Spanish UI copy never uses an em dash; use commas or periods.
 - **Navigation/footer:** see `design/SITE-STRUCTURE.md` §3.1.
-- **Live state:** seed/code cleanup is on PR #11; the production CMS content migration (menus, home layout CTA/hero/excerpt, footer `About`→`Nosotros` label) is pending owner approval, backup, and disposable-copy rehearsal.
+- **Cards, colors and small screens:** see `design/brand/DESIGN.md` §11.
 
 ## Fix comments from Miro (historical source)
 
