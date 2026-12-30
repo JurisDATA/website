@@ -48,7 +48,7 @@ and observable acceptance criteria; list owner decisions separately.
 - [ ]
 - [ ] `npm run build` passes.
 - [ ] `git diff --check` passes.
-- [ ] `npm run typecheck` has no new errors versus the documented legacy baseline.
+- [ ] `node scripts/check-standards.mjs` and `node scripts/check-standards.mjs --types` pass.
 - [ ] `npm test` passes (when tests exist or are added).
 - [ ] UI changes verified at 320px and desktop, including keyboard/focus, reduced motion, and light/dark contrast.
 - [ ] Invalid slugs, empty states, and private-route behavior remain correct where applicable.
