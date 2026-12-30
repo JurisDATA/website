@@ -7,7 +7,6 @@ import {
 	EmDashBodyEnd,
 } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
-import LiveSearch from "emdash/ui/search";
 import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import { isActivePath, navIconFor } from "../utils/nav";
@@ -16,6 +15,7 @@ import LegalWireTicker from "../components/legal-wire/LegalWireTicker.astro";
 import { getLegalWireConfig } from "../lib/legal-wire/config";
 import { offlineLegalWireSnapshot, toPublicLegalWireSnapshot } from "../lib/legal-wire/service";
 import { getLegalWireSnapshot } from "../lib/legal-wire/runtime.server";
+import { isSectionEnabledPath } from "../config/sections";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -70,7 +70,22 @@ const [
 ]);
 const legalWireSnapshot = toPublicLegalWireSnapshot(legalWireSnapshotRaw);
 
-const fullTitle = title.includes(siteTitle) ? title : `${title} — ${siteTitle}`;
+const primaryMenuItems = (menu?.items ?? []).filter((item) =>
+	isSectionEnabledPath(item.url),
+);
+
+const footerColumns = [
+	{ heading: "Explorar", items: footerMenuData?.items ?? [] },
+	{ heading: "Conecta", items: socialMenu?.items ?? [] },
+]
+	.map(({ heading, items }) => ({
+		heading,
+		items: items.filter((item) => isSectionEnabledPath(item.url)),
+	}))
+	.filter(({ items }) => items.length > 0);
+
+const fullTitle = title.includes(siteTitle) ? title : `${title} · ${siteTitle}`;
+const copyrightYear = new Date().getFullYear();
 
 // Dark is the default when no preference cookie exists.
 const themeCookie = Astro.cookies.get("theme")?.value;
@@ -95,19 +110,7 @@ const pageCtx = createPublicPageContext({
 	siteName: siteTitle,
 });
 
-const isLoggedIn = !!Astro.locals.user;
 const currentPath = Astro.url.pathname;
-const year = new Date().getFullYear();
-
-const searchCollections = [
-	"posts",
-	"pages",
-	"products",
-	"skills",
-	"news",
-	"cinema_reviews",
-	"faqs",
-];
 ---
 
 <!doctype html>
@@ -157,7 +160,7 @@ const searchCollections = [
 			<div class="jd-drawer-backdrop" data-drawer-close aria-hidden="true"></div>
 			<aside class="jd-sidebar" id="jd-sidebar" aria-label="Navegación principal">
 				<div class="jd-sidebar-head">
-					<a href="/" class="jd-brand" aria-label={`${siteTitle} — inicio`}>
+					<a href="/" class="jd-brand" aria-label={`${siteTitle} · inicio`}>
 						{
 							siteLogo ? (
 								<img
@@ -199,7 +202,7 @@ const searchCollections = [
 				<nav class="jd-nav" aria-label="Principal">
 					<span class="jd-sidebar-section-label">Navegación</span>
 					{
-						menu?.items.map((item) => {
+						primaryMenuItems.map((item) => {
 							const href = sanitizeHref(item.url);
 							const active = isActivePath(currentPath, item.url);
 							return (
@@ -270,25 +273,6 @@ const searchCollections = [
 						<Icon name="menu" size={20} />
 					</button>
 					<a href="/" class="jd-mobile-brand">JURISDATA</a>
-					<div class="jd-topbar-search">
-						<span class="jd-search-icon"><Icon name="search" size={16} /></span>
-						<LiveSearch
-							placeholder="Buscar en JurisDATA…"
-							collections={searchCollections}
-							inputClass="jd-topbar-search-input"
-							resultsClass="jd-topbar-search-results"
-							resultClass="jd-topbar-search-result"
-						/>
-					</div>
-					<div class="jd-topbar-actions">
-						{
-							isLoggedIn && (
-								<a href="/_emdash/admin" class="jd-admin-link">
-									<Icon name="lock" size={14} /> Admin
-								</a>
-							)
-						}
-					</div>
 				</header>
 
 				{
@@ -330,57 +314,33 @@ const searchCollections = [
 										<div class="jd-footer-brand-name">JURISDATA // LEGAL_ENGINEERING_LAB</div>
 										<p class="jd-footer-tagline">{siteTagline}</p>
 									</div>
-									<div>
-										<h2 class="jd-footer-heading">Explorar</h2>
-										<ul class="jd-footer-links">
-											{(footerMenuData?.items ?? []).map((item) => (
-												<li>
-													<a
-														href={sanitizeHref(item.url)}
-														target={item.target || undefined}
-														rel={
-															item.target === "_blank"
-																? "noopener noreferrer"
-																: undefined
-														}
-													>
-														{item.label}
-													</a>
-												</li>
-											))}
-										</ul>
-									</div>
-									<div>
-										<h2 class="jd-footer-heading">
-											{(socialMenu?.items?.length ?? 0) > 0 ? "Conecta" : "Feeds"}
-										</h2>
-										<ul class="jd-footer-links">
-											{(socialMenu?.items ?? []).map((item) => (
-												<li>
-													<a
-														href={sanitizeHref(item.url)}
-														target={item.target || undefined}
-														rel={
-															item.target === "_blank"
-																? "noopener noreferrer"
-																: undefined
-														}
-													>
-														{item.label}
-													</a>
-												</li>
-											))}
-											<li><a href="/rss.xml">RSS</a></li>
-											<li><a href="/search">Buscar</a></li>
-										</ul>
-									</div>
+									{footerColumns.map(({ heading, items }) => (
+										<div>
+											<h2 class="jd-footer-heading">{heading}</h2>
+											<ul class="jd-footer-links">
+												{items.map((item) => (
+													<li>
+														<a
+															href={sanitizeHref(item.url)}
+															target={item.target || undefined}
+															rel={
+																item.target === "_blank"
+																	? "noopener noreferrer"
+																	: undefined
+															}
+														>
+															{item.label}
+														</a>
+													</li>
+												))}
+											</ul>
+										</div>
+									))}
 								</div>
+								<WidgetArea name="footer" class="jd-footer-widgets" />
 								<div class="jd-footer-bottom">
-									<span>© {year} {siteTitle} · JurisDATA</span>
+									<span>© {copyrightYear} {siteTitle}</span>
 									<span>Información legal técnica · No es asesoría jurídica</span>
-								</div>
-								<div class="jd-footer-widgets">
-									<WidgetArea name="footer" />
 								</div>
 							</div>
 						</footer>
@@ -581,17 +541,6 @@ const searchCollections = [
 			};
 			mobileDrawerQuery.addEventListener("change", onDrawerViewportChange);
 			syncDrawerInert();
-
-			// ⌘K / Ctrl+K focuses search
-			document.addEventListener("keydown", (e) => {
-				if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-					e.preventDefault();
-					const input = document.querySelector(
-						".jd-topbar-search input",
-					) as HTMLInputElement | null;
-					input?.focus();
-				}
-			});
 		</script>
 		<EmDashBodyEnd page={pageCtx} />
 	</body>

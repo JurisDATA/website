@@ -4,12 +4,12 @@
   "defaultLocale": "es",
   "meta": {
     "name": "JurisDATA",
-    "description": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización para el derecho",
+    "description": "Laboratorio de Ingeniería Legal: regulación de IA, privacidad, datos y automatización para el derecho",
     "author": "JurisDATA"
   },
   "settings": {
     "title": "JurisDATA",
-    "tagline": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización para el derecho.",
+    "tagline": "Laboratorio de Ingeniería Legal: regulación de IA, privacidad, datos y automatización para el derecho.",
     "dateFormat": "d 'de' MMMM 'de' yyyy",
     "timezone": "America/Bogota"
   },
@@ -156,8 +156,8 @@
   "collections": [
     {
       "slug": "posts",
-      "label": "Posts",
-      "labelSingular": "Post",
+      "label": "Blogs",
+      "labelSingular": "Blog",
       "description": "Inteligencia y análisis legal",
       "urlPattern": "/posts/{slug}",
       "routable": true,
@@ -462,11 +462,8 @@
       "label": "Navegación principal",
       "items": [
         { "type": "custom", "label": "Home", "url": "/" },
-        { "type": "custom", "label": "Legaton", "url": "/legaton" },
-        { "type": "custom", "label": "Skills", "url": "/skills" },
-        { "type": "custom", "label": "Intelligence", "url": "/posts" },
-        { "type": "custom", "label": "Monitoreo", "url": "/monitoring" },
-        { "type": "custom", "label": "Cine", "url": "/cine" },
+        { "type": "custom", "label": "Blogs", "url": "/posts" },
+        { "type": "custom", "label": "Noticias en vivo", "url": "/legal-wire" },
         { "type": "custom", "label": "Marketplace", "url": "/marketplace" },
         { "type": "custom", "label": "Guías", "url": "/guides" }
       ]
@@ -477,12 +474,8 @@
       "items": [
         { "type": "custom", "label": "Términos", "url": "/terms" },
         { "type": "custom", "label": "Privacidad", "url": "/privacy" },
-        { "type": "custom", "label": "API Docs", "url": "/api-docs" },
-        { "type": "custom", "label": "Guías", "url": "/guides" },
         { "type": "custom", "label": "FAQ", "url": "/faq" },
-        { "type": "custom", "label": "About", "url": "/about" },
-        { "type": "custom", "label": "Transparencia", "url": "/transparency" },
-        { "type": "custom", "label": "Fun", "url": "/fun" }
+        { "type": "custom", "label": "Nosotros", "url": "/about" }
       ]
     }
   ],
@@ -513,26 +506,7 @@
       "name": "footer",
       "label": "Footer",
       "description": "Widget area displayed in the site footer",
-      "widgets": [
-        {
-          "type": "content",
-          "title": "JurisDATA",
-          "content": [
-            {
-              "_type": "block",
-              "style": "normal",
-              "children": [
-                {
-                  "_type": "span",
-                  "text": "Blindaje legal y seguridad jurídica para todos.",
-                  "_key": "k1"
-                }
-              ],
-              "_key": "k0"
-            }
-          ]
-        }
-      ]
+      "widgets": []
     }
   ],
   "sections": [
@@ -572,7 +546,7 @@
         "status": "published",
         "data": {
           "title": "Home",
-          "excerpt": "Laboratorio de Ingeniería Legal: skills, inteligencia y automatización documental.",
+          "excerpt": "Laboratorio de Ingeniería Legal: regulación de IA, privacidad, datos y automatización con rigor técnico.",
           "template": "home",
           "content": [
             {
@@ -583,7 +557,7 @@
                 {
                   "_type": "span",
                   "_key": "h1",
-                  "text": "JurisDATA es un laboratorio de ingeniería legal: reunimos skills, monitoreo regulatorio y documentos técnicos para que el trabajo jurídico sea verificable, trazable y automatizable."
+                  "text": "JurisDATA es un laboratorio de ingeniería legal: traducimos problemas jurídicos complejos en análisis, guías y documentos verificables, con énfasis en privacidad, trazabilidad y evidencia."
                 }
               ]
             }
@@ -604,13 +578,13 @@
                     {
                       "_type": "span",
                       "_key": "hb1",
-                      "text": "Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti — bienvenido al lado feliz del derecho."
+                      "text": "Sabemos que no sabes preguntarle a la IA (casi nadie sabe). Nosotros ya hicimos las preguntas difíciles por ti. Bienvenido al lado feliz del derecho."
                     }
                   ]
                 }
               ],
-              "primary_label": "VER SKILLS DE COMPLIANCE",
-              "primary_url": "/skills",
+              "primary_label": "VER BLOGS",
+              "primary_url": "/posts",
               "secondary_label": "CONOCE NUESTRA MISIÓN",
               "secondary_url": "/about"
             },
@@ -618,7 +592,7 @@
               "_key": "home-cta",
               "_type": "cta",
               "_version": 1,
-              "heading": "Documentos que pueden explicarse",
+              "heading": "Recibe el brief legal para legal engineers",
               "body": [
                 {
                   "_type": "block",
@@ -628,13 +602,13 @@
                     {
                       "_type": "span",
                       "_key": "hc1",
-                      "text": "Explora el marketplace de plantillas y las guías para integrar skills en tu flujo de trabajo."
+                      "text": "Regulación de IA, privacidad, datos y automatización explicados con rigor técnico. Un boletín para legal engineers que quieren entender el derecho que viene. Sin ruido."
                     }
                   ]
                 }
               ],
-              "link_label": "Ir al Marketplace",
-              "link_url": "/marketplace"
+              "link_label": "Suscribirme al boletín",
+              "link_url": "/legal-wire#boletin"
             }
           ]
         }
@@ -854,7 +828,7 @@
         "slug": "about",
         "status": "published",
         "data": {
-          "title": "About",
+          "title": "Nosotros",
           "excerpt": "Misión de JurisDATA: ingeniería legal, evidencia y automatización responsable.",
           "template": "about",
           "content": [

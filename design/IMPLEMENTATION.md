@@ -4,6 +4,8 @@ This is the **authoritative execution brief** for the design agent implementing 
 
 The design sources remain in this branch. The branch now also contains current `main`, including **EmDash 1.8.0**, so implementation must target the 1.8 APIs and the existing Node/SQLite deployment.
 
+> **Post-handoff owner-approved cleanup (Dec 2026: cleanup PR #11):** The Miro/Stitch handoff below is the original design source. Current owner-approved cleanup decisions supersede conflicting notes: hidden sections (Legaton, Skills, Monitoreo, Cine) are disabled in the typed `src/config/sections.ts` registry (`SECTIONS` enabled flags + path prefixes) and `src/middleware.ts` returns the standard 404 while disabled; content stays in EmDash and menus stay CMS-managed (filtered defensively through `isSectionEnabledPath` in `Base.astro`). User-facing `Intelligence` is **Blogs** (`/posts` unchanged) and `About` is **Nosotros** (`/about` unchanged); the topbar search box/admin button and footer widget copy are removed. Home order is hero → Blogs module (`isHomeModuleEnabled("blogs")`) → newsletter CTA (the CMS `pages.home` `cta` block, with no code override) after removing `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE`, and `MARKETPLACE`. Spanish UI copy never uses an em dash. Code and seed updates are on PR #11 (`home-cleanup`); the production CMS content migration (menus, home layout CTA/hero/excerpt, footer `About`→`Nosotros` label) is **not** applied yet and is pending owner approval, a backup, and a disposable-copy rehearsal. See `SITE-STRUCTURE.md` §3.1 and `brand/DESIGN.md` §11.
+
 ## 1. Mission
 
 Turn the **21 chosen design templates** into production Astro/EmDash routes and reusable components. Do not ship the Stitch HTML files as the site.

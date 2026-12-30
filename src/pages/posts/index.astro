@@ -11,7 +11,9 @@ import CardImage from "../../components/ui/CardImage.astro";
 import { formatDateEs, type TaxonomyTermLike } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
 import { backendFallback } from "../../utils/backend";
+import { getCollectionLabel } from "../../utils/collection-label";
 
+const postsLabel = await getCollectionLabel("posts", "Publicaciones");
 const q = (Astro.url.searchParams.get("q") ?? "").trim();
 const categoryParam = (Astro.url.searchParams.get("category") ?? "").trim();
 
@@ -67,12 +69,12 @@ const categoryOptions = [
 ---
 
 <Base
-	title="Intelligence"
+	title={postsLabel}
 	description="Análisis legal y técnico de JurisDATA sobre IA, datos, gobernanza y cumplimiento."
 >
 	<header class="jd-page-header">
-		<p class="jd-eyebrow">INTELLIGENCE // ANÁLISIS</p>
-		<h1 class="jd-page-title">Intelligence</h1>
+		<p class="jd-eyebrow">{postsLabel} // Análisis</p>
+		<h1 class="jd-page-title">{postsLabel}</h1>
 		<p class="jd-page-desc">
 			Análisis y notas técnicas sobre regulación de IA, privacidad, gobernanza y cumplimiento.
 		</p>
@@ -106,7 +108,7 @@ const categoryOptions = [
 
 	<FilterBar
 		action="/posts"
-		legend="Buscar y filtrar Intelligence"
+		legend={`Buscar y filtrar ${postsLabel}`}
 		fields={[{ name: "q", label: "Buscar", value: q, placeholder: "Buscar análisis…" }]}
 		selects={[
 			{
@@ -129,7 +131,7 @@ const categoryOptions = [
 		allPosts.length === 0 ? (
 			<EmptyState
 				title="Todavía no hay publicaciones"
-				description="Los análisis de Intelligence aparecerán aquí cuando se publiquen."
+				description="Los artículos aparecerán aquí cuando se publiquen."
 				icon="newspaper"
 				linkHref="/"
 				linkLabel="Volver al inicio"

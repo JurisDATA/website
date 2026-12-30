@@ -58,7 +58,7 @@ Done when an editor can add, reorder and remove the block in the admin and the p
 
 1. `seed/seed.json` is the only schema source. Changes are additive: optional fields, new collections, new terms, new block versions.
 2. Regenerate `emdash-env.d.ts` from the active schema and review the diff.
-3. For a new collection, add its search entries and `hrefForResult` in `src/pages/search.astro`.
+3. For a new collection, add its section and search entry in `src/config/sections.ts` and its URL in `hrefForResult` (`src/pages/search.astro`).
 4. Apply to production through [production.md](production.md), schema before code.
 
 Done when a fresh database and a copy of the production database both render the affected routes.
@@ -66,7 +66,7 @@ Done when a fresh database and a copy of the production database both render the
 ## Hide a section until its content is ready
 
 1. Remove its items from the CMS menus. This alone takes it out of navigation without a deploy.
-2. If its URLs must also stop responding, switch it off in the section registry, `src/config/sections.ts` (introduced by PR #11). Entries, schema and components stay.
+2. If its URLs must also stop responding, switch it off in the section registry, `src/config/sections.ts`. Entries, schema and components stay.
 3. Update the required routes in `scripts/deploy-hetz1.sh` in the same PR. `tests/deploy-routes.test.mjs` fails until they match, because the deploy rolls back when a required route is not 200.
 4. Remove links to it from CMS blocks, and unpublish its entries so they leave the sitemap.
 

@@ -14,7 +14,9 @@ import CardImage from "../../components/ui/CardImage.astro";
 import { formatDateEs, type TaxonomyTermLike } from "../../utils/nav";
 import { getReadingTime } from "../../utils/reading-time";
 import { backendFallback } from "../../utils/backend";
+import { getCollectionLabel } from "../../utils/collection-label";
 
+const postsLabel = await getCollectionLabel("posts", "Publicaciones");
 const slug = decodeSlug(Astro.params.slug);
 const term = slug ? await getTerm("tag", slug) : null;
 
@@ -38,17 +40,17 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 
 <Base
 	title={`Etiqueta · ${term.label}`}
-	description={`Análisis etiquetados con ${term.label} en JurisDATA Intelligence.`}
+	description={`Análisis etiquetados con ${term.label} en JurisDATA ${postsLabel}.`}
 >
 	<Breadcrumbs
 		items={[
 			{ label: "Inicio", href: "/" },
-			{ label: "Intelligence", href: "/posts" },
+			{ label: postsLabel, href: "/posts" },
 			{ label: `#${term.label}` },
 		]}
 	/>
 	<header class="jd-page-header">
-		<p class="jd-eyebrow">ETIQUETA // INTELLIGENCE</p>
+		<p class="jd-eyebrow">Etiqueta // {postsLabel}</p>
 		<h1 class="jd-page-title">#{term.label}</h1>
 		<p class="jd-result-count">
 			{posts.length} {posts.length === 1 ? "publicación" : "publicaciones"}
@@ -62,7 +64,7 @@ const categoriesByEntry: Map<string, TaxonomyTermLike[]> = await getTermsForEntr
 				description="Todavía no hay análisis con esta etiqueta."
 				icon="tag"
 				linkHref="/posts"
-				linkLabel="Ver Intelligence"
+				linkLabel={`Ver ${postsLabel}`}
 			/>
 		) : (
 			<ul class="jd-grid jd-grid--3">

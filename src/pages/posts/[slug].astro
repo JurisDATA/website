@@ -21,7 +21,9 @@ import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import { backendFallback } from "../../utils/backend";
 import { contentImageUrl } from "../../utils/image";
+import { getCollectionLabel } from "../../utils/collection-label";
 
+const postsLabel = await getCollectionLabel("posts", "Publicaciones");
 const slug = decodeSlug(Astro.params.slug);
 
 if (!slug) {
@@ -84,7 +86,7 @@ const updateDate = formatDateEs(post.data.updatedAt);
 	<Breadcrumbs
 		items={[
 			{ label: "Inicio", href: "/" },
-			{ label: "Intelligence", href: "/posts" },
+			{ label: postsLabel, href: "/posts" },
 			...(category ? [{ label: category.label, href: `/category/${category.slug}` }] : []),
 			{ label: post.data.title },
 		]}

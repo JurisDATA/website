@@ -119,8 +119,7 @@ environment is restricted to `main`, and the remote wrapper only deploys current
    only `emdash`, copies the raw data volume into the backup, then starts the new
    container with `docker compose up -d --no-build emdash`.
 7. Verifies:
-   - internal routes (`/`, main sections, `/legal-wire`, `/api/legal-wire`,
-     `/skills/compliance`) return 200;
+   - internal routes (every enabled section, `/legal-wire`, `/api/legal-wire`) return 200;
    - anonymous `/daily-brief`, dated daily brief, and `/api/daily-brief/flags` return
      404; `/_emdash/admin` returns 302;
    - `/api/legal-wire` returns the expected public JSON shape;

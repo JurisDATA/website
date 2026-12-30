@@ -6,17 +6,19 @@ import Chip from "../../components/ui/Chip.astro";
 import EmptyState from "../../components/ui/EmptyState.astro";
 import Icon from "../../components/ui/Icon.astro";
 import { backendFallback } from "../../utils/backend";
+import { getCollectionLabel } from "../../utils/collection-label";
 
+const postsLabel = await getCollectionLabel("posts", "Publicaciones");
 const terms = await getTaxonomyTerms("category", { includeCounts: true }).catch(
 	backendFallback("category index taxonomy terms", []),
 );
 ---
 
-<Base title="Categorías" description="Categorías de análisis de JurisDATA Intelligence.">
+<Base title="Categorías" description={`Categorías de análisis de JurisDATA ${postsLabel}.`}>
 	<header class="jd-page-header">
-		<p class="jd-eyebrow">INTELLIGENCE // CATEGORÍAS</p>
+		<p class="jd-eyebrow">{postsLabel} // Categorías</p>
 		<h1 class="jd-page-title">Categorías</h1>
-		<p class="jd-page-desc">Explora los análisis de Intelligence por área temática.</p>
+		<p class="jd-page-desc">Explora los análisis de {postsLabel} por área temática.</p>
 	</header>
 
 	{
@@ -26,7 +28,7 @@ const terms = await getTaxonomyTerms("category", { includeCounts: true }).catch(
 				description="Las categorías aparecerán aquí cuando se publiquen análisis."
 				icon="layers"
 				linkHref="/posts"
-				linkLabel="Ver Intelligence"
+				linkLabel={`Ver ${postsLabel}`}
 			/>
 		) : (
 			<ul class="jd-grid jd-grid--3">

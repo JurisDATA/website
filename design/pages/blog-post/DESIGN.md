@@ -6,7 +6,13 @@
 - **Miro final image:** resource `3458764518122866445` (widget `3458764680198411547`, canvas 12639,-628, 714×1600)
 - **Mockup file (in this repo):** [`blog-post.png`](../../miro/images/blog-post.png)
 
-## Fix comments from Miro
+## Implemented cleanup (owner-approved Dec 2026: cleanup PR #11 — current)
+
+- **Label:** user-facing wording uses **Blogs** where the handoff said Intelligence (breadcrumb `Blogs`, post navigation and related sections); canonical route remains `/posts/[slug]`. `Intelligence` persists only as the historical Stitch screen name and source notes.
+- **Shell:** see `design/SITE-STRUCTURE.md` §3.1.
+- **Live state:** seed/code cleanup is on PR #11; the production CMS content migration is pending owner approval, backup, and disposable-copy rehearsal.
+
+## Fix comments from Miro (historical source)
 
 - None attached to this page on the board.
 

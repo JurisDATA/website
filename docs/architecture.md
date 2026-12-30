@@ -1,6 +1,6 @@
 # JurisDATA Website Architecture
 
-> **Baseline:** `main` at `15ecef8` (2026-12-28). This document describes what the repository defines today and the documented open decisions and gaps in §12. It is not a future roadmap; new architecture decisions belong in a separate review.
+> **Baseline:** `main` at `15ecef8` (2026-12-28), updated for the section registry (PR #11). This document describes what the repository defines today and the documented open decisions and gaps in §12. It is not a future roadmap; new architecture decisions belong in a separate review.
 >
 > **Source-of-truth order** for design and implementation: final Miro designs and fix comments → final brand rules (`design/brand/DESIGN.md`) → `design/IMPLEMENTATION.md` and the route/content matrices → Stitch HTML/CSS. Operational and feature details remain in the linked docs at the end of this file.
 
@@ -132,7 +132,7 @@ Unknown block types render `MissingBlock`. Home separates `hero` blocks from tai
 
 ### 4.4 Menus, settings, widgets, and seed rules
 
-- CMS-managed menus: `primary` (8 seed items: Home, Legaton, Skills, Intelligence, Monitoreo, Cine, Marketplace, Guías), `footer` (8 seed items: Términos, Privacidad, API Docs, Guías, FAQ, About, Transparencia, Fun), and optional `social` (render only real owner-supplied URLs).
+- CMS-managed menus: `primary` (5 seed items: Home, Blogs, Noticias en vivo, Marketplace, Guías), `footer` (4 seed items: Términos, Privacidad, FAQ, Nosotros), and optional `social` (render only real owner-supplied URLs).
 - Widget areas `sidebar` and `footer` are retained. Site title, tagline, logo, favicon, date format, timezone, and SEO defaults come from EmDash settings/media.
 - `seed/seed.json` is the single authoritative seed, selected by `package.json#emdash.seed`. It initializes fresh databases; deployment does not evolve an existing database.
 - Fresh-seed sample content includes fixed pages (11 `pages` entries including `home` and 4 guides), 5 posts, 5 products, 8 skills, 5 news items, 4 cinema reviews, and 6 FAQs. Sample entries are for fresh/local setup only.
@@ -147,7 +147,7 @@ Unknown block types render `MissingBlock`. Home separates `hero` blocks from tai
 
 | Route | Implementation and data source |
 |---|---|
-| `/` | `src/pages/index.astro`; fixed `pages` entry `home` (`layout` blocks) plus latest published skills, news, posts, products, skills categories, guide count, and site identity. |
+| `/` | `src/pages/index.astro`; fixed `pages` entry `home` (`layout` blocks) plus the latest posts and site identity. |
 | `/legaton` | `src/pages/legaton.astro`; fixed `pages` entry `legaton`, guides list, and `Base` with `footerMenu={false}`. Unavailable session/chat data uses empty states. |
 | `/posts` | `src/pages/posts/index.astro`; `posts` collection with GET `q` and `category` filters, category terms, and term assignments. |
 | `/posts/[slug]` | `src/pages/posts/[slug].astro`; single post with SEO, preview/edit hooks, PortableText, media, byline/terms, optional `risk_level`, and related posts. |
@@ -170,6 +170,8 @@ Unknown block types render `MissingBlock`. Home separates `hero` blocks from tai
 | `/daily-brief`, `/daily-brief/[date]` | Private Daily Brief routes; exact date format `YYYY-MM-DD`; non-allowlisted, anonymous, invalid-date, and missing-date requests get the same plain 404. |
 | `/404` | Site 404 using the global shell. |
 | `/_emdash/admin` | EmDash admin; redirects unauthenticated users (`302` in deploy smoke checks). EmDash APIs and media endpoints are provided by the CMS integration. |
+
+**Section visibility:** `src/config/sections.ts` switches public sections on or off and `src/middleware.ts` returns the site 404 for the ones that are off (currently `/legaton`, `/skills`, `/monitoring` and `/cine`). It also decides which collections `/search` covers.
 
 Public route template coverage is defined by `design/agent/ROUTE-MATRIX.md`: 21 design templates map to the canonical routes above, plus supporting `/category/[slug]`, `/tag/[slug]`, `/pages/[slug]`, `/search`, `/404`, and `/rss.xml`.
 
@@ -199,11 +201,11 @@ All handlers set `prerender = false` and run server-side. Browser callers never 
 
 - Props: `title`, `pageTitle`, `description`, `image`, `canonical`, `robots`, `type`, `publishedTime`, `modifiedTime`, `author`, `content`, `footerMenu` (default `true`), `lang` (default `es`).
 - Fetches `getSiteSettings()`, `getMenu("primary")`, `getMenu("footer")`, `getMenu("social")`, and the Legal Wire snapshot in parallel.
-- Renders skip link, collapsible sidebar (desktop `localStorage` key `jd:sidebar-collapsed`; thin icon rail at ≤1024px), mobile drawer with `inert`/focus trap/Escape, theme switcher, `LiveSearch` across the seven content collections, admin link when `Astro.locals.user` exists, one `<main id="main-content">`, Legal Wire ticker, footer menu, footer `WidgetArea`, and optional social menu.
+- Renders skip link, collapsible sidebar (desktop `localStorage` key `jd:sidebar-collapsed`; thin icon rail at ≤1024px), mobile drawer with `inert`/focus trap/Escape, theme switcher, one `<main id="main-content">`, Legal Wire ticker, footer menu, footer `WidgetArea`, and optional social menu.
 - Navigation destinations and labels come from EmDash menus, not hardcoded arrays. `src/utils/nav.ts` supplies local inline SVG icon mapping (`navIconFor`) and active-path detection (`isActivePath`); add a rule there for new nav destinations.
 - Legaton passes `footerMenu={false}`. The private Daily Brief routes do not use `Base` and therefore do not render the public shell/ticker.
 - Legal Wire ticker is fixed full-width at the bottom by default (`LEGAL_WIRE_TICKER_POSITION=bottom`), with matching shell padding measured by `ResizeObserver`; `top` is an explicit normal-flow override.
-- Global interactions include ⌘K/Ctrl+K focus for the topbar search, keyboard-operable sidebar/drawer/theme controls, and reduced-motion handling.
+- Global interactions include keyboard-operable sidebar/drawer/theme controls, and reduced-motion handling.
 
 ### Components and guardrails
 
@@ -350,7 +352,7 @@ All runtime configuration is read on the server at request time (`process.env`).
 3. If the container is healthy and runtime inputs are unchanged, it runs **source-only** mode: syncs source/docs/scripts without rebuild/restart (requires 256 MB free).
 4. Otherwise it runs **full** deploy: prunes Docker build cache, requires ≥4608 MB free, backs up source+uploads (excluding `.env*`), tags the old image `jurisdata-emdash:pre-ci-deploy-<timestamp>`, takes a consistent SQLite `VACUUM INTO` snapshot with `PRAGMA integrity_check` and collection counts, stops only `emdash`, copies the raw data volume, builds `jurisdata-emdash:latest`, and starts `docker compose up -d --no-build emdash`.
 5. Rsync preserves `uploads/`, `data/`, `.env`, `.env.*`, and excludes `.git/`, `node_modules/`, `dist/`, `.astro/`, `.emdash/`, and SQLite files; ownership is set to `501:50` excluding uploads and env files.
-6. Post-deploy smoke checks verify internal `/`, `/posts`, `/marketplace`, `/monitoring`, `/skills`, `/cine`, `/guides`, `/faq`, `/about`, `/transparency`, `/terms`, `/privacy`, `/legaton`, `/fun`, `/api-docs`, `/legal-wire`, `/api/legal-wire`, `/skills/compliance`; anonymous `/daily-brief`, dated brief, and `/api/daily-brief/flags` return 404; `/_emdash/admin` returns 302; `/api/legal-wire` returns the expected shape; SQLite integrity is `ok`; public key routes/daily-brief privacy checks match.
+6. Post-deploy smoke checks verify the public routes of every enabled section; anonymous `/daily-brief`, dated brief, and `/api/daily-brief/flags` return 404; `/_emdash/admin` returns 302; `/api/legal-wire` returns the expected shape; SQLite integrity is `ok`; public key routes/daily-brief privacy checks match.
 7. Failures after cutover automatically restore source and the previous image/container (SQLite volume is not auto-restored by a code deploy; the snapshot remains for manual recovery). The script keeps the newest 3 `pre-ci-deploy-*` backups and never touches non-CI backups or other projects' resources.
 8. The script never seeds, migrates, imports content, or writes CMS data/schema.
 

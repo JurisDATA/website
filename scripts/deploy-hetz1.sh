@@ -244,7 +244,7 @@ expect_http() {
 smoke_internal() {
 	local path
 
-	for path in / /posts /marketplace /monitoring /skills /cine /guides /faq /about /transparency /terms /privacy /legaton /fun /api-docs /legal-wire /api/legal-wire /skills/compliance; do
+	for path in / /posts /marketplace /search /guides /faq /about /transparency /terms /privacy /fun /api-docs /legal-wire /api/legal-wire; do
 		expect_http "$INTERNAL_URL$path" 200 2 || return 1
 	done
 

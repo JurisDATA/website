@@ -3,6 +3,8 @@
 Source: Miro board [Transformacion del derecho](https://miro.com/app/board/uXjVHByuwX8=/), diagram **"Mapa del sitio"** (`x≈4537–5657, y≈-2934…-1655`) plus the final page columns and the Stitch session notes.
 
 > Miro node **TYCO = T&C (Terms & Conditions)**, confirmed. **About** is in the Miro sitemap but has no final Miro mockup; its design comes from the last Stitch About draft (`About — Neural Command Center (Enhanced)`).
+>
+> **Status:** this page records the original Miro handoff plan. Current owner-approved site cleanup decisions (Dec 2026: cleanup PR #11) are in §3.1 and `brand/DESIGN.md` §11; where the older handoff notes conflict with §3.1, the current implementation wins.
 
 ## 1. Sitemap graph (Miro connectors)
 
@@ -67,7 +69,7 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 | Página blog peli | Página post cine | [`post-cine/`](pages/post-cine/) | Cinema post |
 | Monitoreo | Monitoreo (noticias) | [`monitoreo/`](pages/monitoreo/) | News monitoring; 4 fix notes |
 | Página noticia | Página de noticias / Descripción de la noticia | [`noticia/`](pages/noticia/) | News post |
-| Blog | Blogs | [`blogs/`](pages/blogs/) | Intelligence feed (search + category filter) |
+| Blog | Blogs | [`blogs/`](pages/blogs/) | Blogs feed (search + category filter; historically called Intelligence in handoff notes) |
 | Página de categorías | Página de categorías | [`categorias/`](pages/categorias/) | Blog categories |
 | Blogs post | Blog post | [`blog-post/`](pages/blog-post/) | Blog post detail |
 | Tienda | Marketplace | [`marketplace/`](pages/marketplace/) | Storefront for documents/skills |
@@ -79,7 +81,7 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 | fun → snake (terminal) | Fun | [`fun/`](pages/fun/) | Snake terminal game |
 | Guides | Guías (+ How To's) | [`guias/`](pages/guias/) | Search box |
 | API Docs | Documentación API | [`api-docs/`](pages/api-docs/) | API reference |
-| About | — (no final Miro mockup) | [`about/`](pages/about/) | Planned in Miro sitemap; design = last Stitch About draft (`About — Neural Command Center (Enhanced)`) |
+| About (visible label **Nosotros**) | — (no final Miro mockup) | [`about/`](pages/about/) | Planned in Miro sitemap; route `/about`; design = last Stitch About draft; current visible label is Nosotros |
 
 ### Not in the chosen set
 
@@ -87,19 +89,27 @@ Final page images are in the Miro columns; the **Home** design is the center clu
 
 ## 3. Global layout and navigation rules
 
-From Miro comments and Stitch session prompts:
+### 3.1 Current implemented state (owner-approved Dec 2026: cleanup PR #11)
+
+- **Primary navigation (CMS-managed, seed subset):** Home (`/`), Blogs (`/posts`), Noticias en vivo (`/legal-wire`), Marketplace (`/marketplace`), Guías (`/guides`). Editors change it in the admin; `Base.astro` only drops items whose section is off.
+- **Hidden sections:** Legaton, Skills, Monitoreo and Cine are `enabled: false` in `src/config/sections.ts`, so `src/middleware.ts` returns the standard 404 for them. Their content stays in EmDash. To hide or restore one, follow `Skills/jurisdata-web/references/emdash.md`.
+- **Search:** the topbar search box and admin button were removed. `/search` stays available for the search widget in the post sidebar, and only covers enabled sections.
+- **Naming:** user-facing **Intelligence** is replaced by **Blogs** (nav, home module, listing, breadcrumbs, category/tag pages, search, 404); canonical routes `/posts`, `/category`, `/tag` are unchanged. **About** is labeled **Nosotros** (footer link, page title, breadcrumb, eyebrow `NOSOTROS // MISIÓN`); route `/about` is unchanged, and `About` remains only the historical Miro/Stitch name.
+- **Footer (CMS-managed, seed subset):** Términos (`/terms`), Privacidad (`/privacy`), FAQ (`/faq`), Nosotros (`/about`). The `social` menu adds a "Conecta" column and the `footer` widget area renders below; each appears only when it has content. The bottom row shows `© {year} {site title}` and `Información legal técnica · No es asesoría jurídica`.
+- **Home:** order hero → Blogs module (gated by `isHomeModuleEnabled("blogs")`, mapped to `posts`) → newsletter CTA. Removed `JURISDATA // PANEL`, `DATOS DEL SITIO`, `MÉTODO`, `COMPLIANCE`, and `MARKETPLACE` sections. Hero body has no em dash; hero CTAs `VER BLOGS` → `/posts` and `CONOCE NUESTRA MISIÓN` → `/about`. The newsletter CTA is the CMS `pages.home` `cta` block (no code override): heading "Recibe el brief legal para legal engineers", button "Suscribirme al boletín" → `/legal-wire#boletin`. Seed home excerpt/content and site tagline/meta drop skills/inteligencia/monitoreo wording.
+- **Spanish UI copy:** never use an em dash; use commas or periods.
+- **Production status:** code and seed changes are on PR #11 (`home-cleanup`). The live CMS content migration (menus, home layout CTA/hero/excerpt, footer `About`→`Nosotros` label) is **not** applied in production yet; it is pending owner approval, a backup, and a disposable-copy rehearsal. Design/style/branding iteration is stacked PR #17.
+
+### 3.2 Miro handoff rules (historical)
+
+From Miro comments and Stitch session prompts (superseded where §3.1 differs):
 
 - **Left navigation menu** is the main navigation (Miro Home + session 11). It can collapse into a **thin rail with icons only** — it must not disappear completely (Miro Home fix note).
 - **Top-left:** only the **JurisDATA horizontal logo** (session 9).
-- **Footer links:** Terms and conditions, Privacy, API documentation, Guides, FAQs, About, social networks, and **Fun** (snake game) (session 15). The **Legaton page has no footer menu** (sessions 19–21).
-- **Theme switch:** dark mode ↔ light mode. Dark mode = private information (base `#1c1b40`), light mode = public information (teal `#34dca2`). Legaton page has a light mode variant (sessions 18, 20, 21).
-- **Home:** dashboard-style with left nav; columns **SKILLS / NOTICIAS / FORO**; headline **"Laboratorio de Ingeniería Legal"**; hero copy + CTAs; data visuals (heatmap grid, radar chart, skill onboarding flow, skill execution diagram, 4 compliance fronts) — see [`pages/home/DESIGN.md`](pages/home/DESIGN.md).
-- **Search / filters by page** (Stitch sessions 12–14):
-  - Blogs/Intelligence: search box + dropdown filter by category.
-  - Monitoreo: search box + filter by date and/or category.
-  - FAQs and Guides: search box.
-  - Marketplace: no hero image; popular/latest documents, document categories, search box + category filter.
-  - Skills: same-size/shape skill cards grouped in categories (reference: skills.sh/topic).
+- **Footer links (handoff plan):** Terms and conditions, Privacy, API documentation, Guides, FAQs, About, social networks, and **Fun** (snake game) (session 15). The **Legaton page has no footer menu** (sessions 19–21).
+- **Theme switch:** dark mode ↔ light mode. Dark mode = private information (base `#1c1b40`), light mode = public information (teal-green accent). Legaton page has a light mode variant (sessions 18, 20, 21).
+- **Home (handoff plan):** dashboard-style with left nav; columns **SKILLS / NOTICIAS / FORO**; headline **"Laboratorio de Ingeniería Legal"**; hero copy + CTAs; data visuals (heatmap grid, radar chart, skill onboarding flow, skill execution diagram, 4 compliance fronts). Current home is defined in §3.1 and [`pages/home/DESIGN.md`](pages/home/DESIGN.md).
+- **Search / filters by page** (Stitch sessions 12–14): Blogs: search box + category dropdown; Monitoreo: search + date/category filters; FAQs and Guides: search; Marketplace: no hero image, popular/latest documents, categories, search + category filter; Skills: category-grouped cards. Current page-level GET filters remain where implemented; only the global topbar search box was removed for now.
 - **Positioning:** AI skills + content about AI/privacy/regulation, not legal counsel (session 1).
 
 ## 4. Page detail docs
