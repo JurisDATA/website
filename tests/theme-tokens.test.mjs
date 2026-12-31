@@ -66,7 +66,7 @@ for (const mode of ["light", "dark"]) {
 	});
 
 	test(`${mode}: button labels reach AA contrast on their button`, () => {
-		for (const name of ["brand", "action"].filter((n) => `--color-${n}` in root)) {
+		for (const name of ["brand", "fill"].filter((n) => `--color-${n}` in root)) {
 			const ratio = contrast(resolve(`--color-on-${name}`, mode), resolve(`--color-${name}`, mode));
 			assert.ok(ratio >= 4.5, `--color-on-${name} is ${ratio.toFixed(2)}:1 in ${mode} mode`);
 		}

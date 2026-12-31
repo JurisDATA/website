@@ -14,13 +14,16 @@ Read before changing how anything looks. Brand intent lives in `design/brand/DES
 
 `src/styles/tokens.css` is the template default and stays unedited; `theme.css` overrides it.
 
+The side menu, phone top bar, news bar, newsletter block and footer are dark in both modes. They set `color-scheme: dark`, so use the same tokens inside them and the dark values apply.
+
 ## Color roles
 
 Pick a token by meaning, so a palette change reaches every use.
 
 | Meaning | Token |
 |---|---|
-| Links, buttons, focus, active state | `--color-action` when `theme.css` defines it, otherwise `--color-brand` |
+| Links, focus, emphasis (text) | `--color-action` |
+| Primary buttons, selected items (fill) | `--color-fill` with `--color-on-fill` text |
 | Page, panel, card | `--color-bg`, `--color-surface`, `--color-surface-raised` |
 | Text by importance | `--color-text`, `--color-text-secondary`, `--color-muted` |
 | Low, medium, high risk | `--color-success`, `--color-warning`, `--color-danger` |

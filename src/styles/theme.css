@@ -9,9 +9,7 @@
 	  Purple/lilac = brand identity only (logo, selection, glow, category chips).
 
 	  Contrast corrections (measured WCAG 2.1):
-	  - Light brand/action #096a57: 5.84:1 on #f1f2f4, 5.19:1 on #e4e4f2,
-	    white on it 6.54:1.
-	  - Light muted #5a5778: 6.11:1 on #f1f2f4, 5.43:1 on #e4e4f2.
+	  - tests/theme-tokens.test.mjs checks text, buttons and risk colors.
 	  - Dark lilac #baaee9: 8.06:1 on #1c1b40, 7.36:1 on #23214f.
 	  - Dark action teal #34dca2: 9.3:1 on #1c1b40; ink on teal 9.3:1.
 	  - Purple #5a42a3 (2.14:1 on dark blue) is decorative only.
@@ -26,14 +24,14 @@
 	--jd-ultra-light-lilac: #e4e4f2;
 
 	/* Core surfaces and text */
-	--color-bg: light-dark(var(--jd-light-gray), var(--jd-dark-blue));
-	--color-bg-subtle: light-dark(#ffffff, #16153a);
+	--color-bg: light-dark(#ffffff, var(--jd-dark-blue));
+	--color-bg-subtle: light-dark(#fafafd, #16153a);
 	--color-text: light-dark(var(--jd-dark-blue), var(--jd-light-gray));
 	--color-text-secondary: light-dark(#46436b, var(--jd-lilac));
 	--color-muted: light-dark(#5a5778, #a7a2c8);
 	--color-border: light-dark(#c9c6e0, #38356a);
-	--color-border-subtle: light-dark(#dedcee, #2b2957);
-	--color-surface: light-dark(var(--jd-ultra-light-lilac), #24224f);
+	--color-border-subtle: light-dark(var(--jd-ultra-light-lilac), #2b2957);
+	--color-surface: light-dark(#f4f4f9, #24224f);
 	--color-surface-raised: light-dark(#ffffff, #2b2957);
 
 	/* Brand identity.
@@ -42,10 +40,21 @@
 	--color-brand-hover: light-dark(#085a4a, #d4ccf5);
 	--color-on-brand: light-dark(#ffffff, var(--jd-dark-blue));
 
-	/* Action layer (links, buttons, focus, emphasis) — teal in both modes. */
+	/* Action text (links, focus, emphasis). Brand teal is too pale to read on
+	   white, so light mode uses the dark green. */
 	--color-action: light-dark(#096a57, var(--jd-teal));
 	--color-action-hover: light-dark(#085a4a, #5fe8b8);
-	--color-on-action: light-dark(#ffffff, var(--jd-dark-blue));
+
+	/* Action fill (primary buttons, selected items): brand teal under dark blue
+	   text, 9.3:1, in both modes. */
+	--color-fill: var(--jd-teal);
+	--color-fill-hover: light-dark(#22c78f, #5fe8b8);
+	--color-on-fill: var(--jd-dark-blue);
+	--color-outline-action: light-dark(var(--jd-dark-blue), var(--jd-teal));
+
+	/* Marker behind the hero title. */
+	--color-highlight: light-dark(var(--jd-teal), var(--jd-purple));
+
 	--color-focus: var(--color-action);
 	--color-brand-ring: color-mix(in srgb, var(--color-action) 45%, transparent);
 
@@ -74,8 +83,8 @@
 	--jd-container: 1440px;
 	--jd-gutter: 16px;
 	--jd-gutter-desktop: 32px;
-	--jd-recessed: inset 2px 2px 4px rgba(0, 0, 0, 0.35),
-		inset -1px -1px 2px rgba(255, 255, 255, 0.04);
+	--jd-recessed: inset 2px 2px 4px light-dark(transparent, rgba(0, 0, 0, 0.35)),
+		inset -1px -1px 2px light-dark(transparent, rgba(255, 255, 255, 0.04));
 	/* Brand rule: purple may glow; green/teal is never used in shadows, glows, gradients or surface backgrounds (hero/CTA/cards). */
 	--jd-glow: 0 0 0 1px color-mix(in srgb, var(--jd-purple) 45%, transparent),
 		0 0 18px color-mix(in srgb, var(--jd-purple) 22%, transparent);
@@ -91,25 +100,40 @@
 	color-scheme: dark;
 }
 
+/* Frame: menu, top bar, news bar, newsletter and footer keep the dark palette
+   in both modes. Tokens inside resolve to their dark values. */
+.jd-sidebar,
+.jd-topbar,
+.jd-lw-ticker,
+.jd-cta-block,
+.jd-footer {
+	color-scheme: dark;
+	color: var(--color-text);
+}
+
 /* Fallback for browsers without light-dark(): mirror the light values. */
 @supports not (color: light-dark(#000, #fff)) {
 	:root {
 		color-scheme: light;
-		--color-bg: #f1f2f4;
-		--color-bg-subtle: #ffffff;
+		--color-bg: #ffffff;
+		--color-bg-subtle: #fafafd;
 		--color-text: #1c1b40;
 		--color-text-secondary: #46436b;
 		--color-muted: #5a5778;
 		--color-border: #c9c6e0;
-		--color-border-subtle: #dedcee;
-		--color-surface: #e4e4f2;
+		--color-border-subtle: #e4e4f2;
+		--color-surface: #f4f4f9;
 		--color-surface-raised: #ffffff;
 		--color-brand: #096a57;
 		--color-brand-hover: #085a4a;
 		--color-on-brand: #ffffff;
 		--color-action: #096a57;
 		--color-action-hover: #085a4a;
-		--color-on-action: #ffffff;
+		--color-fill: #34dca2;
+		--color-fill-hover: #22c78f;
+		--color-on-fill: #1c1b40;
+		--color-outline-action: #1c1b40;
+		--color-highlight: #34dca2;
 		--color-focus: #096a57;
 		--color-accent-teal: #096a57;
 		--color-accent-lilac: #4a3585;
@@ -176,8 +200,8 @@ body {
 	left: 16px;
 	z-index: 1000;
 	padding: 10px 16px;
-	background: var(--color-action);
-	color: var(--color-on-action);
+	background: var(--color-fill);
+	color: var(--color-on-fill);
 	border-radius: var(--radius);
 	font-family: var(--font-mono);
 	font-size: 13px;
@@ -388,19 +412,13 @@ html[data-sidebar="collapsed"] .jd-shell {
 }
 
 .jd-nav-link[aria-current="page"] {
-	color: var(--color-action);
-	background: transparent;
-	border-color: transparent;
+	color: var(--color-on-fill);
+	background: var(--color-fill);
+	font-weight: 700;
 }
 
 .jd-nav-link svg {
 	flex: 0 0 auto;
-}
-
-.jd-nav-link[aria-current="page"] .jd-sidebar-label {
-	text-decoration: underline;
-	text-decoration-thickness: 2px;
-	text-underline-offset: 6px;
 }
 
 [data-sidebar="collapsed"] .jd-nav-link {
@@ -484,9 +502,7 @@ html[data-sidebar="collapsed"] .jd-shell {
 	gap: 12px;
 	min-height: var(--jd-topbar-height);
 	padding: 10px clamp(16px, 3vw, 32px);
-	background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
+	background: var(--color-bg-subtle);
 	border-bottom: 1px solid var(--color-border-subtle);
 }
 
@@ -875,27 +891,26 @@ h1 {
 }
 
 .jd-btn--primary {
-	background: var(--color-action);
-	color: var(--color-on-action);
-	border-color: var(--color-action);
-	box-shadow: var(--jd-glow);
+	background: var(--color-fill);
+	color: var(--color-on-fill);
+	border-color: var(--color-fill);
 }
 
 .jd-btn--primary:hover {
-	background: var(--color-action-hover);
-	border-color: var(--color-action-hover);
-	color: var(--color-on-action);
+	background: var(--color-fill-hover);
+	border-color: var(--color-fill-hover);
+	color: var(--color-on-fill);
 }
 
 .jd-btn--secondary {
 	background: transparent;
-	color: var(--color-action);
-	border-color: var(--color-action);
+	color: var(--color-outline-action);
+	border-color: var(--color-outline-action);
 }
 
 .jd-btn--secondary:hover {
-	background: color-mix(in srgb, var(--color-action) 12%, transparent);
-	color: var(--color-action-hover);
+	background: color-mix(in srgb, var(--color-fill) 16%, transparent);
+	color: var(--color-outline-action);
 }
 
 .jd-btn--ghost {
@@ -1650,9 +1665,9 @@ ol.jd-grid {
 }
 
 .jd-tab[aria-selected="true"] {
-	color: var(--color-on-action);
-	background: var(--color-action);
-	border-color: var(--color-action);
+	color: var(--color-on-fill);
+	background: var(--color-fill);
+	border-color: var(--color-fill);
 }
 
 .jd-tabpanel {
@@ -1878,12 +1893,8 @@ ol.jd-grid {
 	grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
 	gap: 28px;
 	align-items: center;
-	padding: clamp(22px, 3.5vw, 40px);
-	margin-bottom: 28px;
-	background: var(--color-surface);
-	border: 1px solid var(--color-border-subtle);
-	border-radius: var(--radius-lg);
-	overflow: hidden;
+	padding: clamp(8px, 2vw, 24px) 0 clamp(20px, 3vw, 32px);
+	margin-bottom: 12px;
 }
 
 .jd-hero:not(:has(.jd-hero-media)) {
@@ -1891,10 +1902,16 @@ ol.jd-grid {
 }
 
 .jd-hero-title {
-	font-size: clamp(34px, 5vw, 60px);
-	line-height: 1.02;
+	max-width: 16ch;
+	font-size: clamp(36px, 5.6vw, 66px);
+	line-height: 1.1;
 	letter-spacing: -0.025em;
-	margin: 12px 0 14px;
+	margin: 14px 0 22px;
+	text-decoration: underline;
+	text-decoration-color: var(--color-highlight);
+	text-decoration-thickness: 0.26em;
+	text-decoration-skip-ink: none;
+	text-underline-offset: -0.08em;
 }
 
 .jd-hero-lead {
@@ -2301,19 +2318,51 @@ ol.jd-grid {
 	padding-top: 2px;
 }
 
-.jd-toc-body .jd-list {
-	gap: 6px;
+/* Keep a linked heading clear of the sticky top bar. */
+.jd-main :is(h2, h3)[id] {
+	scroll-margin-top: calc(var(--jd-topbar-height) + 16px);
 }
 
-.jd-toc-body .jd-link {
+.jd-toc-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.jd-toc-link {
+	position: relative;
 	display: block;
+	padding: 7px 0 7px 18px;
 	font-size: 13px;
+	line-height: 1.45;
+	color: var(--color-muted);
+	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+
+.jd-toc-item--sub .jd-toc-link {
+	padding-left: 30px;
+	font-size: 12.5px;
+}
+
+.jd-toc-link:hover,
+.jd-toc-link[aria-current] {
 	color: var(--color-text);
 }
 
-.jd-toc-body .jd-link:hover,
-.jd-toc-body .jd-link:focus-visible {
-	color: var(--color-action);
+.jd-toc-link[aria-current] {
+	font-weight: 600;
+}
+
+/* Square marker beside the section being read. */
+.jd-toc-link[aria-current]::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: calc(7px + 0.725em - 4px);
+	width: 8px;
+	height: 8px;
+	background: var(--color-fill);
 }
 
 /* Block components */
@@ -2365,7 +2414,7 @@ ol.jd-grid {
 	justify-content: space-between;
 	gap: 16px;
 	margin: 28px 0;
-	padding: 22px;
+	padding: clamp(22px, 4vw, 44px);
 	background: var(--color-bg-subtle);
 	border: 1px solid var(--color-border-subtle);
 	border-radius: var(--radius-lg);
@@ -2648,10 +2697,10 @@ ol.jd-grid {
 .jd-article-main .ec-comment-form .ec-comment-form-submit {
 	align-self: flex-start;
 	padding: 8px 14px;
-	border: 1px solid var(--color-action);
+	border: 1px solid var(--color-fill);
 	border-radius: var(--radius);
-	background: var(--color-action);
-	color: var(--color-on-action);
+	background: var(--color-fill);
+	color: var(--color-on-fill);
 	font-family: var(--font-mono);
 	font-size: 11px;
 	letter-spacing: 0.08em;
@@ -2760,10 +2809,10 @@ ol.jd-grid {
 
 .widget-search__button {
 	padding: 7px 10px;
-	border: 1px solid var(--color-action);
+	border: 1px solid var(--color-fill);
 	border-radius: var(--radius);
-	background: var(--color-action);
-	color: var(--color-on-action);
+	background: var(--color-fill);
+	color: var(--color-on-fill);
 	font-family: var(--font-mono);
 	font-size: 10px;
 	letter-spacing: 0.06em;
@@ -2772,8 +2821,8 @@ ol.jd-grid {
 }
 
 .widget-search__button:hover {
-	border-color: var(--color-action-hover);
-	background: var(--color-action-hover);
+	border-color: var(--color-fill-hover);
+	background: var(--color-fill-hover);
 }
 
 .widget-categories li,

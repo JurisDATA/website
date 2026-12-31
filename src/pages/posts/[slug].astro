@@ -14,6 +14,7 @@ import Chip from "../../components/ui/Chip.astro";
 import RiskMeter from "../../components/ui/RiskMeter.astro";
 import MetaList from "../../components/ui/MetaList.astro";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.astro";
+import TocNav from "../../components/ui/TocNav.astro";
 import Icon from "../../components/ui/Icon.astro";
 import CardImage from "../../components/ui/CardImage.astro";
 import { formatDateEs } from "../../utils/nav";
@@ -180,14 +181,7 @@ const updateDate = formatDateEs(post.data.updatedAt);
 				]}
 			/>
 
-			<nav class="jd-panel" aria-label="Tabla de contenido">
-				<div class="jd-panel-head">
-					<span class="jd-panel-title">EN ESTA PÁGINA</span>
-				</div>
-				<div class="jd-prose" id="jd-toc-content">
-					<!-- populated by script -->
-				</div>
-			</nav>
+			<TocNav contentSelector=".jd-article-content" label="Tabla de contenido" />
 
 			<div class="jd-panel">
 				<WidgetArea name="sidebar" />
@@ -225,33 +219,4 @@ const updateDate = formatDateEs(post.data.updatedAt);
 			</section>
 		)
 	}
-
-	<script>
-		function initToc() {
-			const content = document.querySelector(".jd-article-content");
-			const tocContainer = document.getElementById("jd-toc-content");
-			if (!content || !tocContainer) return;
-			const headings = Array.from(content.querySelectorAll("h2, h3"));
-			const nav = tocContainer.closest(".jd-panel");
-			if (headings.length === 0) {
-				if (nav instanceof HTMLElement) nav.hidden = true;
-				return;
-			}
-			const list = document.createElement("ul");
-			list.className = "jd-list";
-			headings.forEach((heading, index) => {
-				if (!heading.id) heading.id = `heading-${index}`;
-				const li = document.createElement("li");
-				li.className = heading.tagName === "H3" ? "jd-list-item jd-small jd-muted" : "jd-list-item jd-small";
-				const link = document.createElement("a");
-				link.className = "jd-link";
-				link.href = `#${heading.id}`;
-				link.textContent = heading.textContent ?? "";
-				li.appendChild(link);
-				list.appendChild(li);
-			});
-			tocContainer.appendChild(list);
-		}
-		initToc();
-	</script>
 </Base>

@@ -16,7 +16,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 | [`SITE-STRUCTURE.md`](SITE-STRUCTURE.md) | Website structure as planned in Miro: sitemap graph, page mapping, nav/footer/theme rules; **§3.1 records the current implemented cleanup state (PR #11)** |
 | [`brand/DESIGN.md`](brand/DESIGN.md) | Master brand + design system: palette, mode rule, typography, spacing, elevation, shapes, components, copy; **§11 records owner-approved cleanup PR #11 decisions** |
 | [`brand/tokens.json`](brand/tokens.json) | Machine-readable tokens (brand palette, semantic light/dark, Silk Dark tokens, type scale, spacing, current copy including newsletter CTA) |
-| [`brand/theme.css`](brand/theme.css) | First-pass overrides for `src/styles/theme.css`; the semantic contrast corrections documented in `agent/VERIFICATION.md` are applied in the runtime `src/styles/theme.css` |
+| [`../src/styles/theme.css`](../src/styles/theme.css) | The implemented theme: every color token, in light and dark |
 | [`pages/`](pages/) | **21 chosen pages.** Each folder: `DESIGN.md`, `index.html`, `styles.css`, `tailwind.config.js` (About uses the last Stitch draft; no Miro mockup) |
 | [`stitch/design-systems/Silk-Dark.md`](stitch/design-systems/Silk-Dark.md) | The chosen Stitch design system (`DESIGN.md` with YAML tokens + rules) |
 | [`stitch/screens.json`](stitch/screens.json) | Chosen screens only: id, title, prompt, design system, HTML/CSS paths |
@@ -31,7 +31,7 @@ Extracted for brand **JurisDATA** (Galactic / Cyber-Legal, dark mode based on da
 
 1. Read `IMPLEMENTATION.md` first, then the three files in `agent/`. They resolve route, content-model, safety, and acceptance ambiguities in the raw handoff. **For current site behavior, read `brand/DESIGN.md` §11 and `SITE-STRUCTURE.md` §3.1 first; they record owner-approved cleanup PR #11 changes that supersede older handoff notes.**
 2. Read `SITE-STRUCTURE.md` and `brand/DESIGN.md` for the planned information architecture and final brand rules (current implemented cleanup state is in `SITE-STRUCTURE.md` §3.1 and `brand/DESIGN.md` §11).
-3. Use `brand/theme.css` as the starting point for `src/styles/theme.css` (semantic contrast corrections are already applied in the runtime `src/styles/theme.css`), and load `Josefin Sans`, `Poppins`, and `JetBrains Mono` through `astro.config.mjs` plus the font components in `Base.astro`.
+3. Change tokens in `src/styles/theme.css`, and load `Josefin Sans`, `Poppins`, and `JetBrains Mono` through `astro.config.mjs` plus the font components in `Base.astro`.
 4. For each route in `agent/ROUTE-MATRIX.md`, open `pages/<slug>/DESIGN.md` and its linked final PNG in `miro/images/`; use `index.html` + `styles.css` + `tailwind.config.js` as older implementation references and the PNG + Miro fix comments as the final visual direction. About uses its Stitch draft because it has no Miro PNG.
 5. Prove completion with `agent/VERIFICATION.md`; do not mark routes complete from visual inspection alone.
 
