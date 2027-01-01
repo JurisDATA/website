@@ -46,20 +46,41 @@ const {
 				return;
 			}
 			const list = document.createElement("ul");
-			list.className = "jd-list";
-			headings.forEach((heading, index) => {
+			list.className = "jd-toc-list";
+			const links = headings.map((heading, index) => {
 				if (!heading.id) heading.id = `section-${index + 1}`;
 				const li = document.createElement("li");
-				li.className =
-					heading.tagName === "H3" ? "jd-list-item jd-small jd-muted" : "jd-list-item jd-small";
+				if (heading.tagName === "H3") li.className = "jd-toc-item--sub";
 				const link = document.createElement("a");
-				link.className = "jd-link";
+				link.className = "jd-toc-link";
 				link.href = `#${heading.id}`;
 				link.textContent = heading.textContent ?? "";
 				li.appendChild(link);
 				list.appendChild(li);
+				return link;
 			});
 			body.appendChild(list);
+
+			// Mark the last heading that has passed the upper third of the screen.
+			let queued = false;
+			const markCurrent = () => {
+				queued = false;
+				const line = window.innerHeight / 3;
+				const passed = headings.filter((heading) => heading.getBoundingClientRect().top <= line);
+				const current = Math.max(0, passed.length - 1);
+				links.forEach((link, index) => {
+					if (index === current) link.setAttribute("aria-current", "location");
+					else link.removeAttribute("aria-current");
+				});
+			};
+			const queueMark = () => {
+				if (queued) return;
+				queued = true;
+				requestAnimationFrame(markCurrent);
+			};
+			window.addEventListener("scroll", queueMark, { passive: true });
+			window.addEventListener("resize", queueMark);
+			markCurrent();
 		});
 	}
 	initPageToc();

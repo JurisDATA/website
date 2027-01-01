@@ -111,11 +111,12 @@ Defined on the Miro board ("Página web → Colores / Tipografía").
 
 ## 6. Components (from Silk Dark, adapted to the final palette)
 
-- **Buttons:** `.jd-btn--primary` uses `--color-action` (solid green `#096a57` in light mode, bright teal `#34dca2` in dark mode) with `--color-on-action` text and the purple `--jd-glow`; hover uses `--color-action-hover`. `.jd-btn--secondary` is transparent with a 1px action border and mono label; `.jd-btn--ghost` uses a surface fill.
+- **Buttons:** `.jd-btn--primary` is brand teal (`--color-fill`) with dark blue text (`--color-on-fill`) in both modes. `.jd-btn--secondary` is transparent with a 1px border and text in `--color-outline-action`: dark blue in light mode, teal in dark mode. `.jd-btn--ghost` uses a surface fill.
 - **Inputs:** recessed look (neutral inset `--jd-recessed`), focus outline in `--color-focus`. On viewports ≤1024px, form controls are 16px font size (prevents iOS zoom) and ≥44px tall.
 - **Chips/Tags:** monospaced text inside a subtle capsule; lilac for category/identity chips, neutral capsule with teal text for verified/active states, neutral for informational notes, amber for cautions.
 - **Cards:** no outer shadows; solid `--color-surface`; 1px neutral `--color-border-subtle` hairline (neutral `--color-border` on hover); title turns teal on hover; subtle horizontal rule under headers. Compact blog card (`.jd-card.jd-brief`): no accent bar; 64px square thumbnail beside content, muted mono date, 2-line title clamp, 1-line excerpt clamp, no footer divider, teal `Leer análisis →` footer. Article headers add a 1px rule under the metadata row.
-- **Hero / CTA:** solid `--color-surface` (CTA `--color-bg-subtle`), 1px neutral `--color-border-subtle` hairline, radius 8px; no gradients, no green surface fill, no outer shadow, no accent bar. Hero collapses to one column when it has no media; distinction comes from type scale, surface step and spacing. Eyebrows use the plain `.jd-eyebrow` 1px dash; section links are plain teal mono text, not pills.
+- **Hero:** no box. The title sits on a highlighter stroke (`--color-highlight`): teal in light mode, purple in dark mode. One column when there is no image.
+- **CTA:** a dark panel in both modes, part of the frame (§11.2).
 - **Topbar:** sticky; narrow screens show menu button + JURISDATA brand; respects safe-area insets.
 - **Data tables:** high density, zebra rows, horizontal dividers only.
 - **Terminal block:** recessed background, neutral 1px border, compact padding, JetBrains Mono text (logs, clauses, code); compact wrapping on mobile with no preformatted indentation overflow.
@@ -171,8 +172,10 @@ Stitch Silk Dark surface/action roles (M3 naming):
 
 Values live in `src/styles/theme.css`. How to choose a token is in `Skills/jurisdata-web/references/design.md`.
 
-- **Teal is the action accent** in both modes: links, buttons, focus, eyebrows, the active menu item and terminal prompts. It never fills a surface, borders a container, glows or casts a shadow.
-- **Lilac is brand identity:** logo details, text selection, the purple glow and category chips. It never fills a button.
+- **The frame is dark in both modes:** side menu, phone top bar, news bar, newsletter block and footer. It uses `color-scheme: dark`, so the same tokens resolve to their dark values. In light mode the page inside the frame is white.
+- **Teal is the action accent.** As a fill (`--color-fill`) it is the brand teal `#34dca2` under dark blue text: primary buttons, the active menu item and selected tabs. As text (`--color-action`) it is dark green on white, because the brand teal is too pale to read there.
+- **Teal stays off large areas:** it never fills a page, panel or card, and never glows or casts a shadow.
+- **Lilac and purple are brand identity:** logo details, text selection, category chips and the title highlight in dark mode. They never fill a button.
 - **Risk uses green, amber and red**, always with a text label, so high risk stands out from the brand purple.
 - **Containers** use solid surfaces with a neutral 1px border. There are no gradients or accent bars.
 
@@ -180,8 +183,8 @@ Values live in `src/styles/theme.css`. How to choose a token is in `Skills/juris
 
 - **Blog cards** (`.jd-card.jd-brief`): 64px thumbnail beside the text, two-line title, one-line excerpt.
 - **Post briefing panel** (`.jd-meta-compact`): one row per item, about half the previous height.
-- **Hero:** one column when it has no image.
-- **Sidebar:** the active item is teal text with an underline. Collapsed, it is a thin rail of icons, as the Miro note asks.
+- **Table of contents** (`TocNav`): muted text without underlines. A small teal square and bold text mark the section being read. Every page uses this one component.
+- **Sidebar:** the active item is a teal fill with dark blue text. Collapsed, it is a thin rail of icons, as the Miro note asks.
 
 ### 11.4 Small screens
 
