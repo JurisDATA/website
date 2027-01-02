@@ -33,8 +33,14 @@ Missing or invalid `ACUMBAMAIL_AUTH_TOKEN` / `ACUMBAMAIL_LIST_ID` / `ACUMBAMAIL_
 
 1. In Acumbamail, open **My profile → API** and copy the account API token.
 2. Add/update `ACUMBAMAIL_AUTH_TOKEN` in `/opt/jurisdata/.env` (permissions `600`), never in chat, git, or `PUBLIC_*`. `ACUMBAMAIL_LIST_ID=1724702` can also be set explicitly.
-3. Recreate only the emdash container so it reads the env file: `cd /opt/jurisdata && docker compose up -d --no-build --force-recreate emdash`.
-4. To rotate, repeat steps 1–3; the old token can be regenerated from the Acumbamail API page. The site reads env vars at request time from the container environment.
+3. Check that the `emdash` service in `/opt/jurisdata/docker-compose.yml` lists both variables under `environment:`. Compose uses `.env` only to fill in that file, so a variable missing there never reaches the container:
+   ```yaml
+   - ACUMBAMAIL_AUTH_TOKEN=${ACUMBAMAIL_AUTH_TOKEN}
+   - ACUMBAMAIL_LIST_ID=${ACUMBAMAIL_LIST_ID:-1724702}
+   ```
+   Validate with `docker compose config --quiet`; without `--quiet` it prints the secrets.
+4. Recreate only the emdash container so it reads the new values: `cd /opt/jurisdata && docker compose up -d --no-build --force-recreate emdash`.
+5. To rotate, repeat steps 1, 2 and 4; the old token can be regenerated from the Acumbamail API page. The site reads env vars at request time from the container environment.
 
 ## Endpoint contract
 
